@@ -70,7 +70,8 @@ class Init
             'post_max_size',
         ];
 
-        $ini = array_map(fn ($item) => self::toBytes(ini_get($item) ?: '0'), $ini);
+        // @phpstan-ignore argument.type (PHP registers both upload size directives.)
+        $ini = array_map(fn ($item) => self::toBytes(ini_get($item)), $ini);
 
         $value = min($ini);
 

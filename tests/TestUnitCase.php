@@ -7,8 +7,8 @@ namespace Orchid\Tests;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
+use DOMNodeList;
 use DOMXPath;
-use Illuminate\Support\Collection;
 use Orchestra\Testbench\TestCase;
 
 /**
@@ -26,17 +26,21 @@ abstract class TestUnitCase extends TestCase
         return new DOMXPath($document);
     }
 
-    /** @return Collection<int, DOMElement> */
-    protected function elements(DOMXPath $xpath, string $expression, ?DOMNode $context = null): Collection
+    /** @return DOMNodeList<DOMElement> */
+    protected function elements(DOMXPath $xpath, string $expression, ?DOMNode $context = null): DOMNodeList
     {
+        /** @var DOMNodeList<DOMElement>|false $nodes */
         $nodes = $xpath->query($expression, $context);
         $this->assertNotFalse($nodes, "Invalid XPath expression [{$expression}].");
 
-        return collect($nodes)->ensure(DOMElement::class);
+        return $nodes;
     }
 
     protected function firstElement(DOMXPath $xpath, string $expression): DOMElement
     {
-        return $this->elements($xpath, $expression)->firstOrFail();
+        $element = $this->elements($xpath, $expression)->item(0);
+        $this->assertInstanceOf(DOMElement::class, $element);
+
+        return $element;
     }
 }

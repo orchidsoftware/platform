@@ -12,7 +12,6 @@ class Orchid
 {
     use Configuration\ManagesMenu,
         Configuration\ManagesModelOptions,
-        Configuration\ManagesPackage,
         Configuration\ManagesPermissions,
         Configuration\ManagesResources,
         Configuration\ManagesScreens,

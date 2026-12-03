@@ -24,7 +24,7 @@ class TemplateSimplificationTest extends TestUnitCase
         $html = view('orchid::partials.alert')->withErrors($messages)->render();
         $xpath = $this->xpath($html);
 
-        $this->assertSame($messages->all(), $this->elements($xpath, '//li')->pluck('textContent')->all());
+        $this->assertSame($messages->all(), collect($this->elements($xpath, '//li'))->pluck('textContent')->all());
         $this->assertCount(0, $this->elements($xpath, '//script'));
         $this->assertStringContainsString('role="alert"', $html);
         $this->assertStringNotContainsString('alert-danger', view('orchid::partials.alert')->withErrors([])->render());

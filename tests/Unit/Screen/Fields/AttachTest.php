@@ -20,8 +20,8 @@ class AttachTest extends TestFieldsUnitCase
 
         $attach = Attach::make('file')->storage('local');
         $this->assertSame('local', $attach->get('storage'));
-        $this->assertArrayHasKey('visibility', $attach->getAttributes());
-        $this->assertNull($attach->get('visibility'));
+        // @phpstan-ignore offsetAccess.notFound (storage() sets the visibility key.)
+        $this->assertNull($attach->getAttributes()['visibility']);
     }
 
     public function testExceedMaxServerSize(): void

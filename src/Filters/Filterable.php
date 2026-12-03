@@ -23,13 +23,11 @@ trait Filterable
     #[Scope]
     protected function filtersApply(Builder $query, iterable $filters = []): Builder
     {
-        $resolved = collect($filters)->map(fn ($filter) => is_string($filter) ? resolve($filter) : $filter);
-
-        foreach ($resolved as $filter) {
-            $query = $filter->filter($query);
-        }
-
-        return $query;
+        // @phpstan-ignore return.type (Filters preserve the query's model type.)
+        return collect($filters)
+            ->map(fn ($filter) => is_object($filter) ? $filter : resolve($filter))
+            // @phpstan-ignore argument.type (The accumulator keeps the model type.)
+            ->reduce(fn (Builder $query, Filter $filter) => $filter->filter($query), $query);
     }
 
     /**

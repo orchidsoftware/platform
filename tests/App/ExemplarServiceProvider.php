@@ -9,9 +9,6 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
-use Orchid\Platform\Database\Factories\AttachmentFactory;
-use Orchid\Platform\Database\Factories\RoleFactory;
-use Orchid\Platform\Database\Factories\UserFactory;
 use Orchid\Platform\Orchid;
 use Orchid\Support\Facades\Alert;
 use Orchid\Tests\App\Fields\BaseSelectScreen;
@@ -36,11 +33,8 @@ class ExemplarServiceProvider extends ServiceProvider
         AliasLoader::getInstance()->alias('Orchid', \Orchid\Support\Facades\Orchid::class);
         AliasLoader::getInstance()->alias('Alert', Alert::class);
 
-        Factory::guessFactoryNamesUsing(static fn (string $model) => [
-            'Attachment' => AttachmentFactory::class,
-            'Role'       => RoleFactory::class,
-            'User'       => UserFactory::class,
-        ][class_basename($model)]);
+        // @phpstan-ignore argument.type (The fixture factories follow the model naming convention.)
+        Factory::guessFactoryNamesUsing(fn (string $model) => 'Orchid\\Platform\\Database\\Factories\\'.class_basename($model).'Factory');
     }
 
     /**
