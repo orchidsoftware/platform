@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Orchid\Screen\Fields;
 
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
+use DateTimeInterface;
 use Orchid\Screen\Field;
 
 /**
@@ -353,12 +353,13 @@ class DateTimer extends Field
     /**
      * Set quick date options for selection near an input field.
      *
-     * @param array<string, string|\DateTimeInterface|int|float|array<string|\DateTimeInterface|int|float>> $presets An array of preset date values
+     * @param array<string, string|DateTimeInterface|int|float|array<string|DateTimeInterface|int|float>> $presets An array of preset date values
      */
     public function withQuickDates(array $presets): static
     {
         $formattedPresets = collect($presets)
-            ->map(fn ($value) => Collection::wrap($value))
+            // @phpstan-ignore argument.type (Laravel accepts a single date string or timestamp.)
+            ->map(fn ($dates) => collect($dates instanceof DateTimeInterface ? [$dates] : $dates))
             ->map
             ->map(fn ($value) => Carbon::parse($value)->format($this->attributes['data-datetime-date-format']))
             ->all();

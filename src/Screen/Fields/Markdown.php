@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Screen\Fields;
 
-use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
@@ -172,18 +172,20 @@ class Markdown extends Field
     {
         // @phpstan-ignore argument.type (Laravel accepts a single toolbar button name.)
         $toolbar = collect($this->get('toolbar'));
+
+        /** @var Collection<array-key, array<string>|string> $groups */
         $groups = $toolbar->contains(fn ($buttons) => is_array($buttons))
             ? $toolbar
             : collect([$toolbar->all()]);
 
-        $buttons = $this->toolbarButtons();
+        $buttons = collect($this->toolbarButtons());
 
-        $groups = $groups
-            ->map(fn ($group) => array_values(Arr::only($buttons, $group)))
+        // @phpstan-ignore return.type (values() reindexes the groups and their buttons.)
+        return $groups
+            ->map(fn ($group) => $buttons->only($group)->values()->all())
             ->filter()
+            ->values()
             ->all();
-
-        return array_values($groups);
     }
 
     /**
