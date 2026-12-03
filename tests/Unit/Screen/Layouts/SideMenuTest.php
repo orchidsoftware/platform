@@ -93,7 +93,7 @@ class SideMenuTest extends TestUnitCase
         $this->assertSame($domId.'-0', $parent->get('slug'));
         $this->assertSame($domId, $parent->get('parent'));
         $this->assertSame($parent->get('slug'), $visible->get('parent'));
-        $this->assertCount(1, $parent->get('list'));
+        $this->assertCount(1, $parent->get('list', []));
         $this->assertSame(['/general', '/general?*'], $visible->get('active'));
         $this->assertContains('/general/*', $parent->get('active'));
     }

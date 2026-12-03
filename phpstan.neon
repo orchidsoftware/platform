@@ -30,10 +30,10 @@ parameters:
             message: '#::makeBreadcrumbItem\(\) expects Tabuna\\Breadcrumbs\\Crumb, Tabuna\\Breadcrumbs\\Crumb\|null given\.$#'
             path: src/Platform/Components/Breadcrumbs.php
             count: 3
-        # These APIs require a loaded storage path, a date column, or a sort key.
+        # These APIs require a loaded storage path or a date column.
         -
             identifier: argument.type
-            message: '#::(?:delete|download)\(\) expects (?:array\|)?string, string\|null given\.$#'
+            message: '#^Parameter \#1 \$paths? of method Illuminate\\Filesystem\\FilesystemAdapter::(?:delete|download)\(\) expects (?:array\|)?string, string\|null given\.$#'
             path: src/Attachment/Models/Attachment.php
             count: 2
         -
@@ -41,11 +41,6 @@ parameters:
             message: '#::whereBetween\(\) expects .+, literal-string\|null given\.$#'
             path: src/Metrics/Chartable.php
             count: 3
-        -
-            identifier: argument.type
-            message: '#::getSort\(\) expects string, string\|null given\.$#'
-            path: src/Support/helpers.php
-            count: 1
         # These layout fixtures expect a rendered view. A missing view already fails the test.
         -
             identifier: method.nonObject
@@ -61,21 +56,6 @@ parameters:
                 - tests/Unit/Screen/Layouts/TableTest.php
                 - tests/Unit/Screen/Layouts/TemplateSimplificationTest.php
                 - tests/Unit/Screen/Layouts/WrapperTest.php
-        # Testbench initializes the application before test methods run.
-        -
-            identifier: method.nonObject
-            message: '#^Cannot call method (?:instance|make|version)\(\) on Illuminate\\Foundation\\Application\|null\.$#'
-            paths:
-                - tests/Feature/Platform/AsyncScreenTest.php
-                - tests/Feature/Platform/NotificationTest.php
-                - tests/Unit/Screen/Fields/BaseFieldTest.php
-                - tests/Unit/Screen/Layouts/ComponentTest.php
-                - tests/Unit/Screen/TDComponentTest.php
-        -
-            identifier: offsetAccess.notFound
-            rawMessage: "Offset 'router' might not exist on Illuminate\\Foundation\\Application|null."
-            path: tests/Unit/Screen/Fields/TextAreaTest.php
-            count: 1
         # These fixtures assign permissions and choose two roles before reading them.
         -
             identifier: method.nonObject
@@ -91,7 +71,7 @@ parameters:
         # These tests expect generated files and visible components.
         -
             identifier: argument.type
-            message: '#::(?:assertExists|exists|get)\(\) expects (?:array\|)?string, string\|null given\.$#'
+            message: '#of method Illuminate\\Filesystem\\FilesystemAdapter::(?:assertExists|exists|get)\(\) expects (?:array\|)?string, string\|null given\.$#'
             paths:
                 - tests/Unit/AttachmentTest.php
                 - tests/Unit/SeedersTest.php
@@ -102,7 +82,7 @@ parameters:
             count: 1
         -
             identifier: argument.type
-            message: '#::assertString(?:Not)?ContainsString\(\) expects string, string\|null given\.$#'
+            message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert::assertString(?:Not)?ContainsString\(\) expects string, string\|null given\.$#'
             paths:
                 - tests/Unit/AttachmentTest.php
                 - tests/Unit/Support/BladeComponentTest.php
@@ -156,13 +136,6 @@ parameters:
                 - tests/App/Layouts/DependentSumListener.php
                 - tests/App/Layouts/NestedTargetsDependentSumListener.php
                 - tests/Unit/Screen/LayoutTest.php
-        # SideMenu supplies the list fallback, and its test assigns the list before asserting it.
-        -
-            identifier: argument.type
-            message: '~::(?:navigationUrls|assertCount)\(\) expects .+, iterable<\(int\|string\), Orchid\\Screen\\Actions\\Menu>\|null given\.$~'
-            paths:
-                - src/Screen/Layouts/SideMenu.php
-                - tests/Unit/Screen/Layouts/SideMenuTest.php
         # boot() sets the Orchid instance before registering resources.
         -
             identifier: method.nonObject
@@ -190,7 +163,7 @@ parameters:
         # Orchid's private routes authenticate the user before dispatching this controller.
         -
             identifier: method.nonObject
-            message: '#^Cannot call method (?:unreadNotifications|notifications)\(\) on .*\|null\.$#'
+            message: '#^Cannot call method (?:unreadNotifications|notifications)\(\) on App\\Models\\User\|null\.$#'
             path: src/Platform/Http/Controllers/NotificationController.php
             count: 4
         # These field/cell macros are registered inside the tests.
