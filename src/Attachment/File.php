@@ -139,7 +139,10 @@ class File
             return null;
         }
 
-        return Orchid::model(Attachment::class)::where('hash', $this->engine->hash())
+        /** @var class-string<Attachment> $attachment */
+        $attachment = Orchid::model(Attachment::class);
+
+        return $attachment::where('hash', $this->engine->hash())
             ->where('disk', $this->disk)
             ->first();
     }

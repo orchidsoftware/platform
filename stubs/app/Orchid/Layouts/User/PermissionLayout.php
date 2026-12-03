@@ -65,6 +65,7 @@ class PermissionLayout extends Rows
     private function makeCheckBoxGroup(Collection $permissions, string $title): Collection
     {
         return $permissions
+            ->values()
             ->map($this->makeCheckBox(...))
             ->map(fn (CheckBox $checkbox, $key) => $key === 0
                 ? $checkbox->title($title)

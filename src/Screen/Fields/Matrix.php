@@ -45,6 +45,7 @@ class Matrix extends Field
     {
         $this
             ->addBeforeRender(function () {
+                // @phpstan-ignore argument.type (Field resolves value closures before callbacks.)
                 $value = collect($this->get('value', []))
                     ->sortKeys()
                     ->toArray();

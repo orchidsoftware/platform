@@ -46,9 +46,10 @@ class Blade
             return null;
         }
 
+        $view = $component->resolveView();
         $data = $component->data();
         $data['slot'] ??= new ComponentSlot;
-        $view = value($component->resolveView(), $data);
+        $view = value($view, $data);
 
         if ($view instanceof View) {
             return $view->with($data);

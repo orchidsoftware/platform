@@ -25,7 +25,7 @@ class ComponentTest extends TestUnitCase
         $this->assertStringContainsString($this->app->version(), $html);
     }
 
-    public function testClosureComponentReceivesItsData(): void
+    public function testClosureComponentReceivesDataPreparedByRender(): void
     {
         $layout = LayoutFactory::component(ClosureComponent::class);
 

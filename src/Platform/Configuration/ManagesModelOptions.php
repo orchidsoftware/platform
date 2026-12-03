@@ -2,16 +2,14 @@
 
 namespace Orchid\Platform\Configuration;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
-use Orchid\Attachment\Models\Attachment;
 
 trait ManagesModelOptions
 {
     /**
      * Registered replacements for Orchid model classes.
      *
-     * @var array<string, class-string<Model>>
+     * @var array<string, string>
      */
     protected array $registeredReplaceModels = [];
 
@@ -27,13 +25,6 @@ trait ManagesModelOptions
 
     /**
      * Get the class name for a given Dashboard model.
-     *
-     * @template TFallback of string
-     *
-     * @param TFallback      $key
-     * @param TFallback|null $default
-     *
-     * @return ($key is class-string<Attachment> ? class-string<Attachment>|TFallback : class-string<Model>|TFallback)
      */
     public function model(string $key, ?string $default = null): string
     {
@@ -41,9 +32,7 @@ trait ManagesModelOptions
     }
 
     /**
-     * Register a replacement model.
-     *
-     * @param ($key is class-string<Attachment> ? class-string<Attachment> : class-string<Model>) $custom
+     * Register the class name for a replacement model.
      */
     public function useModel(string $key, string $custom): static
     {

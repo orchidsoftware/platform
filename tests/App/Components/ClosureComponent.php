@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\App\Components;
 
-use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class ClosureComponent extends Component
@@ -13,6 +12,8 @@ class ClosureComponent extends Component
      * @var string
      */
     public $name;
+
+    public string $greeting;
 
     /**
      * Create a new component instance.
@@ -29,6 +30,8 @@ class ClosureComponent extends Component
      */
     public function render()
     {
-        return static fn (array $data) => 'Hello '.$data['name'];
+        $this->greeting = 'Hello '.$this->name;
+
+        return static fn (array $data) => $data['greeting'];
     }
 }

@@ -152,6 +152,7 @@ class Attach extends Field
             return $this;
         }
 
+        // @phpstan-ignore argument.type (Laravel collects scalar values and attachment objects.)
         $value = collect($this->get('value', []))
             ->where('group', $group)
             ->values();

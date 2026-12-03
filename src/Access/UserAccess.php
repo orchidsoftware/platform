@@ -11,13 +11,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Enumerable;
-use Illuminate\Support\LazyCollection;
 use Orchid\Platform\Events\AddRoleEvent;
 use Orchid\Platform\Events\RemoveRoleEvent;
 use Orchid\Platform\Models\Role;
 use Orchid\Support\Facades\Orchid;
-use Traversable;
 
 trait UserAccess
 {
@@ -35,7 +32,10 @@ trait UserAccess
      */
     public function roles(): BelongsToMany
     {
-        return $this->belongsToMany(Orchid::model(Role::class), 'role_users', 'user_id', 'role_id');
+        /** @var class-string<Model> $role */
+        $role = Orchid::model(Role::class);
+
+        return $this->belongsToMany($role, 'role_users', 'user_id', 'role_id');
     }
 
     /**
@@ -93,7 +93,7 @@ trait UserAccess
             return true;
         }
 
-        return $this->permissionNames($permissions)
+        return collect(is_string($permissions) ? [$permissions] : $permissions)
             ->contains(fn (string $permit) => $this->hasAccess($permit, $cache));
     }
 
@@ -127,9 +127,9 @@ trait UserAccess
     #[Scope]
     protected function byAnyAccess(Builder $builder, $permitsWithoutWildcard): Builder
     {
-        $columns = $this->permissionNames($permitsWithoutWildcard)
+        // @phpstan-ignore argument.type (Laravel accepts a single permission name.)
+        $columns = collect($permitsWithoutWildcard)
             ->map(fn (string $permit) => 'permissions->'.$permit)
-            ->values()
             ->all();
 
         if ($columns === []) {
@@ -139,18 +139,6 @@ trait UserAccess
         return $builder
             ->whereAny($columns, '=', true)
             ->orWhereHas('roles', fn (Builder $query) => $query->whereAny($columns, '=', true));
-    }
-
-    /**
-     * @param string|iterable<array-key, string> $permissions
-     *
-     * @return Enumerable<array-key, string>
-     */
-    private function permissionNames(mixed $permissions): Enumerable
-    {
-        return $permissions instanceof Traversable
-            ? LazyCollection::make(fn () => yield from $permissions)
-            : collect($permissions);
     }
 
     /**

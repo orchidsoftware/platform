@@ -23,11 +23,11 @@ trait Filterable
     #[Scope]
     protected function filtersApply(Builder $query, iterable $filters = []): Builder
     {
-        collect($filters)
-            ->map(fn ($filter) => is_string($filter) ? resolve($filter) : $filter)
-            ->each(function (Filter $filter) use (&$query): void {
-                $query = $filter->filter($query);
-            });
+        $resolved = collect($filters)->map(fn ($filter) => is_string($filter) ? resolve($filter) : $filter);
+
+        foreach ($resolved as $filter) {
+            $query = $filter->filter($query);
+        }
 
         return $query;
     }
@@ -58,8 +58,11 @@ trait Filterable
      * @return Builder<static>
      */
     #[Scope]
-    protected function filters(Builder $builder, mixed $kit = null, ?HttpFilter $httpFilter = null): Builder
-    {
+    protected function filters(
+        Builder $builder,
+        mixed $kit = null,
+        ?HttpFilter $httpFilter = null,
+    ): Builder {
         $filter = $httpFilter ?? new HttpFilter;
         $filter->build($builder);
 
@@ -73,8 +76,7 @@ trait Filterable
     }
 
     /**
-     * @param Builder<static>           $builder
-     * @param 'asc'|'desc'|'ASC'|'DESC' $direction
+     * @param Builder<static> $builder
      *
      * @return Builder<static>
      */
@@ -82,7 +84,8 @@ trait Filterable
     protected function defaultSort(Builder $builder, string $column, string $direction = 'asc')
     {
         if (empty($builder->getQuery()->orders)) {
-            $builder->orderBy($column, strtolower($direction));
+            // @phpstan-ignore argument.type (Laravel normalizes and validates sort directions.)
+            $builder->orderBy($column, $direction);
         }
 
         return $builder;

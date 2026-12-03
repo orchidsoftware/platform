@@ -23,11 +23,13 @@ class GroupCollection extends Collection
         $closure ??= static fn ($label) => $label;
 
         $groups = $this->sortByDesc('value');
+        $labels = $groups->pluck('label')->map($closure);
+        $values = $groups->pluck('value')->map(fn ($value) => (int) $value);
 
         return [
-            'labels'   => [...$groups->pluck('label')->map($closure)->values()],
+            'labels'   => array_values($labels->all()),
             'datasets' => [[
-                'values' => [...$groups->pluck('value')->map(fn ($value) => (int) $value)->values()],
+                'values' => array_values($values->all()),
             ]],
         ];
     }

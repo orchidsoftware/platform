@@ -2,6 +2,7 @@
 
 namespace Orchid\Tests\Unit\Screen;
 
+use ArrayObject;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
@@ -52,6 +53,17 @@ class TDFilterTest extends TestUnitCase
             ->buildTh();
 
         $this->assertStringContainsString('<span>Paid invoices</span>', $view->render());
+    }
+
+    public function testSelectFilterReadsTheOptionsWhenRendering(): void
+    {
+        request()->replace(['filter' => ['status' => ['paid']]]);
+
+        $options = new ArrayObject(['draft' => 'Draft invoices']);
+        $column = TD::make('status')->filter(TD::FILTER_SELECT, $options);
+        $options['paid'] = 'Paid invoices';
+
+        $this->assertStringContainsString('<span>Paid invoices</span>', $column->buildTh()->render());
     }
 
     public function testTdSimpleFilterCallableValueArgument(): void

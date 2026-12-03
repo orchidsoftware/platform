@@ -210,6 +210,7 @@ class Select extends Field implements ComplexFieldConcern
         $this->set('options', $options);
 
         return $this->addBeforeRender(function () use ($enum): void {
+            // @phpstan-ignore argument.type (Laravel collects a single enum case or scalar.)
             $value = collect($this->get('value'))
                 ->map(fn ($item) => $item instanceof $enum ? $this->enumValue($item) : $item)
                 ->all();

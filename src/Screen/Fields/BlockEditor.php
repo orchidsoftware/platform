@@ -169,6 +169,7 @@ class BlockEditor extends Field
     {
         $buttons = $this->toolbarButtons();
 
+        // @phpstan-ignore argument.type (Laravel accepts a single toolbar button name.)
         $toolbar = collect($this->get('toolbar'))
             ->unique()
             ->filter(fn ($type) => is_string($type) && array_key_exists($type, $buttons))
@@ -176,9 +177,9 @@ class BlockEditor extends Field
                 'type'  => $type,
                 'title' => $buttons[$type],
             ])
-            ->values();
+            ->all();
 
-        return [...$toolbar];
+        return array_values($toolbar);
     }
 
     /**

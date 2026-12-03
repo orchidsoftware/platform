@@ -40,8 +40,7 @@ class DashboardTest extends TestUnitCase
     {
         $dashboard = new Orchid;
 
-        config(['auth.providers.users.model' => $missing]);
-        $dashboard->useModel($key, config('auth.providers.users.model'));
+        $dashboard->useModel($key, $missing);
 
         $this->assertSame($missing, $dashboard->modelClass($key));
     }

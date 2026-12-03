@@ -33,8 +33,11 @@ trait Attachable
      */
     public function attachments(?string $group = null): MorphToMany
     {
+        /** @var class-string<Attachment> $attachment */
+        $attachment = Orchid::model(Attachment::class);
+
         return $this->morphToMany(
-            Orchid::model(Attachment::class),
+            $attachment,
             'attachmentable',
             'attachmentable',
             'attachmentable_id',

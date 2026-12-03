@@ -170,6 +170,7 @@ class Markdown extends Field
      */
     protected function prepareToolbarGroups(): array
     {
+        // @phpstan-ignore argument.type (Laravel accepts a single toolbar button name.)
         $toolbar = collect($this->get('toolbar'));
         $groups = $toolbar->contains(fn ($buttons) => is_array($buttons))
             ? $toolbar
@@ -180,9 +181,9 @@ class Markdown extends Field
         $groups = $groups
             ->map(fn ($group) => array_values(Arr::only($buttons, $group)))
             ->filter()
-            ->values();
+            ->all();
 
-        return [...$groups];
+        return array_values($groups);
     }
 
     /**

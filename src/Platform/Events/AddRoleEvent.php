@@ -31,6 +31,7 @@ class AddRoleEvent
      */
     public function __construct(public mixed $user, mixed $role)
     {
+        // @phpstan-ignore argument.type (Laravel wraps a scalar role identifier in a collection.)
         $this->roles = collect($role);
     }
 }

@@ -79,7 +79,7 @@ class TD extends Cell
     /**
      * Possible options for filters if it's select
      *
-     * @var array<array-key, string|int>
+     * @var iterable<array-key, string|int>
      */
     protected $filterOptions = [];
 
@@ -125,7 +125,7 @@ class TD extends Cell
      */
     public function filterOptions(iterable $filterOptions): self
     {
-        $this->filterOptions = collect($filterOptions)->all();
+        $this->filterOptions = $filterOptions;
 
         return $this;
     }
@@ -258,7 +258,9 @@ class TD extends Cell
         return match ($filter) {
             self::FILTER_DATE_RANGE   => DateRange::make()->disableMobile(),
             self::FILTER_NUMBER_RANGE => NumberRange::make(),
-            self::FILTER_SELECT       => Select::make()->options($this->filterOptions)->multiple(),
+            self::FILTER_SELECT       => Select::make()
+                ->options($this->getFilterOptions())
+                ->multiple(),
             self::FILTER_DATE         => DateTimer::make()->inline()->format('Y-m-d'),
             default                   => Input::make()->type($filter),
         };
@@ -377,13 +379,26 @@ class TD extends Cell
                 return ($filter['start'] ?? '').' - '.($filter['end'] ?? '');
             }
 
-            if ($this->filterOptions) {
-                $filter = array_map(fn ($val) => $this->filterOptions[$val] ?? $val, $filter);
-            }
+            $options = $this->getFilterOptions();
+            $filter = array_map(fn ($val) => $options[$val] ?? $val, $filter);
 
             return implode(', ', $filter);
         }
 
         return $filter;
+    }
+
+    /**
+     * Materialize the options once for the filter and its selected labels.
+     *
+     * @return array<array-key, string|int>
+     */
+    private function getFilterOptions(): array
+    {
+        if (! is_array($this->filterOptions)) {
+            $this->filterOptions = collect($this->filterOptions)->all();
+        }
+
+        return $this->filterOptions;
     }
 }

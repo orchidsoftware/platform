@@ -34,10 +34,10 @@ class TimeCollection extends Collection
         $closure ??= static fn ($label) => $label;
 
         return [
-            'labels'   => [...$this->pluck('label')->map($closure)->values()],
+            'labels'   => array_values($this->pluck('label')->map($closure)->all()),
             'datasets' => [[
                 'name'   => $name,
-                'values' => [...$this->pluck('value')->values()],
+                'values' => array_values($this->pluck('value')->all()),
             ]],
         ];
     }
