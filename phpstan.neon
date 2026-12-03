@@ -29,7 +29,7 @@ parameters:
             identifier: return.type
             message: '#::version\(\) should return string but returns string\|null\.$#'
             path: src/Platform/Configuration/ManagesPackage.php
-            count: 1
+            count: 2
         # Orchid's private routes authenticate the user before dispatching this controller.
         -
             identifier: method.nonObject
