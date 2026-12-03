@@ -56,11 +56,8 @@ trait Filterable
      * @return Builder<static>
      */
     #[Scope]
-    protected function filters(
-        Builder $builder,
-        mixed $kit = null,
-        ?HttpFilter $httpFilter = null,
-    ): Builder {
+    protected function filters(Builder $builder, mixed $kit = null, ?HttpFilter $httpFilter = null): Builder
+    {
         $filter = $httpFilter ?? new HttpFilter;
         $filter->build($builder);
 
