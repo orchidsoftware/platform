@@ -775,6 +775,8 @@ class PermissionTest extends TestUnitCase
     {
         $user = $this->createUser();
 
+        $this->assertTrue($user->hasAnyAccess(null));
+        $this->assertTrue($user->hasAnyAccess(''));
         $this->assertTrue($user->hasAnyAccess([]));
     }
 
