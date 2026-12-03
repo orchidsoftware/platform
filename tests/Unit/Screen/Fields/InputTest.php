@@ -31,10 +31,9 @@ class InputTest extends TestFieldsUnitCase
         request()->setLaravelSession($session);
 
         $input = Input::make('post.title')->value(fn (array $attributes) => 'Original title');
-        $document = new \DOMDocument;
-        $document->loadHTML($input->render()->render());
+        $xpath = $this->xpath($input->render()->render());
 
-        $this->assertSame($expected, $document->getElementsByTagName('input')->item(0)->getAttribute('value'));
+        $this->assertSame($expected, $this->firstElement($xpath, '//input')->getAttribute('value'));
     }
 
     /**

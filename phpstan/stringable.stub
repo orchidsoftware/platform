@@ -1,0 +1,15 @@
+<?php
+
+namespace Illuminate\Support;
+
+class Stringable
+{
+    /**
+     * A null word limit leaves Laravel's word quantifier unbounded.
+     *
+     * @param int|null $words
+     * @param string $end
+     * @return static
+     */
+    public function words($words = 100, $end = '...') {}
+}

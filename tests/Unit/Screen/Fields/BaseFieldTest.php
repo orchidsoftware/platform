@@ -128,7 +128,7 @@ class BaseFieldTest extends TestFieldsUnitCase
 
     public function testRenderPreservesDataAttributeOverrides(): void
     {
-        $this->app->instance('request', Request::create('/'));
+        app()->instance('request', Request::create('/'));
 
         $field = new class extends Field
         {

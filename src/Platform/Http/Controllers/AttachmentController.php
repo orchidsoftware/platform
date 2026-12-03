@@ -55,7 +55,7 @@ class AttachmentController extends Controller
     {
         $request->collect('files')
             ->each(function ($sort, $id) {
-                $attachment = $this->attachment->find($id);
+                $attachment = $this->attachment->findOrFail($id);
                 $attachment->sort = $sort;
                 $attachment->save();
             });

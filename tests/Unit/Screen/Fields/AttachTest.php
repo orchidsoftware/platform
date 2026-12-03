@@ -35,8 +35,8 @@ class AttachTest extends TestFieldsUnitCase
 
     public function testNonDivisionGroup(): void
     {
-        $imagesGroup = Attachment::factory()->create(['group' => 'images']);
-        $docsGroup = Attachment::factory()->create(['group' => 'docs']);
+        $imagesGroup = Attachment::factory()->create(['group' => 'images', 'original_name' => 'picture.png']);
+        $docsGroup = Attachment::factory()->create(['group' => 'docs', 'original_name' => 'document.pdf']);
 
         $upload = Attach::make('file')->value([
             $docsGroup,
@@ -45,14 +45,14 @@ class AttachTest extends TestFieldsUnitCase
 
         $view = self::renderField($upload);
 
-        $this->assertStringContainsString($docsGroup->getTitleAttribute(), $view);
-        $this->assertStringContainsString($imagesGroup->getTitleAttribute(), $view);
+        $this->assertStringContainsString('document.pdf', $view);
+        $this->assertStringContainsString('picture.png', $view);
     }
 
     public function testDivisionGroup(): void
     {
-        $imagesGroup = Attachment::factory()->create(['group' => 'images']);
-        $docsGroup = Attachment::factory()->create(['group' => 'docs']);
+        $imagesGroup = Attachment::factory()->create(['group' => 'images', 'original_name' => 'picture.png']);
+        $docsGroup = Attachment::factory()->create(['group' => 'docs', 'original_name' => 'document.pdf']);
 
         // pass models
         $upload = Attach::make('file')
@@ -64,8 +64,8 @@ class AttachTest extends TestFieldsUnitCase
 
         $view = self::renderField($upload);
 
-        $this->assertStringContainsString($imagesGroup->getTitleAttribute(), $view);
-        $this->assertStringNotContainsString($docsGroup->getTitleAttribute(), $view);
+        $this->assertStringContainsString('picture.png', $view);
+        $this->assertStringNotContainsString('document.pdf', $view);
 
         // pass ids
         $upload = Attach::make('file')
@@ -77,8 +77,8 @@ class AttachTest extends TestFieldsUnitCase
 
         $view = self::renderField($upload);
 
-        $this->assertStringContainsString($imagesGroup->getTitleAttribute(), $view);
-        $this->assertStringNotContainsString($docsGroup->getTitleAttribute(), $view);
+        $this->assertStringContainsString('picture.png', $view);
+        $this->assertStringNotContainsString('document.pdf', $view);
     }
 
     public function testUploadedPath(): void

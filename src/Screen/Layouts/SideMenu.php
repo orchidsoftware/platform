@@ -122,7 +122,7 @@ abstract class SideMenu extends Layout
     }
 
     /**
-     * @param iterable<int, Menu> $navigations
+     * @param iterable<array-key, Menu> $navigations
      *
      * @return Collection<int, string>
      */
@@ -130,7 +130,7 @@ abstract class SideMenu extends Layout
     {
         return collect($navigations)
             ->flatMap(fn (Menu $navigation) => collect([$navigation->get('href')])
-                ->merge($this->navigationUrls($navigation->get('list', []))))
+                ->merge($this->navigationUrls($navigation->get('list') ?? [])))
             ->filter()
             ->values();
     }

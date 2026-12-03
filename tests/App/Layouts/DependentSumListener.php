@@ -47,7 +47,7 @@ class DependentSumListener extends Listener
                     ->title('SUM')
                     ->help('The result of adding the first argument and the second')
                     ->canSee(
-                        $this->query->has('first')
+                        $this->query?->has('first')
                         && $this->query->get('second')
                     ),
             ]),

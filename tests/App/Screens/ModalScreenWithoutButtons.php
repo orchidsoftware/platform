@@ -29,7 +29,7 @@ class ModalScreenWithoutButtons extends Screen
     /**
      * Display header name.
      */
-    public function name(): ?string
+    public function name(): string
     {
         return 'Test Screen Modals';
     }
@@ -37,7 +37,7 @@ class ModalScreenWithoutButtons extends Screen
     /**
      * Display header name.
      */
-    public function description(): ?string
+    public function description(): string
     {
         return 'Sample Screen Modals';
     }

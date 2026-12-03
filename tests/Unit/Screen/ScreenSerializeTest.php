@@ -90,7 +90,7 @@ class ScreenSerializeTest extends TestUnitCase
 
         // Deserialize the screen
         $unserializedScreen = unserialize($serializedScreen);
-        $query = collect(DB::getQueryLog())->first();
+        $query = collect(DB::getQueryLog())->firstOrFail();
 
         // Verify the correct SQL query was executed to retrieve the user model
         $this->assertSame('select * from "users" where "users"."id" = ? limit 1', $query['query']);
@@ -156,7 +156,7 @@ class ScreenSerializeTest extends TestUnitCase
 
         // Deserialize the screen
         $unserializedScreen = unserialize($serializedScreen);
-        $query = collect(DB::getQueryLog())->first();
+        $query = collect(DB::getQueryLog())->firstOrFail();
 
         // Verify the correct SQL query was executed to retrieve the user model
         $this->assertSame('select * from "users" where "users"."id" = ? limit 1', $query['query']);

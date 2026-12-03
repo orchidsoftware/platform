@@ -53,9 +53,9 @@ class SortableTest extends TestUnitCase
         $this->assertEquals(3, $first_upload->getSortColumnValue());
         $this->assertEquals(3, $first_upload->sort);
 
-        $this->assertEquals($two_upload->id, Attachment::sorted()->get()->first()->id);
+        $this->assertEquals($two_upload->id, Attachment::sorted()->get()->firstOrFail()->id);
 
         $two_upload->setSortColumn(9)->save();
-        $this->assertEquals($first_upload->id, Attachment::sorted()->get()->first()->id);
+        $this->assertEquals($first_upload->id, Attachment::sorted()->get()->firstOrFail()->id);
     }
 }

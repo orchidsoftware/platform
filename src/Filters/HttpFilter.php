@@ -114,7 +114,7 @@ class HttpFilter
      */
     protected function addFiltersToQuery(Builder $builder)
     {
-        $filters = $this->options->get('allowedFilters')
+        $filters = $this->options->get('allowedFilters', collect(...))
             ->map(fn ($filter, string $column) => app()->make($filter, ['column' => $column]));
 
         $builder->filtersApply($filters); // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
@@ -131,7 +131,7 @@ class HttpFilter
      */
     protected function addSortsToQuery(Builder $builder)
     {
-        $allowedSorts = $this->options->get('allowedSorts');
+        $allowedSorts = $this->options->get('allowedSorts', collect(...));
 
         $this->sorts
             ->map(fn (string $sort) => Str::of($sort))

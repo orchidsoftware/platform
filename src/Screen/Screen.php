@@ -234,11 +234,10 @@ abstract class Screen extends Controller
     {
         Orchid::setCurrentScreen($this);
 
-        $method = $request->route()->parameter('method', 'view');
-
-        if (! $request->isMethodSafe()) {
-            $method = Arr::last($request->route()->parameters(), null, 'view');
-        }
+        $route = $request->route() ?? throw new \LogicException('A screen must be handled through a route.');
+        $method = $request->isMethodSafe()
+            ? $route->parameter('method', 'view')
+            : Arr::last($route->parameters(), null, 'view');
 
         $state = $this->extractState();
         $this->fillPublicProperty($state);

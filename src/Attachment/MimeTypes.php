@@ -27,10 +27,12 @@ class MimeTypes
     /**
      * Get the file extension associated with a given MIME type.
      *
-     * @param string      $mimeType The MIME type to look up.
-     * @param string|null $default  The default value to return if no extension is found.
+     * @template TDefault of string|null
      *
-     * @return string|null The file extension, or the default value if no extension is found.
+     * @param string   $mimeType The MIME type to look up.
+     * @param TDefault $default  The default value to return if no extension is found.
+     *
+     * @return string|TDefault The file extension, or the default if none is found.
      */
     public function getExtension(string $mimeType, ?string $default = null): ?string
     {

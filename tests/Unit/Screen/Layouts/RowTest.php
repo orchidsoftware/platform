@@ -22,7 +22,7 @@ class RowTest extends TestUnitCase
             Input::make('name'),
         ]);
 
-        $html = $layout->build($repository)->withErrors([])->render();
+        $html = $this->buildView($layout, $repository)->withErrors([])->render();
 
         $this->assertStringContainsString('Alexandr Chernyaev', $html);
     }
@@ -31,7 +31,7 @@ class RowTest extends TestUnitCase
     {
         $layout = LayoutFactory::rows([])->title('Profile');
 
-        $html = $layout->build(new Repository)
+        $html = $this->buildView($layout, new Repository)
             ->withErrors([])
             ->render();
 
@@ -50,7 +50,7 @@ class RowTest extends TestUnitCase
             }
         };
 
-        $html = $rows->build(new Repository)
+        $html = $this->buildView($rows, new Repository)
             ->withErrors([])
             ->render();
 

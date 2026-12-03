@@ -8,6 +8,7 @@ use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Orchid\Attachment\Models\Attachment;
 use Orchid\Platform\Events\UploadFileEvent;
 use Orchid\Platform\Http\Middleware\Access;
@@ -93,6 +94,15 @@ class AttachmentTest extends TestFeatureCase
                     'original_name' => 'avatar2.png',
                 ],
             ]);
+    }
+
+    public function testSortingAMissingAttachmentReturnsNotFound(): void
+    {
+        $this->actingAs($this->createAdminUser())
+            ->post(route('orchid.files.sort'), [
+                'files' => [(string) Str::uuid() => 1],
+            ])
+            ->assertNotFound();
     }
 
     public function testAttachmentHttpDestroy(): void

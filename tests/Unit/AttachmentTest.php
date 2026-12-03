@@ -70,8 +70,12 @@ class AttachmentTest extends TestUnitCase
             'name' => $upload->original_name,
         ]);
 
-        $this->assertTrue(Storage::disk($this->disk)->exists($upload->physicalPath()));
-        $this->assertStringContainsString($upload->name.'.xml', $upload->url());
+        $path = $upload->physicalPath();
+        $url = $upload->url();
+        $this->assertIsString($path);
+        $this->assertIsString($url);
+        Storage::disk($this->disk)->assertExists($path);
+        $this->assertStringContainsString($upload->name.'.xml', $url);
     }
 
     public function testAttachmentCustomEngineFile(): void
@@ -91,12 +95,11 @@ class AttachmentTest extends TestUnitCase
             'name' => $upload->original_name,
         ]);
 
-        $this->assertTrue(Storage::disk($this->disk)->exists($upload->physicalPath()));
-
         $path = 'custom/'.$upload->name.'.xml';
 
-        $this->assertStringContainsString($path, $upload->physicalPath());
-        $this->assertStringContainsString('/storage/'.$path, $upload->url());
+        Storage::disk($this->disk)->assertExists($path);
+        $this->assertSame($path, $upload->physicalPath());
+        $this->assertSame(Storage::disk($this->disk)->url($path), $upload->url());
     }
 
     public function testAttachmentCustomPath(): void
@@ -115,12 +118,11 @@ class AttachmentTest extends TestUnitCase
             'name' => $upload->original_name,
         ]);
 
-        $this->assertTrue(Storage::disk($this->disk)->exists($upload->physicalPath()));
-
         $path = $this->path.'/'.$upload->name.'.xml';
 
-        $this->assertStringContainsString($path, $upload->physicalPath());
-        $this->assertStringContainsString($path, $upload->url());
+        Storage::disk($this->disk)->assertExists($path);
+        $this->assertSame($path, $upload->physicalPath());
+        $this->assertSame(Storage::disk($this->disk)->url($path), $upload->url());
     }
 
     public function testAttachmentImage(): void
@@ -160,6 +162,7 @@ class AttachmentTest extends TestUnitCase
     {
         $upload = new Attachment;
 
+        $this->assertFalse($upload->isPhysicalExists());
         $this->assertNull($upload->url());
         $this->assertEquals('default', $upload->url('default'));
     }

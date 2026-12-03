@@ -26,6 +26,7 @@ class BladeComponentTest extends TestUnitCase
             'name' => 'Alexandr',
         ]);
 
+        $this->assertIsString($view);
         $this->assertStringContainsString('Hello Alexandr', $view);
         $this->assertStringContainsString(app()->version(), $view);
     }
@@ -36,6 +37,7 @@ class BladeComponentTest extends TestUnitCase
             'name' => 'Alexandr',
         ]);
 
+        $this->assertIsString($view);
         $this->assertStringContainsString('Hello Alexandr', $view);
     }
 
@@ -43,6 +45,7 @@ class BladeComponentTest extends TestUnitCase
     {
         $view = Blade::renderComponent(HtmlableComponent::class, []);
 
+        $this->assertIsString($view);
         $this->assertStringContainsString('Hello word', $view);
     }
 
@@ -52,6 +55,7 @@ class BladeComponentTest extends TestUnitCase
             'property1' => 'Hello world',
         ]);
 
+        $this->assertIsString($view);
         $this->assertStringContainsString('Hello world', $view);
     }
 
@@ -61,6 +65,7 @@ class BladeComponentTest extends TestUnitCase
             'content' => 'Hello world',
         ]);
 
+        $this->assertIsString($view);
         $this->assertStringContainsString('data-bs-content="Hello world"', $view);
         $this->assertStringContainsString('data-bs-placement="auto"', $view);
 
@@ -69,6 +74,7 @@ class BladeComponentTest extends TestUnitCase
             'placement' => 'right',
         ]);
 
+        $this->assertIsString($view);
         $this->assertStringContainsString('data-bs-content="Hello world"', $view);
         $this->assertStringContainsString('data-bs-placement="right"', $view);
     }

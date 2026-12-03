@@ -19,7 +19,7 @@ class ChartTest extends TestUnitCase
             ->options(['strokeWidth' => 3]);
 
         $this->assertSame(Chart::class, $chart::class);
-        $config = $chart->build($this->repository())->getData()['chart'];
+        $config = $this->buildView($chart, $this->repository())->getData()['chart'];
 
         $this->assertSame('line', $config['type']);
         $this->assertSame([
@@ -36,9 +36,8 @@ class ChartTest extends TestUnitCase
 
     public function testOptionsMergeAndTheLastSettingWins(): void
     {
-        $config = Chart::make('visits')->gradient()->height(300)
-            ->options(['gradient' => false, 'height' => 280])->height(320)
-            ->build($this->repository())->getData()['chart'];
+        $config = $this->buildView(Chart::make('visits')->gradient()->height(300)
+            ->options(['gradient' => false, 'height' => 280])->height(320), $this->repository())->getData()['chart'];
 
         $this->assertFalse($config['options']['gradient']);
         $this->assertSame(320, $config['options']['height']);
@@ -47,7 +46,7 @@ class ChartTest extends TestUnitCase
 
     public function testDataKeepsLabelIdentityAndNumericValues(): void
     {
-        $config = Chart::make('visits')->build(new Repository([
+        $config = $this->buildView(Chart::make('visits'), new Repository([
             'visits' => [
                 'labels'   => [2 => '001', 4 => '001', 8 => '002'],
                 'datasets' => [7 => ['name' => 'Visits', 'values' => [1 => '12.5', 4 => '0', 6 => '-3']]],
@@ -67,8 +66,7 @@ class ChartTest extends TestUnitCase
                 ['name' => 'Plan', 'chartType' => 'line', 'values' => [15, 16], 'gradient' => false, 'smooth' => true],
             ],
         ];
-        $config = Chart::make('visits')->type(Chart::TYPE_MIXED)
-            ->build(new Repository(['visits' => $data]))->getData()['chart'];
+        $config = $this->buildView(Chart::make('visits')->type(Chart::TYPE_MIXED), new Repository(['visits' => $data]))->getData()['chart'];
 
         $this->assertSame('mixed', $config['type']);
         $this->assertSame($data, $config['data']);
@@ -76,14 +74,12 @@ class ChartTest extends TestUnitCase
 
     public function testBarAndCompositionOptionsUseNativeNames(): void
     {
-        $bar = Chart::make('visits')->type('bar')->stacked()->options(['horizontal' => true])
-            ->build($this->repository())->getData()['chart'];
+        $bar = $this->buildView(Chart::make('visits')->type('bar')->stacked()->options(['horizontal' => true]), $this->repository())->getData()['chart'];
         $this->assertTrue($bar['options']['stacked']);
         $this->assertTrue($bar['options']['horizontal']);
 
         foreach (['pie', 'percentage'] as $type) {
-            $config = Chart::make('visits')->type($type)->maxSlices(4)
-                ->build($this->repository())->getData()['chart'];
+            $config = $this->buildView(Chart::make('visits')->type($type)->maxSlices(4), $this->repository())->getData()['chart'];
             $this->assertSame(4, $config['options']['maxSlices']);
             $this->assertSame($this->repository()->get('visits'), $config['data']);
         }
@@ -94,8 +90,7 @@ class ChartTest extends TestUnitCase
         $repository = $this->repository();
         $repository->set('visits.markers', [['label' => 'Minimum', 'value' => 5]]);
         $repository->set('visits.regions', [['label' => 'Range', 'range' => [5, 15]]]);
-        $config = Chart::make('visits')->marker('Target', 20, ['lineStyle' => 'dashed'])
-            ->build($repository)->getData()['chart'];
+        $config = $this->buildView(Chart::make('visits')->marker('Target', 20, ['lineStyle' => 'dashed']), $repository)->getData()['chart'];
 
         $this->assertSame([
             ['label' => 'Minimum', 'value' => 5],
@@ -107,8 +102,7 @@ class ChartTest extends TestUnitCase
     public function testGradientOpacityIsConfigurableFromPhp(): void
     {
         $gradient = ['fromOpacity' => 0.25, 'toOpacity' => 0.02];
-        $config = Chart::make('visits')->gradient($gradient)
-            ->build($this->repository())->getData()['chart'];
+        $config = $this->buildView(Chart::make('visits')->gradient($gradient), $this->repository())->getData()['chart'];
 
         $this->assertSame($gradient, $config['options']['gradient']);
     }
@@ -160,7 +154,7 @@ class ChartTest extends TestUnitCase
         $repository = $this->repository();
         $repository->set('visits.labels', ['" onmouseover="alert(1)', '<script>']);
         $chart = Chart::make('visits', 'Visits')->export();
-        $html = $chart->build($repository)->withErrors([])->render();
+        $html = $this->buildView($chart, $repository)->withErrors([])->render();
         $this->assertStringContainsString('data-action="chart#export:prevent"', $html);
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringNotContainsString('data-chart-config-value', $html);
@@ -172,14 +166,13 @@ class ChartTest extends TestUnitCase
             $this->assertSame($repository->get('visits')[$value], $decoded);
         }
 
-        $html = $chart->export(false)->build($repository)->withErrors([])->render();
+        $html = $this->buildView($chart->export(false), $repository)->withErrors([])->render();
         $this->assertStringNotContainsString('data-action="chart#export:prevent"', $html);
     }
 
     public function testGradientUsesBooleanAndNumericHtmlValues(): void
     {
-        $html = Chart::make('visits')->gradient(['fromOpacity' => 0.25, 'toOpacity' => 0])
-            ->build($this->repository())->withErrors([])->render();
+        $html = $this->buildView(Chart::make('visits')->gradient(['fromOpacity' => 0.25, 'toOpacity' => 0]), $this->repository())->withErrors([])->render();
 
         $this->assertStringContainsString('data-chart-gradient-value="true"', $html);
         $this->assertStringContainsString('data-chart-gradient-from-opacity-value="0.25"', $html);

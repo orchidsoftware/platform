@@ -87,7 +87,7 @@ class UserTest extends TestUnitCase
 
         Impersonation::loginAs($userSwitch);
 
-        $this->assertEquals($user->getAuthIdentifier(), Impersonation::impersonator()->getAuthIdentifier());
+        $this->assertEquals($user->getAuthIdentifier(), Impersonation::impersonator()?->getAuthIdentifier());
 
         Impersonation::logout();
 

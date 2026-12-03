@@ -492,7 +492,7 @@ class PermissionTest extends TestUnitCase
         $this->assertSame([
             'reports.view'   => true,
             'reports.delete' => false,
-        ], $user->permissions->toArray());
+        ], $user->permissions?->toArray());
         $this->assertSame([
             'reports.view'   => true,
             'reports.delete' => false,
@@ -569,7 +569,7 @@ class PermissionTest extends TestUnitCase
             ->add('articles.edit', 'Edit articles'));
         OrchidFacade::removePermission('articles.read');
 
-        $html = (new PermissionLayout)->build(new Repository([
+        $html = $this->buildView(new PermissionLayout, new Repository([
             'permission' => (new Role)->statusOfPermissions(),
         ]))->render();
 
@@ -898,7 +898,7 @@ class PermissionTest extends TestUnitCase
     {
         $role = $this->createRole();
 
-        $this->assertSame(2, $role->permissions->count());
+        $this->assertSame(2, $role->permissions?->count());
         $this->assertSame(2, $role->getCountPermissions());
     }
 

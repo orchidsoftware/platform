@@ -8,7 +8,6 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use Orchid\Screen\Contracts\Actionable;
 use Orchid\Screen\Repository;
 use Orchid\Support\Color;
 
@@ -101,8 +100,7 @@ class Menu extends Link
                     return;
                 }
 
-                $active = collect()
-                    ->merge($this->get('list'))
+                $active = collect($this->get('list'))
                     ->map(fn (Menu $menu) => $menu->get('href'))
                     ->push($this->get('href'))
                     ->filter()
@@ -147,16 +145,13 @@ class Menu extends Link
     /**
      * Sets a list of sub-menu items for this menu item.
      *
-     * @param Actionable[] $list The array of sub-menu items.
+     * @param Menu[] $list The array of sub-menu items.
      *
      * @return $this The current Menu instance for method chaining.
      */
     public function list(array $list): self
     {
-        $default = $this->get('list', []);
-
-        $subMenu = collect()
-            ->merge($default)
+        $subMenu = collect($this->get('list'))
             ->merge($list)
             ->sort(fn (Menu $menu) => $menu->get('sort', 0));
 

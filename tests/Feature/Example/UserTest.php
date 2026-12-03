@@ -21,8 +21,10 @@ class UserTest extends TestFeatureCase
 
         (new UserProfileScreen)->save($request);
 
-        $this->assertSame('Submitted', $user->fresh()->name);
-        $this->assertSame($user->email, $user->fresh()->email);
+        $savedUser = $user->fresh();
+        $this->assertNotNull($savedUser);
+        $this->assertSame('Submitted', $savedUser->name);
+        $this->assertSame($user->email, $savedUser->email);
     }
 
     public function testRouteSystemsUsers(): void

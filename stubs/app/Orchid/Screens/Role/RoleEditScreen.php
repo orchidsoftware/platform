@@ -79,7 +79,7 @@ class RoleEditScreen extends Screen
             Button::make(__('Remove'))
                 ->icon('bs.trash3')
                 ->method('remove')
-                ->canSee($this->role->exists),
+                ->canSee($this->role->exists ?? false),
         ];
     }
 

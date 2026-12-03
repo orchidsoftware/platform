@@ -4,7 +4,7 @@ includes:
     - vendor/phpstan/phpstan-phpunit/extension.neon
 
 parameters:
-    level: 7
+    level: 8
     phpVersion: 80300
     parseModelCastsMethod: true
     configDirectories:
@@ -22,11 +22,8 @@ parameters:
         - workbench
     stubFiles:
         - phpstan/collect.stub
+        - phpstan/stringable.stub
     ignoreErrors:
-        # Count only the bounded notification sample; SQL count() would ignore the limit.
-        -
-            identifier: larastan.noUnnecessaryCollectionCall
-            path: src/Platform/Components/Notification.php
         # These field/cell macros are registered inside the tests.
         -
             identifier: method.notFound
@@ -47,7 +44,6 @@ parameters:
             paths:
                 - tests/Unit/AttachmentTest.php
                 - tests/Unit/PermissionTest.php
-                - tests/Unit/SortableTest.php
         # make() deliberately forwards arbitrary arguments to subclass constructors.
         -
             identifier: new.static

@@ -9,7 +9,10 @@ use DOMElement;
 use DOMNode;
 use DOMNodeList;
 use DOMXPath;
+use Illuminate\View\View;
 use Orchestra\Testbench\TestCase;
+use Orchid\Screen\Layout;
+use Orchid\Screen\Repository;
 
 /**
  * Class TestUnitCase.
@@ -17,6 +20,14 @@ use Orchestra\Testbench\TestCase;
 abstract class TestUnitCase extends TestCase
 {
     use Environment;
+
+    protected function buildView(Layout $layout, Repository $repository): View
+    {
+        $view = $layout->build($repository);
+        $this->assertInstanceOf(View::class, $view);
+
+        return $view;
+    }
 
     protected function xpath(string $html): DOMXPath
     {

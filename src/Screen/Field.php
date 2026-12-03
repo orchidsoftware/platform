@@ -287,7 +287,7 @@ class Field implements \Stringable, Fieldable, Htmlable
     protected function getAllowAttributes(): ComponentAttributeBag
     {
         $allow = collect(array_merge($this->universalAttributes, $this->inlineAttributes));
-        [$wildcards, $exact] = $allow->partition(fn ($attribute) => str_contains($attribute, '*'));
+        [$wildcards, $exact] = $allow->partition(fn ($attribute) => str_contains($attribute, '*'))->all();
 
         $allowsDataAttributes = $wildcards->contains('data-*');
         $allowsAriaAttributes = $wildcards->contains('aria-*');

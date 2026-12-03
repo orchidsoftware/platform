@@ -151,6 +151,8 @@ class GroupTest extends TestFieldsUnitCase
             ]),
         ]);
 
-        $this->assertStringContainsString('input', $group->render()->render());
+        $view = $group->render();
+        $this->assertInstanceOf(View::class, $view);
+        $this->assertStringContainsString('input', $view->render());
     }
 }

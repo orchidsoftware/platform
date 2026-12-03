@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchid\Attachment\Models;
 
 use Exception;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -122,9 +123,9 @@ class Attachment extends Model
      */
     public function getRelativeUrlAttribute(): ?string
     {
-        $url = $this->url();
+        $url = filter_var($this->url(), FILTER_VALIDATE_URL);
 
-        if (filter_var($url, FILTER_VALIDATE_URL) === false) {
+        if ($url === false) {
             return null;
         }
 
@@ -163,9 +164,10 @@ class Attachment extends Model
     public function delete()
     {
         if ($this->exists) {
-            if (static::where('hash', $this->hash)->where('disk', $this->disk)->limit(2)->count() <= 1) {
-                // Physical removal a file.
-                Storage::disk($this->disk)->delete($this->physicalPath());
+            $path = $this->physicalPath();
+
+            if ($path !== null && static::where('hash', $this->hash)->where('disk', $this->disk)->limit(2)->count() <= 1) {
+                Storage::disk($this->disk)->delete($path);
             }
             $this->relationships()->delete();
         }
@@ -200,7 +202,9 @@ class Attachment extends Model
 
     public function isPhysicalExists(): bool
     {
-        return Storage::disk($this->disk)->exists($this->physicalPath());
+        $path = $this->physicalPath();
+
+        return $path !== null && Storage::disk($this->disk)->exists($path);
     }
 
     /**
@@ -210,7 +214,8 @@ class Attachment extends Model
      */
     public function download(array $headers = [])
     {
-        return Storage::disk($this->disk)
-            ->download($this->physicalPath(), $this->original_name, $headers);
+        $path = $this->physicalPath() ?? throw new FileNotFoundException;
+
+        return Storage::disk($this->disk)->download($path, $this->original_name, $headers);
     }
 }

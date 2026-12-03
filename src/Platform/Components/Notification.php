@@ -39,12 +39,12 @@ class Notification extends Component
     public function render()
     {
         $unreadCount = $this->user
-            ->unreadNotifications()
+            ?->unreadNotifications()
             ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->reorder()
             ->limit(self::COUNT_INDICATOR_THRESHOLD)
             ->pluck('id')
-            ->count();
+            ->count() ?? 0;
 
         return view('orchid::components.notification', [
             'unreadCount' => $unreadCount,

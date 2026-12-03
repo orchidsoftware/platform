@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
 
 /**
  * @method        literal-string|null getCreatedAtColumn()
@@ -50,7 +51,8 @@ trait Chartable
      */
     private function groupByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
     {
-        $dateColumn ??= $builder->getModel()->getCreatedAtColumn();
+        $dateColumn ??= $builder->getModel()->getCreatedAtColumn()
+            ?? throw new InvalidArgumentException('A date column is required when the model has no creation timestamp.');
 
         $startDate = empty($startDate)
             ? Carbon::now()->subMonth()

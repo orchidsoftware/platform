@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit\Screen\Fields;
 
+use Illuminate\Support\Facades\Route;
 use Orchid\Screen\Fields\TextArea;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
@@ -85,7 +86,7 @@ class TextAreaTest extends TestFieldsUnitCase
         $oldValue = 'test-old-value';
         $oldName = $textArea->getOldName();
 
-        $this->app['router']->get('TextAreaTestOldValue', [
+        Route::get('TextAreaTestOldValue', [
             'middleware' => 'web',
             'uses'       => function () use ($textArea, $oldValue, $oldName) {
                 request()->merge([

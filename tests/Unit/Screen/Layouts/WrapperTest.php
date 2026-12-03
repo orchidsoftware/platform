@@ -20,7 +20,7 @@ class WrapperTest extends TestUnitCase
 
         $layout = LayoutFactory::wrapper('exemplar::layouts.wrapper', []);
 
-        $view = $layout->build($repository);
+        $view = $this->buildView($layout, $repository);
 
         $data = $view->getData();
         $html = $view->render();
@@ -33,10 +33,10 @@ class WrapperTest extends TestUnitCase
     {
         $hidden = LayoutFactory::rows([])->canSee(false);
 
-        $view = LayoutFactory::wrapper('exemplar::layouts.wrapper', [
+        $view = $this->buildView(LayoutFactory::wrapper('exemplar::layouts.wrapper', [
             'single' => $hidden,
             'group'  => [$hidden],
-        ])->build(new Repository);
+        ]), new Repository);
 
         $this->assertNull($view->getData()['single']);
         $this->assertSame([], $view->getData()['group']);
@@ -55,7 +55,7 @@ class WrapperTest extends TestUnitCase
             'variable2' => LayoutFactory::rows([]),
         ]);
 
-        $view = $layout->build($repository);
+        $view = $this->buildView($layout, $repository);
         $data = $view->getData();
 
         $this->assertIsArray($data['variable1']);

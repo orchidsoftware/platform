@@ -98,11 +98,11 @@ class NotificationTest extends TestFeatureCase
             ->post(route('orchid.notifications.markAllAsRead'))
             ->assertRedirect();
 
-        $this->assertTrue($orchid->fresh()->read_at->equalTo(now()));
-        $this->assertTrue($dashboard->fresh()->read_at->equalTo(now()));
-        $this->assertTrue($alreadyRead->fresh()->read_at->equalTo(now()->subDay()));
-        $this->assertNull($unrelated->fresh()->read_at);
-        $this->assertNull($otherUser->fresh()->read_at);
+        $this->assertEquals(now(), $orchid->refresh()->read_at);
+        $this->assertEquals(now(), $dashboard->refresh()->read_at);
+        $this->assertEquals(now()->subDay(), $alreadyRead->refresh()->read_at);
+        $this->assertNull($unrelated->refresh()->read_at);
+        $this->assertNull($otherUser->refresh()->read_at);
     }
 
     public function testMarkAllAsReadUsesOneUpdateWithoutHydratingNotifications(): void
@@ -134,7 +134,7 @@ class NotificationTest extends TestFeatureCase
         $notification = $user
             ->notifications()
             ->where('type', OrchidMessage::class)
-            ->first();
+            ->firstOrFail();
 
         $this->assertTrue($notification->unread());
 
@@ -143,8 +143,7 @@ class NotificationTest extends TestFeatureCase
             ->post(route('orchid.notifications.markAsRead', $notification->id))
             ->assertRedirect();
 
-        $notification = $notification->fresh();
-        $this->assertTrue($notification->read());
+        $this->assertTrue($notification->refresh()->read());
     }
 
     public function testUnreadCount(): void
@@ -180,7 +179,7 @@ class NotificationTest extends TestFeatureCase
             fn () => $this->fail('Rendering the notification badge must not hydrate notification models.')
         );
 
-        $view = $this->app->make(Notification::class)->render();
+        $view = app()->make(Notification::class)->render();
 
         $this->assertSame(10, $view->getData()['unreadCount']);
     }

@@ -113,11 +113,14 @@ class Breadcrumbs extends Component
      */
     private function buildCollapsedItems(Collection $breadcrumbs): Collection
     {
+        $items = $breadcrumbs->all();
+        $last = count($items) - 1;
+
         return collect([
-            $this->makeBreadcrumbItem($breadcrumbs->first()),
+            $this->makeBreadcrumbItem($items[0]),
             ['breadcrumbs' => $breadcrumbs->slice(self::ITEMS_BEFORE_DROPDOWN, -self::ITEMS_AFTER_DROPDOWN)->values()],
-            $this->makeBreadcrumbItem($breadcrumbs->skip(-self::ITEMS_AFTER_DROPDOWN)->first()),
-            $this->makeBreadcrumbItem($breadcrumbs->last(), current: true),
+            $this->makeBreadcrumbItem($items[$last - 1]),
+            $this->makeBreadcrumbItem($items[$last], current: true),
         ]);
     }
 

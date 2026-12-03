@@ -259,11 +259,11 @@ abstract class OrchidServiceProvider extends ServiceProvider
     protected function defineResources(): void
     {
         foreach ($this->stylesheets() as $stylesheet) {
-            $this->orchid->registerResource('stylesheets', $stylesheet);
+            $this->orchidSingleton()->registerResource('stylesheets', $stylesheet);
         }
 
         foreach ($this->scripts() as $script) {
-            $this->orchid->registerResource('scripts', $script);
+            $this->orchidSingleton()->registerResource('scripts', $script);
         }
     }
 }

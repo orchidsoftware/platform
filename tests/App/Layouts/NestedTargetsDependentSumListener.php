@@ -32,7 +32,7 @@ class NestedTargetsDependentSumListener extends Listener
                     ->title('SUM')
                     ->help('The result of adding the first argument and the second')
                     ->canSee(
-                        $this->query->has('father.first')
+                        $this->query?->has('father.first')
                         && $this->query->get('father.second')
                     ),
             ]),

@@ -3,6 +3,7 @@
 namespace Orchid\Platform\Configuration;
 
 use Composer\InstalledVersions;
+use UnexpectedValueException;
 
 trait ManagesPackage
 {
@@ -16,7 +17,8 @@ trait ManagesPackage
      */
     public static function version(): string
     {
-        return InstalledVersions::getVersion(static::$composerPackage);
+        return InstalledVersions::getVersion(static::$composerPackage)
+            ?? throw new UnexpectedValueException('No version recorded for package ['.static::$composerPackage.'].');
     }
 
     /**

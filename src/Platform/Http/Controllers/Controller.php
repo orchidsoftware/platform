@@ -26,7 +26,7 @@ class Controller extends BaseController
     protected function checkPermission(string $permission): void
     {
         $this->middleware(static function ($request, $next) use ($permission) {
-            abort_unless(Auth::user()?->hasAccess($permission), 403);
+            abort_unless(Auth::user()?->hasAccess($permission) ?? false, 403);
 
             return $next($request);
         });

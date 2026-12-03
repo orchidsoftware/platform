@@ -178,7 +178,7 @@ final readonly class ChoicePayload implements Stringable
     /**
      * Get the columns that should be searched for this payload.
      *
-     * @return array<int, string>
+     * @return non-empty-list<string>
      */
     public function searchableColumns(): array
     {
