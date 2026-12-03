@@ -62,8 +62,10 @@ class TDFilterTest extends TestUnitCase
         $options = new ArrayObject(['draft' => 'Draft invoices']);
         $column = TD::make('status')->filter(TD::FILTER_SELECT, $options);
         $options['paid'] = 'Paid invoices';
-
         $this->assertStringContainsString('<span>Paid invoices</span>', $column->buildTh()->render());
+
+        $options['paid'] = 'Settled invoices';
+        $this->assertStringContainsString('<span>Settled invoices</span>', $column->buildTh()->render());
     }
 
     public function testTdSimpleFilterCallableValueArgument(): void

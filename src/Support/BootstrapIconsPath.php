@@ -13,6 +13,6 @@ class BootstrapIconsPath
     {
         $icons = InstalledVersions::getInstallPath('twbs/bootstrap-icons').'/icons';
 
-        return realpath($icons) ?: $icons;
+        return realpath($icons) ?: '';
     }
 }

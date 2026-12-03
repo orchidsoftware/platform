@@ -6,7 +6,6 @@ namespace Orchid\Platform\Concerns;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
-use SortDirection;
 
 trait Sortable
 {
@@ -43,8 +42,8 @@ trait Sortable
     /**
      * Scope a query to sort the results by the sort column.
      *
-     * @param Builder<static>      $query
-     * @param SortDirection|string $direction
+     * @param Builder<static> $query
+     * @param string          $direction
      *
      * @return Builder<static>
      */

@@ -115,8 +115,11 @@ class UserListScreen extends Screen
 
     public function remove(Request $request): void
     {
-        // @phpstan-ignore method.notFound (The remove action sends a single user key.)
-        User::findOrFail($request->input('id'))->delete();
+        $id = $request->input('id');
+
+        abort_unless(is_int($id) || is_string($id), 422);
+
+        User::findOrFail($id)->delete();
 
         Toast::info(__('User was removed'));
     }

@@ -57,6 +57,17 @@ class UserTest extends TestFeatureCase
             ->assertSee($user->email);
     }
 
+    public function testUserListRemoveRejectsAnArrayOfIds(): void
+    {
+        $user = $this->createAdminUser();
+
+        $this->actingAs($user)
+            ->post(route('orchid.users', 'remove'), ['id' => [$user->getKey()]])
+            ->assertUnprocessable();
+
+        $this->assertModelExists($user);
+    }
+
     public function testRouteSystemsUsersEditRemove(): void
     {
         $response = $this

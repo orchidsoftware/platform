@@ -389,16 +389,18 @@ class TD extends Cell
     }
 
     /**
-     * Materialize the options once for the filter and its selected labels.
+     * Materialize options and keep a copy of one-shot generators.
      *
      * @return array<array-key, string|int>
      */
     private function getFilterOptions(): array
     {
-        if (! is_array($this->filterOptions)) {
-            $this->filterOptions = collect($this->filterOptions)->all();
+        $options = iterator_to_array($this->filterOptions);
+
+        if ($this->filterOptions instanceof \Generator) {
+            $this->filterOptions = $options;
         }
 
-        return $this->filterOptions;
+        return $options;
     }
 }
