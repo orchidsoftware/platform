@@ -93,7 +93,8 @@ trait UserAccess
             return true;
         }
 
-        return collect(is_string($permissions) ? [$permissions] : $permissions)
+        // @phpstan-ignore argument.type (Laravel accepts a single permission name.)
+        return collect($permissions)
             ->contains(fn (string $permit) => $this->hasAccess($permit, $cache));
     }
 
