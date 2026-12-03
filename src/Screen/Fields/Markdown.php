@@ -170,7 +170,6 @@ class Markdown extends Field
      */
     protected function prepareToolbarGroups(): array
     {
-        // @phpstan-ignore argument.type (Laravel accepts a single toolbar button name.)
         $toolbar = collect($this->get('toolbar'));
 
         /** @var Collection<array-key, array<string>|string> $groups */

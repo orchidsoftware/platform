@@ -20,6 +20,8 @@ parameters:
         - routes
         - stubs/app
         - workbench
+    stubFiles:
+        - phpstan/collect.stub
     ignoreErrors:
         # Count only the bounded notification sample; SQL count() would ignore the limit.
         -

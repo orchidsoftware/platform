@@ -90,10 +90,6 @@ trait UserAccess
             return true;
         }
 
-        if (is_string($permissions)) {
-            return $this->hasAccess($permissions, $cache);
-        }
-
         return collect($permissions)
             ->contains(fn (string $permit) => $this->hasAccess($permit, $cache));
     }
@@ -128,7 +124,6 @@ trait UserAccess
     #[Scope]
     protected function byAnyAccess(Builder $builder, $permitsWithoutWildcard): Builder
     {
-        // @phpstan-ignore argument.type (Laravel accepts a single permission name.)
         $columns = collect($permitsWithoutWildcard)
             ->map(fn (string $permit) => 'permissions->'.$permit)
             ->all();

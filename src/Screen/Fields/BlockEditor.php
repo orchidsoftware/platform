@@ -169,7 +169,7 @@ class BlockEditor extends Field
     {
         $buttons = $this->toolbarButtons();
 
-        // @phpstan-ignore argument.type (collect() accepts strings), return.type (values() reindexes)
+        // @phpstan-ignore return.type (values() reindexes)
         return collect($this->get('toolbar'))
             ->unique()
             ->filter(fn ($type) => is_string($type) && array_key_exists($type, $buttons))
