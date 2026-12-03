@@ -15,9 +15,6 @@ use Traversable;
  */
 abstract class Blank extends Layout
 {
-    /**
-     * @var string
-     */
     protected $template = 'orchid::layouts.blank';
 
     /**
@@ -33,6 +30,7 @@ abstract class Blank extends Layout
             }
         }
 
+        /** @var array<Layout|string|array<Layout|string>> $layouts */
         $this->layouts = $layouts;
     }
 
