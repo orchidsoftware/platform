@@ -1,0 +1,349 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:download\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Attachment/Models/Attachment.php
+
+		-
+			message: '#^Parameter \#1 \$paths of method Illuminate\\Filesystem\\FilesystemAdapter\:\:delete\(\) expects array\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Attachment/Models/Attachment.php
+
+		-
+			message: '#^Parameter \#1 \$breadcrumb of method Orchid\\Platform\\Components\\Breadcrumbs\:\:makeBreadcrumbItem\(\) expects Tabuna\\Breadcrumbs\\Crumb, Tabuna\\Breadcrumbs\\Crumb\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: ../src/Platform/Components/Breadcrumbs.php
+
+		-
+			message: '#^Cannot call method unreadNotifications\(\) on Orchid\\Platform\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../src/Platform/Components/Notification.php
+
+		-
+			message: '#^Cannot call method notifications\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: ../src/Platform/Http/Controllers/NotificationController.php
+
+		-
+			message: '#^Cannot call method unreadNotifications\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: ../src/Platform/Http/Controllers/NotificationController.php
+
+		-
+			message: '#^Cannot call method hasAccess\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../src/Platform/Http/Middleware/Access.php
+
+		-
+			message: '#^Parameter \#1 \$column of method Illuminate\\Database\\Eloquent\\Builder\<static\(Orchid\\Platform\\Models\\Role\)\>\:\:whereBetween\(\) expects Illuminate\\Contracts\\Database\\Query\\Expression\|Illuminate\\Database\\Eloquent\\Builder\<\*\>\|Illuminate\\Database\\Query\\Builder\|string, literal\-string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Platform/Models/Role.php
+
+		-
+			message: '#^Parameter \#1 \$column of method Illuminate\\Database\\Eloquent\\Builder\<static\(Orchid\\Platform\\Models\\User\)\>\:\:whereBetween\(\) expects Illuminate\\Contracts\\Database\\Query\\Expression\|Illuminate\\Database\\Eloquent\\Builder\<\*\>\|Illuminate\\Database\\Query\\Builder\|string, literal\-string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Platform/Models/User.php
+
+		-
+			message: '#^Method Orchid\\Platform\\Orchid\:\:version\(\) should return string but returns string\|null\.$#'
+			identifier: return.type
+			count: 2
+			path: ../src/Platform/Orchid.php
+
+		-
+			message: '#^Cannot call method registerResource\(\) on Orchid\\Platform\\Orchid\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: ../src/Platform/OrchidServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$words of method Illuminate\\Support\\Stringable\:\:words\(\) expects int, int\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: ../src/Screen/Components/Cells/Text.php
+
+		-
+			message: '#^Cannot call method contains\(\) on Illuminate\\Support\\Collection\<int, string\>\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: ../src/Screen/Field.php
+
+		-
+			message: '#^Cannot call method flip\(\) on Illuminate\\Support\\Collection\<int, string\>\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../src/Screen/Field.php
+
+		-
+			message: '#^Cannot call method reject\(\) on Illuminate\\Support\\Collection\<int, string\>\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../src/Screen/Field.php
+
+		-
+			message: '#^Parameter \#1 \$navigations of method Orchid\\Screen\\Layouts\\SideMenu\:\:navigationUrls\(\) expects iterable\<\(int\|string\), Orchid\\Screen\\Actions\\Menu\>, iterable\<\(int\|string\), Orchid\\Screen\\Actions\\Menu\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Screen/Layouts/SideMenu.php
+
+		-
+			message: '#^Cannot call method parameter\(\) on Illuminate\\Routing\\Route\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../src/Screen/Screen.php
+
+		-
+			message: '#^Cannot call method parameters\(\) on Illuminate\\Routing\\Route\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../src/Screen/Screen.php
+
+		-
+			message: '#^Parameter \#1 \$query of method App\\Models\\User\:\:search\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../stubs/app/Orchid/Presenters/UserPresenter.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: ../stubs/app/Orchid/Screens/User/UserEditScreen.php
+
+		-
+			message: '#^Cannot access property \$password on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: ../stubs/app/Orchid/Screens/User/UserProfileScreen.php
+
+		-
+			message: '#^Cannot call method fill\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../stubs/app/Orchid/Screens/User/UserProfileScreen.php
+
+		-
+			message: '#^Cannot call method save\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../stubs/app/Orchid/Screens/User/UserProfileScreen.php
+
+		-
+			message: '#^Cannot call method get\(\) on Orchid\\Screen\\Repository\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/App/Layouts/DependentSumListener.php
+
+		-
+			message: '#^Cannot call method has\(\) on Orchid\\Screen\\Repository\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/App/Layouts/DependentSumListener.php
+
+		-
+			message: '#^Cannot call method get\(\) on Orchid\\Screen\\Repository\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/App/Layouts/NestedTargetsDependentSumListener.php
+
+		-
+			message: '#^Cannot call method has\(\) on Orchid\\Screen\\Repository\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/App/Layouts/NestedTargetsDependentSumListener.php
+
+		-
+			message: '#^Parameter \#1 \$query of method App\\Models\\User\:\:search\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../tests/App/Presenters/UserPresenter.php
+
+		-
+			message: '#^Parameter \#1 \$column of method Illuminate\\Database\\Eloquent\\Builder\<static\(Orchid\\Tests\\App\\Role\)\>\:\:whereBetween\(\) expects Illuminate\\Contracts\\Database\\Query\\Expression\|Illuminate\\Database\\Eloquent\\Builder\<\*\>\|Illuminate\\Database\\Query\\Builder\|string, literal\-string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../tests/App/Role.php
+
+		-
+			message: '#^Cannot call method toJson\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/App/Screens/BaseScreenTesting.php
+
+		-
+			message: '#^Cannot call method toArray\(\) on Orchid\\Access\\Permissions\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Console/ArtisanTest.php
+
+		-
+			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:exists\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: ../tests/Unit/AttachmentTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert\:\:assertStringContainsString\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 5
+			path: ../tests/Unit/AttachmentTest.php
+
+		-
+			message: '#^Cannot call method count\(\) on Orchid\\Access\\Permissions\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/PermissionTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/PermissionTest.php
+
+		-
+			message: '#^Cannot call method toArray\(\) on Orchid\\Access\\Permissions\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/PermissionTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/Screen/Fields/GroupTest.php
+
+		-
+			message: '#^Cannot access property \$id on Orchid\\Platform\\Models\\Role\|null\.$#'
+			identifier: property.nonObject
+			count: 6
+			path: ../tests/Unit/Screen/Fields/SelectTest.php
+
+		-
+			message: '#^Cannot access property \$name on Orchid\\Platform\\Models\\Role\|null\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: ../tests/Unit/Screen/Fields/SelectTest.php
+
+		-
+			message: '#^Cannot call method get\(\) on Orchid\\Screen\\Repository\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/Screen/LayoutTest.php
+
+		-
+			message: '#^Cannot call method getData\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 8
+			path: ../tests/Unit/Screen/Layouts/ChartTest.php
+
+		-
+			message: '#^Cannot call method withErrors\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../tests/Unit/Screen/Layouts/ChartTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 5
+			path: ../tests/Unit/Screen/Layouts/LegendTest.php
+
+		-
+			message: '#^Cannot call method withErrors\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../tests/Unit/Screen/Layouts/RowTest.php
+
+		-
+			message: '#^Cannot call method getData\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 8
+			path: ../tests/Unit/Screen/Layouts/SideMenuTest.php
+
+		-
+			message: '#^Cannot call method name\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/Screen/Layouts/SideMenuTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, iterable\<\(int\|string\), Orchid\\Screen\\Actions\\Menu\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../tests/Unit/Screen/Layouts/SideMenuTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../tests/Unit/Screen/Layouts/SortableInteractionTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 11
+			path: ../tests/Unit/Screen/Layouts/TableTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: ../tests/Unit/Screen/Layouts/TemplateSimplificationTest.php
+
+		-
+			message: '#^Cannot call method getData\(\) on Illuminate\\Contracts\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: ../tests/Unit/Screen/Layouts/WrapperTest.php
+
+		-
+			message: '#^Cannot call method render\(\) on Illuminate\\Contracts\\View\\View\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: ../tests/Unit/Screen/Layouts/WrapperTest.php
+
+		-
+			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:assertExists\(\) expects array\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../tests/Unit/SeedersTest.php
+
+		-
+			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:get\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../tests/Unit/SeedersTest.php
+
+		-
+			message: '#^Parameter \#1 \$string of function getimagesizefromstring expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../tests/Unit/SeedersTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert\:\:assertStringContainsString\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 9
+			path: ../tests/Unit/Support/BladeComponentTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert\:\:assertStringContainsString\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 6
+			path: ../tests/Unit/Support/EmptyStateTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert\:\:assertStringNotContainsString\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 5
+			path: ../tests/Unit/Support/EmptyStateTest.php
