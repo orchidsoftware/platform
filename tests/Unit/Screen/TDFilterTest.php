@@ -3,6 +3,7 @@
 namespace Orchid\Tests\Unit\Screen;
 
 use ArrayObject;
+use Iterator;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
@@ -59,13 +60,30 @@ class TDFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['status' => ['paid']]]);
 
-        $options = new ArrayObject(['draft' => 'Draft invoices']);
+        $options = new class(['draft' => 'Draft invoices']) extends ArrayObject
+        {
+            public int $reads = 0;
+
+            public function getIterator(): Iterator
+            {
+                $this->reads++;
+
+                return parent::getIterator();
+            }
+        };
         $column = TD::make('status')->filter(TD::FILTER_SELECT, $options);
+
         $options['paid'] = 'Paid invoices';
-        $this->assertStringContainsString('<span>Paid invoices</span>', $column->buildTh()->render());
+        $first = $column->buildTh()->render();
+        $this->assertSame(1, $options->reads);
+        $this->assertStringContainsString('>Paid invoices</option>', $first);
+        $this->assertStringContainsString('<span>Paid invoices</span>', $first);
 
         $options['paid'] = 'Settled invoices';
-        $this->assertStringContainsString('<span>Settled invoices</span>', $column->buildTh()->render());
+        $second = $column->buildTh()->render();
+        $this->assertSame(2, $options->reads);
+        $this->assertStringContainsString('>Settled invoices</option>', $second);
+        $this->assertStringContainsString('<span>Settled invoices</span>', $second);
     }
 
     public function testTdSimpleFilterCallableValueArgument(): void

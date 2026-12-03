@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Screen;
 
+use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -82,6 +83,9 @@ class TD extends Cell
      * @var iterable<array-key, string|int>
      */
     protected $filterOptions = [];
+
+    /** @var (Closure(): array<array-key, string|int>)|null */
+    private ?Closure $resolveHeadingFilterOptions = null;
 
     /**
      * Callable return filter value in column
@@ -220,18 +224,29 @@ class TD extends Cell
      */
     public function buildTh()
     {
-        return view('orchid::partials.layouts.th', [
-            'width'        => is_numeric($this->width) ? $this->width.'px' : $this->width,
-            'align'        => $this->align,
-            'sort'         => $this->sort,
-            'sortUrl'      => $this->buildSortUrl(),
-            'column'       => $this->column,
-            'title'        => $this->title,
-            'filter'       => $this->buildFilter(),
-            'filterString' => $this->buildFilterString(),
-            'slug'         => $this->sluggable(),
-            'popover'      => $this->popover,
-        ]);
+        $previousResolver = $this->resolveHeadingFilterOptions;
+        $this->resolveHeadingFilterOptions = function (): array {
+            static $options = null;
+
+            return $options ??= $this->materializeFilterOptions();
+        };
+
+        try {
+            return view('orchid::partials.layouts.th', [
+                'width'        => is_numeric($this->width) ? $this->width.'px' : $this->width,
+                'align'        => $this->align,
+                'sort'         => $this->sort,
+                'sortUrl'      => $this->buildSortUrl(),
+                'column'       => $this->column,
+                'title'        => $this->title,
+                'filter'       => $this->buildFilter(),
+                'filterString' => $this->buildFilterString(),
+                'slug'         => $this->sluggable(),
+                'popover'      => $this->popover,
+            ]);
+        } finally {
+            $this->resolveHeadingFilterOptions = $previousResolver;
+        }
     }
 
     protected function buildFilter(): ?Field
@@ -388,12 +403,18 @@ class TD extends Cell
         return $filter;
     }
 
+    /** @return array<array-key, string|int> */
+    private function getFilterOptions(): array
+    {
+        return ($this->resolveHeadingFilterOptions ?? $this->materializeFilterOptions(...))();
+    }
+
     /**
      * Materialize options and keep a copy of one-shot generators.
      *
      * @return array<array-key, string|int>
      */
-    private function getFilterOptions(): array
+    private function materializeFilterOptions(): array
     {
         $options = iterator_to_array($this->filterOptions);
 
