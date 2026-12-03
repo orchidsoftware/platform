@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Attachment;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Orchid\Attachment\Models\Attachment;
 use Orchid\Support\Facades\Orchid;
@@ -19,7 +20,7 @@ trait Attachable
      *
      * Get all the attachments associated with the given model.
      *
-     * @return MorphToMany<Attachment, $this>
+     * @return MorphToMany<Model, $this>
      */
     public function attachment(?string $group = null): MorphToMany
     {
@@ -29,15 +30,12 @@ trait Attachable
     /**
      * Get all the attachments associated with the given model.
      *
-     * @return MorphToMany<Attachment, $this>
+     * @return MorphToMany<Model, $this>
      */
     public function attachments(?string $group = null): MorphToMany
     {
-        /** @var class-string<Attachment> $attachment */
-        $attachment = Orchid::model(Attachment::class);
-
         return $this->morphToMany(
-            $attachment,
+            Orchid::model(Attachment::class),
             'attachmentable',
             'attachmentable',
             'attachmentable_id',

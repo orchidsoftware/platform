@@ -139,10 +139,8 @@ class File
             return null;
         }
 
-        /** @var class-string<Attachment> $attachment */
-        $attachment = Orchid::model(Attachment::class);
-
-        return $attachment::where('hash', $this->engine->hash())
+        // @phpstan-ignore return.type (File events require Attachment models.)
+        return Orchid::model(Attachment::class)::where('hash', $this->engine->hash())
             ->where('disk', $this->disk)
             ->first();
     }
