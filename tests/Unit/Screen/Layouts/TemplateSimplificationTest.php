@@ -47,7 +47,7 @@ class TemplateSimplificationTest extends TestUnitCase
         foreach ([[12.345, '12.35'], [12.3, '12.3'], [12, '12'], [-2.5, '-2.5'], [0.001, '0']] as [$diff, $expected]) {
             $metric = ['value' => 'Existing value', 'diff' => $diff];
             $repository = new Repository(['orders' => $metric]);
-            $html = $this->buildView(LayoutFactory::metrics(['Orders' => 'orders']), $repository)->render();
+            $html = LayoutFactory::metrics(['Orders' => 'orders'])->build($repository)->render();
             $change = $this->firstElement($this->xpath($html), '//p/small');
 
             $this->assertSame($expected, trim(str_replace(["\u{00A0}", '%'], '', $change->textContent)));
@@ -56,7 +56,7 @@ class TemplateSimplificationTest extends TestUnitCase
             $this->assertSame($metric, $repository->getContent('orders'));
         }
 
-        $html = $this->buildView(LayoutFactory::metrics(['Orders' => 'orders']), new Repository([
+        $html = LayoutFactory::metrics(['Orders' => 'orders'])->build(new Repository([
             'orders' => ['value' => 0, 'diff' => -0.001],
         ]))->render();
         $this->assertStringContainsString('text-danger', $this->firstElement($this->xpath($html), '//p/small')->getAttribute('class'));
@@ -65,7 +65,7 @@ class TemplateSimplificationTest extends TestUnitCase
     public function testMetricsWithoutAChangeKeepScalarAndArrayValues(): void
     {
         foreach ([42, 'Existing value', ['value' => 42], ['value' => 42, 'diff' => null], ['value' => 42, 'diff' => 0]] as $metric) {
-            $html = $this->buildView(LayoutFactory::metrics(['Orders' => 'orders']), new Repository(['orders' => $metric]))->render();
+            $html = LayoutFactory::metrics(['Orders' => 'orders'])->build(new Repository(['orders' => $metric]))->render();
             $this->assertCount(0, $this->elements($this->xpath($html), '//p/small'));
             $this->assertStringContainsString(is_array($metric) ? '42' : (string) $metric, $html);
         }

@@ -23,7 +23,7 @@ class SortableInteractionTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target' => collect([]),
         ]))->render();
 
@@ -49,7 +49,7 @@ class SortableInteractionTest extends TestUnitCase
                 }
             };
 
-            $html = $this->buildView($layout, new Repository([
+            $html = $layout->build(new Repository([
                 'target' => collect([]),
             ]))->render();
 
@@ -89,7 +89,7 @@ class SortableInteractionTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target' => collect([]),
         ]))->render();
 

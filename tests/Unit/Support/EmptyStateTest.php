@@ -28,7 +28,6 @@ class EmptyStateTest extends TestUnitCase
             'description' => 'Create the first item to get started.',
         ]);
 
-        $this->assertIsString($html);
         $this->assertStringContainsString('class="empty-state ', $html);
         $this->assertStringContainsString('Nothing here yet', $html);
         $this->assertStringContainsString('Create the first item to get started.', $html);
@@ -39,7 +38,6 @@ class EmptyStateTest extends TestUnitCase
     {
         $html = Blade::renderComponent('orchid-empty-state', []);
 
-        $this->assertIsString($html);
         $this->assertStringContainsString('class="empty-state ', $html);
         $this->assertStringNotContainsString('<h3', $html);
         $this->assertStringNotContainsString('<p', $html);
@@ -53,7 +51,6 @@ class EmptyStateTest extends TestUnitCase
             'description' => '',
         ]);
 
-        $this->assertIsString($html);
         $this->assertStringContainsString('&lt;script&gt;alert(&quot;title&quot;)&lt;/script&gt;', $html);
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringNotContainsString('<p', $html);

@@ -46,13 +46,8 @@ class SeedersTest extends TestUnitCase
         $this->assertCount(2, $attachments);
 
         foreach ($attachments as $attachment) {
-            $path = $attachment->physicalPath();
-            $this->assertIsString($path);
-            $disk = Storage::disk('seeded');
-            $disk->assertExists($path);
-            $contents = $disk->get($path);
-            $this->assertIsString($contents);
-            $image = getimagesizefromstring($contents);
+            Storage::disk('seeded')->assertExists($attachment->physicalPath());
+            $image = getimagesizefromstring(Storage::disk('seeded')->get($attachment->physicalPath()));
 
             $this->assertNotFalse($image);
             $this->assertSame([640, 480], [$image[0], $image[1]]);

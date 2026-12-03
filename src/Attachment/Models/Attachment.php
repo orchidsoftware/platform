@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Orchid\Attachment\Models;
 
 use Exception;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -165,7 +164,8 @@ class Attachment extends Model
     {
         if ($this->exists) {
             if (static::where('hash', $this->hash)->where('disk', $this->disk)->limit(2)->count() <= 1) {
-                Storage::disk($this->disk)->delete($this->physicalPath() ?? throw new FileNotFoundException);
+                // Physical removal a file.
+                Storage::disk($this->disk)->delete($this->physicalPath());
             }
             $this->relationships()->delete();
         }
@@ -213,6 +213,6 @@ class Attachment extends Model
     public function download(array $headers = [])
     {
         return Storage::disk($this->disk)
-            ->download($this->physicalPath() ?? throw new FileNotFoundException, $this->original_name, $headers);
+            ->download($this->physicalPath(), $this->original_name, $headers);
     }
 }

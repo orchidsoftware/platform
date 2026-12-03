@@ -68,7 +68,7 @@ class TDComponentTest extends TestUnitCase
             ->buildTd($this->user);
 
         $this->assertStringContainsString(e($this->user->name), $view);
-        $this->assertStringContainsString(app()->version(), $view);
+        $this->assertStringContainsString($this->app->version(), $view);
     }
 
     public function testTdAnonymousComponentWithClosureArguments(): void

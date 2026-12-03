@@ -22,7 +22,7 @@ class ComponentTest extends TestUnitCase
         $html = $layout->build($repository)->withErrors([])->render();
 
         $this->assertStringContainsString('Alexandr Chernyaev', $html);
-        $this->assertStringContainsString(app()->version(), $html);
+        $this->assertStringContainsString($this->app->version(), $html);
     }
 
     public function testClosureComponentReceivesDataPreparedByRender(): void
@@ -47,14 +47,14 @@ class ComponentTest extends TestUnitCase
             'name' => 'Alexandr Chernyaev',
         ]);
 
-        app()->make('blade.compiler')->component(Hello::class, 'hello-test-component');
+        $this->app->make('blade.compiler')->component(Hello::class, 'hello-test-component');
 
         $layout = LayoutFactory::component('hello-test-component');
 
         $html = $layout->build($repository)->withErrors([])->render();
 
         $this->assertStringContainsString('Alexandr Chernyaev', $html);
-        $this->assertStringContainsString(app()->version(), $html);
+        $this->assertStringContainsString($this->app->version(), $html);
     }
 
     public function testAnonymousComponent(): void

@@ -36,7 +36,7 @@ class LegendTest extends TestUnitCase
 
         $this->assertEmpty($empty);
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'visible' => true,
             'target'  => [],
         ]))->render();
@@ -50,7 +50,7 @@ class LegendTest extends TestUnitCase
             Sight::make('name'),
         ]);
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'user' => new Repository([
                 'name' => 'Alexandr Chernyaev',
             ]),
@@ -75,7 +75,7 @@ class LegendTest extends TestUnitCase
 
         $layout->title('User Information');
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target' => new Repository([
                 'name' => 'Alexandr',
             ]),
@@ -99,7 +99,7 @@ class LegendTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target' => new Repository([
                 'visible' => 'shown',
                 'hidden'  => 'hidden',
@@ -121,7 +121,7 @@ class LegendTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'name' => 'No Target',
         ]))->render();
 

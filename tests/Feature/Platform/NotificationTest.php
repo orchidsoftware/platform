@@ -179,7 +179,7 @@ class NotificationTest extends TestFeatureCase
             fn () => $this->fail('Rendering the notification badge must not hydrate notification models.')
         );
 
-        $view = app()->make(Notification::class)->render();
+        $view = $this->app->make(Notification::class)->render();
 
         $this->assertSame(10, $view->getData()['unreadCount']);
     }

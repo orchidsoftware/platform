@@ -30,7 +30,7 @@ if (! function_exists('is_sort')) {
 }
 
 if (! function_exists('get_sort')) {
-    function get_sort(string $property): string
+    function get_sort(?string $property): string
     {
         return (new HttpFilter)->getSort($property);
     }

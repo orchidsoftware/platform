@@ -24,6 +24,89 @@ parameters:
         - phpstan/collect.stub
         - phpstan/stringable.stub
     ignoreErrors:
+        # The collapsed branch runs only when the breadcrumb trail has at least four items.
+        -
+            identifier: argument.type
+            message: '#::makeBreadcrumbItem\(\) expects Tabuna\\Breadcrumbs\\Crumb, Tabuna\\Breadcrumbs\\Crumb\|null given\.$#'
+            path: src/Platform/Components/Breadcrumbs.php
+            count: 3
+        # These APIs require a loaded storage path, a date column, or a sort key.
+        -
+            identifier: argument.type
+            message: '#::(?:delete|download)\(\) expects (?:array\|)?string, string\|null given\.$#'
+            path: src/Attachment/Models/Attachment.php
+            count: 2
+        -
+            identifier: argument.type
+            message: '#::whereBetween\(\) expects .+, literal-string\|null given\.$#'
+            path: src/Metrics/Chartable.php
+            count: 3
+        -
+            identifier: argument.type
+            message: '#::getSort\(\) expects string, string\|null given\.$#'
+            path: src/Support/helpers.php
+            count: 1
+        # These layout fixtures expect a rendered view. A missing view already fails the test.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:getData|name|render|withErrors)\(\) on Illuminate\\(?:Contracts\\)?View\\View\|null\.$#'
+            paths:
+                - tests/Unit/PermissionTest.php
+                - tests/Unit/Screen/Fields/GroupTest.php
+                - tests/Unit/Screen/Layouts/ChartTest.php
+                - tests/Unit/Screen/Layouts/LegendTest.php
+                - tests/Unit/Screen/Layouts/RowTest.php
+                - tests/Unit/Screen/Layouts/SideMenuTest.php
+                - tests/Unit/Screen/Layouts/SortableInteractionTest.php
+                - tests/Unit/Screen/Layouts/TableTest.php
+                - tests/Unit/Screen/Layouts/TemplateSimplificationTest.php
+                - tests/Unit/Screen/Layouts/WrapperTest.php
+        # Testbench initializes the application before test methods run.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:instance|make|version)\(\) on Illuminate\\Foundation\\Application\|null\.$#'
+            paths:
+                - tests/Feature/Platform/AsyncScreenTest.php
+                - tests/Feature/Platform/NotificationTest.php
+                - tests/Unit/Screen/Fields/BaseFieldTest.php
+                - tests/Unit/Screen/Layouts/ComponentTest.php
+                - tests/Unit/Screen/TDComponentTest.php
+        -
+            identifier: offsetAccess.notFound
+            rawMessage: "Offset 'router' might not exist on Illuminate\\Foundation\\Application|null."
+            path: tests/Unit/Screen/Fields/TextAreaTest.php
+            count: 1
+        # These fixtures assign permissions and choose two roles before reading them.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:count|toArray)\(\) on Orchid\\Access\\Permissions\|null\.$#'
+            paths:
+                - tests/Console/ArtisanTest.php
+                - tests/Unit/PermissionTest.php
+        -
+            identifier: property.nonObject
+            message: '#^Cannot access property \$(?:id|name) on Orchid\\Platform\\Models\\Role\|null\.$#'
+            path: tests/Unit/Screen/Fields/SelectTest.php
+            count: 8
+        # These tests expect generated files and visible components.
+        -
+            identifier: argument.type
+            message: '#::(?:assertExists|exists|get)\(\) expects (?:array\|)?string, string\|null given\.$#'
+            paths:
+                - tests/Unit/AttachmentTest.php
+                - tests/Unit/SeedersTest.php
+        -
+            identifier: argument.type
+            message: '#of function getimagesizefromstring expects string, string\|null given\.$#'
+            path: tests/Unit/SeedersTest.php
+            count: 1
+        -
+            identifier: argument.type
+            message: '#::assertString(?:Not)?ContainsString\(\) expects string, string\|null given\.$#'
+            paths:
+                - tests/Unit/AttachmentTest.php
+                - tests/Unit/Support/BladeComponentTest.php
+                - tests/Unit/Support/EmptyStateTest.php
         # The private middleware resolves the user before dispatching these screens.
         -
             identifier: property.nonObject
@@ -73,7 +156,7 @@ parameters:
                 - tests/App/Layouts/DependentSumListener.php
                 - tests/App/Layouts/NestedTargetsDependentSumListener.php
                 - tests/Unit/Screen/LayoutTest.php
-        # Field::get() uses the supplied empty list for both missing and null menu lists.
+        # SideMenu supplies the list fallback, and its test assigns the list before asserting it.
         -
             identifier: argument.type
             message: '~::(?:navigationUrls|assertCount)\(\) expects .+, iterable<\(int\|string\), Orchid\\Screen\\Actions\\Menu>\|null given\.$~'

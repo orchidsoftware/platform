@@ -303,7 +303,6 @@ class SelectTest extends TestFieldsUnitCase
     public function testFromModelCanSelectMultipleModelValues(): void
     {
         $roles = $this->roles->random(2);
-        [$first, $second] = $roles->all();
 
         $select = Select::make('choice')
             ->multiple()
@@ -312,8 +311,8 @@ class SelectTest extends TestFieldsUnitCase
 
         $view = self::minifyRenderField($select);
 
-        $this->assertStringContainsString('value="'.$first->id.'" selected', $view);
-        $this->assertStringContainsString('value="'.$second->id.'" selected', $view);
+        $this->assertStringContainsString('value="'.$roles[0]->id.'" selected', $view);
+        $this->assertStringContainsString('value="'.$roles[1]->id.'" selected', $view);
     }
 
     public function testFromModelCanSelectStringPrimaryKey(): void
@@ -405,21 +404,21 @@ class SelectTest extends TestFieldsUnitCase
 
     public function testLazyFromModelCanSelectMultipleScalarValues(): void
     {
-        [$first, $second] = $this->roles->random(2)->all();
+        $roles = $this->roles->random(2);
 
         $select = Select::make('choice')
             ->multiple()
             ->value([
-                $first->id,
-                $second->id,
+                $roles[0]->id,
+                $roles[1]->id,
             ])
             ->fromModel(Role::class, 'name')
             ->lazy();
 
         $view = self::minifyRenderField($select);
 
-        $this->assertStringContainsString('<option selected value="'.$first->id.'">'.$first->name.'</option>', $view);
-        $this->assertStringContainsString('<option selected value="'.$second->id.'">'.$second->name.'</option>', $view);
+        $this->assertStringContainsString('<option selected value="'.$roles[0]->id.'">'.$roles[0]->name.'</option>', $view);
+        $this->assertStringContainsString('<option selected value="'.$roles[1]->id.'">'.$roles[1]->name.'</option>', $view);
     }
 
     public function testLazyFromModelCanBeCalledBeforeFromModel(): void

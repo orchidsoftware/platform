@@ -26,7 +26,7 @@ class SideMenuTest extends TestUnitCase
             }
         };
 
-        $view = $this->buildView($layout, new Repository());
+        $view = $layout->build(new Repository());
 
         $this->assertSame('orchid::layouts.sideMenu', $view->name());
         $this->assertSame('Project navigation', $view->getData()['label']);
@@ -87,13 +87,13 @@ class SideMenuTest extends TestUnitCase
             }
         };
 
-        $view = $this->buildView($layout, new Repository());
+        $view = $layout->build(new Repository());
         $domId = $view->getData()['domId'];
 
         $this->assertSame($domId.'-0', $parent->get('slug'));
         $this->assertSame($domId, $parent->get('parent'));
         $this->assertSame($parent->get('slug'), $visible->get('parent'));
-        $this->assertCount(1, $parent->get('list', []));
+        $this->assertCount(1, $parent->get('list'));
         $this->assertSame(['/general', '/general?*'], $visible->get('active'));
         $this->assertContains('/general/*', $parent->get('active'));
     }
@@ -108,8 +108,8 @@ class SideMenuTest extends TestUnitCase
             }
         };
 
-        $first = $this->buildView($makeLayout(), new Repository())->getData()['domId'];
-        $second = $this->buildView($makeLayout(), new Repository())->getData()['domId'];
+        $first = $makeLayout()->build(new Repository())->getData()['domId'];
+        $second = $makeLayout()->build(new Repository())->getData()['domId'];
 
         $this->assertNotSame($first, $second);
     }

@@ -18,7 +18,8 @@ class TableTest extends TestUnitCase
     {
         $layout = new TotalTable;
 
-        $html = $this->buildView($layout, TotalTable::getData())
+        $html = $layout
+            ->build(TotalTable::getData())
             ->render();
 
         $this->assertStringContainsString('colspan="2"', $html);
@@ -50,7 +51,7 @@ class TableTest extends TestUnitCase
 
         $this->assertEmpty($empty);
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'visible' => true,
             'target'  => [],
         ]))->render();
@@ -75,7 +76,8 @@ class TableTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository(['target' => []]))
+        $html = $layout
+            ->build(new Repository(['target' => []]))
             ->render();
 
         $this->assertStringContainsString('table-striped', $html);
@@ -98,7 +100,8 @@ class TableTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository(['target' => []]))
+        $html = $layout
+            ->build(new Repository(['target' => []]))
             ->render();
 
         $this->assertStringContainsString('table-bordered', $html);
@@ -121,7 +124,8 @@ class TableTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository(['target' => []]))
+        $html = $layout
+            ->build(new Repository(['target' => []]))
             ->render();
 
         $this->assertStringContainsString('table-hover', $html);
@@ -139,7 +143,7 @@ class TableTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target'  => collect([]),
         ]))->render();
 
@@ -173,7 +177,7 @@ class TableTest extends TestUnitCase
                 }
             };
 
-            $html = $this->buildView($layout, new Repository([
+            $html = $layout->build(new Repository([
                 'target' => collect([]),
             ]))->render();
 
@@ -212,7 +216,7 @@ class TableTest extends TestUnitCase
                 }
             };
 
-            $html = $this->buildView($layout, new Repository([
+            $html = $layout->build(new Repository([
                 'target' => collect([]),
             ]))->render();
 
@@ -245,7 +249,7 @@ class TableTest extends TestUnitCase
                 }
             };
 
-            $html = $this->buildView($layout, new Repository([
+            $html = $layout->build(new Repository([
                 'target' => collect([]),
             ]))->render();
 
@@ -288,7 +292,7 @@ class TableTest extends TestUnitCase
             }
         };
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target' => collect([]),
         ]))->render();
 
@@ -316,7 +320,7 @@ class TableTest extends TestUnitCase
 
         $values = collect(['a', 'b', 'c']);
 
-        $html = $this->buildView($layout, new Repository([
+        $html = $layout->build(new Repository([
             'target'  => $values,
         ]))->render();
 

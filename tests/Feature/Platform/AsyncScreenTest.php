@@ -41,7 +41,7 @@ class AsyncScreenTest extends TestFeatureCase
     public function testAsyncMethodNotFoundScreen(): void
     {
         /** @var DependentSumListener $layout */
-        $layout = app()->make(DependentSumListener::class);
+        $layout = $this->app->make(DependentSumListener::class);
 
         $response = $this
             ->actingAs($this->createAdminUser())
@@ -61,7 +61,7 @@ class AsyncScreenTest extends TestFeatureCase
     public function testAsyncDeniedMethodScreen(): void
     {
         /** @var DependentSumListener $layout */
-        $layout = app()->make(DependentSumListener::class);
+        $layout = $this->app->make(DependentSumListener::class);
 
         $response = $this
             ->actingAs($this->createAdminUser())
