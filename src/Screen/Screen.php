@@ -234,7 +234,8 @@ abstract class Screen extends Controller
     {
         Orchid::setCurrentScreen($this);
 
-        $route = $request->route() ?? throw new \LogicException('A screen must be handled through a route.');
+        /** @var \Illuminate\Routing\Route $route The router dispatches the screen after matching this request. */
+        $route = $request->route();
         $method = $request->isMethodSafe()
             ? $route->parameter('method', 'view')
             : Arr::last($route->parameters(), null, 'view');

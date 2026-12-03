@@ -24,6 +24,18 @@ parameters:
         - phpstan/collect.stub
         - phpstan/stringable.stub
     ignoreErrors:
+        # Composer returns null for virtual packages. Orchid reports the version of the installed package.
+        -
+            identifier: return.type
+            message: '#::version\(\) should return string but returns string\|null\.$#'
+            path: src/Platform/Configuration/ManagesPackage.php
+            count: 1
+        # Orchid's private routes authenticate the user before dispatching this controller.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:unreadNotifications|notifications)\(\) on .*\|null\.$#'
+            path: src/Platform/Http/Controllers/NotificationController.php
+            count: 4
         # These field/cell macros are registered inside the tests.
         -
             identifier: method.notFound

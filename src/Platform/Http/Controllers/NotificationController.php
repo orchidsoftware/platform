@@ -2,13 +2,11 @@
 
 namespace Orchid\Platform\Http\Controllers;
 
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\View\View;
-use Orchid\Platform\Models\User;
 use Orchid\Platform\Notifications\DashboardMessage;
 use Orchid\Platform\Notifications\OrchidMessage;
 use Orchid\Support\Facades\Toast;
@@ -26,7 +24,7 @@ class NotificationController extends Controller
     public function index(Request $request)
     {
         /** @var Collection|DatabaseNotification[] $notifications */
-        $notifications = $this->authenticatedUser($request)
+        $notifications = $request->user()
             ->notifications()
             ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->cursorPaginate();
@@ -44,7 +42,7 @@ class NotificationController extends Controller
     public function markAsRead(string $id, Request $request)
     {
         /** @var DatabaseNotification $notification */
-        $notification = $this->authenticatedUser($request)
+        $notification = $request->user()
             ->notifications()
             ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->where('id', $id)
@@ -62,7 +60,7 @@ class NotificationController extends Controller
      */
     public function markAllAsRead(Request $request): RedirectResponse
     {
-        $this->authenticatedUser($request)
+        $request->user()
             ->unreadNotifications()
             ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->update(['read_at' => now()]);
@@ -79,7 +77,7 @@ class NotificationController extends Controller
      */
     public function unreadCount(Request $request): array
     {
-        $total = $this->authenticatedUser($request)
+        $total = $request->user()
             ->unreadNotifications()
             ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->count();
@@ -87,11 +85,5 @@ class NotificationController extends Controller
         return [
             'total' => $total,
         ];
-    }
-
-    /** @return User */
-    private function authenticatedUser(Request $request)
-    {
-        return $request->user() ?? throw new AuthenticationException;
     }
 }

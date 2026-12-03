@@ -164,10 +164,8 @@ class Attachment extends Model
     public function delete()
     {
         if ($this->exists) {
-            $path = $this->physicalPath();
-
-            if ($path !== null && static::where('hash', $this->hash)->where('disk', $this->disk)->limit(2)->count() <= 1) {
-                Storage::disk($this->disk)->delete($path);
+            if (static::where('hash', $this->hash)->where('disk', $this->disk)->limit(2)->count() <= 1) {
+                Storage::disk($this->disk)->delete($this->physicalPath() ?? throw new FileNotFoundException);
             }
             $this->relationships()->delete();
         }
@@ -214,8 +212,7 @@ class Attachment extends Model
      */
     public function download(array $headers = [])
     {
-        $path = $this->physicalPath() ?? throw new FileNotFoundException;
-
-        return Storage::disk($this->disk)->download($path, $this->original_name, $headers);
+        return Storage::disk($this->disk)
+            ->download($this->physicalPath() ?? throw new FileNotFoundException, $this->original_name, $headers);
     }
 }

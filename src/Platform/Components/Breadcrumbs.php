@@ -80,60 +80,20 @@ class Breadcrumbs extends Component
      */
     private function collapse(Collection $breadcrumbs): Collection
     {
-        return $breadcrumbs->when(
-            $breadcrumbs->count() <= self::MAX_VISIBLE_WITHOUT_COLLAPSE,
-            fn () => $this->mapAsBreadcrumbs($breadcrumbs),
-            fn () => $this->buildCollapsedItems($breadcrumbs),
-        );
-    }
+        $last = $breadcrumbs->count() - 1;
+        $items = $breadcrumbs->map(fn (Crumb $breadcrumb, int $index) => [
+            'breadcrumb' => $breadcrumb,
+            'current'    => $index === $last,
+        ]);
 
-    /**
-     * Map each crumb into a breadcrumb item, marking the last one as current.
-     *
-     * @param Collection<int, Crumb> $breadcrumbs
-     *
-     * @return Collection<int, array{breadcrumb: Crumb, current: bool}>
-     */
-    private function mapAsBreadcrumbs(Collection $breadcrumbs): Collection
-    {
-        return $breadcrumbs->map(
-            fn (Crumb $breadcrumb, int $index) => $this->makeBreadcrumbItem(
-                $breadcrumb,
-                current: $index === $breadcrumbs->count() - 1
-            )
-        );
-    }
-
-    /**
-     * Build a collapsed list: first item, dropdown of middle items, then the last two.
-     *
-     * @param Collection<int, Crumb> $breadcrumbs
-     *
-     * @return Collection<int, array{breadcrumb: Crumb, current: bool}|array{breadcrumbs: Collection<int, Crumb>}>
-     */
-    private function buildCollapsedItems(Collection $breadcrumbs): Collection
-    {
-        $items = $breadcrumbs->all();
-        $last = count($items) - 1;
+        if ($items->count() <= self::MAX_VISIBLE_WITHOUT_COLLAPSE) {
+            return $items;
+        }
 
         return collect([
-            $this->makeBreadcrumbItem($items[0]),
+            ...$items->take(self::ITEMS_BEFORE_DROPDOWN),
             ['breadcrumbs' => $breadcrumbs->slice(self::ITEMS_BEFORE_DROPDOWN, -self::ITEMS_AFTER_DROPDOWN)->values()],
-            $this->makeBreadcrumbItem($items[$last - 1]),
-            $this->makeBreadcrumbItem($items[$last], current: true),
+            ...$items->take(-self::ITEMS_AFTER_DROPDOWN),
         ]);
-    }
-
-    /**
-     * Create a single breadcrumb item.
-     *
-     * @return array{breadcrumb: Crumb, current: bool}
-     */
-    private function makeBreadcrumbItem(Crumb $breadcrumb, bool $current = false): array
-    {
-        return [
-            'breadcrumb' => $breadcrumb,
-            'current'    => $current,
-        ];
     }
 }

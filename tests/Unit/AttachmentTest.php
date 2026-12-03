@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit;
 
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -185,6 +186,20 @@ class AttachmentTest extends TestUnitCase
         $delete = $upload->delete();
 
         $this->assertTrue($delete);
+    }
+
+    public function testAttachmentCannotBeDeletedWithoutItsStoragePath(): void
+    {
+        $upload = (new File(UploadedFile::fake()->create('partial.jpg'), $this->disk))->load();
+        $partial = Attachment::whereKey($upload->getKey())->firstOrFail(['id', 'hash', 'disk']);
+
+        $this->expectException(FileNotFoundException::class);
+
+        try {
+            $partial->delete();
+        } finally {
+            $this->assertModelExists($upload);
+        }
     }
 
     public function testDuplicateAttachmentUpload(): void

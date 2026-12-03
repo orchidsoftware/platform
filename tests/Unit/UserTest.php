@@ -29,6 +29,11 @@ class UserTest extends TestUnitCase
         }
     }
 
+    public function testDeletingAnUnsavedUserReturnsFalse(): void
+    {
+        $this->assertFalse((new User)->delete());
+    }
+
     public function testCanGetNameTitle(): void
     {
         $user = $this->createUser();
