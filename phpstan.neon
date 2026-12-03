@@ -24,6 +24,13 @@ parameters:
         - phpstan/collect.stub
         - phpstan/stringable.stub
     ignoreErrors:
+        # Field::get() uses the supplied empty list for both missing and null menu lists.
+        -
+            identifier: argument.type
+            message: '~::(?:navigationUrls|assertCount)\(\) expects .+, iterable<\(int\|string\), Orchid\\Screen\\Actions\\Menu>\|null given\.$~'
+            paths:
+                - src/Screen/Layouts/SideMenu.php
+                - tests/Unit/Screen/Layouts/SideMenuTest.php
         # boot() sets the Orchid instance before registering resources.
         -
             identifier: method.nonObject
