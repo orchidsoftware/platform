@@ -91,9 +91,7 @@ trait UserAccess
         }
 
         return collect($permissions)
-            ->map(fn (string $permit) => $this->hasAccess($permit, $cache))
-            ->filter(fn (bool $result) => $result)
-            ->isNotEmpty();
+            ->contains(fn (string $permit) => $this->hasAccess($permit, $cache));
     }
 
     /**
@@ -126,27 +124,17 @@ trait UserAccess
     #[Scope]
     protected function byAnyAccess(Builder $builder, $permitsWithoutWildcard): Builder
     {
-        $permits = collect($permitsWithoutWildcard);
+        $columns = collect($permitsWithoutWildcard)
+            ->map(fn (string $permit) => 'permissions->'.$permit)
+            ->all();
 
-        if ($permits->isEmpty()) {
+        if ($columns === []) {
             return $builder->whereRaw('1=0');
         }
 
-        $rule = function (Builder $builder, Collection $permits) {
-            $permits->each(function ($permit) use ($builder) {
-                $builder->orWhere('permissions->'.$permit, true);
-            });
-        };
-
         return $builder
-            ->where(function (Builder $builder) use ($permits, $rule) {
-                $rule($builder, $permits);
-            })
-            ->orWhereHas('roles', function (Builder $builder) use ($permits, $rule) {
-                $builder->where(function (Builder $builder) use ($permits, $rule) {
-                    $rule($builder, $permits);
-                });
-            });
+            ->whereAny($columns, '=', true)
+            ->orWhereHas('roles', fn (Builder $query) => $query->whereAny($columns, '=', true));
     }
 
     /**

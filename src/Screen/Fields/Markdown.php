@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Screen\Fields;
 
+use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
@@ -105,9 +106,6 @@ class Markdown extends Field
         [self::UPLOAD],
     ];
 
-    /**
-     * @var string
-     */
     protected $view = 'orchid::fields.markdown';
 
     /**
@@ -173,12 +171,17 @@ class Markdown extends Field
     protected function prepareToolbarGroups(): array
     {
         $toolbar = collect($this->get('toolbar'));
+
+        /** @var Collection<array-key, array<string>|string> $groups */
         $groups = $toolbar->contains(fn ($buttons) => is_array($buttons))
             ? $toolbar
             : collect([$toolbar->all()]);
 
+        $buttons = collect($this->toolbarButtons());
+
+        // @phpstan-ignore return.type (values() reindexes the groups and their buttons.)
         return $groups
-            ->map(fn ($buttons) => collect($this->toolbarButtons())->only($buttons)->values()->all())
+            ->map(fn ($group) => $buttons->only($group)->values()->all())
             ->filter()
             ->values()
             ->all();

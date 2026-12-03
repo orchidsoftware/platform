@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\App;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Routing\Router;
@@ -32,6 +33,7 @@ class ExemplarServiceProvider extends ServiceProvider
         AliasLoader::getInstance()->alias('Orchid', \Orchid\Support\Facades\Orchid::class);
         AliasLoader::getInstance()->alias('Alert', Alert::class);
 
+        // @phpstan-ignore argument.type (The fixture factories follow the model naming convention.)
         Factory::guessFactoryNamesUsing(fn (string $model) => 'Orchid\\Platform\\Database\\Factories\\'.class_basename($model).'Factory');
     }
 
@@ -41,7 +43,7 @@ class ExemplarServiceProvider extends ServiceProvider
     public function boot(Orchid $orchid, Router $router): void
     {
         $orchid->registerSearch([
-            SearchUser::class,
+            User::class,
         ]);
 
         $this->loadViewsFrom($orchid->path('tests/App/Views'), 'exemplar');

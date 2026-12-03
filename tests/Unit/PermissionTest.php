@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit;
 
+use App\Orchid\Layouts\User\PermissionLayout;
 use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
@@ -15,6 +16,8 @@ use Orchid\Platform\ItemPermission;
 use Orchid\Platform\Models\Role;
 use Orchid\Platform\Models\User;
 use Orchid\Platform\Orchid;
+use Orchid\Screen\Repository;
+use Orchid\Support\Facades\Orchid as OrchidFacade;
 use Orchid\Tests\TestUnitCase;
 
 /**
@@ -559,6 +562,22 @@ class PermissionTest extends TestUnitCase
         $this->assertEmpty($dashboard->permissionGroups()->get('Test'));
     }
 
+    public function testPermissionGroupKeepsItsTitleAfterRemovingTheFirstPermission(): void
+    {
+        OrchidFacade::registerPermissionGroup(PermissionGroup::make('Article permissions')
+            ->add('articles.read', 'Read articles')
+            ->add('articles.edit', 'Edit articles'));
+        OrchidFacade::removePermission('articles.read');
+
+        $html = (new PermissionLayout)->build(new Repository([
+            'permission' => (new Role)->statusOfPermissions(),
+        ]))->render();
+
+        $this->assertStringContainsString('Article permissions', $html);
+        $this->assertStringContainsString('Edit articles', $html);
+        $this->assertStringNotContainsString('Read articles', $html);
+    }
+
     public function testReplacePermission(): void
     {
         $user = $this->createUser();
@@ -726,10 +745,27 @@ class PermissionTest extends TestUnitCase
         ]));
     }
 
+    public function testAnyAccessAcceptsACollectionOfPermissionNames(): void
+    {
+        $user = $this->createUser();
+        $user->addRole($this->createRole());
+        $this->createNoPermissionsUser();
+
+        $permissions = collect([
+            'users' => 'access.to.secret.data',
+            'roles' => 'access.roles.to.public.data',
+        ]);
+
+        $this->assertTrue($user->hasAnyAccess($permissions));
+        $this->assertSame([$user->id], User::byAnyAccess($permissions)->pluck('id')->all());
+    }
+
     public function testHasAnyEmptyAccess(): void
     {
         $user = $this->createUser();
 
+        $this->assertTrue($user->hasAnyAccess(null));
+        $this->assertTrue($user->hasAnyAccess(''));
         $this->assertTrue($user->hasAnyAccess([]));
     }
 
@@ -874,7 +910,7 @@ class PermissionTest extends TestUnitCase
             ],
         ]);
 
-        $expectedPermissions = \Orchid\Support\Facades\Orchid::permissionGroups()
+        $expectedPermissions = OrchidFacade::permissionGroups()
             ->map
             ->map(function ($permission) {
                 $permission['active'] = in_array($permission['slug'], [

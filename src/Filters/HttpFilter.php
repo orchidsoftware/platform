@@ -97,6 +97,7 @@ class HttpFilter
      */
     public static function sanitize(string $column): string
     {
+        // @phpstan-ignore argument.type (abort_unless() accepts the result of preg_match().)
         abort_unless(preg_match(self::VALID_COLUMN_NAME_REGEX, $column), Response::HTTP_BAD_REQUEST);
 
         return $column;

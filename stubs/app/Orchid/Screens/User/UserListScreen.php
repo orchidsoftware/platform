@@ -115,7 +115,11 @@ class UserListScreen extends Screen
 
     public function remove(Request $request): void
     {
-        User::findOrFail($request->input('id'))->delete();
+        $id = $request->input('id');
+
+        abort_unless(is_int($id) || is_string($id), 422);
+
+        User::findOrFail($id)->delete();
 
         Toast::info(__('User was removed'));
     }

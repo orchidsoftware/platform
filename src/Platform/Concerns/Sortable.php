@@ -43,15 +43,14 @@ trait Sortable
      * Scope a query to sort the results by the sort column.
      *
      * @param Builder<static> $query
-     * @param string          $direction The sorting direction (ASC or DESC). Default is ASC.
+     * @param string          $direction
      *
      * @return Builder<static>
      */
     #[Scope]
     protected function sorted($query, $direction = 'ASC')
     {
-        $column = $this->getSortColumnName();
-
-        return $query->orderBy($column, $direction);
+        // @phpstan-ignore argument.type (Laravel normalizes and validates sort directions.)
+        return $query->orderBy($this->getSortColumnName(), $direction);
     }
 }

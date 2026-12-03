@@ -76,9 +76,6 @@ class BlockEditor extends Field
         self::EMBED,
     ];
 
-    /**
-     * @var string
-     */
     protected $view = 'orchid::fields.blockEditor';
 
     /**
@@ -172,6 +169,7 @@ class BlockEditor extends Field
     {
         $buttons = $this->toolbarButtons();
 
+        // @phpstan-ignore return.type (values() reindexes)
         return collect($this->get('toolbar'))
             ->unique()
             ->filter(fn ($type) => is_string($type) && array_key_exists($type, $buttons))

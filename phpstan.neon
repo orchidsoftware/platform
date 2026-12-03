@@ -4,7 +4,7 @@ includes:
     - vendor/phpstan/phpstan-phpunit/extension.neon
 
 parameters:
-    level: 6
+    level: 7
     phpVersion: 80300
     parseModelCastsMethod: true
     configDirectories:
@@ -20,6 +20,8 @@ parameters:
         - routes
         - stubs/app
         - workbench
+    stubFiles:
+        - phpstan/collect.stub
     ignoreErrors:
         # Count only the bounded notification sample; SQL count() would ignore the limit.
         -

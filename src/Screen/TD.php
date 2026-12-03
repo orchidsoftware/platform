@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Screen;
 
-use Illuminate\Contracts\View\Factory;
+use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -83,6 +83,9 @@ class TD extends Cell
      * @var iterable<array-key, string|int>
      */
     protected $filterOptions = [];
+
+    /** @var (Closure(): array<array-key, string|int>)|null */
+    private ?Closure $resolveHeadingFilterOptions = null;
 
     /**
      * Callable return filter value in column
@@ -217,22 +220,33 @@ class TD extends Cell
     /**
      * Builds a column heading.
      *
-     * @return Factory|View
+     * @return View
      */
     public function buildTh()
     {
-        return view('orchid::partials.layouts.th', [
-            'width'        => is_numeric($this->width) ? $this->width.'px' : $this->width,
-            'align'        => $this->align,
-            'sort'         => $this->sort,
-            'sortUrl'      => $this->buildSortUrl(),
-            'column'       => $this->column,
-            'title'        => $this->title,
-            'filter'       => $this->buildFilter(),
-            'filterString' => $this->buildFilterString(),
-            'slug'         => $this->sluggable(),
-            'popover'      => $this->popover,
-        ]);
+        $previousResolver = $this->resolveHeadingFilterOptions;
+        $this->resolveHeadingFilterOptions = function (): array {
+            static $options = null;
+
+            return $options ??= $this->materializeFilterOptions();
+        };
+
+        try {
+            return view('orchid::partials.layouts.th', [
+                'width'        => is_numeric($this->width) ? $this->width.'px' : $this->width,
+                'align'        => $this->align,
+                'sort'         => $this->sort,
+                'sortUrl'      => $this->buildSortUrl(),
+                'column'       => $this->column,
+                'title'        => $this->title,
+                'filter'       => $this->buildFilter(),
+                'filterString' => $this->buildFilterString(),
+                'slug'         => $this->sluggable(),
+                'popover'      => $this->popover,
+            ]);
+        } finally {
+            $this->resolveHeadingFilterOptions = $previousResolver;
+        }
     }
 
     protected function buildFilter(): ?Field
@@ -259,7 +273,9 @@ class TD extends Cell
         return match ($filter) {
             self::FILTER_DATE_RANGE   => DateRange::make()->disableMobile(),
             self::FILTER_NUMBER_RANGE => NumberRange::make(),
-            self::FILTER_SELECT       => Select::make()->options($this->filterOptions)->multiple(),
+            self::FILTER_SELECT       => Select::make()
+                ->options($this->getFilterOptions())
+                ->multiple(),
             self::FILTER_DATE         => DateTimer::make()->inline()->format('Y-m-d'),
             default                   => Input::make()->type($filter),
         };
@@ -270,11 +286,11 @@ class TD extends Cell
      *
      * @param Repository|Model $repository
      *
-     * @return Factory|View
+     * @return View
      */
     public function buildTd($repository, ?object $loop = null)
     {
-        $value = $this->render ? $this->handler($repository, $loop) : $repository->getContent($this->name);
+        $value = $this->render ? $this->handler($repository, $loop) : $this->getContent($repository);
 
         return view('orchid::partials.layouts.td', [
             'align'   => $this->align,
@@ -296,7 +312,7 @@ class TD extends Cell
     /**
      * Builds an item menu for show/hiden column.
      *
-     * @return Factory|View|null
+     * @return View|null
      */
     public function buildItemMenu()
     {
@@ -378,13 +394,34 @@ class TD extends Cell
                 return ($filter['start'] ?? '').' - '.($filter['end'] ?? '');
             }
 
-            if ($this->filterOptions) {
-                $filter = array_map(fn ($val) => $this->filterOptions[$val] ?? $val, $filter);
-            }
+            $options = $this->getFilterOptions();
+            $filter = array_map(fn ($val) => $options[$val] ?? $val, $filter);
 
             return implode(', ', $filter);
         }
 
         return $filter;
+    }
+
+    /** @return array<array-key, string|int> */
+    private function getFilterOptions(): array
+    {
+        return ($this->resolveHeadingFilterOptions ?? $this->materializeFilterOptions(...))();
+    }
+
+    /**
+     * Materialize options and keep a copy of one-shot generators.
+     *
+     * @return array<array-key, string|int>
+     */
+    private function materializeFilterOptions(): array
+    {
+        $options = iterator_to_array($this->filterOptions);
+
+        if ($this->filterOptions instanceof \Generator) {
+            $this->filterOptions = $options;
+        }
+
+        return $options;
     }
 }

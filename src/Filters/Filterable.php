@@ -23,8 +23,10 @@ trait Filterable
     #[Scope]
     protected function filtersApply(Builder $query, iterable $filters = []): Builder
     {
+        // @phpstan-ignore return.type (Filters preserve the query's model type.)
         return collect($filters)
             ->map(fn ($filter) => is_object($filter) ? $filter : resolve($filter))
+            // @phpstan-ignore argument.type (The accumulator keeps the model type.)
             ->reduce(fn (Builder $query, Filter $filter) => $filter->filter($query), $query);
     }
 
@@ -77,6 +79,7 @@ trait Filterable
     protected function defaultSort(Builder $builder, string $column, string $direction = 'asc')
     {
         if (empty($builder->getQuery()->orders)) {
+            // @phpstan-ignore argument.type (Laravel normalizes and validates sort directions.)
             $builder->orderBy($column, $direction);
         }
 

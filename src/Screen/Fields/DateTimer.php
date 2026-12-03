@@ -32,9 +32,6 @@ use Orchid\Screen\Field;
  */
 class DateTimer extends Field
 {
-    /**
-     * @var string
-     */
     protected $view = 'orchid::fields.datetime';
 
     /**

@@ -1,0 +1,17 @@
+<?php
+
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
+
+/**
+ * Laravel accepts scalars and objects. Keep the object template separate
+ * so Laravel collections and iterables retain their key and value types.
+ *
+ * @template TKey of array-key = array-key
+ * @template TValue = mixed
+ * @template TObject of object = object
+ *
+ * @param Arrayable<TKey, TValue>|iterable<TKey, TValue>|TObject|scalar|null $value
+ * @return Collection<TKey, TValue>
+ */
+function collect($value = []): Collection {}

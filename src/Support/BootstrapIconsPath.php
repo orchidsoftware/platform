@@ -11,8 +11,8 @@ class BootstrapIconsPath
      */
     public static function getFolder(): string
     {
-        $packagePath = InstalledVersions::getInstallPath('twbs/bootstrap-icons');
+        $icons = InstalledVersions::getInstallPath('twbs/bootstrap-icons').'/icons';
 
-        return realpath($packagePath.'/icons');
+        return realpath($icons) ?: '';
     }
 }
