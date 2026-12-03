@@ -43,13 +43,11 @@ class Access
     {
         Carbon::setLocale(config('app.locale'));
 
-        $user = $this->guard->user();
-
-        if ($user === null) {
+        if ($this->guard->guest()) {
             return $this->redirectToLogin($request);
         }
 
-        if ($user->hasAccess($permission)) {
+        if ($this->guard->user()->hasAccess($permission)) {
             return $next($request);
         }
 

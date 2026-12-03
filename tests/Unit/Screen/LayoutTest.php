@@ -68,7 +68,7 @@ class LayoutTest extends TestUnitCase
         {
             public function isSee(): bool
             {
-                return $this->query?->get('show', false) ?? false;
+                return $this->query->get('show');
             }
 
             public function build(Repository $repository)

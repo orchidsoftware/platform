@@ -77,6 +77,6 @@ class UserPresenter extends Presenter implements Personable, Searchable
      */
     public function searchQuery(?string $query = null): Builder
     {
-        return $this->entity->search($query ?? '');
+        return $this->entity->search($query);
     }
 }

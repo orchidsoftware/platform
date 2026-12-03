@@ -6,7 +6,6 @@ namespace App\Orchid\Screens\User;
 
 use App\Orchid\Layouts\User\ProfilePasswordLayout;
 use App\Orchid\Layouts\User\UserEditLayout;
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -102,17 +101,17 @@ class UserProfileScreen extends Screen
 
     public function save(Request $request): void
     {
-        $user = $request->user() ?? throw new AuthenticationException;
-
         $request->validate([
             'user.name'  => 'required|string',
             'user.email' => [
                 'required',
-                Rule::unique(User::class, 'email')->ignore($user),
+                Rule::unique(User::class, 'email')->ignore($request->user()),
             ],
         ]);
 
-        $user->fill($request->input('user'))->save();
+        $request->user()
+            ->fill($request->input('user'))
+            ->save();
 
         Toast::info(__('Profile updated.'));
     }
@@ -125,9 +124,9 @@ class UserProfileScreen extends Screen
             'password'     => 'required|confirmed|different:old_password',
         ]);
 
-        $user = $request->user() ?? throw new AuthenticationException;
-        $user->password = Hash::make($request->input('password'));
-        $user->save();
+        tap($request->user(), function ($user) use ($request) {
+            $user->password = Hash::make($request->input('password'));
+        })->save();
 
         Toast::info(__('Password changed.'));
     }

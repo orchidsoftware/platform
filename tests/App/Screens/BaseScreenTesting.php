@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\App\Screens;
 
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Orchid\Platform\Models\User;
 use Orchid\Screen\Action;
@@ -73,7 +72,7 @@ class BaseScreenTesting extends Screen
      */
     public function getUser(Request $request)
     {
-        return ($request->user() ?? throw new AuthenticationException)->toJson();
+        return $request->user()->toJson();
     }
 
     public function methodWithValidation(Request $request): void

@@ -24,6 +24,55 @@ parameters:
         - phpstan/collect.stub
         - phpstan/stringable.stub
     ignoreErrors:
+        # The private middleware resolves the user before dispatching these screens.
+        -
+            identifier: property.nonObject
+            message: '#^Cannot access property \$(?:id|password) on App\\Models\\User\|null\.$#'
+            paths:
+                - stubs/app/Orchid/Screens/User/UserEditScreen.php
+                - stubs/app/Orchid/Screens/User/UserProfileScreen.php
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:fill|save)\(\) on App\\Models\\User\|null\.$#'
+            path: stubs/app/Orchid/Screens/User/UserProfileScreen.php
+            count: 2
+        # The test dispatches this screen action with an authenticated request.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method toJson\(\) on App\\Models\\User\|null\.$#'
+            path: tests/App/Screens/BaseScreenTesting.php
+            count: 1
+        # The guest branch returns before the guard's user is used.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method hasAccess\(\) on App\\Models\\User\|null\.$#'
+            path: src/Platform/Http/Middleware/Access.php
+            count: 1
+        # The dashboard renders the profile and notification component after Auth::check().
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method unreadNotifications\(\) on Orchid\\Platform\\Models\\User\|null\.$#'
+            path: src/Platform/Components/Notification.php
+            count: 1
+        # Count only the bounded notification sample; SQL count() would ignore the limit.
+        -
+            identifier: larastan.noUnnecessaryCollectionCall
+            path: src/Platform/Components/Notification.php
+        # Scout forwards the optional query to the engine. Preserve its null input.
+        -
+            identifier: argument.type
+            message: '#^Parameter \#1 \$query of method App\\Models\\User::search\(\) expects string, string\|null given\.$#'
+            paths:
+                - stubs/app/Orchid/Presenters/UserPresenter.php
+                - tests/App/Presenters/UserPresenter.php
+        # These fixtures read the repository after the layout has assigned it.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:has|get)\(\) on Orchid\\Screen\\Repository\|null\.$#'
+            paths:
+                - tests/App/Layouts/DependentSumListener.php
+                - tests/App/Layouts/NestedTargetsDependentSumListener.php
+                - tests/Unit/Screen/LayoutTest.php
         # Field::get() uses the supplied empty list for both missing and null menu lists.
         -
             identifier: argument.type

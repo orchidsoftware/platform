@@ -21,7 +21,7 @@ use Orchid\Support\Facades\Toast;
 class RoleEditScreen extends Screen
 {
     /**
-     * @var Role|null
+     * @var Role The role resolved by query().
      */
     public $role;
 
@@ -79,7 +79,7 @@ class RoleEditScreen extends Screen
             Button::make(__('Remove'))
                 ->icon('bs.trash3')
                 ->method('remove')
-                ->canSee($this->role->exists ?? false),
+                ->canSee($this->role->exists),
         ];
     }
 
