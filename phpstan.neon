@@ -24,6 +24,24 @@ parameters:
         - phpstan/collect.stub
         - phpstan/stringable.stub
     ignoreErrors:
+        # boot() sets the Orchid instance before registering resources.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method registerResource\(\) on Orchid\\Platform\\Orchid\|null\.$#'
+            path: src/Platform/OrchidServiceProvider.php
+            count: 2
+        # The router resolves the route before dispatching the screen.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method parameters?\(\) on Illuminate\\Routing\\Route\|null\.$#'
+            path: src/Screen/Screen.php
+            count: 2
+        # Laravel partition() always returns both groups, even when either is empty.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method (?:contains|reject|flip)\(\) on Illuminate\\Support\\Collection<int, string>\|null\.$#'
+            path: src/Screen/Field.php
+            count: 4
         # Composer returns null for virtual packages. Orchid reports the version of the installed package.
         -
             identifier: return.type

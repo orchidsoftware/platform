@@ -234,11 +234,11 @@ abstract class Screen extends Controller
     {
         Orchid::setCurrentScreen($this);
 
-        /** @var \Illuminate\Routing\Route $route The router dispatches the screen after matching this request. */
-        $route = $request->route();
-        $method = $request->isMethodSafe()
-            ? $route->parameter('method', 'view')
-            : Arr::last($route->parameters(), null, 'view');
+        $method = $request->route()->parameter('method', 'view');
+
+        if (! $request->isMethodSafe()) {
+            $method = Arr::last($request->route()->parameters(), null, 'view');
+        }
 
         $state = $this->extractState();
         $this->fillPublicProperty($state);
