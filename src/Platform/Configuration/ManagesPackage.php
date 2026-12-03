@@ -26,7 +26,6 @@ trait ManagesPackage
     {
         $current = InstalledVersions::getInstallPath(static::$composerPackage);
 
-        // @phpstan-ignore return.type (The string return coerces false to an empty string.)
-        return realpath($current.($path ? DIRECTORY_SEPARATOR.$path : $path));
+        return realpath($current.($path ? DIRECTORY_SEPARATOR.$path : $path)) ?: '';
     }
 }
