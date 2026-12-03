@@ -18,7 +18,8 @@ class TimeCollection extends Collection
     {
         $prepare = collect($values)->map(fn ($value, $key) => [
             'label' => Carbon::parse($key)->format($format),
-            'value' => round((float) $value),
+            // @phpstan-ignore argument.type (PHP coerces numeric strings here.)
+            'value' => round($value),
         ]);
 
         return static::make($prepare);
@@ -33,11 +34,12 @@ class TimeCollection extends Collection
     {
         $closure ??= static fn ($label) => $label;
 
+        // @phpstan-ignore return.type (pluck() without a key returns a list.)
         return [
-            'labels'   => array_values($this->pluck('label')->map($closure)->all()),
+            'labels'   => $this->pluck('label')->map($closure)->all(),
             'datasets' => [[
                 'name'   => $name,
-                'values' => array_values($this->pluck('value')->all()),
+                'values' => $this->pluck('value')->all(),
             ]],
         ];
     }

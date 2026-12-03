@@ -24,13 +24,14 @@ abstract class Blank extends Layout
      */
     public function __construct(array $layouts = [])
     {
-        $this->layouts = [];
-
         foreach ($layouts as $key => $layout) {
-            $this->layouts[$key] = $layout instanceof Traversable && ! $layout instanceof Layout
-                ? Arr::flatten($layout)
-                : $layout;
+            if ($layout instanceof Traversable && ! $layout instanceof Layout) {
+                $layouts[$key] = Arr::flatten($layout);
+            }
         }
+
+        /** @var array<Layout|string|array<Layout|string>> $layouts */
+        $this->layouts = $layouts;
     }
 
     /**

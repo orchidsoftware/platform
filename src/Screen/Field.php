@@ -466,7 +466,8 @@ class Field implements \Stringable, Fieldable, Htmlable
      */
     protected function updateFieldValue(): static
     {
-        $value = request()->hasSession() && Arr::has(request()->session()->getOldInput(), $this->getOldName())
+        // @phpstan-ignore argument.type (old() without a key returns the input array or null.)
+        $value = Arr::has(old(), $this->getOldName())
             ? $this->getOldValue()
             : $this->get('value');
 

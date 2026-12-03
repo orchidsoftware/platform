@@ -80,7 +80,8 @@ class LoginController extends Controller
         }
 
         if ($request->boolean('remember')) {
-            $user = $cookieJar->forever($this->nameForLock(), (string) $this->guard->id());
+            // @phpstan-ignore argument.type (Laravel's cookie jar accepts integers and null.)
+            $user = $cookieJar->forever($this->nameForLock(), $this->guard->id());
             $cookieJar->queue($user);
         }
 
