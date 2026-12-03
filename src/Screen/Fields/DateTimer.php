@@ -357,7 +357,6 @@ class DateTimer extends Field
     public function withQuickDates(array $presets): static
     {
         $formattedPresets = collect($presets)
-            // @phpstan-ignore argument.type (collect() accepts scalar and object inputs.)
             ->map(fn ($value) => collect($value))
             ->map
             ->map(fn ($value) => Carbon::parse($value)->format($this->attributes['data-datetime-date-format']))
