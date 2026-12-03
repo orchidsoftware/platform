@@ -346,14 +346,12 @@ class Field implements \Stringable, Fieldable, Htmlable
     /**
      * @template TKey of key-of<TAttributes>
      * @template TDefault
-     * @template TAttribute = TAttributes[TKey]
      *
      * @param TKey     $key
      * @param TDefault $value
      *
-     * @return TDefault|(TAttribute is null ? never : TAttribute)
+     * @return TAttributes[TKey]|TDefault
      */
-    // @phpstan-ignore method.templateTypeNotInParameter (TAttribute is determined by the key.)
     public function get(string $key, $value = null)
     {
         return $this->attributes[$key] ?? $value;
