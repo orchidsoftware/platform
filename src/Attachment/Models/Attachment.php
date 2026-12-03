@@ -92,10 +92,7 @@ class Attachment extends Model
      */
     public function user(): BelongsTo
     {
-        /** @var class-string<Model> $user */
-        $user = Orchid::model(User::class);
-
-        return $this->belongsTo($user);
+        return $this->belongsTo(Orchid::model(User::class));
     }
 
     /**
@@ -181,10 +178,7 @@ class Attachment extends Model
      */
     public function relationships()
     {
-        /** @var class-string<Model> $related */
-        $related = Orchid::model(Attachmentable::class);
-
-        return $this->hasMany($related, 'attachment_id');
+        return $this->hasMany(Orchid::model(Attachmentable::class), 'attachment_id');
     }
 
     /**

@@ -40,6 +40,7 @@ class DashboardTest extends TestUnitCase
     {
         $dashboard = new Orchid;
 
+        // @phpstan-ignore argument.type (This test registers a missing class.)
         $dashboard->useModel($key, $missing);
 
         $this->assertSame($missing, $dashboard->modelClass($key));

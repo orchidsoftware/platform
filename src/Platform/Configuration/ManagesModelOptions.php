@@ -2,6 +2,7 @@
 
 namespace Orchid\Platform\Configuration;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 
 trait ManagesModelOptions
@@ -9,7 +10,7 @@ trait ManagesModelOptions
     /**
      * Registered replacements for Orchid model classes.
      *
-     * @var array<string, string>
+     * @var array<string, class-string<Model>>
      */
     protected array $registeredReplaceModels = [];
 
@@ -25,6 +26,13 @@ trait ManagesModelOptions
 
     /**
      * Get the class name for a given Dashboard model.
+     *
+     * @template TFallback of string
+     *
+     * @param TFallback      $key
+     * @param TFallback|null $default
+     *
+     * @return class-string<Model>|TFallback
      */
     public function model(string $key, ?string $default = null): string
     {
@@ -33,6 +41,8 @@ trait ManagesModelOptions
 
     /**
      * Register the class name for a replacement model.
+     *
+     * @param class-string<Model> $custom
      */
     public function useModel(string $key, string $custom): static
     {

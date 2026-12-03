@@ -32,10 +32,7 @@ trait UserAccess
      */
     public function roles(): BelongsToMany
     {
-        /** @var class-string<Model> $role */
-        $role = Orchid::model(Role::class);
-
-        return $this->belongsToMany($role, 'role_users', 'user_id', 'role_id');
+        return $this->belongsToMany(Orchid::model(Role::class), 'role_users', 'user_id', 'role_id');
     }
 
     /**
