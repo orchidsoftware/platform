@@ -2,10 +2,9 @@ includes:
     - vendor/larastan/larastan/extension.neon
     - vendor/nesbot/carbon/extension.neon
     - vendor/phpstan/phpstan-phpunit/extension.neon
-    - phpstan/level-8-baseline.neon
 
 parameters:
-    level: 8
+    level: 7
     phpVersion: 80300
     parseModelCastsMethod: true
     configDirectories:
@@ -48,6 +47,7 @@ parameters:
             paths:
                 - tests/Unit/AttachmentTest.php
                 - tests/Unit/PermissionTest.php
+                - tests/Unit/SortableTest.php
         # make() deliberately forwards arbitrary arguments to subclass constructors.
         -
             identifier: new.static

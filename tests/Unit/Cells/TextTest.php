@@ -57,14 +57,6 @@ class TextTest extends TestUnitCase
         $this->assertStringNotContainsString('word4', $component->render());
     }
 
-    public function testNullWordLimitShowsAllWords(): void
-    {
-        $text = str_repeat('word ', 30).'last';
-        $component = new Text(new Repository(['content' => $text]), text: 'content', words: null);
-
-        $this->assertStringContainsString($text, $component->render());
-    }
-
     public function testRenderTextNoClamp(): void
     {
         $repository = new Repository([

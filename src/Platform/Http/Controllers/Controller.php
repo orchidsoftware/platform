@@ -26,7 +26,6 @@ class Controller extends BaseController
     protected function checkPermission(string $permission): void
     {
         $this->middleware(static function ($request, $next) use ($permission) {
-            // @phpstan-ignore argument.type (Laravel treats a null condition as false.)
             abort_unless(Auth::user()?->hasAccess($permission), 403);
 
             return $next($request);

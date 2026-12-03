@@ -115,7 +115,6 @@ class HttpFilter
     protected function addFiltersToQuery(Builder $builder)
     {
         $filters = $this->options->get('allowedFilters')
-            // @phpstan-ignore method.nonObject (Filterable always provides the allowedFilters collection.)
             ->map(fn ($filter, string $column) => app()->make($filter, ['column' => $column]));
 
         $builder->filtersApply($filters); // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
@@ -132,7 +131,6 @@ class HttpFilter
      */
     protected function addSortsToQuery(Builder $builder)
     {
-        /** @var Collection<array-key, string> $allowedSorts Filterable always provides this collection. */
         $allowedSorts = $this->options->get('allowedSorts');
 
         $this->sorts

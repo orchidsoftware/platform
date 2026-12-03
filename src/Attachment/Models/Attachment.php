@@ -122,9 +122,9 @@ class Attachment extends Model
      */
     public function getRelativeUrlAttribute(): ?string
     {
-        $url = filter_var($this->url(), FILTER_VALIDATE_URL);
+        $url = $this->url();
 
-        if ($url === false) {
+        if (filter_var($url, FILTER_VALIDATE_URL) === false) {
             return null;
         }
 

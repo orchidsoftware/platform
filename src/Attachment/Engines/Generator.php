@@ -14,8 +14,6 @@ class Generator implements Engine
 {
     /**
      * Fallback extension for files with an unrecognized MIME type.
-     *
-     * @var string
      */
     protected const UNKNOWN = 'unknown';
 

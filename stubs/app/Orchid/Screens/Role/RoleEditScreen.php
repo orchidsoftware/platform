@@ -21,7 +21,7 @@ use Orchid\Support\Facades\Toast;
 class RoleEditScreen extends Screen
 {
     /**
-     * @var Role The role resolved by query().
+     * @var Role|null
      */
     public $role;
 

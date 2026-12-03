@@ -122,7 +122,7 @@ abstract class SideMenu extends Layout
     }
 
     /**
-     * @param iterable<array-key, Menu> $navigations
+     * @param iterable<int, Menu> $navigations
      *
      * @return Collection<int, string>
      */

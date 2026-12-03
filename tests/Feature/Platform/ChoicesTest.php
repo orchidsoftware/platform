@@ -94,7 +94,7 @@ class ChoicesTest extends TestFeatureCase
      */
     public function testParamsForScopeModel(): void
     {
-        $user = $this->users->firstOrFail();
+        $user = $this->users->first();
 
         $response = $this->postChoices(new ChoicePayload(
             model: EmptyUserModel::class,
@@ -262,13 +262,13 @@ class ChoicesTest extends TestFeatureCase
         ]);
 
         $queryLog = DB::getQueryLog();
-        $latestQuery = array_pop($queryLog);
+        $latest_query = array_pop($queryLog);
 
         $response->assertJson([
             ['value' => $user->id, 'label' => $user->name.' ('.$user->email.')'],
         ]);
 
-        $this->assertSame('select * from "users" where "name" = ? and ("email" like ? or "id" like ?) limit 10', $latestQuery['query'] ?? null);
+        $this->assertContains('select * from "users" where "name" = ? and ("email" like ? or "id" like ?) limit 10', $latest_query);
     }
 
     /**

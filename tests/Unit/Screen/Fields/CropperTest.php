@@ -38,9 +38,7 @@ class CropperTest extends TestFieldsUnitCase
         $view = self::renderField($picture);
 
         $this->assertStringContainsString(sprintf('value="%s"', $upload->id), $view);
-        $url = $upload->url;
-        $this->assertIsString($url);
-        $this->assertStringContainsString($url, $view);
+        $this->assertStringContainsString($upload->url, $view);
     }
 
     public function testUploadedPath(): void
