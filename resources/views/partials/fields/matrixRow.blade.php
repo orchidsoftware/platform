@@ -3,7 +3,7 @@
 
         <td class="p-0 align-middle">
             {!!
-               $fields[$column]
+               (clone $fields[$column])
                     ->value($row[$column] ?? null)
                     ->prefix($name)
                     ->id("$idPrefix-$key-$column")

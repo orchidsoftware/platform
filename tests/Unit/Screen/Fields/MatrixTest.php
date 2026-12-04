@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit\Screen\Fields;
 
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\MessageBag;
+use Illuminate\Support\ViewErrorBag;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Fields\Matrix;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
@@ -91,6 +94,27 @@ class MatrixTest extends TestFieldsUnitCase
         );
 
         $this->assertStringContainsString($input, $view);
+    }
+
+    public function testValidationClassesStayWithTheInvalidCell(): void
+    {
+        Session::put('errors', (new ViewErrorBag)->put('default', new MessageBag([
+            'matrix.0.name' => ['Name is required.'],
+        ])));
+
+        $matrix = Matrix::make('matrix')
+            ->columns(['name'])
+            ->fields(['name' => Input::make()])
+            ->value([['name' => ''], ['name' => 'Valid name']]);
+
+        $xpath = $this->xpath(self::renderField($matrix));
+        $invalid = $this->firstElement($xpath, '//input[@name="matrix[0][name]"]');
+        $valid = $this->firstElement($xpath, '//input[@name="matrix[1][name]"]');
+        $prototype = $this->firstElement($xpath, '//template//input');
+
+        $this->assertStringContainsString('is-invalid', $invalid->getAttribute('class'));
+        $this->assertStringNotContainsString('is-invalid', $valid->getAttribute('class'));
+        $this->assertStringNotContainsString('is-invalid', $prototype->getAttribute('class'));
     }
 
     public function testCustomIdPrefix(): void
