@@ -677,6 +677,21 @@ class PermissionTest extends TestUnitCase
         $this->assertSame([true, false], $grants);
     }
 
+    public function testRoleListenerCanRevokeAPermissionItAlreadyChecked(): void
+    {
+        $user = $this->createNoPermissionsUser();
+        $role = Role::factory()->create(['permissions' => ['role.access' => true]]);
+
+        Event::listen(AddRoleEvent::class, function (AddRoleEvent $event) use ($role): void {
+            $this->assertTrue($event->user->hasAccess('role.access'));
+            $role->update(['permissions' => ['role.access' => false]]);
+        });
+
+        $user->addRole($role);
+
+        $this->assertFalse($user->hasAccess('role.access'));
+    }
+
     public function testRestoringUserWithInheritedSoftDeletesPreservesRoles(): void
     {
         $user = $this->createUser();

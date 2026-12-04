@@ -138,20 +138,25 @@ trait UserAccess
     }
 
     /**
-     * Assign a role and clear cached permissions before notifying listeners.
+     * Assign a role and notify listeners with the updated permissions.
      */
     public function addRole(Model $role): Model
     {
         $result = $this->roles()->save($role);
 
         $this->clearCachePermission();
-        $this->eventAddRole($role);
+
+        try {
+            $this->eventAddRole($role);
+        } finally {
+            $this->clearCachePermission();
+        }
 
         return $result;
     }
 
     /**
-     * Remove a role and clear cached permissions before notifying listeners.
+     * Remove a role and notify listeners with the updated permissions.
      *
      * @return $this
      */
@@ -160,7 +165,12 @@ trait UserAccess
         $this->roles()->detach($role->getKey());
 
         $this->clearCachePermission();
-        $this->eventRemoveRole($role);
+
+        try {
+            $this->eventRemoveRole($role);
+        } finally {
+            $this->clearCachePermission();
+        }
 
         return $this;
     }
