@@ -171,6 +171,7 @@ const correctnessRules = {
       extendDefaultAllowList: true,
       allowList: {
         application: true,
+        ApplicationController: true,
         args: true,
         attrs: true,
         ctx: true,
@@ -343,7 +344,10 @@ export default [
       "resources/js/app.js",
       "resources/js/controllers/html_load_controller.js",
     ],
-    rules: { "unicorn/no-global-object-property-assignment": "off" },
+    rules: {
+      "unicorn/no-global-object-property-assignment": "off",
+      "unicorn/prefer-global-this": "off",
+    },
   },
   {
     files: [
