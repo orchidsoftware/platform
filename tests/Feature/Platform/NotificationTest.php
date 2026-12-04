@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchid\Tests\Feature\Platform;
 
 use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Orchid\Platform\Components\Notification;
 use Orchid\Platform\Models\User;
@@ -17,6 +18,15 @@ use Orchid\Tests\TestFeatureCase;
 
 class NotificationTest extends TestFeatureCase
 {
+    public function testNotificationBadgeRendersOnlyForAnAuthenticatedUser(): void
+    {
+        $this->assertSame('', Blade::render('<x-orchid-notification/>'));
+
+        $this->actingAs($this->createAdminUser());
+
+        $this->assertStringContainsString('aria-label="Notifications"', Blade::render('<x-orchid-notification/>'));
+    }
+
     public function testNotificationModalStartsWithHiddenFooter(): void
     {
         $html = view('orchid::partials.notification.modal')->render();

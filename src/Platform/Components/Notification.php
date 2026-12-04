@@ -56,6 +56,6 @@ class Notification extends Component
      */
     public function shouldRender(): bool
     {
-        return config('orchid.notifications.enabled', true);
+        return $this->user !== null && config('orchid.notifications.enabled', true);
     }
 }
