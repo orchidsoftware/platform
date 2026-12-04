@@ -19,6 +19,7 @@ use Orchid\Screen\Fields\NumberRange;
 use Orchid\Screen\Fields\RadioButtons;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Repository;
+use Orchid\Tests\App\Filters\WithoutDisplayFilter;
 
 class BootstrapTest extends TestCase
 {
@@ -59,13 +60,24 @@ class BootstrapTest extends TestCase
                     ]),
                     'Details' => LayoutFactory::rows([Input::make('details')->value('Saved details')]),
                 ])->build(new Repository())->render();
+                $filters = LayoutFactory::selection([new class extends WithoutDisplayFilter
+                {
+                    public $parameters = ['opened'];
+
+                    /** @return list<DateTimer> */
+                    public function display(): array
+                    {
+                        return [DateTimer::make('opened')->format('Y-m-d')->disableMobile()->value('2026-10-10')];
+                    }
+                }])->build(new Repository)->render();
                 $token = csrf_token();
 
                 return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                     .'<link rel="stylesheet" href="/bootstrap-assets/app.css"><script type="module" src="/bootstrap-assets/app.js"></script>'
                     .'</head><body class="bg-light"><main class="container py-3"><h1 class="h3">Bootstrap fields</h1>'
                     .'<form method="post" action="/bootstrap-fields" data-turbo="false"><input type="hidden" name="_token" value="'.$token.'">'
-                    .$layout.'<button class="btn btn-default" type="submit">Save fields</button></form></main></body></html>';
+                    .$layout.'<button class="btn btn-default" type="submit">Save fields</button></form>'
+                    .$filters.'</main></body></html>';
             });
             Route::post('/bootstrap-fields', fn (Request $request) => response()->json($request->except('_token')));
         });
@@ -120,6 +132,23 @@ class BootstrapTest extends TestCase
                 $this->assertSame('Existing notes', $payload['notes']);
                 $this->assertSame('Saved details', $payload['details']);
             }
+        });
+    }
+
+    public function testNavigatingTheDatePickerKeepsTheFilterMenuOpen(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields')
+                ->click('[data-controller="filter"] button.dropdown-toggle')
+                ->waitFor('.dropdown-menu.show')
+                ->click('input[name="opened"]')
+                ->waitFor('.flatpickr-calendar.open')
+                ->click('.flatpickr-calendar.open .flatpickr-next-month')
+                ->assertScript('document.querySelector(\'input[name="opened"]\')._flatpickr.currentMonth', 10)
+                ->assertVisible('.dropdown-menu.show')
+                ->assertVisible('.flatpickr-calendar.open')
+                ->click('h1')
+                ->assertMissing('.dropdown-menu.show');
         });
     }
 }

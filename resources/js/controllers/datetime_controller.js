@@ -64,6 +64,13 @@ export default class extends ApplicationController {
         });
 
         this.fp = flatpickr(this.element.querySelector("input"), config);
+
+        // A calendar inside a filter can be mounted outside the dropdown menu.
+        if (this.element.closest(".dropdown-menu")) {
+            this.fp.calendarContainer?.addEventListener("click", event =>
+                event.stopPropagation()
+            );
+        }
     }
 
     disconnect() {
