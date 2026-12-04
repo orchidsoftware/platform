@@ -95,6 +95,7 @@ return Soda::configure()
         new Usage\NoNullableCollections(),
         new Usage\NoNumericArrayIndex(),
         new Usage\NoRedundantArrayKeys(),
+        new Usage\NoTemporaryReturnVariable(),
         new Usage\NoUnusedPrivateState(),
         new Usage\PreferIncludes(),
         new Usage\PreferStringStartsEndsWith(),
