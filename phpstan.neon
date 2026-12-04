@@ -21,7 +21,7 @@ parameters:
         - stubs/app
         - workbench
     stubFiles:
-        - stubs/phpstan/collect.stub
+        - .github/phpstan/collect.stub
     ignoreErrors:
         # Count only the bounded notification sample; SQL count() would ignore the limit.
         -

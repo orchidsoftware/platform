@@ -8,7 +8,7 @@ on:
       - '**.php'
       - 'phpunit.xml'
       - 'phpstan.neon'
-      - 'stubs/phpstan/**'
+      - '.github/phpstan/**'
       - 'testbench.yaml'
       - 'composer.json'
       - 'composer.lock'

@@ -20,8 +20,6 @@ return RectorConfig::configure()
         codeQuality: false,
         codingStyle: false,
         privatization: true,
-        instanceOf: true,
-        earlyReturn: true,
     )
     ->withComposerBased(
         phpunit: true,
