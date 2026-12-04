@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Feature\Platform;
 
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Schema;
 use Orchid\Attachment\Models\Attachment;
 use Orchid\Platform\Models\Role;
 use Orchid\Tests\App\Policies\PolicySortAllow;
@@ -15,6 +17,29 @@ use Orchid\Tests\TestFeatureCase;
 
 class SortableTest extends TestFeatureCase
 {
+    public function testDatabaseFailureRollsBackTheWholeSort(): void
+    {
+        Schema::table('attachments', function (Blueprint $table): void {
+            $table->unique('sort');
+        });
+
+        $first = Attachment::factory()->create(['sort' => 1]);
+        $second = Attachment::factory()->create(['sort' => 2]);
+
+        $this->actingAs($this->createAdminUser())
+            ->post(route('orchid.sorting'), [
+                'model' => Attachment::class,
+                'items' => [
+                    ['id' => $first->getKey(), 'sortOrder' => 10],
+                    ['id' => $second->getKey(), 'sortOrder' => 10],
+                ],
+            ])
+            ->assertServerError();
+
+        $this->assertSame(1, $first->refresh()->getSortColumnValue());
+        $this->assertSame(2, $second->refresh()->getSortColumnValue());
+    }
+
     public function testModelWithoutASortColumnIsRejected(): void
     {
         $this->actingAs($this->createAdminUser())
