@@ -57,11 +57,7 @@ class InstallCommand extends Command
             ->executeCommand('storage:link')
             ->changeUserModel()
             ->when(class_exists(User::class), function () {
-                $this->replaceInFiles(
-                    app_path(),
-                    'use Orchid\\Platform\\Models\\User;',
-                    'use App\\Models\\User;'
-                );
+                $this->replaceInFiles(app_path(), 'use Orchid\\Platform\\Models\\User;', 'use App\\Models\\User;');
             })
             ->showMeLove();
 
@@ -89,9 +85,7 @@ class InstallCommand extends Command
         if ($result) {
             $parameters = http_build_query($parameters, '', ' ');
             $parameters = str_replace('%5C', '/', $parameters);
-            $this->alert(
-                "An error has occurred. The '{$command} {$parameters}' command was not executed"
-            );
+            $this->alert("An error has occurred. The '{$command} {$parameters}' command was not executed");
         }
 
         return $this;
@@ -124,8 +118,7 @@ class InstallCommand extends Command
      */
     private function showMeLove(): self
     {
-        if (App::runningUnitTests()
-            || ! $this->confirm('Would you like to show a little love by starting with ⭐')) {
+        if (App::runningUnitTests() || ! $this->confirm('Would you like to show a little love by starting with ⭐')) {
             return $this;
         }
 
