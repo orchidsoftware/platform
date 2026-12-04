@@ -6,7 +6,7 @@
         class="stretched-link position-absolute top-0 start-0 w-100 h-100 opacity-0">
     </button>
 
-    <small class="align-self-start me-2 text-{{ $notification->data['type'] }} @if($notification->read()) opacity @endif">
+    <small class="align-self-start me-2 text-{{ $notification->data['type'] ?? 'info' }} @if($notification->read()) opacity @endif">
         <x-orchid-icon path="bs.circle-fill"/>
     </small>
 

@@ -57,6 +57,20 @@ class NotificationTest extends TestFeatureCase
             ->assertSee('Lorem ipsum dolor sit amet, consectetur adipiscing elit.');
     }
 
+    public function testNotificationWithoutATypeUsesTheDefaultColor(): void
+    {
+        $user = $this->createAdminUser();
+        DatabaseNotificationFactory::new()->for($user, 'notifiable')->createOne([
+            'data' => ['title' => 'Notification without a type'],
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('orchid.notifications.index'))
+            ->assertOk()
+            ->assertSee('Notification without a type')
+            ->assertSee('text-info');
+    }
+
     public function testNotificationForNotificationClass(): void
     {
         $response = $this
