@@ -82,6 +82,7 @@ return Soda::configure()
         new Structure\MaxInterfacesPerClass(5),
         new Structure\MaxLineLength(110),
         new Structure\MaxTraitsPerClass(10),
+        new Structure\NoCommentedOutCode(),
         new Structure\NoEmptyCatchBlocks(),
         new Structure\NoTrivialDelegatingClasses(),
 
