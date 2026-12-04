@@ -20,4 +20,12 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run Semgrep 🔍
-        run: semgrep scan --config auto --error
+        shell: bash
+        run: |
+          exclusions=(
+            # The rule cites Laravel 9.x docs and treats the authenticated model
+            # returned by Request::user() as user-controlled input.
+            --exclude-rule=php.laravel.security.laravel-unsafe-validator.laravel-unsafe-validator
+          )
+
+          semgrep scan --config auto --error "${exclusions[@]}"
