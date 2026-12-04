@@ -41,7 +41,7 @@ use Orchid\Screen\Field;
  * @method Input help(string|Htmlable $value = null)
  * @method $this popover(string $value = null)
  * @method $this mask($value = true)
- * @method $this title(string|Htmlable $value = null)
+ * @method $this title(string|Htmlable|bool|null $value = true)
  * @method $this inputmode(string $value = null)
  */
 class Input extends Field
