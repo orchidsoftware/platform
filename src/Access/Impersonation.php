@@ -24,13 +24,16 @@ class Impersonation
      */
     public static function loginAs(Authenticatable $user): void
     {
-        // Store the original authenticated user ID in the session if it's not already there
-        if (! session()->has(self::SESSION_NAME)) {
-            session()->put(self::SESSION_NAME, self::getAuth()->id());
+        $guard = self::getAuth();
+        $alreadyImpersonating = session()->has(self::SESSION_NAME);
+
+        if (! $alreadyImpersonating) {
+            session()->put(self::SESSION_NAME, $guard->id());
         }
 
-        // Log in the given user
-        self::getAuth()->loginUsingId($user->getAuthIdentifier());
+        if ($guard->loginUsingId($user->getAuthIdentifier()) === false && ! $alreadyImpersonating) {
+            session()->forget(self::SESSION_NAME);
+        }
     }
 
     /**

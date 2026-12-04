@@ -75,6 +75,29 @@ class UserTest extends TestUnitCase
         $this->assertEquals($user->id, Auth::id());
     }
 
+    public function testMissingImpersonationTargetDoesNotChangeTheSession(): void
+    {
+        $user = $this->createUser();
+        $target = $this->createUser();
+        $missing = $this->createUser();
+        $missing->delete();
+
+        $this->actingAs($user);
+        Impersonation::loginAs($missing);
+
+        $this->assertFalse(Impersonation::isImpersonating());
+        $this->assertSame($user->getKey(), Auth::id());
+
+        Impersonation::loginAs($target);
+        Impersonation::loginAs($missing);
+
+        $this->assertTrue(Impersonation::isImpersonating());
+        $this->assertSame($target->getKey(), Auth::id());
+
+        Impersonation::logout();
+        $this->assertSame($user->getKey(), Auth::id());
+    }
+
     public function testImpersonator(): void
     {
         $user = $this->createUser();
