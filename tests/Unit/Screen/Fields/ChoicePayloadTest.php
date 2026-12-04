@@ -39,4 +39,21 @@ class ChoicePayloadTest extends TestFieldsUnitCase
         $this->assertCount(1, $options);
         $this->assertSame($role->id, $options[0]['id']);
     }
+
+    public function testSelectedOptionsUseTheChoiceLabelFallbacks(): void
+    {
+        $payload = new ChoicePayload(model: Role::class, name: 'name', key: 'id', append: 'displayName');
+
+        $options = $payload->selectedOptions([
+            ['id' => 7, 'name' => 'Writer', 'displayName' => 'Technical writer'],
+            ['id' => 8, 'name' => 'Editor', 'displayName' => null],
+            ['id' => 9],
+        ]);
+
+        $this->assertSame([
+            ['id' => 7, 'text' => 'Technical writer'],
+            ['id' => 8, 'text' => 'Editor'],
+            ['id' => 9, 'text' => 9],
+        ], $options);
+    }
 }

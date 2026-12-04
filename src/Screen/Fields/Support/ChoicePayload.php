@@ -234,10 +234,11 @@ final readonly class ChoicePayload implements Stringable
         }
 
         return collect($items)
-            ->map(fn ($item): array => [
-                'id'   => $this->enumValue(data_get($item, $this->key)),
-                'text' => $this->enumValue(data_get($item, $this->labelAttribute())),
-            ])
+            ->map(function ($item): array {
+                $option = $this->optionFrom($item);
+
+                return ['id' => $option['value'], 'text' => $option['label']];
+            })
             ->toArray();
     }
 
