@@ -437,6 +437,10 @@ class Select extends Field
      */
     private function normalizeSelectedValue(mixed $item, string $key): mixed
     {
+        if ($item instanceof \UnitEnum) {
+            return $this->enumValue($item);
+        }
+
         $value = is_object($item) || is_array($item)
             ? data_get($item, $key)
             : $item;

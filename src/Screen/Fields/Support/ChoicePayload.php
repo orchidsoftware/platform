@@ -227,7 +227,8 @@ final readonly class ChoicePayload implements Stringable
      */
     public function selectedOptions(mixed $value): array
     {
-        $items = is_iterable($value) ? $value : Arr::wrap($value);
+        $items = collect(is_iterable($value) ? $value : Arr::wrap($value))
+            ->map($this->enumValue(...));
 
         if (! $this->isObjectArray($items)) {
             $items = $this->selectedItems($items);

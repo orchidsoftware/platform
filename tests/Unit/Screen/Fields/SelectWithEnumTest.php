@@ -103,6 +103,29 @@ class SelectWithEnumTest extends TestFieldsUnitCase
         $this->assertStringContainsString('<option selected value="'.$role->name->value.'">'.$role->name->value.'</option>', $view);
     }
 
+    public function testFromModelSelectsBackedEnumKey(): void
+    {
+        $select = Select::make('choice')
+            ->value(RoleNames::Admin)
+            ->fromModel(RoleWithEnum::class, 'name', 'name');
+
+        $view = self::minifyRenderField($select);
+
+        $this->assertStringContainsString('<option value="admin" selected>admin</option>', $view);
+    }
+
+    public function testLazyFromModelSelectsBackedEnumKey(): void
+    {
+        $select = Select::make('choice')
+            ->value(RoleNames::Admin)
+            ->fromModel(RoleWithEnum::class, 'name', 'name')
+            ->lazy();
+
+        $view = self::minifyRenderField($select);
+
+        $this->assertStringContainsString('<option selected value="admin">admin</option>', $view);
+    }
+
     private function stringOption(string $name, string $value = ''): string
     {
         $option = '<option value="%s">%s</option>';
