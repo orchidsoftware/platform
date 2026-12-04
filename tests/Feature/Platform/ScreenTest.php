@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Feature\Platform;
 
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
-use Orchid\Screen\Screen;
+use Orchid\Platform\Models\User;
 use Orchid\Tests\App\Screens\ModelRouteBindScreen;
 use Orchid\Tests\TestFeatureCase;
 
@@ -23,21 +22,22 @@ class ScreenTest extends TestFeatureCase
             ->assertSuccessful();
     }
 
-    public function testMissingScreenModelPreservesTheCurrentRouteAction(): void
+    public function testValidScreenRequestStillRendersAfterAMissingUser(): void
     {
-        $route = Route::screen('screen/users/{user}', ModelRouteBindScreen::class);
-        $request = Request::create('/screen/users/999');
-        $route->bind($request);
-        $request->setRouteResolver(fn () => $route);
-        $this->app->instance('request', $request);
-        $original = $route->getAction();
+        Route::screen('screen/users/{user}', ModelRouteBindScreen::class)
+            ->middleware(Config::array('orchid.middleware.private'))
+            ->name('screen.binding-recovery');
 
-        $this->expectException(ModelNotFoundException::class);
+        $viewer = $this->createAdminUser();
+        $deleted = User::factory()->create();
+        $deleted->delete();
 
-        try {
-            Screen::prepareForExecuteMethod(ModelRouteBindScreen::class.'@query');
-        } finally {
-            $this->assertSame($original, $route->getAction());
-        }
+        $this->actingAs($viewer)
+            ->get(route('screen.binding-recovery', $deleted->id))
+            ->assertNotFound();
+
+        $this->get(route('screen.binding-recovery', $viewer->id))
+            ->assertOk()
+            ->assertSeeHtml('value="'.e($viewer->email).'"');
     }
 }
