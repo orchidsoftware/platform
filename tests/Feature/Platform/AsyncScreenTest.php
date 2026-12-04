@@ -5,14 +5,58 @@ declare(strict_types=1);
 namespace Orchid\Tests\Feature\Platform;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Orchid\Platform\Models\User;
 use Orchid\Tests\App\Layouts\DependentSumListener;
+use Orchid\Tests\App\Screens\DeferredModalWithListScreen;
 use Orchid\Tests\App\Screens\DependentListenerScreen;
 use Orchid\Tests\TestFeatureCase;
 
 class AsyncScreenTest extends TestFeatureCase
 {
+    public function testDeferredModalCanUseTheSameDataKeyAsTheTable(): void
+    {
+        Route::screen('modal-overlap', DeferredModalWithListScreen::class)
+            ->middleware(Config::array('orchid.middleware.private'))
+            ->name('test.modal-overlap');
+        $entry = User::factory()->create(['name' => 'Selected row']);
+        $this->actingAs($this->createAdminUser());
+
+        $this->get(route('test.modal-overlap'))
+            ->assertOk()
+            ->assertSeeText('Selected row')
+            ->assertDontSeeHtml('name="entries[name]"');
+
+        $this->post(route('orchid.async', ['entry' => $entry->getKey()]), [
+            '_screen'   => Crypt::encryptString(DeferredModalWithListScreen::class),
+            '_call'     => 'loadEntry',
+            '_template' => 'edit-entry',
+        ])
+            ->assertOk()
+            ->assertSeeHtml('target="edit-entry"')
+            ->assertSeeHtml('target="screen-state"')
+            ->assertSeeHtml('name="entries[name]"')
+            ->assertSeeHtml('value="Selected row"');
+    }
+
+    public function testDeferredModalStillRespectsItsVisibility(): void
+    {
+        $user = $this->createAdminUser();
+
+        $this->actingAs($user)
+            ->post(route('orchid.async', ['entry' => $user->getKey()]), [
+                '_screen'   => Crypt::encryptString(DeferredModalWithListScreen::class),
+                '_call'     => 'loadHiddenEntry',
+                '_template' => 'edit-entry',
+            ])
+            ->assertOk()
+            ->assertSeeHtml('target="screen-state"')
+            ->assertDontSeeHtml('target="edit-entry"');
+    }
+
     /**
      * Test that the asynchronous dependent listener screen returns
      * the correct calculation result.

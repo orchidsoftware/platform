@@ -19,6 +19,7 @@ use Orchid\Screen\Concerns\HasFillablePublicProperties;
 use Orchid\Screen\Concerns\InteractsWithEncryptedState;
 use Orchid\Screen\Concerns\ModelStateRetrievable;
 use Orchid\Screen\Layouts\Listener;
+use Orchid\Screen\Layouts\Modal;
 use Orchid\Support\Facades\Orchid;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -35,6 +36,8 @@ abstract class Screen extends Controller
         HasFillablePublicProperties,
         InteractsWithEncryptedState,
         ModelStateRetrievable;
+
+    private ?string $asyncLayoutSlug = null;
 
     /**
      * @param mixed ...$arguments
@@ -104,7 +107,19 @@ abstract class Screen extends Controller
      */
     public function build(Repository $repository)
     {
-        return LayoutFactory::blank([$this->layout()])->build($repository);
+        $layouts = $this->layout();
+
+        if ($this->asyncLayoutSlug !== null) {
+            $layouts = iterator_to_array($layouts, preserve_keys: false);
+            $modal = Arr::first(
+                $layouts,
+                fn ($layout) => $layout instanceof Modal && $layout->getSlug() === $this->asyncLayoutSlug,
+            );
+
+            $layouts = $modal === null ? $layouts : [$modal];
+        }
+
+        return LayoutFactory::blank([$layouts])->build($repository);
     }
 
     /**
@@ -140,8 +155,14 @@ abstract class Screen extends Controller
             $repository = new Repository(array_merge($state->all(), $repository));
         }
 
-        $view = $this->view($repository)
-            ->fragments([$slug, 'screen-state']);
+        $previousSlug = $this->asyncLayoutSlug;
+        $this->asyncLayoutSlug = $slug;
+
+        try {
+            $view = $this->view($repository)->fragments([$slug, 'screen-state']);
+        } finally {
+            $this->asyncLayoutSlug = $previousSlug;
+        }
 
         return response($view)
             ->header('Content-Type', 'text/vnd.turbo-stream.html');
