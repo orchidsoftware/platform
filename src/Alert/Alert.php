@@ -110,9 +110,14 @@ class Alert
     public function view(string $template, Color $color = Color::INFO, array $data = []): static
     {
         $message = view($template, $data)->render();
+        $sanitize = $this->sanitize;
 
-        $this->sanitize = false;
-        $this->message($message, $color);
+        try {
+            $this->sanitize = false;
+            $this->message($message, $color);
+        } finally {
+            $this->sanitize = $sanitize;
+        }
 
         return $this;
     }

@@ -106,6 +106,26 @@ class AlertTest extends TestUnitCase
         self::assertEquals('info', session('flash_notification.level'));
     }
 
+    public function testPlainAlertIsEscapedAfterFlashingAView(): void
+    {
+        Alert::view('exemplar::alert', Color::INFO, ['name' => '<strong>Alexandr</strong>']);
+
+        self::assertSame('Hello &lt;strong&gt;Alexandr&lt;/strong&gt;!', session('flash_notification.message'));
+
+        Alert::info('<strong>Saved</strong>');
+
+        self::assertSame('&lt;strong&gt;Saved&lt;/strong&gt;', session('flash_notification.message'));
+    }
+
+    public function testFlashingAViewPreservesTheExplicitEscapingOptOut(): void
+    {
+        Alert::withoutEscaping()->view('exemplar::alert', Color::INFO, ['name' => 'Alexandr']);
+
+        Alert::info('<strong>Saved</strong>');
+
+        self::assertSame('<strong>Saved</strong>', session('flash_notification.message'));
+    }
+
     public function testShouldCheckAlert(): void
     {
         self::assertFalse(Alert::check());
