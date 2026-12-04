@@ -21,9 +21,6 @@ class Action extends Field implements Actionable
      */
     protected $typeForm = 'orchid::partials.fields.clear';
 
-    /**
-     * Attributes copied to the action element so callers can control its behavior.
-     */
     protected $inlineAttributes = [
         'type',
         'autofocus',
@@ -31,9 +28,6 @@ class Action extends Field implements Actionable
         'tabindex',
     ];
 
-    /**
-     * Action attributes that are translated before rendering.
-     */
     protected $translations = [
         'name',
     ];

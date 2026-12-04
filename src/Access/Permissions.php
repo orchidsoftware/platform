@@ -28,7 +28,7 @@ use Traversable;
 class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializable
 {
     /**
-     * Explicit decisions keyed by slug. A missing slug leaves the decision to other grants.
+     * Explicit permission states keyed by slug, including inactive entries.
      *
      * @var array<string, bool>
      */

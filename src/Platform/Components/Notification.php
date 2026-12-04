@@ -19,8 +19,6 @@ class Notification extends Component
     private const int COUNT_INDICATOR_THRESHOLD = 10;
 
     /**
-     * User whose notifications the dashboard will show, if authenticated.
-     *
      * @var User|null
      */
     public $user;

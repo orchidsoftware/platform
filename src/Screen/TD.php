@@ -36,7 +36,7 @@ class TD extends Cell
     public const FILTER_NUMBER_RANGE = 'numberRange';
     public const FILTER_SELECT = 'select';
     /**
-     * Column width. Numeric values are treated as pixels.
+     * Numeric widths are interpreted as pixels.
      *
      * @var string|int|float|null
      */
@@ -50,14 +50,12 @@ class TD extends Cell
      */
     protected $class;
     /**
-     * Field instance or built-in filter type used to collect the column's filter value.
+     * Field instance or built-in filter name.
      *
      * @var Field|string|null
      */
     protected $filter;
     /**
-     * Allow the user to sort by this column's key.
-     *
      * @var bool
      */
     protected $sort;
@@ -91,7 +89,7 @@ class TD extends Cell
     protected $filterOptions = [];
 
     /**
-     * Resolve the filter options once while rendering a table heading.
+     * Memoize filter options for a single heading render.
      *
      * @var (Closure(): array<array-key, string|int>)|null
      */

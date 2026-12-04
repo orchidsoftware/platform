@@ -20,9 +20,6 @@ final readonly class UsePresenter
      * @param class-string<Presenter> $presenter
      */
     public function __construct(
-        /**
-         * Presenter class associated with the attributed model.
-         */
         public string $presenter,
     ) {}
 }

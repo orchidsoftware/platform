@@ -26,50 +26,41 @@ use Orchid\Support\Facades\Orchid;
 class File
 {
     /**
-     * Original upload, including the client name used for each attachment record.
-     *
      * @var UploadedFile
      */
     protected $file;
 
     /**
-     * Filesystem selected for the upload. A matching file on another disk is independent.
-     *
      * @var Filesystem
      */
     protected $storage;
 
     /**
-     * Disk name recorded with the attachment so downloads can find the same file.
+     * Disk name saved with the attachment record.
      *
      * @var string
      */
     protected $disk;
 
     /**
-     * Optional group used to distinguish attachments on the same record.
-     *
      * @var string|null
      */
     protected $group;
 
     /**
-     * Upload metadata and path generator selected by the application.
+     * Configured generator for the metadata and storage path.
      *
      * @var Engine
      */
     protected $engine;
 
     /**
-     * Store another physical copy even if the same hash already exists on this disk.
+     * Skip reuse of an existing file with the same hash on this disk.
      *
      * @var bool
      */
     protected $duplicate = false;
 
-    /**
-     * Position recorded when an upload is saved or an existing file is reused.
-     */
     protected int $sort = 0;
 
     /**

@@ -21,7 +21,7 @@ trait UserAccess
     use StatusAccess;
 
     /**
-     * User and role permission sets retained for repeated access checks.
+     * User and role permission sets cached on this instance.
      *
      * @var null|Collection<int, Permissions>
      */
