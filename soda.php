@@ -82,6 +82,7 @@ return Soda::configure()
         new Documentation\NoConsecutiveBlockComments(),
 
         new Structure\MaxClassesPerFile(1),
+        new Structure\MaxDelegationDepth(3),
         new Structure\MaxDependencies(8),
         new Structure\MaxEffectiveClassLength(500),
         new Structure\MaxEffectiveMethodsPerClass(40),
