@@ -79,8 +79,12 @@ export default class extends ApplicationController {
      * @returns {string[]}
      */
     get plugins() {
-        return this.select.hasAttribute("multiple")
-            ? ["change_listener", "remove_button", "clear_button"]
+        if (this.select.hasAttribute("multiple")) {
+            return ["change_listener", "remove_button", "clear_button"];
+        }
+
+        return this.allowEmptyValue
+            ? ["change_listener", "clear_button"]
             : ["change_listener"];
     }
 

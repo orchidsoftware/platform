@@ -67,6 +67,7 @@ class BaseSelectScreen extends BaseFieldScreen
 
             Select::make('relationFromModel')
                 ->fromModel(User::class, 'name')
+                ->allowEmpty()
                 ->lazy(),
 
             Select::make('relationFromModelMultiple')

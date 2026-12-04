@@ -10,6 +10,29 @@ use Throwable;
 
 class SelectTest extends TestBrowserCase
 {
+    public function testAnOptionalLazySelectionCanBeCleared(): void
+    {
+        $user = $this->createAdminUser();
+        $select = '[data-controller="select"]:has(select[name="relationFromModel"])';
+        $option = $select.' .ts-dropdown [data-value="'.$user->getKey().'"]';
+
+        $this->browse(function (Browser $browser) use ($user, $select, $option) {
+            $browser->loginAs($user)
+                ->visitRoute('test.base-select-screen')
+                ->waitFor($select.' .ts-control')
+                ->click($select.' .ts-control')
+                ->waitFor($option)
+                ->click($option)
+                ->assertSelected('relationFromModel', (string) $user->getKey())
+                ->mouseover($select.' .ts-control')
+                ->click($select.' .clear-button')
+                ->assertSelected('relationFromModel', '')
+                ->press('Submit')
+                ->waitForText('relationFromModel')
+                ->assertSourceHas('"relationFromModel": null');
+        });
+    }
+
     /**
      * @throws Throwable
      */
