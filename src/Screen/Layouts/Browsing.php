@@ -42,9 +42,13 @@ class Browsing extends Layout
             return;
         }
 
-        return view($this->template, [
-            'attributes' => array_filter($this->variables, static fn ($value) => $value !== null),
-        ]);
+        $attributes = array_filter($this->variables);
+
+        if ($this->variables['sandbox'] === '') {
+            $attributes['sandbox'] = '';
+        }
+
+        return view($this->template, ['attributes' => $attributes]);
     }
 
     /**

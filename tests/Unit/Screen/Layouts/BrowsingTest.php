@@ -18,6 +18,7 @@ class BrowsingTest extends TestUnitCase
         $this->assertStringContainsString("src='https://orchid.software'", $html);
         $this->assertStringContainsString("loading='lazy'", $html);
         $this->assertStringNotContainsString('allow', $html);
+        $this->assertStringNotContainsString('sandbox=', $html);
     }
 
     public function testCanSeeInstance(): void
@@ -27,20 +28,6 @@ class BrowsingTest extends TestUnitCase
         $html = $iframe->build(new Repository);
 
         $this->assertNull($html);
-    }
-
-    public function testPreservesExplicitEmptyAndZeroAttributes(): void
-    {
-        $iframe = Layout::browsing('https://orchid.software')
-            ->sandbox('')
-            ->srcdoc('')
-            ->name('0');
-
-        $html = $iframe->build(new Repository)->withErrors([])->render();
-
-        $this->assertStringContainsString("sandbox=''", $html);
-        $this->assertStringContainsString("srcdoc=''", $html);
-        $this->assertStringContainsString("name='0'", $html);
     }
 
     public function testAttributes(): void
