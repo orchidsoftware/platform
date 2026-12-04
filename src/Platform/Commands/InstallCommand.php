@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Orchid\Platform\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Orchid\Platform\Events\InstallEvent;
 use Orchid\Platform\Models\User;
 use Orchid\Platform\Providers\ConsoleServiceProvider;
 use Orchid\Support\Facades\Orchid;
 use ReflectionClass;
-use ReflectionMethod;
 use Symfony\Component\Console\Attribute\AsCommand;
 
 #[AsCommand(name: 'orchid:install')]
@@ -36,15 +36,18 @@ class InstallCommand extends Command
      */
     public function handle(): int
     {
-        $guard = config('orchid.guard', 'web');
-        $provider = config("auth.guards.{$guard}.provider");
-        $model = config("auth.providers.{$provider}.model");
+        $model = $this->configuredUserModel();
+        $userModel = null;
 
-        if (is_string($model) && (! class_exists($model) || ! $this->supportsOrchidAccess($model))) {
-            $this->error('Before installing Orchid, make your authentication model extend '.User::class.'.');
-            $this->line('If your model overrides casts(), include parent::casts() in its return value.');
+        if ($model !== null) {
+            $userModel = class_exists($model) ? new ReflectionClass($model) : null;
 
-            return self::FAILURE;
+            if ($userModel === null || ! $this->supportsOrchidAccess($userModel)) {
+                $this->error('Before installing Orchid, make your authentication model extend '.User::class.'.');
+                $this->line('If your model overrides casts(), include parent::casts() in its return value.');
+
+                return self::FAILURE;
+            }
         }
 
         $this->comment('Installation started. Please wait...');
@@ -74,8 +77,8 @@ class InstallCommand extends Command
             }
         }
 
-        if (is_string($model)) {
-            $this->configureUserStubs(new ReflectionClass($model));
+        if ($userModel !== null) {
+            $this->configureUserStubs($userModel);
         }
 
         $this->info('Completed!');
@@ -88,14 +91,26 @@ class InstallCommand extends Command
         return self::SUCCESS;
     }
 
-    private function supportsOrchidAccess(string $model): bool
+    private function configuredUserModel(): ?string
+    {
+        $guard = config('orchid.guard') ?: Auth::getDefaultDriver();
+        $provider = config("auth.guards.{$guard}.provider");
+        $model = config("auth.providers.{$provider}.model");
+
+        return is_string($model) ? $model : null;
+    }
+
+    /**
+     * @param ReflectionClass<object> $model
+     */
+    private function supportsOrchidAccess(ReflectionClass $model): bool
     {
         foreach (['hasAccess', 'hasAnyAccess'] as $ability) {
-            if (! method_exists($model, $ability)) {
+            if (! $model->hasMethod($ability)) {
                 return false;
             }
 
-            $method = new ReflectionMethod($model, $ability);
+            $method = $model->getMethod($ability);
 
             if (! $method->isPublic() || $method->isStatic()) {
                 return false;

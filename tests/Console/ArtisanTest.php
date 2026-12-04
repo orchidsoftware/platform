@@ -145,7 +145,12 @@ class ArtisanTest extends TestConsoleCase
     public function testInstallationUsesTheConfiguredUserInUnmodifiedStubs(): void
     {
         $this->createApplicationUserModel();
-        config(['auth.providers.users.model' => \App\Models\User::class]);
+        config([
+            'orchid.guard'                 => null,
+            'auth.defaults.guard'          => 'web',
+            'auth.guards.web.provider'     => 'users',
+            'auth.providers.users.model'   => \App\Models\User::class,
+        ]);
 
         $stub = 'Orchid/Screens/User/UserListScreen.php';
         $customStub = 'Orchid/Screens/User/UserEditScreen.php';
