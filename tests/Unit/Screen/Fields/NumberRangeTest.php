@@ -38,4 +38,16 @@ class NumberRangeTest extends TestFieldsUnitCase
         $this->assertStringContainsString(sprintf('value="%s"', $min), $view);
         $this->assertStringContainsString(sprintf('value="%s"', $max), $view);
     }
+
+    public function testCustomFieldIdConnectsBothLabelsToTheirInputs(): void
+    {
+        $field = NumberRange::make('price')->id('price-filter');
+
+        $view = self::renderField($field);
+
+        $this->assertStringContainsString('for="min_price-filter"', $view);
+        $this->assertStringContainsString('id="min_price-filter"', $view);
+        $this->assertStringContainsString('for="max_price-filter"', $view);
+        $this->assertStringContainsString('id="max_price-filter"', $view);
+    }
 }
