@@ -1,97 +1,99 @@
-import ApplicationController from "./application_controller";
+import AppController from "../controller";
 import { uploadFile } from "../helpers/upload";
 
-export default class extends ApplicationController {
-    /**
-     * @type {string[]}
-     */
+const BYTES_PER_MEBIBYTE = 1_048_576;
+const PREVIEW_SELECTOR = ".picture-preview";
+const REMOVE_SELECTOR = ".picture-remove";
+const VALUE_SELECTOR = ".picture-path";
 
-    static targets = ["source", "upload"];
+export default class PictureController extends AppController {
+  /**
+   * @type {string[]}
+   */
 
-    /**
-     *
-     */
-    connect() {
-        let image = this.data.get("url")
-            ? this.data.get("url")
-            : this.data.get(`value`);
+  static targets = [
+    "source",
+    "upload",
+  ];
 
-        if (image) {
-            this.element.querySelector(".picture-preview").src = image;
-            return;
-        }
+  /**
+   * Restores the image preview from the picture field's current value.
+   */
+  connect() {
+    const image = this.data.get("url") || this.data.get("value");
 
-        this.element.querySelector(".picture-preview").classList.add("none");
-        this.element.querySelector(".picture-remove").classList.add("none");
+    if (image) {
+      this.element.querySelector(PREVIEW_SELECTOR).src = image;
+
+      return;
     }
 
-    /**
-     * Event for uploading image
-     *
-     * @param event
-     */
-    upload(event) {
-        if (!event.target.files[0]) {
-            return;
-        }
+    this.element.querySelector(PREVIEW_SELECTOR).classList.add("none");
+    this.element.querySelector(REMOVE_SELECTOR).classList.add("none");
+  }
 
-        let maxFileSize = this.data.get("max-file-size");
-        if (event.target.files[0].size / 1024 / 1024 > maxFileSize) {
-            this.alert(
-                "Validation error",
-                `The download file is too large. Max size: ${maxFileSize} MB`
-            );
-            event.target.value = null;
-            return;
-        }
+  /**
+   * Event for uploading image.
+   *
+   * @param {Event} event - The browser event dispatched for the controller action.
+   */
+  async upload(event) {
+    const input = event.target;
+    const file = input.files[0];
 
-        let reader = new FileReader();
-        reader.readAsDataURL(event.target.files[0]);
-
-        reader.onloadend = () => {
-            let element = this.element;
-            uploadFile(this.prefix("/files"), event.target.files[0], {
-                data: {
-                    storage: this.data.get("storage"),
-                    group: this.data.get("groups"),
-                    path: this.data.get("path"),
-                    acceptedFiles: this.data.get("accepted-files"),
-                },
-            })
-                .then(data => {
-                    let image = data.url;
-                    let targetValue = this.data.get("target");
-
-                    element.querySelector(".picture-preview").src = image;
-                    element
-                        .querySelector(".picture-preview")
-                        .classList.remove("none");
-                    element
-                        .querySelector(".picture-remove")
-                        .classList.remove("none");
-                    element.querySelector(".picture-path").value =
-                        data[targetValue];
-
-                    // add event for listener
-                    element
-                        .querySelector(".picture-path")
-                        .dispatchEvent(new Event("change"));
-                })
-                .catch(error => {
-                    this.alert("Validation error", "File upload error");
-                    console.warn(error);
-                });
-        };
+    if (!file) {
+      return;
     }
 
-    /**
-     *
-     */
-    clear() {
-        this.element.querySelector(".picture-path").value = "";
-        this.element.querySelector(".picture-input").value = "";
-        this.element.querySelector(".picture-preview").src = "";
-        this.element.querySelector(".picture-preview").classList.add("none");
-        this.element.querySelector(".picture-remove").classList.add("none");
+    const maxFileSize = this.data.get("max-file-size");
+
+    if (file.size / BYTES_PER_MEBIBYTE > maxFileSize) {
+      this.alert("Validation error", `The download file is too large. Max size: ${maxFileSize} MB`);
+      input.value = "";
+
+      return;
     }
+
+    try {
+      const data = await uploadFile(this.prefix("/files"), file, {
+        data: {
+          storage: this.data.get("storage"),
+          group: this.data.get("groups"),
+          path: this.data.get("path"),
+          acceptedFiles: this.data.get("accepted-files"),
+        },
+      });
+
+      this.#renderUpload(data);
+    } catch (error) {
+      this.alert("Validation error", "File upload error");
+      console.warn(error);
+    }
+  }
+
+  /**
+   * Shows the uploaded image and updates the form value.
+   *
+   * @param {object} data - The data returned by the endpoint or editor integration.
+   */
+  #renderUpload(data) {
+    const preview = this.element.querySelector(PREVIEW_SELECTOR);
+    const value = this.element.querySelector(VALUE_SELECTOR);
+    preview.src = data.url;
+    preview.classList.remove("none");
+    this.element.querySelector(REMOVE_SELECTOR).classList.remove("none");
+    value.value = data[this.data.get("target")];
+    value.dispatchEvent(new Event("change"));
+  }
+
+  /**
+   * Resets the picture input, preview and submitted value.
+   */
+  clear() {
+    this.element.querySelector(VALUE_SELECTOR).value = "";
+    this.element.querySelector(".picture-input").value = "";
+    this.element.querySelector(PREVIEW_SELECTOR).src = "";
+    this.element.querySelector(PREVIEW_SELECTOR).classList.add("none");
+    this.element.querySelector(REMOVE_SELECTOR).classList.add("none");
+  }
 }

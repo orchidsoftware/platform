@@ -1,23 +1,34 @@
 /**
  * Uploads a file to the Orchid file endpoint.
  *
- * @param {string} url Upload endpoint URL.
- * @param {File} file File selected by the user.
- * @param {{field?: string, data?: Object}} options Upload options.
- * @returns {Promise<Object>}
+ * @param {string} url - Upload endpoint URL.
+ * @param {File} file - File selected by the user.
+ * @param {{field?: string, data?: object}} [options] - The file field name and extra multipart fields.
+ * @returns {Promise<object>} - Completion of the asynchronous operation.
  */
-export function uploadFile(url, file, options = {}) {
-    const form = new FormData();
-    const field = options.field ?? "file";
-    const data = options.data ?? {};
+export async function uploadFile(url, file, options = {}) {
+  const form = new FormData();
+  const field = options.field ?? "file";
+  const data = options.data ?? {};
 
-    form.append(field, file);
+  form.append(field, file);
 
-    Object.entries(data).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== "") {
-            form.append(key, value);
-        }
-    });
+  for (const [
+    key,
+    value,
+  ] of Object.entries(data)) {
+    if (
+      ![
+        undefined,
+        null,
+        "",
+      ].includes(value)
+    ) {
+      form.append(key, value);
+    }
+  }
 
-    return axios.post(url, form).then(response => response.data);
+  const response = await axios.post(url, form);
+
+  return response.data;
 }

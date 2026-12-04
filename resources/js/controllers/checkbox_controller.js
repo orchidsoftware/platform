@@ -1,14 +1,14 @@
-import ApplicationController from "./application_controller";
+import AppController from "../controller";
 
-export default class extends ApplicationController {
-    /**
-     *
-     */
-    connect() {
-        const checkbox = this.element.querySelector("input:not([hidden])");
+export default class CheckboxController extends AppController {
+  /**
+   * Synchronizes the visible checkbox with the submitted form value.
+   */
+  connect() {
+    const checkbox = this.element.querySelector("input:not([hidden])");
 
-        if (checkbox) {
-            checkbox.indeterminate = this.data.get("indeterminate");
-        }
+    if (checkbox) {
+      checkbox.indeterminate = this.data.get("indeterminate");
     }
+  }
 }

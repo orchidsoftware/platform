@@ -1,9 +1,14 @@
-import ApplicationController from "./application_controller";
+import AppController from "../controller";
 
-export default class extends ApplicationController {
-    static targets = ["button"];
+export default class ToggleController extends AppController {
+  static targets = [
+    "button",
+  ];
 
-    toggle() {
-        this.buttonTarget.click();
-    }
+  /**
+   * Updates the dependent content according to the switch's selected value.
+   */
+  toggle() {
+    this.buttonTarget.click();
+  }
 }

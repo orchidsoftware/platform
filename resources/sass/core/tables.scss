@@ -1,82 +1,94 @@
 .table {
-    @extend .rounded;
-    thead {
-        tr {
-            th {
-                font-weight: 600;
-                font-size: 0.9em;
-                vertical-align: top;
-                border-top: 0;
-                color: rgba($dark, 0.55);
-                &:first-child {
-                    padding-left: 1.5rem;
-                }
-                &:last-child {
-                    padding-right: 1.5rem;
-                }
-                .form-group.row {
-                    select.form-control {
-                        padding-left: 0.6rem;
-                    }
-                    input.form-control {
-                        padding: 0 0.3rem;
-                    }
-                }
-                .btn-link {
-                    &:hover,
-                    &:focus {
-                        text-decoration: initial !important;
-                    }
-                }
-                .table-sort-indicator {
-                    flex: 0 0 1em;
-                    width: 1em;
-                }
-                .dropdown {
-                    position: inherit;
-                }
-            }
+  @extend %bootstrap-rounded;
+
+  thead {
+    tr {
+      th {
+        font-size: 0.9em;
+        font-weight: 600;
+        vertical-align: top;
+        color: rgba($dark, 0.55);
+        border-top: 0;
+
+        &:first-child {
+          padding-left: 1.5rem;
         }
-    }
-    tbody {
-        tr {
-            td {
-                border-top: 0;
-                padding: 0.8rem 1rem;
-                font-size: $font-size-sm;
-                vertical-align: middle;
-                word-break: break-word;
-                &:first-child {
-                    padding-left: 1.5rem;
-                }
-                &:last-child {
-                    padding-right: 1.5rem;
-                }
-                > div > .form-group > .btn {
-                    display: inline-flex;
-                    width: auto;
-                    @extend .btn-sm;
-                }
-            }
+
+        &:last-child {
+          padding-right: 1.5rem;
         }
+
+        .form-group.row {
+          select.form-control {
+            padding-left: 0.6rem;
+          }
+
+          input.form-control {
+            padding: 0 0.3rem;
+          }
+        }
+
+        .btn-link {
+          &:hover,
+          &:focus {
+            text-decoration: initial !important;
+          }
+        }
+
+        .table-sort-indicator {
+          flex: 0 0 1em;
+          width: 1em;
+        }
+
+        .dropdown {
+          position: inherit;
+        }
+      }
     }
+  }
+
+  tbody {
+    tr {
+      td {
+        padding: 0.8rem 1rem;
+        font-size: $font-size-sm;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+        border-top: 0;
+
+        &:first-child {
+          padding-left: 1.5rem;
+        }
+
+        &:last-child {
+          padding-right: 1.5rem;
+        }
+
+        > div > .form-group > .btn {
+          display: inline-flex;
+          width: auto;
+
+          @extend %bootstrap-btn-sm;
+        }
+      }
+    }
+  }
 }
 
 .table-compact {
-    // stylelint-disable-next-line selector-max-universal
-    > :not(caption) > * > * {
-        padding: $table-cell-padding-y-sm $table-cell-padding-x-sm !important;
-    }
+  > :not(caption) > * > * {
+    padding: $table-cell-padding-y-sm $table-cell-padding-x-sm !important;
+  }
 }
 
 .fht-table {
-    margin-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 .table tbody tr:hover td .stretched-link::after {
-    background-color: $table-hover-bg;
+  background-color: $table-hover-bg;
 }
 
 .table tbody tr:hover td .stretched-link:hover {
-    background-color: transparent !important;
+  background-color: transparent !important;
 }

@@ -1,68 +1,70 @@
-import ApplicationController from "./application_controller";
 import { Tab } from "bootstrap";
 
-export default class extends ApplicationController {
-    /**
-     *
-     */
-    connect() {
-        const tabs = this.tabs();
-        const location = window.location.href.split(/[?#]/)[0];
-        const activeId = tabs[location][this.data.get("slug")];
+import AppController from "../controller";
 
-        [].slice
-            .call(this.element.querySelectorAll('a[role="tablist"]'))
-            .forEach(function (element) {
-                let tab = Tab.getOrCreateInstance(element);
+export default class TabsController extends AppController {
+  /**
+   * Activates Bootstrap tabs and restores the last selected tab for the screen.
+   */
+  connect() {
+    const tabs = this.tabs();
+    const location = globalThis.location.href.split(/[?#]/, 1)[0];
+    const activeId = tabs[location][this.data.get("slug")];
 
-                element.addEventListener("click", event => {
-                    event.preventDefault();
-                    tab.show();
-                });
-            });
+    for (const element of this.element.querySelectorAll('a[role="tablist"]')) {
+      const tab = Tab.getOrCreateInstance(element);
 
-        if (activeId !== null && !this.data.get("active-tab")) {
-            Tab.getOrCreateInstance(document.getElementById(activeId)).show();
-        }
+      element.addEventListener("click", (event) => {
+        event.preventDefault();
+        tab.show();
+      });
     }
 
-    /**
-     *
-     * @param event
-     */
-    setActiveTab(event) {
-        const activeId = event.target.id;
-        const tabs = this.tabs();
-        const location = window.location.href.split(/[?#]/)[0];
+    if (activeId !== null && !this.data.get("active-tab")) {
+      Tab.getOrCreateInstance(document.querySelector(`#${CSS.escape(activeId)}`)).show();
+    }
+  }
 
-        tabs[location][this.data.get("slug")] = activeId;
-        localStorage.setItem("tabs", JSON.stringify(tabs));
+  /**
+   * Stores the tab selected by the user for the current screen.
+   *
+   * @param {Event} event - The browser event dispatched for the controller action.
+   * @returns {unknown} - Stores the tab selected by the user for the current screen.
+   */
+  setActiveTab(event) {
+    const activeId = event.target.id;
+    const tabs = this.tabs();
+    const location = globalThis.location.href.split(/[?#]/, 1)[0];
 
-        Tab.getOrCreateInstance(document.getElementById(activeId)).show();
+    tabs[location][this.data.get("slug")] = activeId;
+    localStorage.setItem("tabs", JSON.stringify(tabs));
 
-        return event.preventDefault();
+    Tab.getOrCreateInstance(document.querySelector(`#${CSS.escape(activeId)}`)).show();
+
+    return event.preventDefault();
+  }
+
+  /**
+   * Reads the saved tab selection state from local storage.
+   *
+   * @returns {object} - The saved tab selection state from local storage.
+   */
+  tabs() {
+    let tabs = JSON.parse(localStorage.getItem("tabs"));
+    const location = globalThis.location.href.split(/[?#]/, 1)[0];
+
+    if (tabs === null) {
+      tabs = {};
     }
 
-    /**
-     *
-     * @returns {any}
-     */
-    tabs() {
-        let tabs = JSON.parse(localStorage.getItem("tabs"));
-        const location = window.location.href.split(/[?#]/)[0];
-
-        if (tabs === null) {
-            tabs = {};
-        }
-
-        if (tabs[location] === undefined) {
-            tabs[location] = {};
-        }
-
-        if (tabs[location][this.data.get("slug")] === undefined) {
-            tabs[location][this.data.get("slug")] = null;
-        }
-
-        return tabs;
+    if (tabs[location] === undefined) {
+      tabs[location] = {};
     }
+
+    if (tabs[location][this.data.get("slug")] === undefined) {
+      tabs[location][this.data.get("slug")] = null;
+    }
+
+    return tabs;
+  }
 }

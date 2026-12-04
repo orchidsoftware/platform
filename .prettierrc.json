@@ -1,0 +1,40 @@
+{
+  "plugins": ["prettier-plugin-multiline-arrays"],
+  "objectWrap": "preserve",
+  "printWidth": 110,
+  "semi": true,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "useTabs": false,
+  "overrides": [
+    {
+      "files": ["resources/js/**/*.{js,mjs,cjs}", "*.config.{js,mjs,cjs}"],
+      "options": {
+        "multilineArraysLinePattern": "1",
+        "multilineArraysWrapThreshold": 2
+      }
+    },
+    {
+      "files": ["*.yaml", "*.yml"],
+      "options": {
+        "singleQuote": true
+      }
+    },
+    {
+      "files": ["*.json", ".babelrc"],
+      "excludeFiles": [".prettierrc.json"],
+      "options": {
+        "printWidth": 80,
+        "quoteProps": "preserve",
+        "tabWidth": 4
+      }
+    },
+    {
+      "files": ["*.md"],
+      "options": {
+        "embeddedLanguageFormatting": "off"
+      }
+    }
+  ]
+}

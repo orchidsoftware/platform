@@ -1,8 +1,9 @@
 .scroll-to-top {
-    opacity: 0;
-    /*transition: all 340ms;*/
+  opacity: 0;
 
-    &.show {
-        opacity: 1;
-    }
+  /* transition: all 340ms; */
+
+  &.show {
+    opacity: 1;
+  }
 }

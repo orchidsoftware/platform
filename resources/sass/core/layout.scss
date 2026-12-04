@@ -1,131 +1,130 @@
 html,
 body {
-    width: 100%;
-    height: 100%;
-    overscroll-behavior-y: none;
+  width: 100%;
+  height: 100%;
+  overscroll-behavior-y: none;
 }
 
 body {
-    overflow-x: hidden;
+  overflow-x: hidden;
 }
 
 @include media-breakpoint-up(lg) {
-    .aside {
-        width: min($app-aside-width, 25%);
-        max-width: $app-aside-max-width;
-        min-height: 100vh;
+  .aside {
+    width: min($app-aside-width, 25%);
+    max-width: $app-aside-max-width;
+    min-height: 100vh;
 
-        nav {
-            height: 100%;
-        }
+    nav {
+      height: 100%;
     }
+  }
 }
 
 @include media-breakpoint-down(lg) {
+  .aside-collapse {
+    visibility: hidden;
+    opacity: 0;
+    transition: all 1ms ease !important;
+  }
+
+  .aside {
+    height: calc(1.325rem + 0.9vw + 2em);
+    transition: all 300ms ease;
+  }
+
+  body.menu-open {
     .aside-collapse {
-        visibility: hidden;
-        opacity: 0;
-        transition: all 1ms ease !important;
+      display: flex !important;
+      visibility: visible;
+      min-height: calc(100vh - 4rem);
+      opacity: 1;
     }
 
     .aside {
-        height: calc(1.325rem + 0.9vw + 2em);
-        transition: all 300ms ease;
+      height: auto !important;
+      min-height: 100vh;
     }
 
-    body.menu-open {
-        .aside-collapse {
-            min-height: calc(100vh - 4rem);
-            display: flex !important;
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .aside {
-            height: auto !important;
-            min-height: 100vh;
-        }
-
-        .workspace {
-            display: none !important;
-        }
+    .workspace {
+      display: none !important;
     }
+  }
 
-    body:not(.menu-open) {
-        .aside-collapse {
-            .sub-menu {
-                visibility: hidden !important;
-            }
-        }
+  body:not(.menu-open) {
+    .aside-collapse {
+      .sub-menu {
+        visibility: hidden !important;
+      }
     }
+  }
 }
 
 .full-height {
-    height: 100vh;
-    overflow: auto;
+  height: 100vh;
+  overflow: auto;
 }
 
 .command-bar {
-    --#{$prefix}dropdown-item-padding-x: 1rem;
-    --#{$prefix}dropdown-item-padding-y: 0.25rem;
+  --#{$prefix}dropdown-item-padding-x: 1rem;
+  --#{$prefix}dropdown-item-padding-y: 0.25rem;
 }
 
 .table td {
-    --#{$prefix}dropdown-item-padding-x: 0.5rem;
-    --#{$prefix}dropdown-item-padding-y: 0.25rem;
+  --#{$prefix}dropdown-item-padding-x: 0.5rem;
+  --#{$prefix}dropdown-item-padding-y: 0.25rem;
 }
 
 .command-bar,
 .table td {
-    --#{$prefix}dropdown-spacer: #{$dropdown-spacer};
-    --#{$prefix}dropdown-color: #{$dropdown-color};
-    --#{$prefix}dropdown-bg: #{$dropdown-bg};
-    --#{$prefix}dropdown-border-color: #{$dropdown-border-color};
-    --#{$prefix}dropdown-border-radius: #{$dropdown-border-radius};
-    --#{$prefix}dropdown-border-width: #{$dropdown-border-width};
-    --#{$prefix}dropdown-inner-border-radius: #{$btn-border-radius};
+  --#{$prefix}dropdown-spacer: #{$dropdown-spacer};
+  --#{$prefix}dropdown-color: #{$dropdown-color};
+  --#{$prefix}dropdown-bg: #{$dropdown-bg};
+  --#{$prefix}dropdown-border-color: #{$dropdown-border-color};
+  --#{$prefix}dropdown-border-radius: #{$dropdown-border-radius};
+  --#{$prefix}dropdown-border-width: #{$dropdown-border-width};
+  --#{$prefix}dropdown-inner-border-radius: #{$btn-border-radius};
+  --#{$prefix}dropdown-link-color: #{$dropdown-link-color};
+  --#{$prefix}dropdown-link-hover-color: #{$dropdown-link-hover-color};
+  --#{$prefix}dropdown-link-hover-bg: #{$dropdown-link-hover-bg};
+  --#{$prefix}dropdown-link-active-color: #{$dropdown-link-active-color};
+  --#{$prefix}dropdown-link-active-bg: #{$dropdown-link-active-bg};
+  --#{$prefix}dropdown-link-disabled-color: #{$dropdown-link-disabled-color};
 
-    --#{$prefix}dropdown-link-color: #{$dropdown-link-color};
-    --#{$prefix}dropdown-link-hover-color: #{$dropdown-link-hover-color};
-    --#{$prefix}dropdown-link-hover-bg: #{$dropdown-link-hover-bg};
-    --#{$prefix}dropdown-link-active-color: #{$dropdown-link-active-color};
-    --#{$prefix}dropdown-link-active-bg: #{$dropdown-link-active-bg};
-    --#{$prefix}dropdown-link-disabled-color: #{$dropdown-link-disabled-color};
-
-    .btn {
-        @extend .dropdown-item;
-    }
+  .btn {
+    @extend %bootstrap-dropdown-item;
+  }
 }
 
 .dropdown-menu {
-    .btn {
-        @extend .dropdown-item;
-    }
+  .btn {
+    @extend %bootstrap-dropdown-item;
+  }
 }
 
 @include media-breakpoint-down(md) {
-    // Styles
+  // Styles
 
-    .app:before {
-        display: none;
-    }
+  .app::before {
+    display: none;
+  }
 
-    .command-bar {
-        display: inline-block !important;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        overflow-x: auto;
-        white-space: nowrap;
-        width: 100%;
-        position: initial;
-        vertical-align: middle;
-        text-align: center;
+  .command-bar {
+    position: initial;
+    display: inline-block !important;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    vertical-align: middle;
+    text-align: center;
+    white-space: nowrap;
+    list-style: none;
 
-        li {
-            display: inline-block;
+    li {
+      display: inline-block;
 
-            /*
+      /*
             &:last-child{
                 .btn-link {
                     margin-right: 0;
@@ -139,71 +138,70 @@ body {
                 }
             }
              */
-        }
     }
+  }
 }
 
 .layout {
-    @extend .bg-white;
-    @extend .shadow-sm;
-    @extend .rounded;
-    @extend .p-4;
-    @extend .mb-3;
+  @extend %bootstrap-bg-white;
+  @extend %bootstrap-shadow-sm;
+  @extend %bootstrap-rounded;
+  @extend %bootstrap-p-4;
+  @extend %bootstrap-mb-3;
 }
 
 .layout-wrapper-no-padder {
-    > .p-4 {
-        padding: 0 !important;
-    }
+  > .p-4 {
+    padding: 0 !important;
+  }
 }
 
 .layout-wrapper {
-    .shadow-sm {
-        box-shadow: none !important;
-    }
+  .shadow-sm {
+    box-shadow: none !important;
+  }
 
-    > .mb-3:last-child {
-        @extend .mb-0;
-    }
+  > .mb-3:last-child {
+    @extend %bootstrap-mb-0;
+  }
 }
 
 .iframe-error {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 2050;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    outline: 0;
-    border: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2050;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  outline: 0;
+  border: none;
 }
 
 .workspace-limit {
-    max-width: calc(1120px + #{$spacer});
-    overscroll-behavior-y: none;
+  max-width: calc(1120px + #{$spacer});
+  overscroll-behavior-y: none;
 }
 
 .command-bar-wrapper {
-    position: sticky;
-    bottom: 0;
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-    z-index: 5;
-    left: 0;
-    right: 0;
+  position: sticky;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  backdrop-filter: blur(2px);
 }
 
 @include media-breakpoint-down(md) {
-    .command-bar-wrapper {
-        .layout {
-            //background-color: $dark !important;
-            padding: 1.5em 0 !important;
-            margin-top: 0.3em;
-            border-top: 1px solid $border-color;
-        }
+  .command-bar-wrapper {
+    .layout {
+      // background-color: $dark !important;
+      padding: 1.5em 0 !important;
+      margin-top: 0.3em;
+      border-top: 1px solid $border-color;
+    }
 
-        /*
+    /*
         .command-bar {
             .btn {
                 //color: $white!important;
@@ -228,5 +226,5 @@ body {
         }
 
          */
-    }
+  }
 }

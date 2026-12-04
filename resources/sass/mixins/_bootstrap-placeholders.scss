@@ -1,0 +1,30 @@
+// These placeholders keep Orchid's selectors in the Bootstrap utility cascade.
+@each $class
+  in (
+    align-items-center,
+    bg-light,
+    bg-opacity-10,
+    bg-secondary,
+    bg-white,
+    border-top,
+    btn-sm,
+    d-flex,
+    dropdown-item,
+    form-control,
+    gap-1,
+    h-100,
+    justify-content-center,
+    mb-0,
+    mb-3,
+    p-3,
+    p-4,
+    rounded,
+    shadow-sm,
+    small,
+    w-100
+  )
+{
+  %bootstrap-#{$class} {
+    @extend #{"." + $class};
+  }
+}

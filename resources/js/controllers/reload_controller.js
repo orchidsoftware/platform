@@ -1,20 +1,23 @@
-import ApplicationController from "./application_controller";
+import AppController from "../controller";
 
-export default class extends ApplicationController {
-    /**
-     *
-     */
-    connect() {
-        const url = this.data.get("url");
-        const method = this.data.get("method") || "get";
+const DEFAULT_RELOAD_INTERVAL = 1000;
 
-        /* Time in seconds */
-        const interval = this.data.get("interval") || 1000;
+export default class ReloadController extends AppController {
+  /**
+   * Periodically loads fresh HTML into the associated widget.
+   */
+  connect() {
+    const url = this.data.get("url");
+    const method = this.data.get("method") || "get";
 
-        setInterval(() => {
-            axios({ method, url }).then(response => {
-                this.element.innerHTML = response.data;
-            });
-        }, interval);
-    }
+    /*
+    Time in seconds
+    */
+    const interval = this.data.get("interval") || DEFAULT_RELOAD_INTERVAL;
+
+    setInterval(async () => {
+      const response = await axios({ method, url });
+      this.element.innerHTML = response.data;
+    }, interval);
+  }
 }

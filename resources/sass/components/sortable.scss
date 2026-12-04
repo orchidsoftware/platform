@@ -1,11 +1,11 @@
 // sortable
 .sortable-placeholder {
-    list-style: none;
-    border: 1px dashed #cccccc;
-    min-height: 50px;
-    margin-bottom: 5px;
+  min-height: 50px;
+  margin-bottom: 5px;
+  list-style: none;
+  border: 1px dashed #ccc;
 }
 
 .reorder-drag {
-    opacity: 0;
+  opacity: 0;
 }

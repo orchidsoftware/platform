@@ -1,93 +1,110 @@
-import ApplicationController from "./application_controller";
-import Sortable from "sortablejs";
+import SortableList from "sortablejs";
 
-export default class extends ApplicationController {
-    static values = {
-        model: String,
-        action: String,
-        selector: {
-            type: String,
-            default: ".reorder-handle",
-        },
-        successMessage: {
-            type: String,
-            default: "Sorting saved successfully.",
-        },
-        failureMessage: {
-            type: String,
-            default: "Failed to save sorting.",
-        },
+import AppController from "../controller";
+
+export default class SortableController extends AppController {
+  static values = {
+    model: String,
+    action: String,
+    selector: {
+      type: String,
+      default: ".reorder-handle",
+    },
+    successMessage: {
+      type: String,
+      default: "Sorting saved successfully.",
+    },
+    failureMessage: {
+      type: String,
+      default: "Failed to save sorting.",
+    },
+  };
+
+  /**
+   * Enables drag reordering of the configured items.
+   */
+  connect() {
+    this.sortable = new SortableList(this.element, {
+      animation: 150,
+      handle: this.selectorValue,
+      onEnd: () => this.reorderElements(),
+    });
+  }
+
+  /**
+   * Destroys the sortable instance when the field is removed.
+   */
+  disconnect() {
+    this.sortable?.destroy();
+  }
+
+  /**
+   * Moves the item before its previous sibling.
+   *
+   * @param {Event} event - The browser event dispatched for the controller action.
+   */
+  moveUp(event) {
+    this.moveItem(event, -1);
+  }
+
+  /**
+   * Moves the item after its next sibling.
+   *
+   * @param {Event} event - The browser event dispatched for the controller action.
+   */
+  moveDown(event) {
+    this.moveItem(event, 1);
+  }
+
+  /**
+   * Moves the focused item by one position and saves the new order.
+   *
+   * @param {Event} event - The browser event dispatched for the controller action.
+   * @param {number} direction - The relative movement, with negative values moving toward the start.
+   */
+  moveItem(event, direction) {
+    event.preventDefault();
+
+    const item = event.currentTarget.closest("[data-model-id]");
+    const sibling = direction < 0 ? item?.previousElementSibling : item?.nextElementSibling;
+
+    if (!item || !sibling) {
+      return;
+    }
+
+    this.element.insertBefore(direction < 0 ? item : sibling, direction < 0 ? sibling : item);
+
+    this.reorderElements();
+    event.currentTarget.focus();
+  }
+
+  /**
+   * Reorder the elements based on the new order.
+   */
+  async reorderElements() {
+    const params = {
+      model: this.modelValue,
+      items: [],
     };
 
-    connect() {
-        this.sortable = new Sortable(this.element, {
-            animation: 150,
-            handle: this.selectorValue,
-            onEnd: () => this.reorderElements(),
-        });
+    const elements = this.element.querySelectorAll(this.selectorValue);
+
+    for (const [
+      index,
+      element,
+    ] of elements.entries()) {
+      params.items.push({
+        id: element.closest("[data-model-id]").dataset.modelId,
+        sortOrder: index,
+      });
     }
 
-    disconnect() {
-        this.sortable?.destroy();
+    try {
+      await axios.post(this.actionValue, params);
+      this.toast(this.successMessageValue);
+    } catch (error) {
+      console.error(error);
+      this.toast(this.failureMessageValue, "danger");
     }
-
-    moveUp(event) {
-        this.moveItem(event, -1);
-    }
-
-    moveDown(event) {
-        this.moveItem(event, 1);
-    }
-
-    moveItem(event, direction) {
-        event.preventDefault();
-
-        const item = event.currentTarget.closest("[data-model-id]");
-        const sibling =
-            direction < 0
-                ? item?.previousElementSibling
-                : item?.nextElementSibling;
-
-        if (!item || !sibling) {
-            return;
-        }
-
-        if (direction < 0) {
-            this.element.insertBefore(item, sibling);
-        } else {
-            this.element.insertBefore(sibling, item);
-        }
-
-        this.reorderElements();
-        event.currentTarget.focus();
-    }
-
-    /**
-     * Reorder the elements based on the new order
-     */
-    reorderElements() {
-        const params = {
-            model: this.modelValue,
-            items: [],
-        };
-
-        const elements = this.element.querySelectorAll(this.selectorValue);
-
-        elements.forEach((element, index) => {
-            params.items.push({
-                id: element
-                    .closest("[data-model-id]")
-                    .getAttribute("data-model-id"),
-                sortOrder: index,
-            });
-        });
-
-        axios
-            .post(this.actionValue, params)
-            .then(() => this.toast(this.successMessageValue))
-            .catch(error => {
-                console.error(error);
-                this.toast(this.failureMessageValue, "danger");
-            });
-    }
+  }
 }

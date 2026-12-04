@@ -1,159 +1,219 @@
-import ApplicationController from "./application_controller";
+import AppController from "../controller";
 
-export default class extends ApplicationController {
-    static values = {
-        failedMessage: {
-            type: String,
-            default: "Search is temporarily unavailable.",
-        },
-    };
+export default class SearchController extends AppController {
+  static values = {
+    failedMessage: {
+      type: String,
+      default: "Search is temporarily unavailable.",
+    },
+  };
 
-    static targets = ["query", "result", "placeholder"];
+  static targets = [
+    "query",
+    "result",
+    "placeholder",
+  ];
 
-    static classes = ["hidden"];
+  static classes = [
+    "hidden",
+  ];
 
-    connect() {
-        this.index = -1;
-        this.requestId = 0;
+  /**
+   * Initializes the request state and keyboard selection for search results.
+   */
+  connect() {
+    this.index = -1;
+    this.requestId = 0;
+  }
+
+  /**
+   * Schedules search results for the current input.
+   */
+  query() {
+    const query = this.queryTarget.value.trim();
+
+    if (query === "") {
+      this.requestId++;
+      this.hidePlaceholder();
+      this.resultTarget.replaceChildren();
+      this.resultTarget.classList.add(this.hiddenClass);
+
+      return;
     }
 
-    query() {
-        const query = this.queryTarget.value.trim();
+    this.fetchResults(query);
+  }
 
-        if (query === "") {
-            this.requestId++;
-            this.hidePlaceholder();
-            this.resultTarget.innerHTML = "";
-            this.resultTarget.classList.add(this.hiddenClass);
-            return;
-        }
+  /**
+   * Refreshes the results for the latest outstanding search.
+   *
+   * @param {string} query - The search text entered in the field.
+   */
+  async fetchResults(query) {
+    const requestId = ++this.requestId;
+    const hasResults = this.resultTarget.childElementCount > 0;
+    this.resultTarget.classList.toggle(this.hiddenClass, !hasResults);
+    hasResults ? this.hidePlaceholder() : this.showPlaceholder();
 
-        this.fetchResults(query);
+    try {
+      const html = await this.#requestResults(query);
+
+      if (!this.#finishRequest(requestId) || query !== this.queryTarget.value.trim()) {
+        return;
+      }
+
+      this.resultTarget.innerHTML = html;
+      this.revealResults();
+    } catch {
+      if (this.#finishRequest(requestId)) {
+        this.toast(this.failedMessageValue, "danger");
+      }
+    }
+  }
+
+  /**
+   * Posts a search query and reads the returned results fragment.
+   *
+   * @param {string} query - The search text entered in the field.
+   * @returns {Promise<string>} - Completion of the asynchronous operation.
+   */
+  async #requestResults(query) {
+    const response = await fetch(this.prefix(`/search/${encodeURIComponent(query)}`), {
+      method: "POST",
+      headers: { "X-CSRF-Token": document.head.querySelector('meta[name="csrf_token"]').content },
+    });
+
+    if (!response.ok) {
+      throw response;
     }
 
-    fetchResults(query) {
-        const requestId = ++this.requestId;
+    return response.text();
+  }
 
-        if (this.resultTarget.childElementCount === 0) {
-            this.showPlaceholder();
-            this.resultTarget.classList.add(this.hiddenClass);
-        } else {
-            this.hidePlaceholder();
-        }
-
-        fetch(this.prefix(`/search/${encodeURIComponent(query)}`), {
-            method: "POST",
-            headers: {
-                "X-CSRF-Token": document.head.querySelector(
-                    'meta[name="csrf_token"]'
-                ).content,
-            },
-        })
-            .then(response => {
-                if (!response.ok) {
-                    return Promise.reject(response);
-                }
-
-                return response.text();
-            })
-            .then(html => {
-                if (requestId !== this.requestId) {
-                    return;
-                }
-
-                if (query !== this.queryTarget.value.trim()) {
-                    this.hidePlaceholder();
-                    this.resultTarget.classList.remove(this.hiddenClass);
-                    return;
-                }
-
-                this.hidePlaceholder();
-                this.resultTarget.innerHTML = html;
-                this.resultTarget.classList.remove(this.hiddenClass);
-                this.revealResults();
-            })
-            .catch(() => {
-                if (requestId !== this.requestId) {
-                    return;
-                }
-
-                this.hidePlaceholder();
-                this.resultTarget.classList.remove(this.hiddenClass);
-                alert(this.failedMessageValue);
-            });
+  /**
+   * Clears the loading state only for the current request.
+   *
+   * @param {number} requestId - The sequence number assigned when the request starts.
+   * @returns {boolean} - Whether the current state satisfies the check.
+   */
+  #finishRequest(requestId) {
+    if (requestId !== this.requestId) {
+      return false;
     }
 
-    revealResults() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
-        }
+    this.hidePlaceholder();
+    this.resultTarget.classList.remove(this.hiddenClass);
 
-        this.resultTarget.animate([{ opacity: 0.92 }, { opacity: 1 }], {
-            duration: 120,
-            easing: "ease-out",
-        });
+    return true;
+  }
+
+  /**
+   * Animates the refreshed list when reduced motion is disabled.
+   */
+  revealResults() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
     }
 
-    showPlaceholder() {
-        if (!this.hasPlaceholderTarget) {
-            return;
-        }
+    this.resultTarget.animate(
+      [
+        { opacity: 0.92 },
+        { opacity: 1 },
+      ],
+      {
+        duration: 120,
+        easing: "ease-out",
+      },
+    );
+  }
 
-        this.placeholderTarget.classList.remove(this.hiddenClass);
+  /**
+   * Shows the loading placeholder when one is configured.
+   */
+  showPlaceholder() {
+    if (!this.hasPlaceholderTarget) {
+      return;
     }
 
-    hidePlaceholder() {
-        if (!this.hasPlaceholderTarget) {
-            return;
-        }
+    this.placeholderTarget.classList.remove(this.hiddenClass);
+  }
 
-        this.placeholderTarget.classList.add(this.hiddenClass);
+  /**
+   * Hides the loading placeholder when one is configured.
+   */
+  hidePlaceholder() {
+    if (!this.hasPlaceholderTarget) {
+      return;
     }
 
-    keydown(event) {
-        if (!this.items.length) {
-            return;
-        }
+    this.placeholderTarget.classList.add(this.hiddenClass);
+  }
 
-        switch (event.key) {
-            case "ArrowDown":
-                event.preventDefault();
-                this.move(1);
-                break;
-
-            case "ArrowUp":
-                event.preventDefault();
-                this.move(-1);
-                break;
-
-            case "Enter":
-                this.open();
-                break;
-        }
+  /**
+   * Routes keyboard selection and activation within the search results.
+   *
+   * @param {Event} event - The browser event dispatched for the controller action.
+   */
+  keydown(event) {
+    if (this.items.length === 0) {
+      return;
     }
 
-    move(step) {
-        this.index += step;
+    switch (event.key) {
+      case "ArrowDown": {
+        event.preventDefault();
+        this.move(1);
+        break;
+      }
 
-        if (this.index < 0) {
-            this.index = this.items.length - 1;
-        }
+      case "ArrowUp": {
+        event.preventDefault();
+        this.move(-1);
+        break;
+      }
 
-        if (this.index >= this.items.length) {
-            this.index = 0;
-        }
+      case "Enter": {
+        this.open();
+        break;
+      }
+    }
+  }
 
-        this.items[this.index].focus();
+  /**
+   * Moves the active result by the requested number of positions.
+   *
+   * @param {number} step - The signed number of search results to move.
+   */
+  move(step) {
+    this.index += step;
+
+    if (this.index < 0) {
+      this.index = this.items.length - 1;
     }
 
-    open() {
-        const link = this.items[this.index]?.querySelector("a");
-        link?.click();
+    if (this.index >= this.items.length) {
+      this.index = 0;
     }
 
-    get items() {
-        return Array.from(
-            this.resultTarget.querySelectorAll("[data-search-item]")
-        );
-    }
+    this.items[this.index].focus();
+  }
+
+  /**
+   * Activates the currently selected search result.
+   */
+  open() {
+    const link = this.items[this.index]?.querySelector("a");
+    link?.click();
+  }
+
+  /**
+   * Finds the selectable items in the rendered search results.
+   *
+   * @returns {HTMLElement[]} - The selectable items in the rendered search results.
+   */
+  get items() {
+    return [
+      ...this.resultTarget.querySelectorAll("[data-search-item]"),
+    ];
+  }
 }
