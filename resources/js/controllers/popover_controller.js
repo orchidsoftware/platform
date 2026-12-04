@@ -1,29 +1,27 @@
+import ApplicationController from "./application_controller";
 import { Popover } from "bootstrap";
 
-import AppController from "./application_controller";
+export default class extends ApplicationController {
+    /**
+     *
+     */
+    connect() {
+        this.popover = new Popover(this.element);
+    }
 
-export default class PopoverController extends AppController {
-  /**
-   * Initializes the Bootstrap popover from the configured trigger.
-   */
-  connect() {
-    this.popover = new Popover(this.element);
-  }
+    /**
+     *
+     * @param event
+     */
+    trigger(event) {
+        event.preventDefault();
+        this.popover.toggle();
+    }
 
-  /**
-   * Opens the popover in response to its associated control.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
-  trigger(event) {
-    event.preventDefault();
-    this.popover.toggle();
-  }
-
-  /**
-   * Destroy popover on disconnect.
-   */
-  disconnect() {
-    this.popover.dispose();
-  }
+    /**
+     * Destroy popover on disconnect
+     */
+    disconnect() {
+        this.popover.dispose();
+    }
 }

@@ -1,183 +1,182 @@
 .form-control {
-  min-height: $input-height;
-  font-weight: normal;
-  line-height: normal;
-  vertical-align: middle;
-  color: $black;
-  appearance: none;
-  outline: 0;
-  background: $white none;
-  border: 1px solid $form-control-border-color;
-  border-radius: 0.125rem;
-  box-shadow: none;
-  transition:
-    all 0.12s ease,
-    background 0.2s linear;
-
-  &::placeholder {
-    color: $text-muted;
-  }
-
-  &:focus {
+    background: $white none;
+    border: 1px solid $form-control-border-color;
+    -webkit-appearance: none;
+    -moz-appearance: none;
     color: $black;
-    outline: 0 !important;
-    background-color: $grey-light;
-    border-color: $input-focus-border-color;
-    box-shadow: $input-focus-box-shadow;
+    outline: 0;
+    line-height: normal;
+    font-weight: normal;
+    vertical-align: middle;
+    min-height: $input-height;
+    transition:
+        all 0.12s ease,
+        background 0.2s linear;
+    box-shadow: none;
+    border-radius: 0.125rem;
 
     &::placeholder {
-      color: $dark;
+        color: $text-muted;
     }
-  }
 
-  &:disabled,
-  fieldset[disabled] & {
-    color: var(--#{$prefix}secondary-color);
-    background: $input-disabled-bg;
-  }
+    &:focus {
+        border-color: $input-focus-border-color;
+        background-color: $grey-light;
+        outline: 0 !important;
+        color: $black;
+        box-shadow: $input-focus-box-shadow;
 
-  &[readonly]:not(:disabled) {
-    color: $input-color;
-    background: $input-bg;
-  }
+        &::placeholder {
+            color: $dark;
+        }
+    }
 
-  select {
-    text-overflow: "";
-    text-indent: 0.01px;
-    appearance: none;
-  }
+    &:disabled,
+    fieldset[disabled] & {
+        background: $input-disabled-bg;
+        color: var(--#{$prefix}secondary-color);
+    }
 
-  &::file-selector-button {
-    min-height: $input-height;
-  }
+    &[readonly]:not(:disabled) {
+        background: $input-bg;
+        color: $input-color;
+    }
+
+    select {
+        -moz-appearance: none;
+        text-indent: 0.01px;
+        text-overflow: "";
+    }
+
+    &::file-selector-button {
+        min-height: $input-height;
+    }
 }
 
-[data-controller~="datetime"]:not([data-field-readonly]) .flatpickr-input[readonly]:not(:disabled) {
-  color: $black;
-  background-color: $white;
+[data-controller~="datetime"]:not([data-field-readonly])
+    .flatpickr-input[readonly]:not(:disabled) {
+    background-color: $white;
+    color: $black;
 }
 
 .input-group {
-  max-width: 600px;
+    max-width: 600px;
 
-  .input-group-btn {
-    .btn-default {
-      height: $form-height;
+    .input-group-btn {
+        .btn-default {
+            height: $form-height;
+        }
     }
-  }
 }
 
 textarea {
-  &.form-control {
-    height: auto;
-  }
+    &.form-control {
+        height: auto;
+    }
 }
 
 select {
-  &.form-control {
-    height: $form-height !important;
-  }
+    &.form-control {
+        height: $form-height !important;
+    }
 }
 
 /**
  Icon input
  */
 .input-icon {
-  position: relative;
-  max-width: 600px;
+    max-width: 600px;
+    position: relative;
 
-  .form-control:not(:last-child) {
-    padding-right: 2.5rem;
-  }
+    .form-control:not(:last-child) {
+        padding-right: 2.5rem;
+    }
 
-  .form-control:not(:first-child) {
-    padding-left: 2.5rem;
-  }
+    .form-control:not(:first-child) {
+        padding-left: 2.5rem;
+    }
 }
 
 .input-icon-addon {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.5rem;
-  color: $text-muted;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    color: $text-muted;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
 
-  &:last-child {
-    right: 0;
-    left: auto;
-  }
+    &:last-child {
+        left: auto;
+        right: 0;
+    }
 }
 
 button.input-icon-addon {
-  padding: 0;
-  background: transparent;
-  border: 0;
+    background: transparent;
+    border: 0;
+    padding: 0;
 
-  &:focus-visible {
-    outline: 0;
-    border-radius: $input-border-radius;
-    box-shadow: inset 0 0 0 $focus-ring-width $focus-ring-color;
-  }
+    &:focus-visible {
+        border-radius: $input-border-radius;
+        box-shadow: inset 0 0 0 $focus-ring-width $focus-ring-color;
+        outline: 0;
+    }
 }
 
 .custom-checkbox {
-  height: 35px;
-
-  @extend .v-center;
+    height: 35px;
+    @extend .v-center;
 }
 
 .custom-control-label {
-  padding-top: 0.1em;
+    padding-top: 0.1em;
 }
 
 .bg-dark {
-  .form-control,
-  .form-control:focus {
-    border: 1px solid rgb(233 236 239 / 5%);
-  }
+    .form-control,
+    .form-control:focus {
+        border: 1px solid rgba(233, 236, 239, 0.05);
+    }
 }
 
 .form-label {
-  display: block;
-  margin-bottom: 0.375rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 500;
+    font-size: 0.875rem;
 }
 
 .picture-preview,
 .cropper-preview {
-  max-width: calc(var(--cropper-width, 600) * 1px);
-  max-height: calc(var(--cropper-height, 600) * 1px);
-  object-fit: cover;
+    max-width: calc(var(--cropper-width, 600) * 1px);
+    max-height: calc(var(--cropper-height, 600) * 1px);
+    object-fit: cover;
 }
 
 .form-control,
 .form-range {
-  max-width: 600px;
+    max-width: 600px;
 }
 
 /* Search result item hover/focus effect */
 .search-result-item {
-  &:hover,
-  &:focus,
-  &:focus-visible {
-    z-index: 1;
+    &:hover,
+    &:focus,
+    &:focus-visible {
+        z-index: 1;
+        @extend .bg-secondary;
+        @extend .bg-opacity-10;
+        outline: none;
 
-    @extend .bg-secondary;
-    @extend .bg-opacity-10;
-
-    outline: none;
-
-    .search-result-item-icon {
-      visibility: visible;
+        .search-result-item-icon {
+            visibility: visible;
+        }
     }
-  }
 }
 
 .search-result-item-icon {
-  visibility: hidden;
+    visibility: hidden;
 }

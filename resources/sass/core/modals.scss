@@ -1,293 +1,257 @@
 .modal {
-  .close:focus {
-    outline: 0;
-  }
-
-  .modal-dialog {
-    transition: all 340ms !important;
-  }
-
-  .modal-content {
-    overflow: hidden;
-    border-radius: $border-radius;
-    box-shadow: none;
-  }
-
-  .modal-header {
-    padding: 1.5rem 1.5rem 0;
-    border-bottom: 0;
-
-    p {
-      color: #8b91a0;
+    .close:focus {
+        outline: 0;
     }
-  }
-
-  .modal-body {
-    padding: 0;
-    white-space: normal;
-    box-shadow: none;
-
-    .card {
-      background: none;
-      border: none;
+    .modal-dialog {
+        transition: all 340ms !important;
     }
-  }
-
-  .modal-footer {
-    @extend .border-top;
-    @extend .bg-light;
-
-    padding: 15px 25px;
-    margin-top: 0;
-    box-shadow: none;
-
-    &:has(> [hidden]:only-child) {
-      display: none;
-    }
-
-    &.modal-actions-stacked {
-      flex-direction: column-reverse;
-      gap: 0.5rem;
-      align-items: stretch;
-      padding: 1rem 1.5rem;
-
-      > * {
-        width: 100%;
-        margin: 0;
-      }
-
-      .btn {
-        justify-content: center;
-        width: 100%;
-      }
-    }
-  }
-
-  &.fade {
-    opacity: 1 !important;
-
-    &.stick-up {
-      .modal-dialog {
-        margin-top: -5px;
-        transform: translate3d(0, -100%, 0);
-      }
-
-      &.show {
-        .modal-dialog {
-          transform: translate3d(0, 0, 0);
-        }
-      }
-    }
-
-    &.slide-up {
-      top: auto;
-      height: 100%;
-
-      &.show {
-        .modal-dialog {
-          transform: translate3d(0, 0, 0);
-        }
-      }
-
-      &.disable-scroll {
+    .modal-content {
         overflow: hidden;
-      }
-
-      .modal-dialog {
-        display: table;
-        width: calc(100% - 20px);
-        height: 100%;
-        transform: translate3d(0, 75%, 0);
-      }
-
-      .modal-content-wrapper {
-        display: table-cell;
-        vertical-align: middle;
-      }
+        border-radius: $border-radius;
+        box-shadow: none;
     }
-
-    &.center-scale {
-      transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
-
-      &.show {
-        .modal-dialog {
-          opacity: 1;
-          transform: scale(1);
+    .modal-header {
+        border-bottom: 0;
+        padding: 1.5rem 1.5rem 0 1.5rem;
+        p {
+            color: #8b91a0;
         }
-      }
-
-      .modal-dialog {
-        opacity: 0;
-        transform: scale(0.8);
-      }
     }
+    .modal-body {
+        box-shadow: none;
+        padding: 0;
+        white-space: normal;
 
-    &.fill-in {
-      background-color: rgb(255 255 255 / 0%);
-      transition: background-color 0.3s;
-
-      & > .close {
-        margin-top: 20px;
-        margin-right: 20px;
-        opacity: 0.6;
-
-        & > i {
-          font-size: 16px;
+        .card {
+            background: none;
+            border: none;
         }
-      }
-
-      .modal-dialog {
-        display: table;
-        height: 100%;
-      }
-
-      .modal-content {
-        display: table-cell;
-        vertical-align: middle;
-        background: transparent;
-        border: 0;
-
-        .modal-header {
-          border-bottom: 0;
-        }
-      }
-
-      &.show {
-        background-color: rgb(255 255 255 / 85%);
-
-        .modal-dialog {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      .modal-dialog {
-        opacity: 0;
-        transform: scale(0.6);
-      }
     }
-
-    &.slide-right {
-      .close {
-        position: absolute;
-        top: 1.5em;
-        right: 0;
-        z-index: 10;
-        margin-right: 10px;
-      }
-
-      &.show {
-        .modal-dialog {
-          transform: translate3d(0, 0, 0);
-        }
-      }
-
-      .modal-dialog {
-        position: absolute;
-        right: 0;
-        margin: 0;
-        transform: translate3d(100%, 0, 0);
-
-        .modal-content-wrapper {
-          height: 100%;
-        }
-
-        .modal-content {
-          height: 100%;
-        }
-      }
-
-      .modal-content {
-        min-height: 100vh;
-        border-radius: 0;
-      }
-    }
-  }
-
-  .modal-placeholder {
-    display: none;
-  }
-
-  &.modal-loading {
-    .modal-placeholder {
-      display: block;
-      opacity: 1;
-    }
-
-    .modal-header,
-    .modal-body,
     .modal-footer {
-      display: none;
+        @extend .border-top;
+        @extend .bg-light;
+        box-shadow: none;
+        margin-top: 0;
+        padding: 15px 25px;
+
+        &:has(> [hidden]:only-child) {
+            display: none;
+        }
+
+        &.modal-actions-stacked {
+            flex-direction: column-reverse;
+            align-items: stretch;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+
+            > * {
+                width: 100%;
+                margin: 0;
+            }
+
+            .btn {
+                justify-content: center;
+                width: 100%;
+            }
+        }
     }
-  }
+    &.fade {
+        opacity: 1 !important;
+        &.stick-up {
+            .modal-dialog {
+                transform: translate3d(0, -100%, 0);
+                margin-top: -5px;
+            }
+            &.show {
+                .modal-dialog {
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+        }
+
+        &.slide-up {
+            height: 100%;
+            top: auto;
+
+            &.show {
+                .modal-dialog {
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+            &.disable-scroll {
+                overflow: hidden;
+            }
+            .modal-dialog {
+                display: table;
+                height: 100%;
+                transform: translate3d(0, 75%, 0);
+                width: calc(100% - 20px);
+            }
+            .modal-content-wrapper {
+                display: table-cell;
+                vertical-align: middle;
+            }
+        }
+        &.center-scale {
+            transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+
+            &.show {
+                .modal-dialog {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+            .modal-dialog {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+        &.fill-in {
+            background-color: rgba(255, 255, 255, 0);
+            transition: background-color 0.3s;
+            & > .close {
+                margin-top: 20px;
+                margin-right: 20px;
+                opacity: 0.6;
+                & > i {
+                    font-size: 16px;
+                }
+            }
+            .modal-dialog {
+                display: table;
+                height: 100%;
+            }
+            .modal-content {
+                display: table-cell;
+                vertical-align: middle;
+                border: 0;
+                background: transparent;
+                .modal-header {
+                    border-bottom: 0;
+                }
+            }
+            &.show {
+                background-color: rgba(255, 255, 255, 0.85);
+                .modal-dialog {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+            .modal-dialog {
+                opacity: 0;
+                transform: scale(0.6);
+            }
+        }
+        &.slide-right {
+            .close {
+                position: absolute;
+                top: 1.5em;
+                right: 0;
+                margin-right: 10px;
+                z-index: 10;
+            }
+            &.show {
+                .modal-dialog {
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+            .modal-dialog {
+                position: absolute;
+                right: 0;
+                margin: 0;
+                transform: translate3d(100%, 0, 0);
+                .modal-content-wrapper {
+                    height: 100%;
+                }
+                .modal-content {
+                    height: 100%;
+                }
+            }
+            .modal-content {
+                min-height: 100vh;
+                border-radius: 0;
+            }
+        }
+    }
+
+    .modal-placeholder {
+        display: none;
+    }
+
+    &.modal-loading {
+        .modal-placeholder {
+            display: block;
+            opacity: 1;
+        }
+
+        .modal-header,
+        .modal-body,
+        .modal-footer {
+            display: none;
+        }
+    }
 }
 
 .modal-compact {
-  --bs-modal-width: 25rem;
+    --bs-modal-width: 25rem;
 }
 
 .fill-in-modal {
-  .modal-backdrop {
-    background-color: transparent;
-  }
+    .modal-backdrop {
+        background-color: transparent;
+    }
 }
 
 .modal-backdrop {
-  opacity: 0;
-  transition: none;
-
-  &.fade {
-    transition: opacity 200ms ease-in-out;
-  }
+    opacity: 0;
+    transition: none;
+    &.fade {
+        transition: opacity 200ms ease-in-out;
+    }
 }
 
 /* Responsive Handlers: Modals
 ------------------------------------
 */
 
-@media (width <= 768px) {
-  .modal {
-    &.fill-in {
-      .modal-dialog {
-        width: calc(100% - 20px);
-      }
+@media (max-width: 768px) {
+    .modal {
+        &.fill-in {
+            .modal-dialog {
+                width: calc(100% - 20px);
+            }
+        }
+        &.slide-up {
+            .modal-dialog {
+                width: calc(100% - 20px);
+            }
+        }
     }
-
-    &.slide-up {
-      .modal-dialog {
-        width: calc(100% - 20px);
-      }
-    }
-  }
 }
 
-@media (width >= 768px) {
-  .modal {
-    &.stick-up {
-      .modal-dialog {
-        margin: -5px auto;
-      }
+@media (min-width: 768px) {
+    .modal {
+        &.stick-up {
+            .modal-dialog {
+                margin: -5px auto;
+            }
+        }
+        &.slide-up {
+            .modal-dialog {
+                margin: 0 auto;
+            }
+        }
+        &.fill-in {
+            .modal-dialog {
+                margin: 0 auto;
+            }
+        }
+        .modal-content {
+            box-shadow: none;
+        }
     }
-
-    &.slide-up {
-      .modal-dialog {
-        margin: 0 auto;
-      }
+    .modal-dialog {
+        width: auto;
+        margin: 30px auto;
     }
-
-    &.fill-in {
-      .modal-dialog {
-        margin: 0 auto;
-      }
-    }
-
-    .modal-content {
-      box-shadow: none;
-    }
-  }
-
-  .modal-dialog {
-    width: auto;
-    margin: 30px auto;
-  }
 }

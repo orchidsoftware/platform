@@ -1,62 +1,63 @@
+import ApplicationController from "./application_controller";
 import { Toast } from "bootstrap";
 
-import AppController from "./application_controller";
+export default class extends ApplicationController {
+    /**
+     *
+     */
+    connect() {
+        if (!("content" in document.createElement("template"))) {
+            console.warn("Your browser does not support <template>");
+        }
 
-export default class ToastController extends AppController {
-  /**
-   * Finds the notification template and displays any queued notifications.
-   */
-  connect() {
-    if (!("content" in document.createElement("template"))) {
-      console.warn("Your browser does not support <template>");
+        this.template = this.element.querySelector("#toast");
+
+        this.showAllToasts();
     }
 
-    this.template = this.element.querySelector("#toast");
-
-    this.showAllToasts();
-  }
-
-  /**
-   * Renders a titled message in the notification region.
-   *
-   * @param {string} title - The heading shown with the notification message.
-   * @param {string} message - The text to display to the user.
-   * @param {string} [type] - The selected block type or notification style.
-   */
-  alert(title, message, type = "warning") {
-    this.toast(`<b>${title}</b><br> ${message}`, type);
-  }
-
-  /**
-   * Clones the notification template and applies the supplied message and type.
-   *
-   * @param {string} message - The text to display to the user.
-   * @param {string} [type] - The selected block type or notification style.
-   */
-  toast(message, type = "warning") {
-    const toast = this.template.content.querySelector(".toast").cloneNode(true);
-
-    toast.innerHTML = toast.innerHTML.replace(/{message}/, () => message).replace(/{type}/, () => type);
-
-    this.element.append(toast);
-    this.showAllToasts();
-  }
-
-  showAllToasts() {
-    for (const element of this.element.querySelectorAll(".toast")) {
-      if (Toast.getInstance(element) !== null) {
-        continue;
-      }
-
-      element.addEventListener(
-        "hidden.bs.toast",
-        (event) => {
-          event.target.remove();
-        },
-        { once: true },
-      );
-
-      new Toast(element).show();
+    /**
+     *
+     * @param title
+     * @param message
+     * @param type
+     */
+    alert(title, message, type = "warning") {
+        this.toast(`<b>${title}</b><br> ${message}`, type);
     }
-  }
+
+    /**
+     *
+     * @param message
+     * @param type
+     */
+    toast(message, type = "warning") {
+        const toast = this.template.content
+            .querySelector(".toast")
+            .cloneNode(true);
+
+        toast.innerHTML = toast.innerHTML
+            .replace(/{message}/, message)
+            .replace(/{type}/, type);
+
+        this.element.appendChild(toast);
+        this.showAllToasts();
+    }
+
+    showAllToasts() {
+        this.element.querySelectorAll(".toast").forEach(el => {
+            if (Toast.getInstance(el) !== null) {
+                return;
+            }
+
+            el.addEventListener(
+                "hidden.bs.toast",
+                event => {
+                    event.target.remove();
+                },
+                { once: true }
+            );
+
+            new Toast(el).show();
+        });
+    }
 }

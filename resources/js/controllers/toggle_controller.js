@@ -1,11 +1,9 @@
-import AppController from "./application_controller";
+import ApplicationController from "./application_controller";
 
-export default class ToggleController extends AppController {
-  static targets = [
-    "button",
-  ];
+export default class extends ApplicationController {
+    static targets = ["button"];
 
-  toggle() {
-    this.buttonTarget.click();
-  }
+    toggle() {
+        this.buttonTarget.click();
+    }
 }

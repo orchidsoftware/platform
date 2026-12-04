@@ -79,6 +79,20 @@ jobs:
       - name: Install Dependencies
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build and verify frontend assets
+        run: |
+          npm run build
+          changes=$(git status --short -- public)
+          printf '%s\n' "$changes"
+          test -z "$changes"
+
       - name: Build Workbench
         run: vendor/bin/testbench-dusk workbench:build
 

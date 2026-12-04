@@ -1,170 +1,159 @@
-import AppController from "./application_controller";
+import ApplicationController from "./application_controller";
 
-export default class SearchController extends AppController {
-  static values = {
-    failedMessage: {
-      type: String,
-      default: "Search is temporarily unavailable.",
-    },
-  };
+export default class extends ApplicationController {
+    static values = {
+        failedMessage: {
+            type: String,
+            default: "Search is temporarily unavailable.",
+        },
+    };
 
-  static targets = [
-    "query",
-    "result",
-    "placeholder",
-  ];
+    static targets = ["query", "result", "placeholder"];
 
-  static classes = [
-    "hidden",
-  ];
+    static classes = ["hidden"];
 
-  connect() {
-    this.index = -1;
-    this.requestId = 0;
-  }
-
-  query() {
-    const query = this.queryTarget.value.trim();
-
-    if (query === "") {
-      this.requestId++;
-      this.hidePlaceholder();
-      this.resultTarget.replaceChildren();
-      this.resultTarget.classList.add(this.hiddenClass);
-
-      return;
+    connect() {
+        this.index = -1;
+        this.requestId = 0;
     }
 
-    this.fetchResults(query);
-  }
+    query() {
+        const query = this.queryTarget.value.trim();
 
-  async fetchResults(query) {
-    const requestId = ++this.requestId;
-    const hasResults = this.resultTarget.childElementCount > 0;
-    this.resultTarget.classList.toggle(this.hiddenClass, !hasResults);
-    hasResults ? this.hidePlaceholder() : this.showPlaceholder();
+        if (query === "") {
+            this.requestId++;
+            this.hidePlaceholder();
+            this.resultTarget.innerHTML = "";
+            this.resultTarget.classList.add(this.hiddenClass);
+            return;
+        }
 
-    try {
-      const html = await this.#requestResults(query);
-
-      if (!this.#finishRequest(requestId) || query !== this.queryTarget.value.trim()) {
-        return;
-      }
-
-      this.resultTarget.innerHTML = html;
-      this.revealResults();
-    } catch {
-      if (this.#finishRequest(requestId)) {
-        // eslint-disable-next-line no-alert -- Preserve the native search failure notice.
-        alert(this.failedMessageValue);
-      }
-    }
-  }
-
-  async #requestResults(query) {
-    const response = await fetch(this.prefix(`/search/${encodeURIComponent(query)}`), {
-      method: "POST",
-      headers: { "X-CSRF-Token": document.head.querySelector('meta[name="csrf_token"]').content },
-    });
-
-    if (!response.ok) {
-      throw response;
+        this.fetchResults(query);
     }
 
-    return response.text();
-  }
+    fetchResults(query) {
+        const requestId = ++this.requestId;
 
-  #finishRequest(requestId) {
-    if (requestId !== this.requestId) {
-      return false;
+        if (this.resultTarget.childElementCount === 0) {
+            this.showPlaceholder();
+            this.resultTarget.classList.add(this.hiddenClass);
+        } else {
+            this.hidePlaceholder();
+        }
+
+        fetch(this.prefix(`/search/${encodeURIComponent(query)}`), {
+            method: "POST",
+            headers: {
+                "X-CSRF-Token": document.head.querySelector(
+                    'meta[name="csrf_token"]'
+                ).content,
+            },
+        })
+            .then(response => {
+                if (!response.ok) {
+                    return Promise.reject(response);
+                }
+
+                return response.text();
+            })
+            .then(html => {
+                if (requestId !== this.requestId) {
+                    return;
+                }
+
+                if (query !== this.queryTarget.value.trim()) {
+                    this.hidePlaceholder();
+                    this.resultTarget.classList.remove(this.hiddenClass);
+                    return;
+                }
+
+                this.hidePlaceholder();
+                this.resultTarget.innerHTML = html;
+                this.resultTarget.classList.remove(this.hiddenClass);
+                this.revealResults();
+            })
+            .catch(() => {
+                if (requestId !== this.requestId) {
+                    return;
+                }
+
+                this.hidePlaceholder();
+                this.resultTarget.classList.remove(this.hiddenClass);
+                alert(this.failedMessageValue);
+            });
     }
 
-    this.hidePlaceholder();
-    this.resultTarget.classList.remove(this.hiddenClass);
+    revealResults() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
 
-    return true;
-  }
-
-  revealResults() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+        this.resultTarget.animate([{ opacity: 0.92 }, { opacity: 1 }], {
+            duration: 120,
+            easing: "ease-out",
+        });
     }
 
-    this.resultTarget.animate(
-      [
-        { opacity: 0.92 },
-        { opacity: 1 },
-      ],
-      {
-        duration: 120,
-        easing: "ease-out",
-      },
-    );
-  }
+    showPlaceholder() {
+        if (!this.hasPlaceholderTarget) {
+            return;
+        }
 
-  showPlaceholder() {
-    if (!this.hasPlaceholderTarget) {
-      return;
+        this.placeholderTarget.classList.remove(this.hiddenClass);
     }
 
-    this.placeholderTarget.classList.remove(this.hiddenClass);
-  }
+    hidePlaceholder() {
+        if (!this.hasPlaceholderTarget) {
+            return;
+        }
 
-  hidePlaceholder() {
-    if (!this.hasPlaceholderTarget) {
-      return;
+        this.placeholderTarget.classList.add(this.hiddenClass);
     }
 
-    this.placeholderTarget.classList.add(this.hiddenClass);
-  }
+    keydown(event) {
+        if (!this.items.length) {
+            return;
+        }
 
-  keydown(event) {
-    if (this.items.length === 0) {
-      return;
+        switch (event.key) {
+            case "ArrowDown":
+                event.preventDefault();
+                this.move(1);
+                break;
+
+            case "ArrowUp":
+                event.preventDefault();
+                this.move(-1);
+                break;
+
+            case "Enter":
+                this.open();
+                break;
+        }
     }
 
-    switch (event.key) {
-      case "ArrowDown": {
-        event.preventDefault();
-        this.move(1);
-        break;
-      }
+    move(step) {
+        this.index += step;
 
-      case "ArrowUp": {
-        event.preventDefault();
-        this.move(-1);
-        break;
-      }
+        if (this.index < 0) {
+            this.index = this.items.length - 1;
+        }
 
-      case "Enter": {
-        this.open();
-        break;
-      }
-    }
-  }
+        if (this.index >= this.items.length) {
+            this.index = 0;
+        }
 
-  move(step) {
-    this.index += step;
-
-    if (this.index < 0) {
-      this.index = this.items.length - 1;
+        this.items[this.index].focus();
     }
 
-    if (this.index >= this.items.length) {
-      this.index = 0;
+    open() {
+        const link = this.items[this.index]?.querySelector("a");
+        link?.click();
     }
 
-    this.items[this.index].focus();
-  }
-
-  open() {
-    const link = this.items[this.index]?.querySelector("a");
-    link?.click();
-  }
-
-  get items() {
-    return [
-      ...this.resultTarget.querySelectorAll("[data-search-item]"),
-    ];
-  }
+    get items() {
+        return Array.from(
+            this.resultTarget.querySelectorAll("[data-search-item]")
+        );
+    }
 }

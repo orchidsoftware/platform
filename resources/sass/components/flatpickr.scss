@@ -1,10 +1,10 @@
 .flatpickr-wrapper {
-  width: 100%;
+    width: 100%;
 }
 
 .flatpickr-input {
-  &.form-control[readonly] {
-    color: $black;
-    background: $white;
-  }
+    &.form-control[readonly] {
+        background: $white;
+        color: $black;
+    }
 }

@@ -5,11 +5,8 @@
         "format": "prettier . --write",
         "format:check": "prettier . --check",
         "lint": "npm run lint:js && npm run lint:css",
-        "lint:fix": "npm run lint:js:fix && npm run lint:css:fix",
         "lint:js": "eslint . --max-warnings 0",
-        "lint:js:fix": "npm run lint:js -- --fix",
         "lint:css": "stylelint \"resources/sass/**/*.scss\" --max-warnings 0",
-        "lint:css:fix": "npm run lint:css -- --fix",
         "check": "npm run format:check && npm run lint"
     },
     "dependencies": {
@@ -56,23 +53,9 @@
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "eslint": "^10.9.1",
-        "eslint-plugin-import-x": "^4.17.1",
-        "eslint-plugin-jsdoc": "^65.0.1",
-        "eslint-plugin-n": "^18.3.0",
-        "eslint-plugin-promise": "^7.3.0",
-        "eslint-plugin-security": "^4.0.1",
-        "eslint-plugin-sonarjs": "^4.2.0",
-        "eslint-plugin-unicorn": "^79.0.0",
         "globals": "^17.11.0",
         "prettier": "3.9.9",
-        "prettier-plugin-multiline-arrays": "^4.1.11",
         "stylelint": "^17.16.0",
-        "stylelint-config-recess-order": "^7.8.0",
-        "stylelint-config-standard-scss": "^17.0.0"
-    },
-    "overrides": {
-        "eslint-plugin-sonarjs": {
-            "typescript": "5.9.3"
-        }
+        "stylelint-config-recommended-scss": "^17.0.1"
     }
 }

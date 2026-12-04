@@ -1,167 +1,161 @@
+import ApplicationController from "./application_controller";
 import * as Turbo from "@hotwired/turbo";
 import qs from "qs";
 
-import AppController from "./application_controller";
+export default class extends ApplicationController {
+    static get targets() {
+        return ["filterItem"];
+    }
 
-const FILTER_RIGHT_INSET = 4;
+    connect() {
+        // set focus first element for open dropdown
+        this.element.addEventListener("show.bs.dropdown", () => {
+            setTimeout(() => {
+                this.element.querySelector("input,textarea,select")?.focus();
+            });
+        });
+        this.element
+            .querySelectorAll("input,textarea,select")
+            .forEach(element => {
+                element.addEventListener("keydown", e => {
+                    if (e.keyCode === 13) {
+                        this.element
+                            .querySelector("button[type='submit']")
+                            .click();
+                    }
+                });
+            });
+    }
 
-export default class FilterController extends AppController {
-  static get targets() {
-    return [
-      "filterItem",
-    ];
-  }
+    /**
+     *
+     * @param event
+     */
+    submit(event) {
+        const screenEventSubmit = new Event("orchid:screen-submit");
+        event.target.dispatchEvent(screenEventSubmit);
 
-  connect() {
-    // set focus first element for open dropdown
-    this.element.addEventListener("show.bs.dropdown", () => {
-      setTimeout(() => {
-        this.element.querySelector("input,textarea,select")?.focus();
-      }, 0);
-    });
-    for (const element of this.element.querySelectorAll("input,textarea,select")) {
-      element.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          this.element.querySelector("button[type='submit']").click();
+        this.setAllFilter();
+        event.preventDefault();
+    }
+
+    onFilterClick(event) {
+        const currentIndex = this.filterItemTargets.findIndex(target =>
+            target.classList.contains("show")
+        );
+        const elem = event.currentTarget;
+        const index = parseInt(elem.dataset.filterIndex);
+        const filterItem = this.filterItemTargets[index];
+
+        if (currentIndex !== -1) {
+            // hidden current filter item
+            this.filterItemTargets[currentIndex].classList.remove("show");
+
+            if (currentIndex === index) {
+                return false;
+            }
         }
-      });
-    }
-  }
 
-  /**
-   * Notifies screen listeners and navigates to the selected filters.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
-  submit(event) {
-    const screenEventSubmit = new Event("orchid:screen-submit");
-    event.target.dispatchEvent(screenEventSubmit);
-
-    this.setAllFilter();
-    event.preventDefault();
-  }
-
-  onFilterClick(event) {
-    const currentIndex = this.filterItemTargets.findIndex((target) => target.classList.contains("show"));
-    const element = event.currentTarget;
-    const index = parseInt(element.dataset.filterIndex);
-    const filterItem = this.filterItemTargets[index];
-
-    if (currentIndex !== -1) {
-      // hidden current filter item
-      this.filterItemTargets[currentIndex].classList.remove("show");
-
-      if (currentIndex === index) {
-        return;
-      }
+        // show and position
+        filterItem.classList.add("show");
+        filterItem.style.top = `${elem.offsetTop}px`;
+        filterItem.style.left = `${elem.offsetParent.offsetWidth - 4}px`;
+        return false;
     }
 
-    // show and position
-    filterItem.classList.add("show");
-    filterItem.style.top = `${element.offsetTop}px`;
-    filterItem.style.left = `${element.offsetParent.offsetWidth - FILTER_RIGHT_INSET}px`;
-  }
-
-  onMenuClick(event) {
-    event.stopPropagation();
-  }
-
-  /**
-   * Serializes the filter form and retains the active sort order.
-   */
-  setAllFilter() {
-    const formElement = document.querySelector("#filters");
-
-    const filters = this.formToObject(formElement);
-    filters.sort = this.getUrlParameter("sort");
-
-    const params = qs.stringify(this.removeEmpty(filters), {
-      encodeValuesOnly: true,
-      arrayFormat: "repeat",
-    });
-
-    Turbo.visit(this.getUrl(params), { action: "replace" });
-  }
-
-  /**
-   * Keeps only populated filter fields for the query string.
-   *
-   * @param {Record<string, unknown>} filter - The filter values collected from the form.
-   * @returns {Record<string, unknown>} - Keeps only populated filter fields for the query string.
-   */
-  removeEmpty(filter) {
-    const entries = Object.entries(filter).filter(
-      ([
-        ,
-        value,
-      ]) =>
-        ![
-          null,
-          undefined,
-          "",
-        ].includes(value),
-    );
-
-    return Object.fromEntries(entries);
-  }
-
-  /**
-   * Clears filter parameters and retains the active sort order.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
-  clear(event) {
-    const filters = {
-      sort: this.getUrlParameter("sort"),
-    };
-
-    const params = qs.stringify(this.removeEmpty(filters), {
-      encodeValuesOnly: true,
-      arrayFormat: "repeat",
-    });
-
-    Turbo.visit(this.getUrl(params), { action: "replace" });
-    event.preventDefault();
-  }
-
-  /**
-   * Resets the controls for one filter badge and submits the remaining filters.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
-  clearFilter(event) {
-    const { filter } = event.currentTarget.dataset;
-
-    for (const element of document.querySelectorAll(`input[name^='filter[${CSS.escape(filter)}]']`)) {
-      element.value = "";
+    onMenuClick(event) {
+        event.stopPropagation();
     }
 
-    for (const element of document.querySelectorAll(`select[name^='filter[${CSS.escape(filter)}]']`)) {
-      element.selectedIndex = -1;
+    /**
+     *
+     */
+    setAllFilter() {
+        const formElement = document.getElementById("filters");
+
+        const filters = this.formToObject(formElement);
+        filters.sort = this.getUrlParameter("sort");
+
+        const params = qs.stringify(this.removeEmpty(filters), {
+            encodeValuesOnly: true,
+            arrayFormat: "repeat",
+        });
+
+        Turbo.visit(this.getUrl(params), { action: "replace" });
     }
 
-    this.element.remove();
-    this.setAllFilter();
-    event.preventDefault();
-  }
+    /**
+     *
+     * @param filter
+     * @returns {*}
+     */
+    removeEmpty(filter) {
+        Object.keys(filter).forEach(key => {
+            const value = filter[key];
 
-  /**
-   * Reads the first matching query parameter on the current page.
-   *
-   * @param {string} property - The query parameter name to look up.
-   * @returns {string} - The first matching query parameter on the current page.
-   */
-  getUrlParameter(property) {
-    return new URLSearchParams(location.search).get(property) ?? "";
-  }
+            if (value === null || value === undefined || value === "") {
+                delete filter[key];
+            }
+        });
 
-  /**
-   * Builds the filter destination for the current route.
-   *
-   * @param {string | Record<string, string>} params - The query parameters sent to the destination.
-   * @returns {string} - The filter destination for the current route.
-   */
-  getUrl(params) {
-    return `${location.origin + location.pathname}?${params}`;
-  }
+        return filter;
+    }
+
+    /**
+     *
+     * @param event
+     */
+    clear(event) {
+        const filters = {
+            sort: this.getUrlParameter("sort"),
+        };
+
+        const params = qs.stringify(this.removeEmpty(filters), {
+            encodeValuesOnly: true,
+            arrayFormat: "repeat",
+        });
+
+        Turbo.visit(this.getUrl(params), { action: "replace" });
+        event.preventDefault();
+    }
+
+    /**
+     *
+     * @param event
+     */
+    clearFilter(event) {
+        const { filter } = event.currentTarget.dataset;
+        document
+            .querySelectorAll(`input[name^='filter[${filter}]']`)
+            .forEach(function (el) {
+                el.value = "";
+            });
+        document
+            .querySelectorAll(`select[name^='filter[${filter}]']`)
+            .forEach(function (el) {
+                el.selectedIndex = -1;
+            });
+
+        this.element.remove();
+        this.setAllFilter();
+        event.preventDefault();
+    }
+
+    /**
+     *
+     * @param property
+     * @returns {string}
+     */
+    getUrlParameter(property) {
+        return new URLSearchParams(window.location.search).get(property) ?? "";
+    }
+
+    /**
+     *
+     * @param params
+     * @returns {string}
+     */
+    getUrl(params) {
+        return `${window.location.origin + window.location.pathname}?${params}`;
+    }
 }

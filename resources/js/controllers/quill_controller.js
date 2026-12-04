@@ -1,228 +1,205 @@
+import ApplicationController from "./application_controller";
 import Quill from "quill";
-
 import { uploadFile } from "../helpers/upload";
 
-import AppController from "./application_controller";
+export default class extends ApplicationController {
+    /**
+     *
+     */
+    connect() {
+        if (this.editor && this.element.contains(this.editor.root)) return;
 
-const COLOR_PALETTE = [
-  "#000000",
-  "#e60000",
-  "#ff9900",
-  "#ffff00",
-  "#008a00",
-  "#0066cc",
-  "#9933ff",
-  "#ffffff",
-  "#facccc",
-  "#ffebcc",
-  "#ffffcc",
-  "#cce8cc",
-  "#cce0f5",
-  "#ebd6ff",
-  "#bbbbbb",
-  "#f06666",
-  "#ffc266",
-  "#ffff66",
-  "#66b966",
-  "#66a3e0",
-  "#c285ff",
-  "#888888",
-  "#a10000",
-  "#b26b00",
-  "#b2b200",
-  "#006100",
-  "#0047b2",
-  "#6b24b2",
-  "#444444",
-  "#5c0000",
-  "#663d00",
-  "#666600",
-  "#003700",
-  "#002966",
-  "#3d1466",
-  "custom-color",
-];
+        const quill = Quill;
+        const selector = this.element.querySelector(".quill").id;
+        const textarea = this.element.querySelector("textarea");
 
-export default class QuillController extends AppController {
-  /**
-   * Mounts Quill with the configured toolbar and exposes its setup event.
-   */
-  connect() {
-    if (this.editor && this.element.contains(this.editor.root)) {
-      return;
+        const options = {
+            placeholder: textarea.placeholder,
+            readOnly: textarea.readOnly || textarea.disabled,
+            theme: "snow",
+            modules: {
+                toolbar: {
+                    container: this.containerToolbar(),
+                },
+            },
+        };
+
+        // Dispatch the event for customization and installation of plugins
+        document.dispatchEvent(
+            new CustomEvent("orchid:quill", {
+                detail: {
+                    quill: quill,
+                    options: options,
+                },
+            })
+        );
+
+        this.editor = new quill(`#${selector}`, options);
+
+        // quill editor add image handler
+        const isBase64Format = JSON.parse(this.data.get("base64"));
+        if (!isBase64Format) {
+            this.editor.getModule("toolbar").addHandler("image", () => {
+                this.selectLocalImage();
+            });
+        }
+
+        const value = textarea.value;
+
+        // set value
+        this.editor.root.innerHTML = textarea.value = value;
+
+        // save value
+        this.editor.on("text-change", () => {
+            // When usage this.editor.root.innerHtml "/n/r" has been lost
+            textarea.value =
+                this.element.querySelector(".ql-editor").innerHTML || "";
+            textarea.dispatchEvent(new Event("change"));
+        });
+
+        this.editor.getModule("toolbar").addHandler("color", value => {
+            this.editor.format("color", this.customColor(value));
+        });
+
+        this.editor.getModule("toolbar").addHandler("background", value => {
+            this.editor.format("background", this.customColor(value));
+        });
     }
 
-    const quill = Quill;
-    const selector = this.element.querySelector(".quill").id;
-    const textarea = this.element.querySelector("textarea");
-
-    const options = {
-      placeholder: textarea.placeholder,
-      readOnly: textarea.readOnly || textarea.disabled,
-      theme: "snow",
-      modules: {
-        toolbar: {
-          container: this.containerToolbar(),
-        },
-      },
+    /**
+     * Show dialog for custom color
+     *
+     * @param value
+     */
+    customColor = value => {
+        return value === "custom-color"
+            ? window.prompt(
+                  "Enter Color Code (#c0ffee or rgba(255, 0, 0, 0.5))"
+              )
+            : value;
     };
 
-    // Dispatch the event for customization and installation of plugins
-    document.dispatchEvent(
-      new CustomEvent("orchid:quill", {
-        detail: {
-          quill,
-          options,
-        },
-      }),
-    );
-
-    this.editor = new quill(`#${selector}`, options);
-
-    this.#connectToolbar(textarea);
-  }
-
-  #connectToolbar(textarea) {
-    const isBase64Format = JSON.parse(this.data.get("base64"));
-
-    if (!isBase64Format) {
-      this.editor.getModule("toolbar").addHandler("image", () => {
-        this.selectLocalImage();
-      });
+    colors() {
+        return [
+            "#000000",
+            "#e60000",
+            "#ff9900",
+            "#ffff00",
+            "#008a00",
+            "#0066cc",
+            "#9933ff",
+            "#ffffff",
+            "#facccc",
+            "#ffebcc",
+            "#ffffcc",
+            "#cce8cc",
+            "#cce0f5",
+            "#ebd6ff",
+            "#bbbbbb",
+            "#f06666",
+            "#ffc266",
+            "#ffff66",
+            "#66b966",
+            "#66a3e0",
+            "#c285ff",
+            "#888888",
+            "#a10000",
+            "#b26b00",
+            "#b2b200",
+            "#006100",
+            "#0047b2",
+            "#6b24b2",
+            "#444444",
+            "#5c0000",
+            "#663d00",
+            "#666600",
+            "#003700",
+            "#002966",
+            "#3d1466",
+            "custom-color",
+        ];
     }
 
-    this.editor.root.innerHTML = textarea.value;
-    this.editor.on("text-change", () => {
-      textarea.value = this.editor.root.innerHTML;
-      textarea.dispatchEvent(new Event("change"));
-    });
+    containerToolbar() {
+        const controlsGroup = {
+            text: ["bold", "italic", "underline", "strike", "link", "clean"],
+            quote: ["blockquote", "code-block"],
+            color: [{ color: this.colors() }, { background: this.colors() }],
+            header: [
+                { header: "1" },
+                { header: "2" },
+                { header: "3" },
+                { header: "4" },
+                { header: "5" },
+                { header: "6" },
+            ],
+            list: [{ list: "ordered" }, { list: "bullet" }],
+            format: [{ indent: "-1" }, { indent: "+1" }, { align: [] }],
+            media: ["image", "video"],
+        };
 
-    const toolbar = this.editor.getModule("toolbar");
-    toolbar.addHandler("color", (value) => this.editor.format("color", this.customColor(value)));
-    toolbar.addHandler("background", (value) => this.editor.format("background", this.customColor(value)));
-  }
-
-  /**
-   * Resolves the selected palette entry or collects a custom CSS color.
-   *
-   * @param {string} value - The color chosen from the toolbar.
-   * @returns {string | null} - The CSS color, or null when the user cancels the prompt.
-   */
-  customColor(value) {
-    if (value !== "custom-color") {
-      return value;
+        return JSON.parse(this.data.get("toolbar")).map(
+            tool => controlsGroup[tool]
+        );
     }
 
-    // eslint-disable-next-line no-alert -- Preserve Quill's native prompt for custom CSS colors.
-    return prompt("Enter Color Code (#c0ffee or rgba(255, 0, 0, 0.5))");
-  }
+    /**
+     * Step1. select local image
+     *
+     */
+    selectLocalImage() {
+        const input = document.createElement("input");
+        input.setAttribute("type", "file");
+        input.click();
 
-  colors() {
-    return [
-      ...COLOR_PALETTE,
-    ];
-  }
+        // Listen upload local image and save to server
+        input.onchange = () => {
+            const file = input.files[0];
 
-  containerToolbar() {
-    const controlsGroup = {
-      text: [
-        "bold",
-        "italic",
-        "underline",
-        "strike",
-        "link",
-        "clean",
-      ],
-      quote: [
-        "blockquote",
-        "code-block",
-      ],
-      color: [
-        { color: this.colors() },
-        { background: this.colors() },
-      ],
-      header: this.#headingOptions(),
-      list: [
-        { list: "ordered" },
-        { list: "bullet" },
-      ],
-      format: [
-        { indent: "-1" },
-        { indent: "+1" },
-        { align: [] },
-      ],
-      media: [
-        "image",
-        "video",
-      ],
-    };
-
-    return JSON.parse(this.data.get("toolbar")).map((tool) => controlsGroup[tool]);
-  }
-
-  #headingOptions() {
-    return [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-    ].map((header) => ({ header }));
-  }
-
-  /**
-   * Step1. Select local image.
-   */
-  selectLocalImage() {
-    const input = document.createElement("input");
-    input.setAttribute("type", "file");
-    input.click();
-
-    // Listen upload local image and save to server
-    input.addEventListener("change", () => {
-      const file = input.files[0];
-
-      // file type is only image.
-      if (/^image\//.test(file.type)) {
-        this.saveToServer(file);
-
-        return;
-      }
-
-      this.alert("Validation error", "You could only upload images.", "danger");
-      console.warn("You could only upload images.");
-    });
-  }
-
-  /**
-   * Step2. Save to server.
-   *
-   * @param {File} file - The file chosen for upload.
-   */
-  async saveToServer(file) {
-    try {
-      const data = await uploadFile(this.prefix("/files"), file, {
-        field: "image",
-        data: { group: this.data.get("groups") },
-      });
-
-      this.insertToEditor(data.url);
-    } catch (error) {
-      this.alert("Validation error", "Quill image upload failed");
-      console.warn("quill image upload failed");
-      console.warn(error);
+            // file type is only image.
+            if (/^image\//.test(file.type)) {
+                this.saveToServer(file);
+            } else {
+                this.alert(
+                    "Validation error",
+                    "You could only upload images.",
+                    "danger"
+                );
+                console.warn("You could only upload images.");
+            }
+        };
     }
-  }
 
-  /**
-   * Step3. Insert image url to rich editor.
-   *
-   * @param {string} url - The URL supplied to the current operation.
-   */
-  insertToEditor(url) {
-    // push image url to rich editor.
-    const range = this.editor.getSelection();
-    this.editor.insertEmbed(range.index, "image", url);
-  }
+    /**
+     * Step2. save to server
+     *
+     * @param {File} file
+     */
+    saveToServer(file) {
+        uploadFile(this.prefix("/files"), file, {
+            field: "image",
+            data: {
+                group: this.data.get("groups"),
+            },
+        })
+            .then(data => {
+                this.insertToEditor(data.url);
+            })
+            .catch(error => {
+                this.alert("Validation error", "Quill image upload failed");
+                console.warn("quill image upload failed");
+                console.warn(error);
+            });
+    }
+
+    /**
+     * Step3. insert image url to rich editor.
+     *
+     * @param {string} url
+     */
+    insertToEditor(url) {
+        // push image url to rich editor.
+        const range = this.editor.getSelection();
+        this.editor.insertEmbed(range.index, "image", url);
+    }
 }

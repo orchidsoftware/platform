@@ -4819,15 +4819,15 @@ performance.
 - Attachments to each model
 - The ability to duplicate a file has been removed
 - Removing submodules (Will be in separate packages):
-  - Graphical installation
-  - Backups
-  - Defender
-  - Viewing logs
-  - Monitor
-  - Robot.txt Editor
-  - Scheme
-  - UTM Tag Generator
-  - View all php settings (Form)
+    - Graphical installation
+    - Backups
+    - Defender
+    - Viewing logs
+    - Monitor
+    - Robot.txt Editor
+    - Scheme
+    - UTM Tag Generator
+    - View all php settings (Form)
 
 ### Removed
 
