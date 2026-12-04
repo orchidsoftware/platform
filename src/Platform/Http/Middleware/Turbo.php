@@ -37,11 +37,7 @@ class Turbo
 
         $response = $next($request);
 
-        if (! $this->turboVisit($request)) {
-            return $response;
-        }
-
-        if (! $response instanceof RedirectResponse) {
+        if (! $this->turboVisit($request) || ! $response instanceof RedirectResponse) {
             return $response;
         }
 

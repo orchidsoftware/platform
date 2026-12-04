@@ -68,6 +68,7 @@ return Soda::configure()
         new Complexity\NoUnneededTernary(),
         new Complexity\NoUselessConcat(),
         new Complexity\NoUselessReturn(),
+        new Complexity\PreferCombinedGuards(),
         new Complexity\PreferContinue(),
         new Complexity\PreferNullCoalesceAssignment(),
 

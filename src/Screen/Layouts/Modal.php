@@ -284,11 +284,7 @@ class Modal extends Layout
     {
         $screen = Orchid::getCurrentScreen();
 
-        if (! $screen) {
-            return [];
-        }
-
-        if (empty($this->dataLoadingMethod)) {
+        if (! $screen || empty($this->dataLoadingMethod)) {
             return [];
         }
 
