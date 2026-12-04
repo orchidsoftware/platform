@@ -48,8 +48,13 @@ trait Chartable
      * @param string|DateTimeInterface|null $stopDate
      * @param literal-string|null           $dateColumn
      */
-    private function groupByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
-    {
+    private function groupByDays(
+        Builder $builder,
+        string $value,
+        $startDate = null,
+        $stopDate = null,
+        ?string $dateColumn = null
+    ): TimeCollection {
         $dateColumn ??= $builder->getModel()->getCreatedAtColumn();
 
         $startDate = empty($startDate)
@@ -87,8 +92,12 @@ trait Chartable
      * @param literal-string|null           $dateColumn
      */
     #[Scope]
-    protected function countByDays(Builder $builder, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
-    {
+    protected function countByDays(
+        Builder $builder,
+        $startDate = null,
+        $stopDate = null,
+        ?string $dateColumn = null
+    ): TimeCollection {
         return $this->groupByDays($builder, 'count(*)', $startDate, $stopDate, $dateColumn);
     }
 
@@ -102,8 +111,13 @@ trait Chartable
      * @param literal-string|null           $dateColumn
      */
     #[Scope]
-    protected function averageByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
-    {
+    protected function averageByDays(
+        Builder $builder,
+        string $value,
+        $startDate = null,
+        $stopDate = null,
+        ?string $dateColumn = null
+    ): TimeCollection {
         return $this->groupByDays($builder, "avg($value)", $startDate, $stopDate, $dateColumn);
     }
 
@@ -117,8 +131,13 @@ trait Chartable
      * @param literal-string|null           $dateColumn
      */
     #[Scope]
-    protected function sumByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
-    {
+    protected function sumByDays(
+        Builder $builder,
+        string $value,
+        $startDate = null,
+        $stopDate = null,
+        ?string $dateColumn = null
+    ): TimeCollection {
         return $this->groupByDays($builder, "sum($value)", $startDate, $stopDate, $dateColumn);
     }
 
@@ -132,8 +151,13 @@ trait Chartable
      * @param literal-string|null           $dateColumn
      */
     #[Scope]
-    protected function maxByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
-    {
+    protected function maxByDays(
+        Builder $builder,
+        string $value,
+        $startDate = null,
+        $stopDate = null,
+        ?string $dateColumn = null
+    ): TimeCollection {
         return $this->groupByDays($builder, "max($value)", $startDate, $stopDate, $dateColumn);
     }
 
@@ -147,8 +171,13 @@ trait Chartable
      * @param literal-string|null           $dateColumn
      */
     #[Scope]
-    protected function minByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, ?string $dateColumn = null): TimeCollection
-    {
+    protected function minByDays(
+        Builder $builder,
+        string $value,
+        $startDate = null,
+        $stopDate = null,
+        ?string $dateColumn = null
+    ): TimeCollection {
         return $this->groupByDays($builder, "min($value)", $startDate, $stopDate, $dateColumn);
     }
 
@@ -164,8 +193,13 @@ trait Chartable
      * @param literal-string                $dateColumn
      */
     #[Scope]
-    protected function valuesByDays(Builder $builder, string $value, $startDate = null, $stopDate = null, string $dateColumn = 'created_at'): TimeCollection
-    {
+    protected function valuesByDays(
+        Builder $builder,
+        string $value,
+        $startDate = null,
+        $stopDate = null,
+        string $dateColumn = 'created_at'
+    ): TimeCollection {
         return $this->groupByDays($builder, $value, $startDate, $stopDate, $dateColumn);
     }
 }

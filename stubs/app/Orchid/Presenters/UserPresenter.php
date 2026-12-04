@@ -57,7 +57,9 @@ class UserPresenter extends Presenter implements Personable, Searchable
     {
         $hash = md5(strtolower(trim($this->entity->email)));
 
-        $default = urlencode('https://raw.githubusercontent.com/orchidsoftware/.github/main/web/avatars/gravatar.png');
+        $default = urlencode(
+            'https://raw.githubusercontent.com/orchidsoftware/.github/main/web/avatars/gravatar.png'
+        );
 
         return "https://www.gravatar.com/avatar/$hash?d=$default";
     }

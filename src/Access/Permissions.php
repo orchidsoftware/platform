@@ -204,7 +204,11 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
     {
         return match (true) {
             is_bool($value)   => $value,
-            is_string($value) => filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $value !== '',
+            is_string($value) => filter_var(
+                $value,
+                FILTER_VALIDATE_BOOLEAN,
+                FILTER_NULL_ON_FAILURE
+            ) ?? $value !== '',
             default           => (bool) $value,
         };
     }

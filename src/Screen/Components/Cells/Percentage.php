@@ -24,6 +24,11 @@ class Percentage extends Component
      */
     public function render()
     {
-        return number_format($this->value * 100, $this->decimals, $this->decimal_separator, $this->thousands_separator).'%';
+        return number_format(
+            $this->value * 100,
+            $this->decimals,
+            $this->decimal_separator,
+            $this->thousands_separator
+        ).'%';
     }
 }

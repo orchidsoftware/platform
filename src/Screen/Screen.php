@@ -209,7 +209,10 @@ abstract class Screen extends Controller
     {
         $query = $this->callMethod('query', $httpQueryArguments);
 
-        return tap(new Repository($query), fn (Repository $repository) =>  $this->fillPublicProperty($repository));
+        return tap(
+            new Repository($query),
+            fn (Repository $repository) => $this->fillPublicProperty($repository)
+        );
     }
 
     /**

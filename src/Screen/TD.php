@@ -322,7 +322,9 @@ class TD extends Cell
      */
     public function buildTd($repository, ?object $loop = null)
     {
-        $value = $this->render ? $this->handler($repository, $loop) : $this->getContent($repository);
+        $value = $this->render
+            ? $this->handler($repository, $loop)
+            : $this->getContent($repository);
 
         return view('orchid::partials.layouts.td', [
             'align'   => $this->align,
@@ -399,7 +401,9 @@ class TD extends Cell
      */
     public static function isShowVisibleColumns($columns): bool
     {
-        return collect($columns)->filter(fn ($column) => $column->isAllowUserHidden())->isNotEmpty();
+        return collect($columns)
+            ->filter(fn ($column) => $column->isAllowUserHidden())
+            ->isNotEmpty();
     }
 
     /**

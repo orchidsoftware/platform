@@ -102,12 +102,15 @@ class Repeater extends Field
         if ($this->get('cloneableRows')) {
             foreach ($this->get('fields') as $field) {
                 if ($field instanceof self || $field instanceof KeyValue) {
-                    throw new InvalidArgumentException('Repeater rows containing Repeater or KeyValue fields cannot be duplicated.');
+                    throw new InvalidArgumentException(
+                        'Repeater rows containing Repeater or KeyValue fields cannot be duplicated.'
+                    );
                 }
             }
         }
 
-        if (request()->hasSession() && Arr::has(request()->session()->getOldInput(), $this->getOldName())) {
+        if (request()->hasSession()
+            && Arr::has(request()->session()->getOldInput(), $this->getOldName())) {
             $value = $this->getOldValue();
 
             // Child values and validation errors still use the submitted row keys.

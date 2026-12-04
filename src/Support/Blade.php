@@ -101,7 +101,9 @@ class Blade
 
         $view = self::compiler()->componentClass($component);
 
-        return is_subclass_of($view, ViewComponent::class) ? [$view, null] : [AnonymousComponent::class, $view];
+        return is_subclass_of($view, ViewComponent::class)
+            ? [$view, null]
+            : [AnonymousComponent::class, $view];
     }
 
     /**

@@ -30,7 +30,9 @@ class Text extends Component
                               @empty(!$title)<strong class="d-block">{{ $title }}</strong>@endempty
                               <span class="text-muted">{{ $text }}</span></div>', [
             'class' => $this->clamp ? 'line-clamp-'.$this->clamp : '',
-            'title' => $this->title ? Str::of($this->value->getContent($this->title))->words($this->words) : '',
+            'title' => $this->title
+                ? Str::of($this->value->getContent($this->title))->words($this->words)
+                : '',
             'text'  => Str::of($this->value->getContent($this->text))->words($this->words),
         ]);
     }

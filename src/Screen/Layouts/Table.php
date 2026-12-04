@@ -65,7 +65,9 @@ abstract class Table extends Layout
 
         $content = $repository->getContent($this->target);
 
-        $rows = is_a($content, Paginator::class) || is_a($content, CursorPaginator::class) ? $content : collect()->merge($content);
+        $rows = is_a($content, Paginator::class) || is_a($content, CursorPaginator::class)
+            ? $content
+            : collect()->merge($content);
 
         return view($this->template, [
             'repository'     => $repository,
@@ -154,8 +156,10 @@ abstract class Table extends Layout
      * @param Collection<array-key, TD>                                                                  $columns
      * @param Collection<array-key, mixed>|Paginator<array-key, mixed>|CursorPaginator<array-key, mixed> $row
      */
-    protected function hasHeader(Collection $columns, Collection|Paginator|CursorPaginator $row): bool
-    {
+    protected function hasHeader(
+        Collection $columns,
+        Collection|Paginator|CursorPaginator $row
+    ): bool {
         if ($columns->count() < 2) {
             return false;
         }

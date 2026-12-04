@@ -60,8 +60,11 @@ class DynamicTestScreen
      * @param string|null          $route      Route name
      * @param array<string>|string $middleware Middleware to be used
      */
-    public function register(string $screen, ?string $route = null, array|string $middleware = 'web'): DynamicTestScreen
-    {
+    public function register(
+        string $screen,
+        ?string $route = null,
+        array|string $middleware = 'web'
+    ): DynamicTestScreen {
         Route::screen('/_test/'.($route ?? $this->name), $screen)
             ->middleware($middleware)
             ->name($this->name);
@@ -122,8 +125,11 @@ class DynamicTestScreen
      *
      * @return TestResponse<Response>
      */
-    public function method(string $method, array $parameters = [], array $headers = []): TestResponse
-    {
+    public function method(
+        string $method,
+        array $parameters = [],
+        array $headers = []
+    ): TestResponse {
         $route = $this->route(array_merge(
             $this->parameters,
             ['method' => $method]

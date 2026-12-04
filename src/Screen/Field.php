@@ -157,7 +157,9 @@ class Field implements \Stringable, Fieldable, Htmlable
             return $this->macroCall($method, $parameters);
         }
 
-        $arguments = collect($parameters)->map(static fn ($argument) => $argument instanceof Closure ? $argument() : $argument);
+        $arguments = collect($parameters)->map(
+            static fn ($argument) => $argument instanceof Closure ? $argument() : $argument
+        );
 
         if (method_exists($this, $method)) {
             $this->$method($arguments);

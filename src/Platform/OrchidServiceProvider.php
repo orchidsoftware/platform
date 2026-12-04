@@ -73,7 +73,12 @@ abstract class OrchidServiceProvider extends ServiceProvider
     {
         // Register the menu items
         View::composer('orchid::dashboard', function () {
-            $elements = [...$this->menu(), ...$this->registerMenu(), ...$this->registerMainMenu(), ...$this->registerProfileMenu()];
+            $elements = [
+                ...$this->menu(),
+                ...$this->registerMenu(),
+                ...$this->registerMainMenu(),
+                ...$this->registerProfileMenu(),
+            ];
 
             foreach ($elements as $element) {
                 $this->orchidSingleton()->registerMenuElement($element);
@@ -130,7 +135,9 @@ abstract class OrchidServiceProvider extends ServiceProvider
     {
         $iconFinder = $this->app->make(IconFinder::class);
 
-        collect($this->icons())->each(fn ($path, $prefix) => $iconFinder->registerIconDirectory($prefix, $path));
+        collect($this->icons())->each(
+            fn ($path, $prefix) => $iconFinder->registerIconDirectory($prefix, $path)
+        );
 
         return $this;
     }

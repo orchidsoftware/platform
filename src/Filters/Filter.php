@@ -105,7 +105,8 @@ abstract class Filter
 
     public function render(): string
     {
-        $fields = collect($this->display())->map(fn (Fieldable $field) => $field->set('form', 'filters'));
+        $fields = collect($this->display())
+            ->map(fn (Fieldable $field) => $field->set('form', 'filters'));
         $params = $this->query();
 
         $builder = new \Orchid\Screen\Builder($fields, new Repository($params));
@@ -130,7 +131,11 @@ abstract class Filter
 
         return empty($parameters)
             || $this->request->hasAny($parameters)
-            || $this->request->collect()->dot()->keys()->filter(fn (string $name) => Str::of($name)->is($parameters))->isNotEmpty();
+            || $this->request->collect()
+                ->dot()
+                ->keys()
+                ->filter(fn (string $name) => Str::of($name)->is($parameters))
+                ->isNotEmpty();
     }
 
     /**
