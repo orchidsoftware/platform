@@ -53,11 +53,10 @@ class Matrix extends Field
                 $value = collect($this->get('value', []))
                     ->sortKeys()
                     ->toArray();
+                $numericKeys = array_filter(array_keys($value), is_int(...));
 
                 $this->set('value', $value);
-                $this->set('index',
-                    empty($value) ? 0 : array_key_last($value)
-                );
+                $this->set('index', max([0, ...$numericKeys]));
             })
             ->addBeforeRender(function () {
                 $fields = $this->get('fields');

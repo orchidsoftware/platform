@@ -93,6 +93,22 @@ class MatrixTest extends TestFieldsUnitCase
         $this->assertStringContainsString($input, $view);
     }
 
+    public function testNewRowsStartAfterTheLargestNumericKey(): void
+    {
+        $matrix = Matrix::make('matrix')
+            ->columns(['name'])
+            ->value([
+                7         => ['name' => 'Scheduled'],
+                'pending' => ['name' => 'Pending'],
+            ]);
+
+        $view = self::renderField($matrix);
+
+        $this->assertStringContainsString('data-matrix-index="7"', $view);
+        $this->assertStringContainsString('name="matrix[7][name]"', $view);
+        $this->assertStringContainsString('name="matrix[pending][name]"', $view);
+    }
+
     public function testCustomIdPrefix(): void
     {
         $matrix = Matrix::make('matrix')
