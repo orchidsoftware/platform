@@ -29,9 +29,7 @@ class RouteResolveScreenTest extends TestFeatureCase
 
     public function testImplicitBinding(): void
     {
-        Route::screen('bind/users/{user}', ModelRouteBindScreen::class)
-            ->name('bind.implicit-binding')
-            ->middleware(config('orchid.middleware.private'));
+        $this->registerPrivateScreen('bind/users/{user}', ModelRouteBindScreen::class, 'bind.implicit-binding');
 
         $user = User::factory()->create();
 
@@ -47,9 +45,7 @@ class RouteResolveScreenTest extends TestFeatureCase
 
     public function testImplicitBindingWhenAllowNull(): void
     {
-        Route::screen('bind/users/{user?}', ModelRouteBindScreen::class)
-            ->name('bind.implicit-binding')
-            ->middleware(config('orchid.middleware.private'));
+        $this->registerPrivateScreen('bind/users/{user?}', ModelRouteBindScreen::class, 'bind.implicit-binding');
 
         $user = $this->createAdminUser();
 
@@ -63,9 +59,7 @@ class RouteResolveScreenTest extends TestFeatureCase
 
     public function testCustomizingKey(): void
     {
-        Route::screen('bind/users/{user:email}', ModelRouteBindScreen::class)
-            ->name('bind.customizing-key')
-            ->middleware(config('orchid.middleware.private'));
+        $this->registerPrivateScreen('bind/users/{user:email}', ModelRouteBindScreen::class, 'bind.customizing-key');
 
         $user = User::factory()->create();
 
@@ -83,9 +77,7 @@ class RouteResolveScreenTest extends TestFeatureCase
     {
         Route::model('bind', User::class);
 
-        Route::screen('bind/users/{bind}', ModelRouteParamBindScreen::class)
-            ->name('bind.explicit-binding')
-            ->middleware(config('orchid.middleware.private'));
+        $this->registerPrivateScreen('bind/users/{bind}', ModelRouteParamBindScreen::class, 'bind.explicit-binding');
 
         $user = User::factory()->create();
 
@@ -103,9 +95,7 @@ class RouteResolveScreenTest extends TestFeatureCase
     {
         Route::bind('user', fn ($value) => User::where('email', $value)->firstOrFail());
 
-        Route::screen('bind/users/{user}', ModelRouteBindScreen::class)
-            ->name('bind.resolution-logic')
-            ->middleware(config('orchid.middleware.private'));
+        $this->registerPrivateScreen('bind/users/{user}', ModelRouteBindScreen::class, 'bind.resolution-logic');
 
         $user = User::factory()->create();
 
@@ -117,5 +107,16 @@ class RouteResolveScreenTest extends TestFeatureCase
                 'value="'.$user->id.'"',
                 'value="'.e($user->email).'"',
             ]);
+    }
+
+    private function registerPrivateScreen(string $uri, string $screen, string $name): void
+    {
+        $middleware = config('orchid.middleware.private');
+
+        self::assertNotNull($middleware);
+
+        Route::screen($uri, $screen)
+            ->middleware($middleware)
+            ->name($name);
     }
 }
