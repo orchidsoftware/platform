@@ -213,6 +213,8 @@ class Modal extends Layout
     }
 
     /**
+     * Keep the modal open on clicks outside the dialog.
+     *
      * @return $this
      */
     public function staticBackdrop(bool $status = true): self

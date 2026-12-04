@@ -100,6 +100,9 @@ class Chart extends Layout
         return $this;
     }
 
+    /**
+     * Set the height in pixels.
+     */
     public function height(int $height): static
     {
         return $this->options(['height' => $height]);
@@ -114,6 +117,8 @@ class Chart extends Layout
     }
 
     /**
+     * Accept a flag or fromOpacity and toOpacity values between 0 and 1.
+     *
      * @param bool|array<string, scalar> $gradient
      */
     public function gradient(bool|array $gradient = true): static
@@ -141,12 +146,17 @@ class Chart extends Layout
         return $this->options(['legend' => $legend]);
     }
 
+    /**
+     * Limit the number of segments in pie and percentage charts.
+     */
     public function maxSlices(int $maxSlices): static
     {
         return $this->options(['maxSlices' => $maxSlices]);
     }
 
     /**
+     * Add a labeled reference value to the chart data.
+     *
      * @param array<string, mixed> $options
      */
     public function marker(string $label, int|float $value, array $options = []): static

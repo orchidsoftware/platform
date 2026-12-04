@@ -151,6 +151,8 @@ trait UserAccess
     }
 
     /**
+     * Detach the role, dispatch its removal event, and clear cached permissions.
+     *
      * @return $this
      */
     public function removeRole(Model $role)
@@ -180,6 +182,8 @@ trait UserAccess
     }
 
     /**
+     * Replace role assignments. Pass null or an empty array to clear them.
+     *
      * @param array<array-key, int|string|Model|array<string, mixed>>|null $roles
      *
      * @return $this
@@ -222,6 +226,8 @@ trait UserAccess
     }
 
     /**
+     * Detach role assignments before deleting a user without soft deletes.
+     *
      * @throws Exception
      */
     public function delete(): bool

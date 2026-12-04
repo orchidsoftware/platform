@@ -156,6 +156,8 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
     }
 
     /**
+     * Return all assigned states, including inactive permissions.
+     *
      * @return array<string, bool>
      */
     public function toArray(): array
@@ -172,6 +174,8 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
     }
 
     /**
+     * Ignore empty or non-string slugs and normalize each state to a boolean.
+     *
      * @param array<mixed> $permissions
      *
      * @return array<string, bool>

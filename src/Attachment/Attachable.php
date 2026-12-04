@@ -15,6 +15,8 @@ use Orchid\Support\Facades\Orchid;
 trait Attachable
 {
     /**
+     * Pass a group to limit the attachment relationship to that group.
+     *
      * @deprecated Use the `attachment` method instead.
      * This method will be removed in the next major release.
      *

@@ -156,6 +156,8 @@ class Attachment extends Model
     }
 
     /**
+     * Delete the file only for the last attachment with this hash on the disk.
+     *
      * @throws Exception
      *
      * @return bool|null
@@ -193,6 +195,9 @@ class Attachment extends Model
         return $type ?? 'unknown';
     }
 
+    /**
+     * Accept a MIME pattern such as image/*.
+     */
     public function isMime(string $type): bool
     {
         return Str::of($this->mime)->is($type);
@@ -204,6 +209,8 @@ class Attachment extends Model
     }
 
     /**
+     * Use the original filename for the download.
+     *
      * @param array<string, string|list<string>> $headers
      *
      * @return mixed

@@ -46,6 +46,8 @@ class ModalToggle extends Button
     }
 
     /**
+     * Open the named modal. Passing options enables deferred loading.
+     *
      * @param array<array-key, mixed> $options
      *
      * @return $this

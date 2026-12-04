@@ -83,6 +83,8 @@ class Matrix extends Field
     }
 
     /**
+     * Key the field editors by matrix column name.
+     *
      * @param Field[] $fields
      */
     public function fields(array $fields = []): static
