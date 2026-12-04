@@ -43,7 +43,7 @@ class Browsing extends Layout
         }
 
         return view($this->template, [
-            'attributes' => array_filter($this->variables),
+            'attributes' => array_filter($this->variables, static fn ($value) => $value !== null),
         ]);
     }
 
