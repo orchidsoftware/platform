@@ -27,6 +27,18 @@ class TDForTableTest extends TestUnitCase
         $this->assertStringContainsString($popover, $view);
     }
 
+    public function testAZeroColumnFilterCanBeCleared(): void
+    {
+        request()->query->replace(['filter' => ['quantity' => '0']]);
+
+        $column = TD::make('quantity')->filter(TD::FILTER_NUMERIC);
+        $xpath = $this->xpath($column->buildTh()->render());
+        $badge = $this->firstElement($xpath, '//a[@data-action="filter#clearFilter"]');
+
+        $this->assertSame('quantity', $badge->getAttribute('data-filter'));
+        $this->assertSame('0', trim($badge->textContent));
+    }
+
     public function testTdWidth(): void
     {
         $width = '100px';
