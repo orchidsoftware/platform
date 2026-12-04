@@ -36,6 +36,7 @@ return Soda::configure()
         new Architecture\NoImplicitArguments(),
         new Architecture\NoNativeDeserialization(),
         new Architecture\NoProcessConfigurationMutation(),
+        new Architecture\NoRedundantLocalInterfaces(),
         new Architecture\NoRepeatedTypeDispatch(minMethods: 2),
         new Architecture\NoRuntimeCodeEvaluation(),
         new Architecture\NoRuntimeHooks(),
