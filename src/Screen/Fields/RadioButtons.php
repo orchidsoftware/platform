@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Screen\Fields;
 
+use BackedEnum;
 use Orchid\Screen\Field;
 
 /**
@@ -62,6 +63,11 @@ class RadioButtons extends Field
      */
     public function declareActive(): static
     {
-        return $this->set('active', fn (string $key, ?string $value = null) => $key === $value);
+        return $this->set('active', static function (
+            string $key,
+            BackedEnum|string|null $value = null,
+        ): bool {
+            return $key === ($value instanceof BackedEnum ? (string) $value->value : $value);
+        });
     }
 }
