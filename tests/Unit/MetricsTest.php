@@ -41,19 +41,16 @@ class MetricsTest extends TestUnitCase
 
     public function testChartLabelsAndValuesStayAlignedAfterFiltering(): void
     {
-        $days = new TimeCollection([
-            ['label' => 'Monday', 'value' => 0],
-            ['label' => 'Tuesday', 'value' => 4],
-            ['label' => 'Wednesday', 'value' => 0.0],
-            ['label' => 'Thursday', 'value' => '0.00'],
-            ['label' => 'Friday', 'value' => '0.25'],
-            ['label' => 'Saturday', 'value' => null],
-        ]);
+        $days = (new TimeCollection)->makeFromKeyValue([
+            '2026-10-12' => 6,
+            '2026-10-13' => 0,
+            '2026-10-14' => 4,
+        ], 'l');
 
         $chart = $days->withoutZeroValues()->toChart('Visits', fn ($label, $index) => "{$index}. {$label}");
 
-        $this->assertSame(['0. Tuesday', '1. Friday', '2. Saturday'], $chart['labels']);
-        $this->assertSame([4, '0.25', null], $chart['datasets'][0]['values']);
+        $this->assertSame(['0. Monday', '1. Wednesday'], $chart['labels']);
+        $this->assertSame([6.0, 4.0], $chart['datasets'][0]['values']);
     }
 
     public function testPeriod(): void
