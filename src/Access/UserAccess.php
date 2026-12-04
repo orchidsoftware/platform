@@ -21,6 +21,8 @@ trait UserAccess
     use StatusAccess;
 
     /**
+     * User and role permission sets retained for repeated access checks.
+     *
      * @var null|Collection<int, Permissions>
      */
     private $cachePermissions;

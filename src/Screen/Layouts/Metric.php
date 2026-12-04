@@ -16,11 +16,15 @@ class Metric extends Layout
     protected $template = 'orchid::layouts.metric';
 
     /**
+     * Optional heading shared by the metric values in the layout.
+     *
      * @var string|null
      */
     protected $title;
 
     /**
+     * Repository keys used to load the metric values in display order.
+     *
      * @var array<string>
      */
     protected $labels = [];

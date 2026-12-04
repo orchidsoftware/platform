@@ -22,13 +22,31 @@ final readonly class ChoicePayload implements Stringable
      * @param array<int, string>                                      $searchColumns
      */
     public function __construct(
+        /**
+         * Eloquent model class queried to resolve the choices.
+         */
         public string $model,
+        /**
+         * Model attribute searched by default and used as a fallback label.
+         */
         public string $name,
+        /**
+         * Model attribute submitted as the value for each choice.
+         */
         public string $key,
+        /**
+         * Maximum number of choices to load for the current request.
+         */
         public int $chunk = Select::DEFAULT_LAZY_CHUNK,
         public ?array $scope = null,
+        /**
+         * Optional accessor that takes precedence over the name when displaying choices.
+         */
         public ?string $append = null,
         public array $searchColumns = [],
+        /**
+         * Search text for the current query. The encrypted token omits it.
+         */
         public string $search = '',
     ) {}
 

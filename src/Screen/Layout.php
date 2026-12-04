@@ -32,11 +32,15 @@ abstract class Layout implements JsonSerializable
     protected $layouts = [];
 
     /**
+     * View data owned by this layout, separate from the screen's repository.
+     *
      * @var array<string, mixed>
      */
     protected $variables = [];
 
     /**
+     * Screen query data available to a layout while it builds its view.
+     *
      * @var Repository|null
      */
     protected $query;

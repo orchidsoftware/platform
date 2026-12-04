@@ -18,7 +18,13 @@ class PermissionGroup
      * @param array<int, array{slug: string, description: string}> $definitions
      */
     public function __construct(
+        /**
+         * Name used to group permissions in the role editor.
+         */
         public string $name,
+        /**
+         * Permission definitions collected before the group is registered.
+         */
         protected array $definitions = []
     ) {}
 

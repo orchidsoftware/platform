@@ -21,26 +21,36 @@ abstract class Cell
     use CanSee, Macroable;
 
     /**
+     * Source key used to read the cell value. Dot notation can address nested data.
+     *
      * @var string
      */
     protected $name;
 
     /**
+     * Label displayed to the user. Defaults to a title derived from the source key.
+     *
      * @var string
      */
     protected $title;
 
     /**
+     * Optional renderer used in place of displaying the source value directly.
+     *
      * @var Closure|null
      */
     protected $render;
 
     /**
+     * Column key used for sorting and filtering. Initially matches the source key.
+     *
      * @var string
      */
     protected $column;
 
     /**
+     * Help text shown when a user opens the cell's popover.
+     *
      * @var string
      */
     protected $popover;

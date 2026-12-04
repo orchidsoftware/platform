@@ -11,6 +11,8 @@ use Orchid\Screen\Contracts\Searchable;
 trait ManagesSearch
 {
     /**
+     * Models included when the user searches across the dashboard.
+     *
      * @var array<Model|class-string<Model>>
      */
     protected static array $registeredSearchModels = [];
