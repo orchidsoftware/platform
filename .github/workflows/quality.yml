@@ -37,6 +37,35 @@ jobs:
       - name: Check Rector
         run: vendor/bin/rector process --dry-run --no-progress-bar
 
+  soda:
+    name: Soda
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Checkout Soda
+        uses: actions/checkout@v7
+        with:
+          repository: cosmira/soda
+          ref: master
+          path: .tools/soda
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install Soda dependencies
+        run: composer install --working-dir=.tools/soda --no-dev --no-interaction --no-progress --prefer-dist
+
+      - name: Run Soda
+        run: php .tools/soda/soda quality --config=soda.php
+
   composer:
     name: composer
     runs-on: ubuntu-latest
