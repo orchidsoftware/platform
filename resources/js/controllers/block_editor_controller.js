@@ -1,7 +1,7 @@
 import {
   asText,
   embedHtml,
-  escapeAttribute,
+  htmlAttribute,
   escapeHtml,
   imageSource,
   linkUrl,
@@ -690,7 +690,7 @@ export default class BlockEditorController extends AppController {
                 <${tag}
                     class="block-editor-body block-editor-${block.type}"
                     data-block-content="true"
-                    data-placeholder="${escapeAttribute(this.#placeholder(block.type))}"
+                    ${htmlAttribute("data-placeholder", this.#placeholder(block.type))}
                     data-action="input->block-editor#updateText keydown->block-editor#keydown paste->block-editor#paste"
                     contenteditable="${!this.#isLocked()}"
                     spellcheck="true">${html}</${tag}>
@@ -705,17 +705,17 @@ export default class BlockEditorController extends AppController {
    * @returns {string} - The editor markup for this block control.
    */
   #listTemplate(block) {
-    const placeholder = escapeAttribute(this.#placeholder("list"));
+    const placeholder = htmlAttribute("data-placeholder", this.#placeholder("list"));
 
     const items = this.#compactListItems(block.items)
       .map((item, index) => {
-        const attribute = index === 0 ? ` data-placeholder="${placeholder}"` : "";
+        const attribute = index === 0 ? ` ${placeholder}` : "";
 
         return `<li${attribute}>${escapeHtml(item)}</li>`;
       })
       .join("");
 
-    return `<ul class="block-editor-body block-editor-list" data-block-content="true" data-placeholder="${placeholder}" data-action="input->block-editor#updateList keydown->block-editor#keydown paste->block-editor#paste" contenteditable="${!this.#isLocked()}">${items}</ul>`;
+    return `<ul class="block-editor-body block-editor-list" data-block-content="true" ${placeholder} data-action="input->block-editor#updateList keydown->block-editor#keydown paste->block-editor#paste" contenteditable="${!this.#isLocked()}">${items}</ul>`;
   }
 
   /**
@@ -725,9 +725,11 @@ export default class BlockEditorController extends AppController {
    * @returns {string} - The editor markup for this block control.
    */
   #imageTemplate(block) {
+    const source = imageSource(block.src);
+
     return `
             <div class="block-editor-image">
-                ${imageSource(block.src) ? `<img src="${escapeAttribute(imageSource(block.src))}" alt="${escapeAttribute(block.alt ?? "")}">` : ""}
+                ${source ? `<img ${htmlAttribute("src", source)} ${htmlAttribute("alt", block.alt)}>` : ""}
                 <div class="block-editor-image-actions">
                     <button type="button" class="btn btn-sm btn-light" data-action="block-editor#chooseImage" ${this.#disabledAttr()}>
                         ${block.src ? "Replace image" : "Upload image"}
@@ -751,7 +753,7 @@ export default class BlockEditorController extends AppController {
             <div class="block-editor-code">
                 <textarea class="form-control block-editor-code-input"
                           rows="6"
-                          placeholder="${escapeAttribute(this.#placeholder("code"))}"
+                          ${htmlAttribute("placeholder", this.#placeholder("code"))}
                           data-action="input->block-editor#updateCode"
                           ${this.#readonlyAttr()}
                           ${this.#disabledAttr()}>${escapeHtml(block.code ?? "")}</textarea>
@@ -770,8 +772,8 @@ export default class BlockEditorController extends AppController {
             <div class="block-editor-embed">
                 <input type="url"
                        class="form-control form-control-sm block-editor-embed-input"
-                       placeholder="${escapeAttribute(this.#placeholder("embed"))}"
-                       value="${escapeAttribute(block.url ?? "")}"
+                       ${htmlAttribute("placeholder", this.#placeholder("embed"))}
+                       ${htmlAttribute("value", block.url)}
                        data-action="input->block-editor#updateEmbed"
                        ${this.#readonlyAttr()}
                        ${this.#disabledAttr()}>
@@ -847,7 +849,7 @@ export default class BlockEditorController extends AppController {
             <input type="text"
                    class="form-control form-control-sm block-editor-code-language"
                    placeholder="Language"
-                   value="${escapeAttribute(block.language ?? "")}"
+                   ${htmlAttribute("value", block.language)}
                    data-action="input->block-editor#updateCodeLanguage"
                    ${this.#readonlyAttr()}
                    ${this.#disabledAttr()}>

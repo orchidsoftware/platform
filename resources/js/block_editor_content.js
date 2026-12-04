@@ -37,13 +37,17 @@ export function escapeHtml(value) {
 }
 
 /**
- * Quotes a value for insertion into a double-quoted HTML attribute.
+ * Serializes a trusted attribute name and its value using the browser's HTML serializer.
  *
- * @param {unknown} value - The value being inserted into a quoted HTML attribute.
- * @returns {string} - Quotes a value for insertion into a double-quoted HTML attribute.
+ * @param {string} name - The attribute name from the editor template.
+ * @param {unknown} value - The value to place inside the attribute.
+ * @returns {string} - A complete quoted HTML attribute.
  */
-export function escapeAttribute(value) {
-  return escapeHtml(value).replaceAll('"', "&quot;");
+export function htmlAttribute(name, value) {
+  const element = document.createElement("span");
+  element.setAttribute(name, asText(value));
+
+  return element.outerHTML.slice("<span ".length, -"></span>".length);
 }
 
 /**
@@ -224,7 +228,7 @@ export function embedHtml(url) {
 
   return `
     <iframe
-      src="${escapeAttribute(source)}"
+      ${htmlAttribute("src", source)}
       loading="lazy"
       title="Embedded video"
       referrerpolicy="strict-origin-when-cross-origin"
