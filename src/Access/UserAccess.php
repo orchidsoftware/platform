@@ -145,12 +145,8 @@ trait UserAccess
         $result = $this->roles()->save($role);
 
         $this->clearCachePermission();
-
-        try {
-            $this->eventAddRole($role);
-        } finally {
-            $this->clearCachePermission();
-        }
+        $this->eventAddRole($role);
+        $this->clearCachePermission();
 
         return $result;
     }
@@ -165,12 +161,8 @@ trait UserAccess
         $this->roles()->detach($role->getKey());
 
         $this->clearCachePermission();
-
-        try {
-            $this->eventRemoveRole($role);
-        } finally {
-            $this->clearCachePermission();
-        }
+        $this->eventRemoveRole($role);
+        $this->clearCachePermission();
 
         return $this;
     }
