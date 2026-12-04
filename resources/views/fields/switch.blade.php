@@ -1,10 +1,9 @@
-@isset($sendTrueOrFalse)
-    <input hidden name="{{$attributes['name']}}" value="{{$attributes['novalue']}}">
+@if($sendTrueOrFalse ?? false)
+    <input type="hidden" value="{{$attributes['novalue']}}" {{ $attributes->only(['name', 'form', 'disabled']) }}>
     <div class="form-check form-switch">
         <input value="{{$attributes['yesvalue']}}"
-               {{ $attributes }}
+               {{ $attributes->except('value') }}
                @if(isset($attributes['value']) && $attributes['value']) checked @endif
-               id="{{$id}}"
         >
         <label class="form-check-label" for="{{$id}}">{{$placeholder ?? ''}}</label>
     </div>
@@ -12,8 +11,7 @@
     <div class="form-check form-switch">
         <input {{ $attributes }}
                @if(isset($attributes['value']) && $attributes['value']) checked @endif
-        id="{{$id}}"
         >
         <label class="form-check-label" for="{{$id}}">{{$placeholder ?? ''}}</label>
     </div>
-@endisset
+@endif

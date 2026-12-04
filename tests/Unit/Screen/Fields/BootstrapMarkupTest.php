@@ -4,15 +4,49 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit\Screen\Fields;
 
+use Orchid\Screen\Fields\CheckBox;
 use Orchid\Screen\Fields\DateRange;
 use Orchid\Screen\Fields\DateTimer;
 use Orchid\Screen\Fields\Matrix;
 use Orchid\Screen\Fields\NumberRange;
 use Orchid\Screen\Fields\RadioButtons;
+use Orchid\Screen\Fields\Switcher;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
 class BootstrapMarkupTest extends TestFieldsUnitCase
 {
+    public function testBooleanFallbackInputsFollowTheirCheckboxes(): void
+    {
+        foreach ([CheckBox::make('notify'), Switcher::make('notify')] as $field) {
+            $field->form('settings')->sendTrueOrFalse()->disabled()->value(true);
+
+            $html = self::renderField($field);
+            $xpath = $this->xpath($html);
+            $fallback = $this->firstElement($xpath, '//input[@type="hidden"]');
+            $checkbox = $this->firstElement($xpath, '//input[@type="checkbox"]');
+
+            $this->assertSame('notify', $fallback->getAttribute('name'));
+            $this->assertSame('0', $fallback->getAttribute('value'));
+            $this->assertSame('1', $checkbox->getAttribute('value'));
+            $this->assertTrue($checkbox->hasAttribute('checked'));
+            foreach ([$fallback, $checkbox] as $input) {
+                $this->assertSame('settings', $input->getAttribute('form'));
+                $this->assertTrue($input->hasAttribute('disabled'));
+            }
+        }
+    }
+
+    public function testBooleanFallbackInputsCanBeDisabled(): void
+    {
+        foreach ([CheckBox::make('notify'), Switcher::make('notify')] as $field) {
+            $field->sendTrueOrFalse()->sendTrueOrFalse(false);
+
+            $xpath = $this->xpath(self::renderField($field));
+
+            $this->assertCount(1, $this->elements($xpath, '//input'));
+        }
+    }
+
     public function testRangeLabelsTargetPopulatedControlsWithoutDuplicateAttributes(): void
     {
         foreach ([

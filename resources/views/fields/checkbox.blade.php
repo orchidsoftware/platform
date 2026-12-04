@@ -1,10 +1,10 @@
 <div data-controller="checkbox"
      data-checkbox-indeterminate="{{$indeterminate}}">
-    @isset($sendTrueOrFalse)
-        <input hidden name="{{$attributes['name']}}" value="{{$attributes['novalue']}}">
+    @if($sendTrueOrFalse ?? false)
+        <input type="hidden" value="{{$attributes['novalue']}}" {{ $attributes->only(['name', 'form', 'disabled']) }}>
         <div class="form-check">
             <input value="{{$attributes['yesvalue']}}"
-                   {{ $attributes }}
+                   {{ $attributes->except('value') }}
                    @if(isset($attributes['value']) && $attributes['value']) checked @endif
             >
             <label class="form-check-label" for="{{$id}}">{{$placeholder ?? ''}}</label>
@@ -16,6 +16,6 @@
             >
             <label class="form-check-label" for="{{$id}}">{{$placeholder ?? ''}}</label>
         </div>
-    @endisset
+    @endif
 </div>
 
