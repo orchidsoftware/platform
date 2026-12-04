@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Orchid\Screen\Fields;
 
-use Orchid\Screen\Concerns\ComplexFieldConcern;
 use Orchid\Screen\Field;
 
 /**
@@ -16,7 +15,7 @@ use Orchid\Screen\Field;
  * @method $this popover(string $value = null)
  * @method $this title(string $value = null)
  */
-class NumberRange extends Field implements ComplexFieldConcern
+class NumberRange extends Field
 {
     protected $view = 'orchid::fields.numberRange';
 

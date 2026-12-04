@@ -16,7 +16,6 @@ use Cosmira\Soda\Rules\Complexity\MaxCyclomaticComplexity;
 use Cosmira\Soda\Rules\Complexity\NoReturnInFinally;
 use Cosmira\Soda\Rules\Structure\NoEmptyCatchBlocks;
 use Cosmira\Soda\Rules\Usage\NoUnusedPrivateState;
-use Orchid\Screen\Concerns\ComplexFieldConcern;
 
 return Soda::configure()
     ->withPaths([
@@ -33,8 +32,7 @@ return Soda::configure()
         // Check required constructor dependencies within the Composer package.
         new NoDependencyCycles(modules: ['Orchid']),
         new NoDirectFilesystemMutation(),
-        // TD uses this marker to identify fields that accept array filters.
-        new NoEmptyLocalInterfaces(protocols: [ComplexFieldConcern::class]),
+        new NoEmptyLocalInterfaces(),
         new NoEnvironmentReads(ignorePathPrefixes: [__DIR__.'/config']),
         new NoSubprocessExecution(),
         new MaxCognitiveComplexity(15),

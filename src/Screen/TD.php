@@ -8,7 +8,6 @@ use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use Orchid\Screen\Concerns\ComplexFieldConcern;
 use Orchid\Screen\Fields\DateRange;
 use Orchid\Screen\Fields\DateTimer;
 use Orchid\Screen\Fields\Input;
@@ -404,16 +403,6 @@ class TD extends Cell
         return collect($columns)
             ->filter(fn ($column) => $column->isAllowUserHidden())
             ->isNotEmpty();
-    }
-
-    /**
-     * @deprecated is not usage
-     *
-     * Decides whether a filter can be provided with a complex (array-like) value, or it needs a scalar one.
-     */
-    protected function isComplexFieldType(Field $field): bool
-    {
-        return $field instanceof ComplexFieldConcern;
     }
 
     protected function buildFilterString(): ?string
