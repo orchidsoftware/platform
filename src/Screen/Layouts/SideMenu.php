@@ -17,11 +17,6 @@ use Throwable;
  */
 abstract class SideMenu extends Layout
 {
-    /**
-     * The menu attribute containing submenu items.
-     */
-    private const string CHILDREN_ATTRIBUTE = 'list';
-
     protected $template = 'orchid::layouts.sideMenu';
 
     /**
@@ -76,7 +71,7 @@ abstract class SideMenu extends Layout
             ->values()
             ->each(function (Menu $navigation, int $index) use ($prefix, $parent) {
                 $slug = $prefix.'-'.$index;
-                $children = collect($navigation->get(self::CHILDREN_ATTRIBUTE, []))
+                $children = collect($navigation->get('list', []))
                     ->filter(fn (Menu $child) => $child->isSee())
                     ->values();
 
@@ -101,7 +96,7 @@ abstract class SideMenu extends Layout
                     ])
                     ->set('disclosure', true)
                     ->set('visibleDivider', true)
-                    ->set(self::CHILDREN_ATTRIBUTE, $children);
+                    ->set('list', $children);
 
                 $navigation->addBeforeRender(function () use ($navigation) {
                     if ((string) active($navigation->get('active')) !== '') {
@@ -148,7 +143,7 @@ abstract class SideMenu extends Layout
     {
         return collect($navigations)
             ->flatMap(fn (Menu $navigation) => collect([$navigation->get('href')])
-                ->merge($this->navigationUrls($navigation->get(self::CHILDREN_ATTRIBUTE, []))))
+                ->merge($this->navigationUrls($navigation->get('list', []))))
             ->filter()
             ->values();
     }

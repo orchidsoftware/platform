@@ -31,11 +31,6 @@ use Orchid\Screen\Field;
 class Markdown extends Field
 {
     /**
-     * The field attribute containing the toolbar button groups.
-     */
-    private const string TOOLBAR_ATTRIBUTE = 'toolbar';
-
-    /**
      * Toolbar identifier for the level one heading control.
      */
     public const H1 = 'h1';
@@ -117,10 +112,10 @@ class Markdown extends Field
      * Default attributes value.
      */
     protected $attributes = [
-        'class'                 => 'form-control',
-        'value'                 => null,
-        'rows'                  => 8,
-        self::TOOLBAR_ATTRIBUTE => self::DEFAULT_TOOLBAR,
+        'class'   => 'form-control',
+        'value'   => null,
+        'rows'    => 8,
+        'toolbar' => self::DEFAULT_TOOLBAR,
     ];
 
     /**
@@ -155,7 +150,7 @@ class Markdown extends Field
      */
     public function withoutToolbar(): self
     {
-        return $this->set(self::TOOLBAR_ATTRIBUTE, []);
+        return $this->set('toolbar', []);
     }
 
     /**
@@ -165,7 +160,7 @@ class Markdown extends Field
      */
     public function toolbar(array $groups): self
     {
-        return $this->set(self::TOOLBAR_ATTRIBUTE, $groups);
+        return $this->set('toolbar', $groups);
     }
 
     /**
@@ -175,7 +170,7 @@ class Markdown extends Field
      */
     protected function prepareToolbarGroups(): array
     {
-        $toolbar = collect($this->get(self::TOOLBAR_ATTRIBUTE));
+        $toolbar = collect($this->get('toolbar'));
 
         /** @var Collection<array-key, array<string>|string> $groups */
         $groups = $toolbar->contains(fn ($buttons) => is_array($buttons))

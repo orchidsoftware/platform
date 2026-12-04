@@ -17,11 +17,6 @@ use Orchid\Support\Facades\Toast;
 class NotificationController extends Controller
 {
     /**
-     * The database column containing the notification type.
-     */
-    private const string TYPE_COLUMN = 'type';
-
-    /**
      * Display latest user notifications.
      *
      * @return View
@@ -31,7 +26,7 @@ class NotificationController extends Controller
         /** @var Collection|DatabaseNotification[] $notifications */
         $notifications = $request->user()
             ->notifications()
-            ->whereIn(self::TYPE_COLUMN, [OrchidMessage::class, DashboardMessage::class])
+            ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->cursorPaginate();
 
         return view('orchid::partials.notification.notification', [
@@ -49,7 +44,7 @@ class NotificationController extends Controller
         /** @var DatabaseNotification $notification */
         $notification = $request->user()
             ->notifications()
-            ->whereIn(self::TYPE_COLUMN, [OrchidMessage::class, DashboardMessage::class])
+            ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->where('id', $id)
             ->firstOrFail();
 
@@ -67,7 +62,7 @@ class NotificationController extends Controller
     {
         $request->user()
             ->unreadNotifications()
-            ->whereIn(self::TYPE_COLUMN, [OrchidMessage::class, DashboardMessage::class])
+            ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->update(['read_at' => now()]);
 
         Toast::info(__('All messages have been read.'));
@@ -84,7 +79,7 @@ class NotificationController extends Controller
     {
         $total = $request->user()
             ->unreadNotifications()
-            ->whereIn(self::TYPE_COLUMN, [OrchidMessage::class, DashboardMessage::class])
+            ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
             ->count();
 
         return [

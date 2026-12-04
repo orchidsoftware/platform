@@ -8,11 +8,6 @@ use Orchid\Support\Attributes\FlushOctaneState;
 trait ManagesMenu
 {
     /**
-     * The menu attribute that determines display order.
-     */
-    private const string MENU_SORT_ATTRIBUTE = 'sort';
-
-    /**
      * The collection of menu items.
      *
      * @var array<Menu>
@@ -29,7 +24,7 @@ trait ManagesMenu
      */
     public function registerMenuElement(Menu $menu): static
     {
-        if ($menu->get(self::MENU_SORT_ATTRIBUTE, 0) === 0) {
+        if ($menu->get('sort', 0) === 0) {
             $menu->sort(count($this->menuItems) + 1);
         }
 
@@ -49,8 +44,7 @@ trait ManagesMenu
     {
         return collect($this->menuItems)
             ->sort(
-                fn (Menu $current, Menu $next) => $current->get(self::MENU_SORT_ATTRIBUTE, 0)
-                    <=> $next->get(self::MENU_SORT_ATTRIBUTE, 0)
+                fn (Menu $current, Menu $next) => $current->get('sort', 0) <=> $next->get('sort', 0)
             )
             ->map(fn (Menu $menu) => (string) $menu->render())
             ->implode('');

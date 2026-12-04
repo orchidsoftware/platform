@@ -52,33 +52,31 @@ class ExampleLayoutsScreen extends Screen
      */
     public function layout(): iterable
     {
-        $demoBlockView = 'orchid::dummy.block';
-
         return [
 
-            Layout::block(Layout::view($demoBlockView))
+            Layout::block(Layout::view('orchid::dummy.block'))
                 ->title('Block Header')
                 ->description('Excellent description that editing or views in block'),
 
             Layout::tabs([
-                'Example Tab 1' => Layout::view($demoBlockView),
-                'Example Tab 2' => Layout::view($demoBlockView),
-                'Example Tab 3' => Layout::view($demoBlockView),
+                'Example Tab 1' => Layout::view('orchid::dummy.block'),
+                'Example Tab 2' => Layout::view('orchid::dummy.block'),
+                'Example Tab 3' => Layout::view('orchid::dummy.block'),
             ]),
 
             TabMenuExample::class,
-            Layout::view($demoBlockView),
+            Layout::view('orchid::dummy.block'),
 
             Layout::columns([
-                Layout::view($demoBlockView),
-                Layout::view($demoBlockView),
-                Layout::view($demoBlockView),
+                Layout::view('orchid::dummy.block'),
+                Layout::view('orchid::dummy.block'),
+                Layout::view('orchid::dummy.block'),
             ]),
 
             Layout::accordion([
-                'Collapsible Group Item #1' => Layout::view($demoBlockView),
-                'Collapsible Group Item #2' => Layout::view($demoBlockView),
-                'Collapsible Group Item #3' => Layout::view($demoBlockView),
+                'Collapsible Group Item #1' => Layout::view('orchid::dummy.block'),
+                'Collapsible Group Item #2' => Layout::view('orchid::dummy.block'),
+                'Collapsible Group Item #3' => Layout::view('orchid::dummy.block'),
             ]),
 
         ];

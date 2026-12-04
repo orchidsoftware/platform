@@ -69,12 +69,6 @@ return Soda::configure()
         new Complexity\NoRedundantBooleanReturns(),
         new Complexity\NoRedundantRethrow(),
         new Complexity\NoRepeatedCompoundConditions(),
-        new Complexity\NoRepeatedStringLiterals(ignoredStrings: [
-            // HTML attributes and Laravel validation syntax.
-            'action', 'align', 'class', 'href', 'lang', 'multiple', 'name', 'required|string', 'value',
-            // Larastan reads literal schema names from migrations.
-            'attachments', 'cascade', 'notifications', 'role_id', 'user_id',
-        ]),
         new Complexity\NoReturnInFinally(),
         new Complexity\NoUnneededTernary(),
         new Complexity\NoUselessConcat(),

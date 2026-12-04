@@ -13,16 +13,6 @@ use Orchid\Support\Color;
 class PlatformProvider extends OrchidServiceProvider
 {
     /**
-     * The permission to manage roles.
-     */
-    private const string MANAGE_ROLES_PERMISSION = 'orchid.roles';
-
-    /**
-     * The permission to manage users.
-     */
-    private const string MANAGE_USERS_PERMISSION = 'orchid.users';
-
-    /**
      * Bootstrap the application services.
      *
      * @param Orchid $orchid
@@ -79,13 +69,13 @@ class PlatformProvider extends OrchidServiceProvider
             Menu::make(__('Users'))
                 ->icon('bs.people')
                 ->route('orchid.users')
-                ->permission(self::MANAGE_USERS_PERMISSION)
+                ->permission('orchid.users')
                 ->title(__('Access Controls')),
 
             Menu::make(__('Roles'))
                 ->icon('bs.shield')
                 ->route('orchid.roles')
-                ->permission(self::MANAGE_ROLES_PERMISSION)
+                ->permission('orchid.roles')
                 ->divider(),
 
             Menu::make('Documentation')
@@ -111,8 +101,8 @@ class PlatformProvider extends OrchidServiceProvider
     {
         return [
             PermissionGroup::make(__('System'))
-                ->add(self::MANAGE_ROLES_PERMISSION, __('Roles'))
-                ->add(self::MANAGE_USERS_PERMISSION, __('Users')),
+                ->add('orchid.roles', __('Roles'))
+                ->add('orchid.users', __('Users')),
         ];
     }
 }

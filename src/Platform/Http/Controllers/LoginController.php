@@ -21,11 +21,6 @@ use Orchid\Access\Impersonation;
 class LoginController extends Controller
 {
     /**
-     * The configuration key for the dashboard landing route.
-     */
-    private const string INDEX_ROUTE_CONFIG = 'orchid.index';
-
-    /**
      * @var Guard|SessionGuard
      */
     protected $guard;
@@ -37,7 +32,7 @@ class LoginController extends Controller
     {
         $this->guard = $auth->guard(config('orchid.guard'));
 
-        RedirectIfAuthenticated::redirectUsing(static fn () => route(config(self::INDEX_ROUTE_CONFIG)));
+        RedirectIfAuthenticated::redirectUsing(static fn () => route(config('orchid.index')));
 
         $this->middleware(RedirectIfAuthenticated::class, [
             'except' => [
@@ -96,7 +91,7 @@ class LoginController extends Controller
 
         return $request->wantsJson()
             ? new JsonResponse([], 204)
-            : redirect()->intended(route(config(self::INDEX_ROUTE_CONFIG)));
+            : redirect()->intended(route(config('orchid.index')));
     }
 
     /**
@@ -138,7 +133,7 @@ class LoginController extends Controller
     {
         Impersonation::logout();
 
-        return redirect()->route(config(self::INDEX_ROUTE_CONFIG));
+        return redirect()->route(config('orchid.index'));
     }
 
     /**

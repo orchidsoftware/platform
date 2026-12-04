@@ -62,11 +62,6 @@ class ExampleFieldsScreen extends Screen
      */
     public function layout(): iterable
     {
-        $emailField = 'email';
-        $passwordField = 'password';
-        $passwordLabel = 'Password';
-        $radioField = 'radio';
-
         return [
 
             ExampleElements::class,
@@ -89,7 +84,7 @@ class ExampleFieldsScreen extends Screen
                 ]),
 
                 Group::make([
-                    Input::make($emailField)
+                    Input::make('email')
                         ->type('email')
                         ->title('Email')
                         ->value('bootstrap@example.com')
@@ -117,9 +112,9 @@ class ExampleFieldsScreen extends Screen
                         phone numbers that can be autofilled with a single tap.')
                         ->help('Enter your phone number.'),
 
-                    Input::make($passwordField)
+                    Input::make('password')
                         ->type('password')
-                        ->title($passwordLabel)
+                        ->title('Password')
                         ->value('Password')
                         ->placeholder('Enter password')
                         ->horizontal(),
@@ -207,15 +202,15 @@ class ExampleFieldsScreen extends Screen
                         ->required()
                         ->help('Please enter your full name'),
 
-                    Input::make($emailField)
+                    Input::make('email')
                         ->title('Email address')
                         ->placeholder('Email address')
                         ->help("We'll never share your email with anyone else.")
                         ->popover('Tooltip - hint that user opens himself.'),
 
-                    Password::make($passwordField)
-                        ->title($passwordLabel)
-                        ->placeholder($passwordLabel),
+                    Password::make('password')
+                        ->title('Password')
+                        ->placeholder('Password'),
 
                     Label::make('static')
                         ->title('Static:')
@@ -230,12 +225,12 @@ class ExampleFieldsScreen extends Screen
                         ->placeholder('Remember me'),
 
                     Group::make([
-                        Radio::make($radioField)
+                        Radio::make('radio')
                             ->placeholder('Yes')
                             ->value(1)
                             ->title('Radio'),
 
-                        Radio::make($radioField)
+                        Radio::make('radio')
                             ->placeholder('No')
                             ->value(0),
                     ])
@@ -277,13 +272,13 @@ class ExampleFieldsScreen extends Screen
                         ->disabled(),
 
                     Group::make([
-                        Radio::make($radioField)
+                        Radio::make('radio')
                             ->placeholder('Yes')
                             ->value(1)
                             ->title('Radio')
                             ->disabled(),
 
-                        Radio::make($radioField)
+                        Radio::make('radio')
                             ->placeholder('No')
                             ->value(0)
                             ->disabled(),

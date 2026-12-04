@@ -61,23 +61,20 @@ class ExampleActionsScreen extends Screen
      */
     public function layout(): iterable
     {
-        $exampleAction = 'buttonClickProcessing';
-        $submitLabel = 'Submit';
-
         return [
             ExampleElements::class,
             Layout::rows([
                 Group::make([
-                    Button::make('Primary')->method($exampleAction)->type(Color::PRIMARY),
-                    Button::make('Secondary')->method($exampleAction)->type(Color::SECONDARY),
-                    Button::make('Success')->method($exampleAction)->type(Color::SUCCESS),
-                    Button::make('Danger')->method($exampleAction)->type(Color::DANGER),
-                    Button::make('Warning')->method($exampleAction)->type(Color::WARNING),
-                    Button::make('Info')->method($exampleAction)->type(Color::INFO),
-                    Button::make('Light')->method($exampleAction)->type(Color::LIGHT),
-                    Button::make('Dark')->method($exampleAction)->type(Color::DARK),
-                    Button::make('Default')->method($exampleAction)->type(Color::BASIC),
-                    Button::make('Link')->method($exampleAction)->type(Color::LINK),
+                    Button::make('Primary')->method('buttonClickProcessing')->type(Color::PRIMARY),
+                    Button::make('Secondary')->method('buttonClickProcessing')->type(Color::SECONDARY),
+                    Button::make('Success')->method('buttonClickProcessing')->type(Color::SUCCESS),
+                    Button::make('Danger')->method('buttonClickProcessing')->type(Color::DANGER),
+                    Button::make('Warning')->method('buttonClickProcessing')->type(Color::WARNING),
+                    Button::make('Info')->method('buttonClickProcessing')->type(Color::INFO),
+                    Button::make('Light')->method('buttonClickProcessing')->type(Color::LIGHT),
+                    Button::make('Dark')->method('buttonClickProcessing')->type(Color::DARK),
+                    Button::make('Default')->method('buttonClickProcessing')->type(Color::BASIC),
+                    Button::make('Link')->method('buttonClickProcessing')->type(Color::LINK),
                 ])->autoWidth(),
 
                 Group::make([
@@ -92,9 +89,9 @@ class ExampleActionsScreen extends Screen
                     DropDown::make('Dropdown for Buttons')
                         ->icon('bs.three-dots-vertical')
                         ->list([
-                            Button::make('Action')->method($exampleAction),
-                            Button::make('Another action')->method($exampleAction),
-                            Button::make('Something else here')->method($exampleAction),
+                            Button::make('Action')->method('buttonClickProcessing'),
+                            Button::make('Another action')->method('buttonClickProcessing'),
+                            Button::make('Something else here')->method('buttonClickProcessing'),
                         ]),
 
                     DropDown::make('Dropdown for Links')
@@ -111,16 +108,16 @@ class ExampleActionsScreen extends Screen
 
             Layout::block(Layout::rows([
                 Group::make([
-                    Button::make($submitLabel)->type(Color::PRIMARY)->disabled(),
-                    Button::make($submitLabel)->disabled(),
+                    Button::make('Submit')->type(Color::PRIMARY)->disabled(),
+                    Button::make('Submit')->disabled(),
                 ])->autoWidth(),
             ]))
                 ->title('Disabled state')
                 ->description('A disabled button is unusable and un-clickable.'),
 
             Layout::block(Layout::rows([
-                Button::make($submitLabel)
-                    ->method($exampleAction)
+                Button::make('Submit')
+                    ->method('buttonClickProcessing')
                     ->confirm('Communicating the consequences of the decision.'),
             ]))
                 ->title('Confirm Dialog')
@@ -129,7 +126,7 @@ class ExampleActionsScreen extends Screen
             Layout::block(Layout::rows([
                 Button::make('Button')
                     ->icon('bs.box-arrow-up-right')
-                    ->method($exampleAction),
+                    ->method('buttonClickProcessing'),
             ]))
                 ->title('Icons Button')
                 ->description(

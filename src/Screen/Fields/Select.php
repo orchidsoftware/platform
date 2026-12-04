@@ -37,31 +37,6 @@ use Orchid\Screen\Fields\Support\ChoicePayload;
  */
 class Select extends Field
 {
-    /**
-     * The field attribute that enables an empty option.
-     */
-    private const string ALLOW_EMPTY_ATTRIBUTE = 'allowEmpty';
-
-    /**
-     * The field attribute indicating that options are loaded on demand.
-     */
-    private const string LAZY_ATTRIBUTE = 'isLazy';
-
-    /**
-     * The field attribute containing the lazy option page size.
-     */
-    private const string LAZY_CHUNK_ATTRIBUTE = 'lazyChunk';
-
-    /**
-     * The field attribute containing the available choices.
-     */
-    private const string OPTIONS_ATTRIBUTE = 'options';
-
-    /**
-     * The field attribute containing the source model class.
-     */
-    private const string RELATION_MODEL_ATTRIBUTE = 'relationModel';
-
     use Multipliable;
 
     /**
@@ -78,24 +53,24 @@ class Select extends Field
      * Default attributes value.
      */
     protected $attributes = [
-        'class'                                => 'form-control',
-        self::OPTIONS_ATTRIBUTE                => [],
-        self::ALLOW_EMPTY_ATTRIBUTE            => false,
-        'allowCreate'                          => false,
-        'isOptionList'                         => false,
-        self::LAZY_CHUNK_ATTRIBUTE             => null,
-        self::RELATION_MODEL_ATTRIBUTE         => null,
-        'relationName'                         => null,
-        'relationKey'                          => null,
-        'relationScope'                        => null,
-        'relationAppend'                       => null,
-        'relationSearchColumns'                => null,
-        'relationHandler'                      => false,
-        'choices'                              => null,
-        self::LAZY_ATTRIBUTE                   => false,
-        'selectedValues'                       => [],
-        'allowEmptyValue'                      => 'false',
-        'allowCreateValue'                     => 'false',
+        'class'                 => 'form-control',
+        'options'               => [],
+        'allowEmpty'            => false,
+        'allowCreate'           => false,
+        'isOptionList'          => false,
+        'lazyChunk'             => null,
+        'relationModel'         => null,
+        'relationName'          => null,
+        'relationKey'           => null,
+        'relationScope'         => null,
+        'relationAppend'        => null,
+        'relationSearchColumns' => null,
+        'relationHandler'       => false,
+        'choices'               => null,
+        'isLazy'                => false,
+        'selectedValues'        => [],
+        'allowEmptyValue'       => 'false',
+        'allowCreateValue'      => 'false',
     ];
 
     /**
@@ -132,7 +107,7 @@ class Select extends Field
      */
     public function lazy(int $chunk = self::DEFAULT_LAZY_CHUNK): static
     {
-        return $this->set(self::LAZY_CHUNK_ATTRIBUTE, $chunk);
+        return $this->set('lazyChunk', $chunk);
     }
 
     /**
@@ -198,7 +173,7 @@ class Select extends Field
      */
     public function allowEmpty(bool $value = true): static
     {
-        return $this->set(self::ALLOW_EMPTY_ATTRIBUTE, $value);
+        return $this->set('allowEmpty', $value);
     }
 
     /**
@@ -231,7 +206,7 @@ class Select extends Field
             $optionKey = $this->enumValue($case);
             $options[$optionKey] = $displayName === null ? __($case->name) : $case->$displayName();
         }
-        $this->set(self::OPTIONS_ATTRIBUTE, $options);
+        $this->set('options', $options);
 
         return $this->addBeforeRender(function () use ($enum): void {
             $value = collect($this->get('value'))
@@ -265,15 +240,15 @@ class Select extends Field
     public function empty(string $name = '', string $key = ''): static
     {
         return $this->addBeforeRender(function () use ($name, $key): void {
-            $options = $this->get(self::OPTIONS_ATTRIBUTE, []);
+            $options = $this->get('options', []);
 
             $options = is_array($options)
                 ? $options
                 : $options->toArray();
 
             $this
-                ->set(self::OPTIONS_ATTRIBUTE, [$key => $name] + $options)
-                ->set(self::ALLOW_EMPTY_ATTRIBUTE, true)
+                ->set('options', [$key => $name] + $options)
+                ->set('allowEmpty', true)
                 ->set('allowEmptyValue', 'true');
         });
     }
@@ -293,7 +268,7 @@ class Select extends Field
      */
     protected function isLazy(): bool
     {
-        return $this->get(self::LAZY_CHUNK_ATTRIBUTE) !== null;
+        return $this->get('lazyChunk') !== null;
     }
 
     /**
@@ -302,13 +277,13 @@ class Select extends Field
     protected function prepareForRender(): void
     {
         $this
-            ->set(self::LAZY_ATTRIBUTE, $this->hasLazyChoices())
-            ->set('allowEmptyValue', var_export($this->get(self::ALLOW_EMPTY_ATTRIBUTE), true))
+            ->set('isLazy', $this->hasLazyChoices())
+            ->set('allowEmptyValue', var_export($this->get('allowEmpty'), true))
             ->set('allowCreateValue', var_export($this->get('allowCreate'), true));
 
         $this->refreshSelectedValues();
 
-        if ($this->get(self::LAZY_ATTRIBUTE)) {
+        if ($this->get('isLazy')) {
             if (! $this->get('relationHandler')) {
                 $this->set('value', $this->choicePayload()->selectedOptions($this->get('value')));
             }
@@ -318,7 +293,7 @@ class Select extends Field
             return;
         }
 
-        $this->set('isOptionList', array_is_list((array) $this->get(self::OPTIONS_ATTRIBUTE, [])));
+        $this->set('isOptionList', array_is_list((array) $this->get('options', [])));
     }
 
     /**
@@ -326,7 +301,7 @@ class Select extends Field
      */
     protected function hasLazyChoices(): bool
     {
-        return $this->isLazy() && ! empty($this->get(self::RELATION_MODEL_ATTRIBUTE));
+        return $this->isLazy() && ! empty($this->get('relationModel'));
     }
 
     /**
@@ -335,7 +310,7 @@ class Select extends Field
     protected function setRelationParams(string $modelClass, string $name, string $key): static
     {
         return $this
-            ->set(self::RELATION_MODEL_ATTRIBUTE, $modelClass)
+            ->set('relationModel', $modelClass)
             ->set('relationName', $name)
             ->set('relationKey', $key);
     }
@@ -368,7 +343,7 @@ class Select extends Field
      */
     protected function choicePayload(): ChoicePayload
     {
-        $model = $this->get(self::RELATION_MODEL_ATTRIBUTE);
+        $model = $this->get('relationModel');
         $name = $this->get('relationName');
         $key = $this->get('relationKey');
 
@@ -380,7 +355,7 @@ class Select extends Field
             model: $model,
             name: $name,
             key: $key,
-            chunk: (int) $this->get(self::LAZY_CHUNK_ATTRIBUTE, self::DEFAULT_LAZY_CHUNK),
+            chunk: (int) $this->get('lazyChunk', self::DEFAULT_LAZY_CHUNK),
             scope: $this->get('relationScope'),
             append: $this->resolveRelationAppend(),
             searchColumns: $this->get('relationSearchColumns', []),
@@ -394,10 +369,10 @@ class Select extends Field
      */
     private function setFromEloquent(Model|Collection $source, string $name, string $key): static
     {
-        $this->set(self::OPTIONS_ATTRIBUTE, $source->pluck($name, $key));
+        $this->set('options', $source->pluck($name, $key));
 
         return $this->addBeforeRender(function () use ($key): void {
-            if ($this->get(self::LAZY_ATTRIBUTE)) {
+            if ($this->get('isLazy')) {
                 return;
             }
 
@@ -412,7 +387,7 @@ class Select extends Field
      */
     private function refreshSelectedValues(): static
     {
-        return $this->set('selectedValues', $this->get(self::LAZY_ATTRIBUTE) ? [] : $this->selectedValues());
+        return $this->set('selectedValues', $this->get('isLazy') ? [] : $this->selectedValues());
     }
 
     /**
