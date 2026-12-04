@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Feature\App;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use Orchid\Platform\Models\User;
 use Orchid\Tests\App\Screens\ModelRouteBindScreen;
@@ -30,7 +31,7 @@ class RouteResolveScreenTest extends TestFeatureCase
     public function testImplicitBinding(): void
     {
         Route::screen('bind/users/{user}', ModelRouteBindScreen::class)
-            ->middleware(config('orchid.middleware.private'))
+            ->middleware(Config::array('orchid.middleware.private'))
             ->name('bind.implicit-binding');
 
         $user = User::factory()->create();
@@ -48,7 +49,7 @@ class RouteResolveScreenTest extends TestFeatureCase
     public function testImplicitBindingWhenAllowNull(): void
     {
         Route::screen('bind/users/{user?}', ModelRouteBindScreen::class)
-            ->middleware(config('orchid.middleware.private'))
+            ->middleware(Config::array('orchid.middleware.private'))
             ->name('bind.implicit-binding');
 
         $user = $this->createAdminUser();
@@ -64,7 +65,7 @@ class RouteResolveScreenTest extends TestFeatureCase
     public function testCustomizingKey(): void
     {
         Route::screen('bind/users/{user:email}', ModelRouteBindScreen::class)
-            ->middleware(config('orchid.middleware.private'))
+            ->middleware(Config::array('orchid.middleware.private'))
             ->name('bind.customizing-key');
 
         $user = User::factory()->create();
@@ -84,7 +85,7 @@ class RouteResolveScreenTest extends TestFeatureCase
         Route::model('bind', User::class);
 
         Route::screen('bind/users/{bind}', ModelRouteParamBindScreen::class)
-            ->middleware(config('orchid.middleware.private'))
+            ->middleware(Config::array('orchid.middleware.private'))
             ->name('bind.explicit-binding');
 
         $user = User::factory()->create();
@@ -104,7 +105,7 @@ class RouteResolveScreenTest extends TestFeatureCase
         Route::bind('user', fn ($value) => User::where('email', $value)->firstOrFail());
 
         Route::screen('bind/users/{user}', ModelRouteBindScreen::class)
-            ->middleware(config('orchid.middleware.private'))
+            ->middleware(Config::array('orchid.middleware.private'))
             ->name('bind.resolution-logic');
 
         $user = User::factory()->create();
