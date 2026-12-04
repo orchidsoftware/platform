@@ -71,15 +71,14 @@ class DateRange extends Field
         return $this->addBeforeRender(function () use ($format) {
             $values = $this->get('value');
 
-            if ($values === null || (is_array($values) && count($values) === 0)) {
+            if (blank($values)) {
                 return;
             }
 
             $format ??= $this->get('data-datetime-date-format');
 
             foreach ($values as $key => $value) {
-
-                if ($value === null) {
+                if (blank($value)) {
                     continue;
                 }
 

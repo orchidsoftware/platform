@@ -150,7 +150,7 @@ class DateTimer extends Field
         return $this->addBeforeRender(function () use ($format) {
             $value = $this->get('value');
 
-            if ($value === null) {
+            if (blank($value)) {
                 return;
             }
 

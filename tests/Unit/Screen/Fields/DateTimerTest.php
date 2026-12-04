@@ -68,6 +68,13 @@ class DateTimerTest extends TestFieldsUnitCase
         $this->assertStringContainsString('value="2021-02-01 03:45:27"', $view);
     }
 
+    public function testServerFormatKeepsAnEmptyValue(): void
+    {
+        $field = DateTimer::make('date')->value('')->serverFormat('Y-m-d');
+
+        $this->assertStringContainsString('value=""', self::renderField($field));
+    }
+
     public function testEnableTimeAndFormat24hr(): void
     {
         $field = DateTimer::make('date')

@@ -117,4 +117,16 @@ class DateRangeTest extends TestFieldsUnitCase
         $this->assertStringContainsString('name="date[start]"', $view);
         $this->assertStringContainsString('name="date[end]"', $view);
     }
+
+    public function testServerFormatKeepsAnOpenRange(): void
+    {
+        $field = DateRange::make('date')
+            ->value(['start' => '2024-01-15 10:00:00', 'end' => ''])
+            ->serverFormat('Y-m-d');
+
+        $view = self::renderField($field);
+
+        $this->assertMatchesRegularExpression('/name="date\[start\]"[^>]*value="2024-01-15"/', $view);
+        $this->assertMatchesRegularExpression('/name="date\[end\]"[^>]*value=""/', $view);
+    }
 }
