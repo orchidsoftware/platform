@@ -9,11 +9,31 @@ use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
 use Orchid\Screen\Repository;
 use Orchid\Screen\TD;
+use Orchid\Support\Facades\Layout;
 use Orchid\Tests\App\Layouts\TotalTable;
 use Orchid\Tests\TestUnitCase;
 
 class TableTest extends TestUnitCase
 {
+    public function testRendersArrayRows(): void
+    {
+        $layout = Layout::table('contacts', [
+            TD::make('name'),
+            TD::make('profile.city'),
+            TD::make('profile.phone'),
+            TD::make('profile.address'),
+        ]);
+
+        $html = $layout->build(new Repository([
+            'contacts' => [['name' => '<Alice>', 'profile' => ['city' => 'London', 'phone' => null]]],
+        ]))->render();
+
+        $this->assertStringContainsString('&lt;Alice&gt;', $html);
+        $this->assertStringContainsString('London', $html);
+        $this->assertMatchesRegularExpression('/data-column="profilephone"[^>]*>\s*<div>\s*<\/div>/', $html);
+        $this->assertMatchesRegularExpression('/data-column="profileaddress"[^>]*>\s*<div>\s*<\/div>/', $html);
+    }
+
     public function testTotalRow(): void
     {
         $layout = new TotalTable;

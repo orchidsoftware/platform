@@ -6,7 +6,6 @@ namespace Orchid\Screen;
 
 use Closure;
 use Illuminate\Contracts\Container\BindingResolutionException;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Macroable;
@@ -190,6 +189,16 @@ abstract class Cell
     }
 
     /**
+     * Read a default cell value from an object or an array row.
+     *
+     * @param array<array-key, mixed>|object $source
+     */
+    protected function getDefaultContent(array|object $source): mixed
+    {
+        return is_array($source) ? data_get($source, $this->name) : $this->getContent($source);
+    }
+
+    /**
      * Read a cell value from an Orchid data source or a plain Eloquent model.
      */
     protected function getContent(object $source): mixed
@@ -200,7 +209,7 @@ abstract class Cell
     }
 
     /**
-     * @param Repository|Model $source
+     * @param mixed $source
      *
      * @return mixed
      */

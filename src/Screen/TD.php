@@ -315,7 +315,7 @@ class TD extends Cell
     /**
      * Builds content for the column.
      *
-     * @param Repository|Model $repository
+     * @param Repository|Model|array<array-key, mixed> $repository
      *
      * @return View
      */
@@ -323,7 +323,7 @@ class TD extends Cell
     {
         $value = $this->render
             ? $this->handler($repository, $loop)
-            : $this->getContent($repository);
+            : $this->getDefaultContent($repository);
 
         return view('orchid::partials.layouts.td', [
             'align'   => $this->align,

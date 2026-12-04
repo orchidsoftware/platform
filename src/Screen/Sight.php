@@ -27,7 +27,7 @@ class Sight extends Cell
     /**
      * Builds content for the column.
      *
-     * @param Repository|Model $repository
+     * @param Repository|Model|array<array-key, mixed> $repository
      *
      * @return string|Htmlable|null
      */
@@ -35,7 +35,7 @@ class Sight extends Cell
     {
         $value = $this->render
             ? $this->handler($repository)
-            : $this->getContent($repository);
+            : $this->getDefaultContent($repository);
 
         return $this->render === null
             ? e($value)

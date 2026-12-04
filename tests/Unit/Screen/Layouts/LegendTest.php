@@ -12,6 +12,17 @@ use Orchid\Tests\TestUnitCase;
 
 class LegendTest extends TestUnitCase
 {
+    public function testRendersAnArraySource(): void
+    {
+        $layout = Layout::legend('contact', [Sight::make('profile.bio')]);
+
+        $html = $layout->build(new Repository([
+            'contact' => ['profile' => ['bio' => '<Alice>']],
+        ]))->render();
+
+        $this->assertStringContainsString('&lt;Alice&gt;', $html);
+    }
+
     public function testCanSee(): void
     {
         $layout = new class extends Legend
