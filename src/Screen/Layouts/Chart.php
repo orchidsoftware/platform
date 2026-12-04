@@ -15,22 +15,22 @@ use Orchid\Screen\Repository;
 class Chart extends Layout
 {
     /**
-     * Compare values across categories on vertical or horizontal bars, with optional stacking.
+     * Compare categories with bars. Supports horizontal or stacked bars.
      */
     public const TYPE_BAR = 'bar';
 
     /**
-     * Plot values in label order with optional dots or a filled area.
+     * Show how values change across ordered labels.
      */
     public const TYPE_LINE = 'line';
 
     /**
-     * Show each value in a single dataset as a slice of the whole.
+     * Show proportions as slices. Requires one dataset.
      */
     public const TYPE_PIE = 'pie';
 
     /**
-     * Show each value in a single dataset as a segment of a percentage bar.
+     * Show proportions in a segmented bar. Requires one dataset.
      */
     public const TYPE_PERCENTAGE = 'percentage';
 

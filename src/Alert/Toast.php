@@ -26,14 +26,14 @@ class Toast extends Alert
     public const SESSION_LEVEL = 'toast_notification.level';
 
     /**
-     * Session key for whether the toast dismisses itself.
+     * Session key for the auto-dismiss flag.
      *
      * @var string
      */
     public const SESSION_AUTO_HIDE = 'toast_notification.auto_hide';
 
     /**
-     * Session key for the delay before automatic dismissal, in milliseconds.
+     * Session key for the auto-dismiss delay in milliseconds.
      *
      * @var string
      */

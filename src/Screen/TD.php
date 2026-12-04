@@ -31,32 +31,32 @@ class TD extends Cell
     public const ALIGN_RIGHT = 'end';
 
     /**
-     * Default filter for a single free-form search term.
+     * Default when filter() is called without a type.
      */
     public const FILTER_TEXT = 'text';
 
     /**
-     * Use a number input for a single value without setting a lower or upper bound.
+     * Number input for a single value.
      */
     public const FILTER_NUMERIC = 'number';
 
     /**
-     * Submit a single calendar date in Y-m-d format.
+     * Single date in Y-m-d format.
      */
     public const FILTER_DATE = 'date';
 
     /**
-     * Submit a start and end date as an array.
+     * Date range with start and end keys.
      */
     public const FILTER_DATE_RANGE = 'dateRange';
 
     /**
-     * Submit numeric bounds as a min and max array.
+     * Numeric range with min and max keys.
      */
     public const FILTER_NUMBER_RANGE = 'numberRange';
 
     /**
-     * Use the column's filter options as the choices in a multi-select field.
+     * Multi-select populated by filterOptions().
      */
     public const FILTER_SELECT = 'select';
     /**
