@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use Orchid\Screen\Concerns\ComplexFieldConcern;
 use Orchid\Screen\Concerns\Multipliable;
 use Orchid\Screen\Field;
 use Orchid\Screen\Fields\Support\ChoicePayload;
@@ -36,7 +35,7 @@ use Orchid\Screen\Fields\Support\ChoicePayload;
  *
  * @extends Field<array{value?: array<mixed>|scalar|object|null, ...<string, mixed>}>
  */
-class Select extends Field implements ComplexFieldConcern
+class Select extends Field
 {
     use Multipliable;
 

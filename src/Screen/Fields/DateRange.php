@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Orchid\Screen\Fields;
 
 use Illuminate\Support\Carbon;
-use Orchid\Screen\Concerns\ComplexFieldConcern;
 use Orchid\Screen\Field;
 
 /**
@@ -18,7 +17,7 @@ use Orchid\Screen\Field;
  * @method $this popover(string $value = null)
  * @method $this title(string $value = null)
  */
-class DateRange extends Field implements ComplexFieldConcern
+class DateRange extends Field
 {
     protected $view = 'orchid::fields.dataRange';
 
