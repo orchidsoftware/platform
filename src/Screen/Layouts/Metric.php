@@ -52,7 +52,7 @@ class Metric extends Layout
             $metric = $repository->getContent($value, '');
 
             if (is_array($metric) && isset($metric['diff']) && (float) $metric['diff'] !== 0.0) {
-                $metric['formattedDiff'] = round($metric['diff'], 2);
+                $metric['formattedDiff'] = round((float) $metric['diff'], 2);
             }
 
             return $metric;

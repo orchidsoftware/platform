@@ -44,7 +44,14 @@ class TemplateSimplificationTest extends TestUnitCase
 
     public function testMetricValuesRoundingAndSignsRemainIntact(): void
     {
-        foreach ([[12.345, '12.35'], [12.3, '12.3'], [12, '12'], [-2.5, '-2.5'], [0.001, '0']] as [$diff, $expected]) {
+        foreach ([
+            [12.345, '12.35'],
+            ['3.145', '3.15'],
+            [12.3, '12.3'],
+            [12, '12'],
+            [-2.5, '-2.5'],
+            [0.001, '0'],
+        ] as [$diff, $expected]) {
             $metric = ['value' => 'Existing value', 'diff' => $diff];
             $repository = new Repository(['orders' => $metric]);
             $html = LayoutFactory::metrics(['Orders' => 'orders'])->build($repository)->render();
