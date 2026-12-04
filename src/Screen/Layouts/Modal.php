@@ -19,7 +19,7 @@ class Modal extends Layout
     use HasCommandBar;
 
     /**
-     * Use Bootstrap's widest dialog size for content such as tables and multi-column forms.
+     * Give wide tables or multi-column forms the most room of the available dialog sizes.
      */
     public const SIZE_XL = 'modal-xl';
 
@@ -39,7 +39,7 @@ class Modal extends Layout
     public const SIZE_SM = 'modal-sm';
 
     /**
-     * Use the centered modal style without adding a variant class.
+     * Open a centered dialog for a task that needs the user's attention.
      */
     public const TYPE_CENTER = '';
 
