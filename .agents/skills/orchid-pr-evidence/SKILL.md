@@ -23,5 +23,6 @@ Before opening or updating a draft, establish the affected workflow and the cons
 ## Decide and act
 
 - Keep or improve a draft when the scenario holds and a small change fixes the cause. Prefer the existing Laravel or Orchid API. Keep public behavior clear with named operations instead of new boolean mode flags.
+- Weigh the demonstrated impact against what the patch adds to ordinary calls and future maintenance. An override, mutable state, or remote lookup needs an affected consumer or a substantial consequence, even when the edge is reproducible.
 - Defer a draft when the benefit depends on a contrived input, an unsupported setup, or a rule that mainly changes presentation. Close a low-value draft when the user has authorized closure. Leave its branch available unless the user also requests deletion.
 - In the review or PR description, record the affected workflow, what happened before and after, and any compatibility check that mattered. For a batch, give each draft its own decision and reason. A review request authorizes reporting findings. Apply repository changes and publish or close PRs within the user's authorized scope.
