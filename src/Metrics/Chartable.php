@@ -77,11 +77,12 @@ trait Chartable
             ? Carbon::now()
             : Carbon::parse($stopDate);
 
+        $labelColumn = 'label';
         $values = $builder
             ->select(DB::raw("$value as value, DATE($dateColumn) as label"))
             ->whereBetween($dateColumn, [$startDate, $stopDate])
-            ->groupBy('label')
-            ->pluck('value', 'label');
+            ->groupBy($labelColumn)
+            ->pluck('value', $labelColumn);
 
         $days = $startDate->startOfDay()->daysUntil($stopDate->startOfDay());
 

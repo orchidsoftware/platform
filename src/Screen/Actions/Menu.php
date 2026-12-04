@@ -30,6 +30,21 @@ use Orchid\Support\Color;
 class Menu extends Link
 {
     /**
+     * The menu attribute containing active URL patterns.
+     */
+    private const string ACTIVE_PATTERNS_ATTRIBUTE = 'active';
+
+    /**
+     * The menu attribute containing submenu items.
+     */
+    private const string CHILDREN_ATTRIBUTE = 'list';
+
+    /**
+     * The menu attribute used to identify an item.
+     */
+    private const string SLUG_ATTRIBUTE = 'slug';
+
+    /**
      * The view associated with this menu item.
      */
     protected $view = 'orchid::actions.menu';
@@ -46,19 +61,19 @@ class Menu extends Link
      * This includes CSS classes, title, icon, URL, and other options.
      */
     protected $attributes = [
-        'class'          => 'nav-link d-flex align-items-center icon-link gap-3',
-        'title'          => null,
-        'icon'           => null,
-        'href'           => null,
-        'turbo'          => true,
-        'list'           => [],
-        'source'         => null,
-        'divider'        => false,
-        'active'         => null,
-        'data-bs-toggle' => null,
-        'parent'         => null,
-        'sort'           => 0,
-        'slug'           => null,
+        'class'                                 => 'nav-link d-flex align-items-center icon-link gap-3',
+        'title'                                 => null,
+        'icon'                                  => null,
+        'href'                                  => null,
+        'turbo'                                 => true,
+        self::CHILDREN_ATTRIBUTE                => [],
+        'source'                                => null,
+        'divider'                               => false,
+        self::ACTIVE_PATTERNS_ATTRIBUTE         => null,
+        'data-bs-toggle'                        => null,
+        'parent'                                => null,
+        'sort'                                  => 0,
+        self::SLUG_ATTRIBUTE                    => null,
     ];
 
     /**
@@ -92,17 +107,17 @@ class Menu extends Link
                 $slug = $this->getSlug();
 
                 $this
-                    ->set('slug', $slug)
+                    ->set(self::SLUG_ATTRIBUTE, $slug)
                     ->set('data-bs-toggle', 'collapse')
                     ->set('href', '#menu-'.$slug);
             })
             ->addBeforeRender(function () {
-                if ($this->get('active') !== null) {
+                if ($this->get(self::ACTIVE_PATTERNS_ATTRIBUTE) !== null) {
                     return;
                 }
 
                 $active = collect()
-                    ->merge($this->get('list'))
+                    ->merge($this->get(self::CHILDREN_ATTRIBUTE))
                     ->map(fn (Menu $menu) => $menu->get('href'))
                     ->push($this->get('href'))
                     ->filter()
@@ -113,14 +128,14 @@ class Menu extends Link
                     ])
                     ->flatten();
 
-                $this->set('active', $active->toArray());
+                $this->set(self::ACTIVE_PATTERNS_ATTRIBUTE, $active->toArray());
             })
             ->addBeforeRender(function () {
-                if (collect($this->get('list', []))->isEmpty()) {
+                if (collect($this->get(self::CHILDREN_ATTRIBUTE, []))->isEmpty()) {
                     return;
                 }
 
-                $expanded = (string) active($this->get('active')) !== '';
+                $expanded = (string) active($this->get(self::ACTIVE_PATTERNS_ATTRIBUTE)) !== '';
                 $class = trim((string) $this->get('class'));
 
                 if (! $expanded) {
@@ -129,7 +144,7 @@ class Menu extends Link
 
                 $this
                     ->set('class', trim($class))
-                    ->set('aria-controls', 'menu-'.$this->get('slug'))
+                    ->set('aria-controls', 'menu-'.$this->get(self::SLUG_ATTRIBUTE))
                     ->set('aria-expanded', $expanded ? 'true' : 'false');
             });
     }
@@ -141,7 +156,7 @@ class Menu extends Link
      */
     protected function getSlug(): string
     {
-        return $this->get('slug', Str::slug($this->get('name')));
+        return $this->get(self::SLUG_ATTRIBUTE, Str::slug($this->get('name')));
     }
 
     /**
@@ -153,14 +168,14 @@ class Menu extends Link
      */
     public function list(array $list): self
     {
-        $default = $this->get('list', []);
+        $default = $this->get(self::CHILDREN_ATTRIBUTE, []);
 
         $subMenu = collect()
             ->merge($default)
             ->merge($list)
             ->sort(fn (Menu $menu) => $menu->get('sort', 0));
 
-        return $this->set('list', $subMenu);
+        return $this->set(self::CHILDREN_ATTRIBUTE, $subMenu);
     }
 
     /**
@@ -262,7 +277,7 @@ class Menu extends Link
      */
     public function slug(string $slug): self
     {
-        return $this->set('slug', $slug);
+        return $this->set(self::SLUG_ATTRIBUTE, $slug);
     }
 
     /**

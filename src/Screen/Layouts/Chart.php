@@ -15,6 +15,16 @@ use Orchid\Screen\Repository;
 class Chart extends Layout
 {
     /**
+     * The option that controls the chart gradient.
+     */
+    private const string GRADIENT_OPTION = 'gradient';
+
+    /**
+     * The option that limits the number of slices.
+     */
+    private const string MAX_SLICES_OPTION = 'maxSlices';
+
+    /**
      * Compare categories with bars. Supports horizontal or stacked bars.
      */
     public const TYPE_BAR = 'bar';
@@ -159,7 +169,7 @@ class Chart extends Layout
      */
     public function gradient(bool|array $gradient = true): static
     {
-        return $this->options(['gradient' => $gradient]);
+        return $this->options([self::GRADIENT_OPTION => $gradient]);
     }
 
     public function smooth(bool $smooth = true): static
@@ -187,7 +197,7 @@ class Chart extends Layout
      */
     public function maxSlices(int $maxSlices): static
     {
-        return $this->options(['maxSlices' => $maxSlices]);
+        return $this->options([self::MAX_SLICES_OPTION => $maxSlices]);
     }
 
     /**
@@ -272,13 +282,13 @@ class Chart extends Layout
                 'dotSize',
                 'line',
                 'area',
-                'gradient',
+                self::GRADIENT_OPTION,
                 'strokeWidth',
             ],
             self::TYPE_BAR        => [...$axes, 'stacked', 'horizontal', 'radius'],
-            self::TYPE_MIXED      => [...$axes, 'gradient'],
-            self::TYPE_PIE        => ['maxSlices', 'startAngle', 'padAngle'],
-            self::TYPE_PERCENTAGE => ['maxSlices'],
+            self::TYPE_MIXED      => [...$axes, self::GRADIENT_OPTION],
+            self::TYPE_PIE        => [self::MAX_SLICES_OPTION, 'startAngle', 'padAngle'],
+            self::TYPE_PERCENTAGE => [self::MAX_SLICES_OPTION],
         }];
     }
 
@@ -290,18 +300,18 @@ class Chart extends Layout
             'dotSize',
             'strokeWidth',
             'radius',
-            'maxSlices',
+            self::MAX_SLICES_OPTION,
             'startAngle',
-            'padAngle' => self::isFiniteNumber($value),
-            'colors'   => is_array($value) && array_is_list($value),
-            'gradient' => is_bool($value) || is_array($value),
-            default    => is_bool($value),
+            'padAngle'            => self::isFiniteNumber($value),
+            'colors'              => is_array($value) && array_is_list($value),
+            self::GRADIENT_OPTION => is_bool($value) || is_array($value),
+            default               => is_bool($value),
         };
     }
 
     private function validateGradient(): void
     {
-        $gradient = $this->options['gradient'] ?? null;
+        $gradient = $this->options[self::GRADIENT_OPTION] ?? null;
 
         if (! is_array($gradient)) {
             return;

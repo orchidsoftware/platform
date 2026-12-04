@@ -24,20 +24,25 @@ use Orchid\Screen\Field;
  */
 class Matrix extends Field
 {
+    /**
+     * The matrix attribute containing the column fields.
+     */
+    private const string FIELDS_ATTRIBUTE = 'fields';
+
     protected $view = 'orchid::fields.matrix';
 
     /**
      * Default attributes value.
      */
     protected $attributes = [
-        'index'             => 0,
-        'removableRows'     => true,
-        'idPrefix'          => null,
-        'maxRows'           => 0,
-        'keyValue'          => false,
-        'fields'            => [],
-        'addRowLabel'       => 'Add row',
-        'columns'           => [
+        'index'                           => 0,
+        'removableRows'                   => true,
+        'idPrefix'                        => null,
+        'maxRows'                         => 0,
+        'keyValue'                        => false,
+        self::FIELDS_ATTRIBUTE            => [],
+        'addRowLabel'                     => 'Add row',
+        'columns'                         => [
             'key',
             'value',
         ],
@@ -60,7 +65,7 @@ class Matrix extends Field
                 );
             })
             ->addBeforeRender(function () {
-                $fields = $this->get('fields');
+                $fields = $this->get(self::FIELDS_ATTRIBUTE);
 
                 foreach ($this->get('columns') as $key => $column) {
                     $fields[$key] ??= TextArea::make();
@@ -68,7 +73,7 @@ class Matrix extends Field
                     $fields[$column] ??= TextArea::make();
                 }
 
-                $this->set('fields', $fields);
+                $this->set(self::FIELDS_ATTRIBUTE, $fields);
             })
             ->addBeforeRender(function () {
                 $idPrefix = $this->getIdPrefix();
@@ -94,7 +99,7 @@ class Matrix extends Field
      */
     public function fields(array $fields = []): static
     {
-        return $this->set('fields', $fields);
+        return $this->set(self::FIELDS_ATTRIBUTE, $fields);
     }
 
     public function addRowLabel(string $label): static

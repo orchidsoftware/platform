@@ -12,6 +12,11 @@ use Orchid\Screen\Fields\Select;
 class RoleFilter extends Filter
 {
     /**
+     * The query parameter containing the selected role.
+     */
+    private const string ROLE_PARAMETER = 'role';
+
+    /**
      * The displayable name of the filter.
      *
      * @return string
@@ -23,14 +28,14 @@ class RoleFilter extends Filter
 
     public function parameters(): array
     {
-        return ['role'];
+        return [self::ROLE_PARAMETER];
     }
 
     public function run(Builder $builder): Builder
     {
         return $builder->whereHas(
             'roles',
-            fn (Builder $query) => $query->where('id', $this->request->input('role'))
+            fn (Builder $query) => $query->where('id', $this->request->input(self::ROLE_PARAMETER))
         );
     }
 
@@ -42,10 +47,10 @@ class RoleFilter extends Filter
     public function display(): array
     {
         return [
-            Select::make('role')
+            Select::make(self::ROLE_PARAMETER)
                 ->fromModel(Role::class, 'name')
                 ->empty()
-                ->value($this->request->input('role'))
+                ->value($this->request->input(self::ROLE_PARAMETER))
                 ->title(__('Roles')),
         ];
     }
@@ -55,7 +60,7 @@ class RoleFilter extends Filter
      */
     public function value(): string
     {
-        $role = Role::find($this->request->input('role'));
+        $role = Role::find($this->request->input(self::ROLE_PARAMETER));
 
         return $this->name().': '.($role->name ?? '');
     }

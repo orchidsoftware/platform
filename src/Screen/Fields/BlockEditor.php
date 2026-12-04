@@ -29,6 +29,11 @@ use Orchid\Screen\Field;
 class BlockEditor extends Field
 {
     /**
+     * The field attribute containing the available toolbar buttons.
+     */
+    private const string TOOLBAR_ATTRIBUTE = 'toolbar';
+
+    /**
      * Toolbar identifier for the paragraph control.
      */
     public const PARAGRAPH = 'paragraph';
@@ -82,8 +87,8 @@ class BlockEditor extends Field
      * Default attributes value.
      */
     protected $attributes = [
-        'value'   => null,
-        'toolbar' => self::DEFAULT_TOOLBAR,
+        'value'                 => null,
+        self::TOOLBAR_ATTRIBUTE => self::DEFAULT_TOOLBAR,
     ];
 
     /**
@@ -117,7 +122,7 @@ class BlockEditor extends Field
      */
     public function withoutToolbar(): self
     {
-        return $this->set('toolbar', []);
+        return $this->set(self::TOOLBAR_ATTRIBUTE, []);
     }
 
     /**
@@ -127,7 +132,7 @@ class BlockEditor extends Field
      */
     public function toolbar(array $buttons): self
     {
-        return $this->set('toolbar', $buttons);
+        return $this->set(self::TOOLBAR_ATTRIBUTE, $buttons);
     }
 
     /**
@@ -173,7 +178,7 @@ class BlockEditor extends Field
         $buttons = $this->toolbarButtons();
 
         // @phpstan-ignore return.type (values() reindexes)
-        return collect($this->get('toolbar'))
+        return collect($this->get(self::TOOLBAR_ATTRIBUTE))
             ->unique()
             ->filter(fn ($type) => is_string($type) && array_key_exists($type, $buttons))
             ->map(fn (string $type) => [

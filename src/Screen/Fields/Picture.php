@@ -27,17 +27,22 @@ use Orchid\Support\Init;
  */
 class Picture extends Field
 {
+    /**
+     * The field attribute that selects the stored image identifier or URL.
+     */
+    private const string TARGET_ATTRIBUTE = 'target';
+
     protected $view = 'orchid::fields.picture';
 
     /**
      * Default attributes value.
      */
     protected $attributes = [
-        'value'          => null,
-        'target'         => 'url',
-        'url'            => null,
-        'maxFileSize'    => null,
-        'acceptedFiles'  => 'image/*',
+        'value'                        => null,
+        self::TARGET_ATTRIBUTE         => 'url',
+        'url'                          => null,
+        'maxFileSize'                  => null,
+        'acceptedFiles'                => 'image/*',
     ];
 
     /**
@@ -56,7 +61,7 @@ class Picture extends Field
         'required',
         'tabindex',
         'value',
-        'target',
+        self::TARGET_ATTRIBUTE,
         'url',
         'groups',
         'path',
@@ -91,7 +96,7 @@ class Picture extends Field
      */
     public function targetId(): static
     {
-        $this->set('target', 'id');
+        $this->set(self::TARGET_ATTRIBUTE, 'id');
 
         return $this->addBeforeRender(function () {
             $value = (string) $this->get('value');
@@ -114,7 +119,7 @@ class Picture extends Field
      */
     public function targetUrl(): static
     {
-        $this->set('target', 'url');
+        $this->set(self::TARGET_ATTRIBUTE, 'url');
 
         return $this;
     }
@@ -125,7 +130,7 @@ class Picture extends Field
      */
     public function targetRelativeUrl(): static
     {
-        $this->set('target', 'relativeUrl');
+        $this->set(self::TARGET_ATTRIBUTE, 'relativeUrl');
 
         return $this;
     }

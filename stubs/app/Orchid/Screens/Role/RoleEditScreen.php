@@ -21,6 +21,11 @@ use Orchid\Support\Facades\Toast;
 class RoleEditScreen extends Screen
 {
     /**
+     * The route back to the role list.
+     */
+    private const string ROLE_LIST_ROUTE = 'orchid.roles';
+
+    /**
      * @var Role|null
      */
     public $role;
@@ -145,7 +150,7 @@ class RoleEditScreen extends Screen
 
         Toast::info(__('Role was saved'));
 
-        return redirect()->route('orchid.roles');
+        return redirect()->route(self::ROLE_LIST_ROUTE);
     }
 
     /**
@@ -159,6 +164,6 @@ class RoleEditScreen extends Screen
 
         Toast::info(__('Role was removed'));
 
-        return redirect()->route('orchid.roles');
+        return redirect()->route(self::ROLE_LIST_ROUTE);
     }
 }

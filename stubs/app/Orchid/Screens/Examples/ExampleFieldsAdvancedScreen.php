@@ -74,6 +74,9 @@ class ExampleFieldsAdvancedScreen extends Screen
      */
     public function layout(): iterable
     {
+        $currencyField = 'currency';
+        $freeEventHint = 'Event for free';
+
         return [
 
             ExampleElements::class,
@@ -130,7 +133,7 @@ class ExampleFieldsAdvancedScreen extends Screen
                             'Number is the long set of digits displayed across the front your plastic card'
                         ),
 
-                    Input::make('currency')
+                    Input::make($currencyField)
                         ->title('Currency dollar:')
                         ->mask([
                             'alias' => 'currency',
@@ -139,7 +142,7 @@ class ExampleFieldsAdvancedScreen extends Screen
                             'date, datetime, dd/mm/yyyy, etc.'
                         ),
 
-                    Input::make('currency')
+                    Input::make($currencyField)
                         ->title('Currency euro:')
                         ->mask([
                             'mask'         => '€ 999.999.999,99',
@@ -225,14 +228,14 @@ class ExampleFieldsAdvancedScreen extends Screen
                         CheckBox::make('free-checkbox')
                             ->sendTrueOrFalse()
                             ->title('Free checkbox')
-                            ->placeholder('Event for free')
-                            ->help('Event for free'),
+                            ->placeholder($freeEventHint)
+                            ->help($freeEventHint),
 
                         Switcher::make('free-switch')
                             ->sendTrueOrFalse()
                             ->title('Free switch')
-                            ->placeholder('Event for free')
-                            ->help('Event for free'),
+                            ->placeholder($freeEventHint)
+                            ->help($freeEventHint),
                     ]),
 
                     RadioButtons::make('radioButtons')

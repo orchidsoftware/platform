@@ -18,6 +18,16 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 class HttpFilter
 {
     /**
+     * The query direction for an ascending sort.
+     */
+    private const string SORT_ASCENDING = 'asc';
+
+    /**
+     * The query direction for a descending sort.
+     */
+    private const string SORT_DESCENDING = 'desc';
+
+    /**
      * Regular expression to validate column names. Column names can contain
      * alphanumeric characters and underscores (`_`), but can't start with a number.
      */
@@ -138,7 +148,7 @@ class HttpFilter
         $this->sorts
             ->map(fn (string $sort) => Str::of($sort))
             ->each(function (Stringable $sort) use ($builder, $allowedSorts) {
-                $descending = $sort->startsWith('-') ? 'desc' : 'asc';
+                $descending = $sort->startsWith('-') ? self::SORT_DESCENDING : self::SORT_ASCENDING;
 
                 $column = $sort->ltrim('-')->replace('.', '->');
                 $key = $column->before('->');
@@ -171,7 +181,7 @@ class HttpFilter
      */
     public function revertSort(string $property): string
     {
-        return $this->getSort($property) === 'asc'
+        return $this->getSort($property) === self::SORT_ASCENDING
             ? '-'.$property
             : $property;
     }
@@ -182,8 +192,8 @@ class HttpFilter
     public function getSort(string $property): string
     {
         return $this->sorts->search($property, true) !== false
-            ? 'asc'
-            : 'desc';
+            ? self::SORT_ASCENDING
+            : self::SORT_DESCENDING;
     }
 
     /**

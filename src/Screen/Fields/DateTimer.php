@@ -32,6 +32,11 @@ use Orchid\Screen\Field;
  */
 class DateTimer extends Field
 {
+    /**
+     * The date format used by the field and the browser picker.
+     */
+    private const string DATE_FORMAT_ATTRIBUTE = 'data-datetime-date-format';
+
     protected $view = 'orchid::fields.datetime';
 
     /**
@@ -42,7 +47,7 @@ class DateTimer extends Field
         'data-datetime-enable-time'             => 'false',
         'data-datetime-time_24hr'               => 'false',
         'data-datetime-allow-input'             => 'false',
-        'data-datetime-date-format'             => 'Y-m-d H:i:S',
+        self::DATE_FORMAT_ATTRIBUTE             => 'Y-m-d H:i:S',
         'data-datetime-no-calendar'             => 'false',
         'data-datetime-minute-increment'        => 5,
         'data-datetime-hour-increment'          => 1,
@@ -83,7 +88,7 @@ class DateTimer extends Field
         'data-datetime-enable-time',
         'data-datetime-time_24hr',
         'data-datetime-allow-input',
-        'data-datetime-date-format',
+        self::DATE_FORMAT_ATTRIBUTE,
         'data-datetime-no-calendar',
         'data-datetime-enable',
         'data-datetime-disable',
@@ -135,7 +140,7 @@ class DateTimer extends Field
      */
     public function format(string $format): static
     {
-        $this->set('data-datetime-date-format', $format);
+        $this->set(self::DATE_FORMAT_ATTRIBUTE, $format);
 
         return $this;
     }
@@ -154,7 +159,7 @@ class DateTimer extends Field
                 return;
             }
 
-            $format ??= $this->get('data-datetime-date-format');
+            $format ??= $this->get(self::DATE_FORMAT_ATTRIBUTE);
 
             $this->set('value', Carbon::parse($value)->format($format));
         });
@@ -240,7 +245,7 @@ class DateTimer extends Field
      */
     public function max(Carbon $date): static
     {
-        $format = $this->get('data-datetime-date-format');
+        $format = $this->get(self::DATE_FORMAT_ATTRIBUTE);
         $this->set('data-datetime-max-date', $date->format($format));
 
         return $this;
@@ -251,7 +256,7 @@ class DateTimer extends Field
      */
     public function min(Carbon $date): static
     {
-        $format = $this->get('data-datetime-date-format');
+        $format = $this->get(self::DATE_FORMAT_ATTRIBUTE);
         $this->set('data-datetime-min-date', $date->format($format));
 
         return $this;
@@ -366,7 +371,7 @@ class DateTimer extends Field
             ->map(fn ($value) => collect($value))
             ->map
             ->map(fn ($value) => Carbon::parse($value)
-                ->format($this->attributes['data-datetime-date-format']))
+                ->format($this->attributes[self::DATE_FORMAT_ATTRIBUTE]))
             ->all();
 
         $this->attributes['quickDates'] = $formattedPresets;

@@ -31,6 +31,11 @@ use Psr\Container\NotFoundExceptionInterface;
  */
 abstract class Screen extends Controller
 {
+    /**
+     * The default route method that renders the screen.
+     */
+    private const string DEFAULT_METHOD = 'view';
+
     use HasCommandBar,
         HasFillablePublicProperties,
         InteractsWithEncryptedState,
@@ -241,10 +246,10 @@ abstract class Screen extends Controller
     {
         Orchid::setCurrentScreen($this);
 
-        $method = $request->route()->parameter('method', 'view');
+        $method = $request->route()->parameter('method', self::DEFAULT_METHOD);
 
         if (! $request->isMethodSafe()) {
-            $method = Arr::last($request->route()->parameters(), null, 'view');
+            $method = Arr::last($request->route()->parameters(), null, self::DEFAULT_METHOD);
         }
 
         $state = $this->extractState();
@@ -254,7 +259,7 @@ abstract class Screen extends Controller
         abort_unless($this->checkAccess($request), static::unaccessed());
 
         // Redirect for correct residual behavior
-        if ($request->isMethodSafe() && $method !== 'view') {
+        if ($request->isMethodSafe() && $method !== self::DEFAULT_METHOD) {
             return redirect()->action([static::class], $request->all());
         }
 

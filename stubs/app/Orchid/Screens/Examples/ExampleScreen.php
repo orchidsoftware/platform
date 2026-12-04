@@ -36,6 +36,8 @@ class ExampleScreen extends Screen
      */
     public function query(): iterable
     {
+        $sampleDate = '01.01.2020';
+
         return [
             'charts' => [
                 'labels'   => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
@@ -45,11 +47,11 @@ class ExampleScreen extends Screen
                 ],
             ],
             'table'   => Repository::elements([
-                ['id' => 100, 'name' => self::TEXT_EXAMPLE, 'price' => 10.24, 'created_at' => '01.01.2020'],
-                ['id' => 200, 'name' => self::TEXT_EXAMPLE, 'price' => 65.9, 'created_at' => '01.01.2020'],
-                ['id' => 300, 'name' => self::TEXT_EXAMPLE, 'price' => 754.2, 'created_at' => '01.01.2020'],
-                ['id' => 400, 'name' => self::TEXT_EXAMPLE, 'price' => 0.1, 'created_at' => '01.01.2020'],
-                ['id' => 500, 'name' => self::TEXT_EXAMPLE, 'price' => 0.15, 'created_at' => '01.01.2020'],
+                ['id' => 100, 'name' => self::TEXT_EXAMPLE, 'price' => 10.24, 'created_at' => $sampleDate],
+                ['id' => 200, 'name' => self::TEXT_EXAMPLE, 'price' => 65.9, 'created_at' => $sampleDate],
+                ['id' => 300, 'name' => self::TEXT_EXAMPLE, 'price' => 754.2, 'created_at' => $sampleDate],
+                ['id' => 400, 'name' => self::TEXT_EXAMPLE, 'price' => 0.1, 'created_at' => $sampleDate],
+                ['id' => 500, 'name' => self::TEXT_EXAMPLE, 'price' => 0.15, 'created_at' => $sampleDate],
             ]),
             'metrics' => [
                 'sales'    => ['value' => number_format(6851), 'diff' => 10.08],
@@ -103,6 +105,8 @@ class ExampleScreen extends Screen
      */
     public function layout(): iterable
     {
+        $narrowColumnWidth = '100';
+
         return [
             Layout::metrics([
                 'Sales Today'    => 'metrics.sales',
@@ -123,7 +127,7 @@ class ExampleScreen extends Screen
 
             Layout::table('table', [
                 TD::make('id', 'ID')
-                    ->width('100')
+                    ->width($narrowColumnWidth)
                     ->render(fn (Repository $model) => // Please use view('path')
                     "<img src='https://loremflickr.com/500/300?random={$model->get('id')}'
                               alt='sample'
@@ -136,12 +140,12 @@ class ExampleScreen extends Screen
                     ->render(fn (Repository $model) => Str::limit($model->get('name'), 200)),
 
                 TD::make('price', 'Price')
-                    ->width('100')
+                    ->width($narrowColumnWidth)
                     ->usingComponent(Currency::class, before: '$')
                     ->align(TD::ALIGN_RIGHT),
 
                 TD::make('created_at', 'Created')
-                    ->width('100')
+                    ->width($narrowColumnWidth)
                     ->usingComponent(DateTimeSplit::class)
                     ->align(TD::ALIGN_RIGHT),
             ]),

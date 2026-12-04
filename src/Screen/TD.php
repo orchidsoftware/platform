@@ -423,9 +423,7 @@ class TD extends Cell
             }
 
             $options = $this->getFilterOptions();
-            $filter = array_map(fn ($val) => $options[$val] ?? $val, $filter);
-
-            return implode(', ', $filter);
+            $filter = implode(', ', array_map(fn ($val) => $options[$val] ?? $val, $filter));
         }
 
         return $filter;

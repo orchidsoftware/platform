@@ -53,22 +53,33 @@ return Soda::configure()
         (new Complexity\MaxCyclomaticComplexity(8))->exclude([
             __DIR__.'/src/Support/Color.php',
         ]),
+        new Complexity\MaxReturnStatements(4),
         new Complexity\MaxStatementsPerCallable(20),
         new Complexity\MaxTryCatchBlocks(2),
         new Complexity\NoAssignmentInCondition(),
         new Complexity\NoAssignmentInReturn(),
         new Complexity\NoChainedAssignments(),
         new Complexity\NoComplexControlConditions(),
+        new Complexity\NoDeclarationsBeforeEarlyExit(),
+        new Complexity\NoElseBranches(),
         new Complexity\NoEmptyFinallyBlocks(),
         new Complexity\NoIdenticalBranches(),
         new Complexity\NoNestedTernary(),
         new Complexity\NoRedundantBooleanComparisons(),
         new Complexity\NoRedundantBooleanReturns(),
+        new Complexity\NoRedundantRethrow(),
         new Complexity\NoRepeatedCompoundConditions(),
+        new Complexity\NoRepeatedStringLiterals(ignoredStrings: [
+            // HTML attributes and Laravel validation syntax.
+            'action', 'align', 'class', 'href', 'lang', 'multiple', 'name', 'required|string', 'value',
+            // Larastan reads literal schema names from migrations.
+            'attachments', 'cascade', 'notifications', 'role_id', 'user_id',
+        ]),
         new Complexity\NoReturnInFinally(),
         new Complexity\NoUnneededTernary(),
         new Complexity\NoUselessConcat(),
         new Complexity\NoUselessReturn(),
+        new Complexity\PreferCombinedConditions(),
         new Complexity\PreferContinue(),
         new Complexity\PreferNullCoalesceAssignment(),
 

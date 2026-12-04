@@ -15,16 +15,26 @@ use Orchid\Screen\Field;
 class Group implements \Stringable, Fieldable, Groupable
 {
     /**
+     * The group attribute containing its fields.
+     */
+    private const string FIELDS_ATTRIBUTE = 'group';
+
+    /**
+     * The group attribute containing the grid column widths.
+     */
+    private const string COLUMN_WIDTHS_ATTRIBUTE = 'widthColumns';
+
+    /**
      * Default attributes value.
      *
      * @var array<string, mixed>
      */
     protected $attributes = [
-        'group'               => [],
-        'class'               => 'col-12 col-md form-group mb-md-0',
-        'align'               => 'align-items-baseline',
-        'itemToEnd'           => false,
-        'widthColumns'        => null,
+        self::FIELDS_ATTRIBUTE               => [],
+        'class'                              => 'col-12 col-md form-group mb-md-0',
+        'align'                              => 'align-items-baseline',
+        'itemToEnd'                          => false,
+        self::COLUMN_WIDTHS_ATTRIBUTE        => null,
     ];
 
     /**
@@ -54,7 +64,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function getGroup(): array
     {
-        return $this->get('group', []);
+        return $this->get(self::FIELDS_ATTRIBUTE, []);
     }
 
     /**
@@ -62,7 +72,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function setGroup(array $group = []): Groupable
     {
-        return $this->set('group', $group);
+        return $this->set(self::FIELDS_ATTRIBUTE, $group);
     }
 
     /**
@@ -92,9 +102,9 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function autoWidth(): static
     {
-        $countColumns = count($this->get('group'));
+        $countColumns = count($this->get(self::FIELDS_ATTRIBUTE));
 
-        return $this->set('widthColumns', sprintf('repeat(%s, max-content)', $countColumns));
+        return $this->set(self::COLUMN_WIDTHS_ATTRIBUTE, sprintf('repeat(%s, max-content)', $countColumns));
     }
 
     /**
@@ -109,7 +119,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function fullWidth(): static
     {
-        return $this->set('widthColumns', null);
+        return $this->set(self::COLUMN_WIDTHS_ATTRIBUTE, null);
     }
 
     /**
@@ -148,7 +158,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function widthColumns(string $template): static
     {
-        return $this->set('widthColumns', $template);
+        return $this->set(self::COLUMN_WIDTHS_ATTRIBUTE, $template);
     }
 
     /**

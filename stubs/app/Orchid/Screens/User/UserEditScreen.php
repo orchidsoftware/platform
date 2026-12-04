@@ -27,6 +27,11 @@ use Orchid\Support\Facades\Toast;
 class UserEditScreen extends Screen
 {
     /**
+     * The route back to the user list.
+     */
+    private const string USER_LIST_ROUTE = 'orchid.users';
+
+    /**
      * @var User
      */
     public $user;
@@ -116,54 +121,42 @@ class UserEditScreen extends Screen
             Layout::block(UserEditLayout::class)
                 ->title(__('Profile Information'))
                 ->description(__('Update your account\'s profile information and email address.'))
-                ->commands(
-                    Button::make(__('Save'))
-                        ->type(Color::BASIC)
-                        ->icon('bs.check-circle')
-                        ->canSee($this->user->exists)
-                        ->method('save')
-                ),
+                ->commands($this->sectionSaveButton()),
 
             Layout::block(UserPasswordLayout::class)
                 ->title(__('Password'))
                 ->description(__(
                     'Ensure your account is using a long, random password to stay secure.'
                 ))
-                ->commands(
-                    Button::make(__('Save'))
-                        ->type(Color::BASIC)
-                        ->icon('bs.check-circle')
-                        ->canSee($this->user->exists)
-                        ->method('save')
-                ),
+                ->commands($this->sectionSaveButton()),
 
             Layout::block(UserRoleLayout::class)
                 ->title(__('Roles'))
                 ->description(__(
                     'A Role defines a set of tasks a user assigned the role is allowed to perform.'
                 ))
-                ->commands(
-                    Button::make(__('Save'))
-                        ->type(Color::BASIC)
-                        ->icon('bs.check-circle')
-                        ->canSee($this->user->exists)
-                        ->method('save')
-                ),
+                ->commands($this->sectionSaveButton()),
 
             Layout::block(PermissionLayout::class)
                 ->title(__('Permissions'))
                 ->description(__(
                     'Allow the user to perform some actions that are not provided for by his roles'
                 ))
-                ->commands(
-                    Button::make(__('Save'))
-                        ->type(Color::BASIC)
-                        ->icon('bs.check-circle')
-                        ->canSee($this->user->exists)
-                        ->method('save')
-                ),
+                ->commands($this->sectionSaveButton()),
 
         ];
+    }
+
+    /**
+     * Build the save button for a section of an existing user's form.
+     */
+    private function sectionSaveButton(): Button
+    {
+        return Button::make(__('Save'))
+            ->type(Color::BASIC)
+            ->icon('bs.check-circle')
+            ->canSee($this->user->exists)
+            ->method('save');
     }
 
     /**
@@ -195,7 +188,7 @@ class UserEditScreen extends Screen
 
         Toast::info(__('User was saved.'));
 
-        return redirect()->route('orchid.users');
+        return redirect()->route(self::USER_LIST_ROUTE);
     }
 
     /**
@@ -209,7 +202,7 @@ class UserEditScreen extends Screen
 
         Toast::info(__('User was removed'));
 
-        return redirect()->route('orchid.users');
+        return redirect()->route(self::USER_LIST_ROUTE);
     }
 
     /**

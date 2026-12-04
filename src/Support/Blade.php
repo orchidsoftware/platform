@@ -111,10 +111,12 @@ class Blade
      */
     private static function compiler(): ComponentTagCompiler
     {
+        $compilerBinding = 'blade.compiler';
+
         return new ComponentTagCompiler(
-            app('blade.compiler')->getClassComponentAliases(),
-            app('blade.compiler')->getClassComponentNamespaces(),
-            app('blade.compiler')
+            app($compilerBinding)->getClassComponentAliases(),
+            app($compilerBinding)->getClassComponentNamespaces(),
+            app($compilerBinding)
         );
     }
 }
