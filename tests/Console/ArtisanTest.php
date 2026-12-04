@@ -144,7 +144,7 @@ class ArtisanTest extends TestConsoleCase
 
     public function testInstallationFailsWhenADirectoryBlocksTheStorageLink(): void
     {
-        $disk = Storage::fake('orchid-install');
+        $disk = Storage::fake('orchid-install-blocked-link');
         $link = $disk->path('public/storage');
         $target = $disk->path('storage/app/public');
         File::ensureDirectoryExists($link);
@@ -163,7 +163,7 @@ class ArtisanTest extends TestConsoleCase
 
     public function testInstallationAcceptsTheCorrectStorageLinkOnARetry(): void
     {
-        $disk = Storage::fake('orchid-install');
+        $disk = Storage::fake('orchid-install-storage-link-'.Str::random(8));
         $link = $disk->path('public/storage');
         $target = $disk->path('storage/app/public');
         File::ensureDirectoryExists(dirname($link));
