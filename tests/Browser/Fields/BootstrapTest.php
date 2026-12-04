@@ -10,6 +10,7 @@ use Laravel\Dusk\Browser;
 use Orchestra\Testbench\Dusk\Options;
 use Orchestra\Testbench\Dusk\TestCase;
 use Orchid\Platform\Providers\FoundationServiceProvider;
+use Orchid\Screen\Fields\CheckBox;
 use Orchid\Screen\Fields\DateRange;
 use Orchid\Screen\Fields\DateTimer;
 use Orchid\Screen\Fields\Input;
@@ -54,6 +55,7 @@ class BootstrapTest extends TestCase
                         DateTimer::make('appointment')->format('Y-m-d')->allowEmpty()->disableMobile()->value('2026-10-10'),
                         DateTimer::make('locked')->allowEmpty()->readonly()->value('2026-10-10'),
                         RadioButtons::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->value('draft'),
+                        CheckBox::make('notify')->sendTrueOrFalse()->indeterminate(),
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
                         Markdown::make('notes')->readonly()->value('Existing notes'),
                     ]),
@@ -120,6 +122,17 @@ class BootstrapTest extends TestCase
                 $this->assertSame('Existing notes', $payload['notes']);
                 $this->assertSame('Saved details', $payload['details']);
             }
+        });
+    }
+
+    public function testTheVisibleCheckboxBecomesIndeterminateWithAHiddenFallback(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields')
+                ->waitFor('input[type="checkbox"][name="notify"]:indeterminate')
+                ->press('Save fields')
+                ->waitForText('notify')
+                ->assertScript('JSON.parse(document.body.textContent).notify', '0');
         });
     }
 }
