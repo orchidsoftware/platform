@@ -142,12 +142,47 @@ class ArtisanTest extends TestConsoleCase
         $this->assertSame($contents, File::get($model));
     }
 
-    public function testInstallationRequiresAnAuthenticationModelThatSupportsAccessChecks(): void
+    public function testInstallationUsesTheConfiguredUserInUnmodifiedStubs(): void
+    {
+        $this->createApplicationUserModel();
+        config(['auth.providers.users.model' => \App\Models\User::class]);
+
+        $stub = 'Orchid/Screens/User/UserListScreen.php';
+        $customStub = 'Orchid/Screens/User/UserEditScreen.php';
+        $customContents = File::get(Orchid::path('stubs/app/'.$customStub))."\n// Application-specific screen.\n";
+
+        File::ensureDirectoryExists(dirname(app_path($stub)));
+        File::copy(Orchid::path('stubs/app/'.$stub), app_path($stub));
+        File::put(app_path($customStub), $customContents);
+
+        $this->artisan('orchid:install')->assertOk();
+
+        $this->assertStringContainsString('use App\\Models\\User;', File::get(app_path($stub)));
+        $this->assertSame($customContents, File::get(app_path($customStub)));
+    }
+
+    public static function unsupportedAuthenticationModels(): Generator
+    {
+        yield 'default Laravel model' => [LaravelUser::class];
+
+        $model = new class extends LaravelUser
+        {
+            public function hasAccess(string $permission): bool
+            {
+                return true;
+            }
+        };
+
+        yield 'model without hasAnyAccess' => [$model::class];
+    }
+
+    #[DataProvider('unsupportedAuthenticationModels')]
+    public function testInstallationRequiresAnAuthenticationModelThatSupportsAccessChecks(string $model): void
     {
         config([
             'orchid.guard'               => 'web',
             'auth.guards.web.provider'   => 'users',
-            'auth.providers.users.model' => LaravelUser::class,
+            'auth.providers.users.model' => $model,
         ]);
         Event::fake([InstallEvent::class]);
 

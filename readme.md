@@ -57,7 +57,7 @@ Orchid's [blog](https://blog.orchid.software/) informs about news and announceme
 
 ## Installing in Laravel
 
-Before running `php artisan orchid:install`, extend `Orchid\Platform\Models\User` from the model used by Orchid's authentication guard. If the model overrides `casts()`, merge `parent::casts()` into its return value. The installer publishes Orchid's files and runs the migrations while preserving your application source.
+Before running `php artisan orchid:install`, update the user model for Orchid's authentication guard to extend `Orchid\Platform\Models\User`. If your model overrides `casts()`, merge `parent::casts()` into its return value. The installer publishes the screens with your configured user model and runs the migrations.
 
 ## Community
 

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Orchid\Platform\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
 use Orchid\Platform\Events\InstallEvent;
 use Orchid\Platform\Models\User;
 use Orchid\Platform\Providers\ConsoleServiceProvider;
 use Orchid\Support\Facades\Orchid;
+use ReflectionClass;
 use ReflectionMethod;
 use Symfony\Component\Console\Attribute\AsCommand;
 
@@ -38,8 +40,7 @@ class InstallCommand extends Command
         $provider = config("auth.guards.{$guard}.provider");
         $model = config("auth.providers.{$provider}.model");
 
-        if (is_string($model) && (! method_exists($model, 'hasAccess')
-            || ! (new ReflectionMethod($model, 'hasAccess'))->isPublic())) {
+        if (is_string($model) && (! class_exists($model) || ! $this->supportsOrchidAccess($model))) {
             $this->error('Before installing Orchid, make your authentication model extend '.User::class.'.');
             $this->line('If your model overrides casts(), include parent::casts() in its return value.');
 
@@ -73,6 +74,10 @@ class InstallCommand extends Command
             }
         }
 
+        if (is_string($model)) {
+            $this->configureUserStubs(new ReflectionClass($model));
+        }
+
         $this->info('Completed!');
         $this->comment("To create a user, run 'artisan orchid:admin'");
         $this->line("To start the embedded server, run 'artisan serve'");
@@ -81,5 +86,46 @@ class InstallCommand extends Command
         event(new InstallEvent($this));
 
         return self::SUCCESS;
+    }
+
+    private function supportsOrchidAccess(string $model): bool
+    {
+        foreach (['hasAccess', 'hasAnyAccess'] as $ability) {
+            if (! method_exists($model, $ability)) {
+                return false;
+            }
+
+            $method = new ReflectionMethod($model, $ability);
+
+            if (! $method->isPublic() || $method->isStatic()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @param ReflectionClass<object> $model
+     */
+    private function configureUserStubs(ReflectionClass $model): void
+    {
+        if ($model->isAnonymous()) {
+            return;
+        }
+
+        $imports = ['use Orchid\\Platform\\Models\\User;', 'use App\\Models\\User;'];
+        $alias = $model->getShortName() === 'User' ? ';' : ' as User;';
+        $import = 'use '.$model->getName().$alias;
+
+        foreach (File::allFiles(Orchid::path('stubs/app/Orchid')) as $stub) {
+            $source = File::get($stub->getPathname());
+            $contents = str_replace($imports, $import, $source);
+            $path = app_path('Orchid/'.$stub->getRelativePathname());
+
+            if ($contents !== $source && ! is_link($path) && File::isFile($path) && File::get($path) === $source) {
+                File::replace($path, $contents, fileperms($path) & 0777);
+            }
+        }
     }
 }
