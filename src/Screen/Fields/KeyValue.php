@@ -76,18 +76,46 @@ class KeyValue extends Field
     protected function updateFieldValue(): static
     {
         $oldInput = request()->hasSession() ? request()->session()->getOldInput() : [];
-        $hasOldInput = Arr::has($oldInput, $this->getOldName());
+        $name = $this->getOldName();
 
-        if ($hasOldInput) {
-            $this->set('value', Arr::get($oldInput, $this->getOldName()));
-        } else {
-            parent::updateFieldValue();
+        if (Arr::has($oldInput, $name)) {
+            return $this->set('value', $this->flashedRows(Arr::get($oldInput, $name)));
         }
 
-        $value = $this->get('value');
+        parent::updateFieldValue();
 
-        if ($value === null || $value === '' || ($hasOldInput && ! is_array($value))) {
-            $value = [];
+        return $this->set('value', $this->boundRows($this->get('value')));
+    }
+
+    /**
+     * Keep valid cells visible when the previous submission failed validation.
+     *
+     * @return list<array{key: mixed, value: mixed}>
+     */
+    private function flashedRows(mixed $value): array
+    {
+        if (! is_array($value)) {
+            return [];
+        }
+
+        $rows = [];
+        foreach ($value as $key => $item) {
+            $cells = is_array($item) ? $this->rowCells($item) : ['key' => $key, 'value' => $item];
+            $rows[] = array_map(static fn ($cell) => $cell === null || is_scalar($cell) ? $cell : '', $cells);
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Accept rows and associative maps supplied by the screen.
+     *
+     * @return list<array{key: mixed, value: mixed}>
+     */
+    private function boundRows(mixed $value): array
+    {
+        if ($value === null || $value === '') {
+            return [];
         }
 
         if (! is_array($value)) {
@@ -97,24 +125,35 @@ class KeyValue extends Field
         $rows = [];
 
         foreach ($value as $key => $item) {
-            $row = is_array($item) && ($hasOldInput || (is_int($key) && array_key_exists('key', $item)))
-                ? ['key' => $item['key'] ?? null, 'value' => array_key_exists('value', $item) ? $item['value'] : '']
+            $cells = is_int($key) && is_array($item) && array_key_exists('key', $item)
+                ? $this->rowCells($item)
                 : ['key' => $key, 'value' => $item];
 
-            foreach ($row as $column => $cell) {
-                if ($cell !== null && ! is_scalar($cell)) {
-                    if (! $hasOldInput) {
-                        throw new \InvalidArgumentException('KeyValue keys and values must be scalar or null.');
-                    }
-
-                    $row[$column] = '';
-                }
-            }
-
-            $rows[] = $row;
+            $rows[] = array_map($this->requireScalarCell(...), $cells);
         }
 
-        return $this->set('value', $rows);
+        return $rows;
+    }
+
+    /**
+     * Keep explicit null values and supply a blank for missing values.
+     *
+     * @param array<array-key, mixed> $row
+     *
+     * @return array{key: mixed, value: mixed}
+     */
+    private function rowCells(array $row): array
+    {
+        return ['key' => $row['key'] ?? null, 'value' => array_key_exists('value', $row) ? $row['value'] : ''];
+    }
+
+    private function requireScalarCell(mixed $cell): bool|int|float|string|null
+    {
+        if ($cell !== null && ! is_scalar($cell)) {
+            throw new \InvalidArgumentException('KeyValue keys and values must be scalar or null.');
+        }
+
+        return $cell;
     }
 
     /**

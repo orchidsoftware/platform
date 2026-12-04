@@ -137,6 +137,17 @@ class ChartTest extends TestUnitCase
         Chart::make('visits')->build($repository);
     }
 
+    public function testMalformedDatasetReportsTheQueryKey(): void
+    {
+        $repository = $this->repository();
+        $repository->set('visits.datasets.0', 'invalid dataset');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Chart [visits] expects an array of dataset values.');
+
+        Chart::make('visits')->build($repository);
+    }
+
     public function testUnsupportedTypeIsRejected(): void
     {
         $this->expectException(InvalidArgumentException::class);

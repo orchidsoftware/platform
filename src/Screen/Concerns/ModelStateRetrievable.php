@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Queue\Attributes\WithoutRelations;
 use Illuminate\Queue\SerializesAndRestoresModelIdentifiers;
 use Laravel\SerializableClosure\SerializableClosure;
+use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * This trait is designed for managing the state of Eloquent models. It uses
@@ -30,20 +32,10 @@ trait ModelStateRetrievable
     public function __serialize()
     {
         $values = [];
+        $screen = new ReflectionClass($this);
 
-        $reflectionClass = new \ReflectionClass($this);
-
-        [$properties, $classLevelWithoutRelations] = [
-            $reflectionClass->getProperties(),
-            ! empty($reflectionClass->getAttributes(WithoutRelations::class)),
-        ];
-
-        foreach ($properties as $property) {
-            if ($property->isStatic()) {
-                continue;
-            }
-
-            if (! $property->isInitialized($this)) {
+        foreach ($screen->getProperties(ReflectionProperty::IS_PUBLIC) as $property) {
+            if ($property->isStatic() || ! $property->isInitialized($this)) {
                 continue;
             }
 
@@ -53,45 +45,33 @@ trait ModelStateRetrievable
                 continue;
             }
 
-            $name = $property->getName();
-
-            if ($property->isPrivate() || $property->isProtected()) {
-                continue;
-            }
-
-            // Store unsaved models as-is, since they cannot be rehydrated via DB
-            if ($value instanceof Model && ! $value->exists) {
-                $values[$name] = $value;
-
-                continue;
-            }
-
-            // Wrap closures for safe serialization
-            if ($value instanceof \Closure) {
-                $values[$name] = new SerializableClosure($value);
-
-                continue;
-            }
-
-            // Saved Eloquent models and model collections are stored as lightweight
-            // model identifiers and rehydrated from the database on deserialization
-            if ($value instanceof QueueableEntity || $value instanceof QueueableCollection) {
-                $values[$name] = $this->getSerializedPropertyValue(
-                    $value,
-                    ! $classLevelWithoutRelations &&
-                    empty($property->getAttributes(WithoutRelations::class))
-                );
-
-                continue;
-            }
-
-            // All other values (primitives, arrays, plain objects) are wrapped in a
-            // signed SerializableClosure (HMAC-protected when APP_KEY is set) to
-            // prevent tampering when the state is round-tripped through the client
-            $values[$name] = new SignedValue($value);
+            $values[$property->getName()] = $this->serializeScreenValue($value, $property, $screen);
         }
 
         return $values;
+    }
+
+    /** @param ReflectionClass<object> $screen */
+    private function serializeScreenValue(mixed $value, ReflectionProperty $property, ReflectionClass $screen): mixed
+    {
+        // Unsaved models have no identifier to restore from the database.
+        if ($value instanceof Model && ! $value->exists) {
+            return $value;
+        }
+
+        if ($value instanceof \Closure) {
+            return new SerializableClosure($value);
+        }
+
+        if ($value instanceof QueueableEntity || $value instanceof QueueableCollection) {
+            return $this->getSerializedPropertyValue(
+                $value,
+                $screen->getAttributes(WithoutRelations::class) === []
+                    && $property->getAttributes(WithoutRelations::class) === []
+            );
+        }
+
+        return new SignedValue($value);
     }
 
     /**
@@ -111,7 +91,7 @@ trait ModelStateRetrievable
 
         $values = array_merge($default, $values);
 
-        $properties = (new \ReflectionClass($this))->getProperties();
+        $properties = (new ReflectionClass($this))->getProperties();
 
         foreach ($properties as $property) {
             if ($property->isStatic()) {
@@ -144,7 +124,7 @@ trait ModelStateRetrievable
      *
      * @return mixed
      */
-    protected function getPropertyValue(\ReflectionProperty $property)
+    protected function getPropertyValue(ReflectionProperty $property)
     {
         return $property->getValue($this);
     }
@@ -159,11 +139,11 @@ trait ModelStateRetrievable
     {
         $default = app()->make(static::class);
 
-        $defaultReflection = (new \ReflectionClass($default))->getProperties();
+        $defaultReflection = (new ReflectionClass($default))->getProperties();
 
         return collect($defaultReflection)
-            ->filter(fn (\ReflectionProperty $property) => $property->isInitialized($default))
-            ->mapWithKeys(fn (\ReflectionProperty $property) => [$property->getName() => $property->getValue($default)])
+            ->filter(fn (ReflectionProperty $property) => $property->isInitialized($default))
+            ->mapWithKeys(fn (ReflectionProperty $property) => [$property->getName() => $property->getValue($default)])
             ->all();
     }
 }
