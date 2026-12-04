@@ -72,4 +72,18 @@ class BladeComponentTest extends TestUnitCase
         $this->assertStringContainsString('data-bs-content="Hello world"', $view);
         $this->assertStringContainsString('data-bs-placement="right"', $view);
     }
+
+    public function testPopoverRendersZeroContent(): void
+    {
+        $view = Blade::renderComponent('orchid-popover', ['content' => '0']);
+
+        $this->assertNotNull($view);
+        $this->assertStringContainsString('data-bs-content="0"', $view);
+    }
+
+    public function testPopoverSkipsEmptyContent(): void
+    {
+        $this->assertNull(Blade::renderComponent('orchid-popover', ['content' => null]));
+        $this->assertNull(Blade::renderComponent('orchid-popover', ['content' => '']));
+    }
 }

@@ -49,6 +49,6 @@ class Popover extends Component
      */
     public function shouldRender()
     {
-        return ! empty($this->content);
+        return $this->content !== null && $this->content !== '';
     }
 }
