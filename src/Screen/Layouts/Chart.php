@@ -178,69 +178,8 @@ class Chart extends Layout
             throw new InvalidArgumentException("Chart [{$this->target}] expects labels and datasets.");
         }
 
-        $common = ['height', 'width', 'colors', 'legend', 'tooltip'];
-        $axes = ['axes', 'grid', 'valueLabels', 'frameless'];
-        $supported = match ($this->type) {
-            self::TYPE_LINE       => [...$axes, 'smooth', 'dots', 'dotSize', 'line', 'area', 'gradient', 'strokeWidth'],
-            self::TYPE_BAR        => [...$axes, 'stacked', 'horizontal', 'radius'],
-            self::TYPE_MIXED      => [...$axes, 'gradient'],
-            self::TYPE_PIE        => ['maxSlices', 'startAngle', 'padAngle'],
-            self::TYPE_PERCENTAGE => ['maxSlices'],
-        };
-
-        foreach ($this->options as $option => $value) {
-            if (! in_array($option, [...$common, ...$supported], true)) {
-                throw new InvalidArgumentException("Unsupported {$this->type} chart option: {$option}");
-            }
-
-            $valid = match ($option) {
-                'height', 'width', 'dotSize', 'strokeWidth', 'radius', 'maxSlices', 'startAngle', 'padAngle' => (is_int($value) || is_float($value)) && is_finite((float) $value),
-                'colors'                                                                                     => is_array($value) && array_is_list($value),
-                'gradient'                                                                                   => is_bool($value) || is_array($value),
-                default                                                                                      => is_bool($value),
-            };
-
-            if (! $valid) {
-                throw new InvalidArgumentException("Invalid type for chart option: {$option}");
-            }
-        }
-
-        if (is_array($this->options['gradient'] ?? null)) {
-            foreach ($this->options['gradient'] as $endpoint => $opacity) {
-                if (! in_array($endpoint, ['fromOpacity', 'toOpacity'], true)
-                    || (! is_int($opacity) && ! is_float($opacity)) || ! is_finite((float) $opacity)
-                    || $opacity < 0 || $opacity > 1) {
-                    throw new InvalidArgumentException('Chart gradient expects fromOpacity and toOpacity between 0 and 1.');
-                }
-            }
-        }
-
-        if (in_array($this->type, [self::TYPE_PIE, self::TYPE_PERCENTAGE], true) && count($data['datasets']) !== 1) {
-            throw new InvalidArgumentException("A {$this->type} chart requires exactly one dataset.");
-        }
-
-        // Reindex PHP collections so the transport always contains JSON arrays.
-        $data['labels'] = array_values($data['labels']);
-        $data['datasets'] = array_values(array_map(function (array $dataset) use ($data) {
-            if (! is_array($dataset['values'] ?? null)) {
-                throw new InvalidArgumentException("Chart [{$this->target}] expects an array of dataset values.");
-            }
-
-            $dataset['values'] = array_values(array_map(
-                fn ($value) => is_numeric($value) ? $value + 0 : $value,
-                $dataset['values'],
-            ));
-
-            if (count($dataset['values']) !== count($data['labels'])) {
-                throw new InvalidArgumentException("Chart [{$this->target}] requires a value for every label in each dataset.");
-            }
-
-            return $dataset;
-        }, $data['datasets']));
-
-        if ($this->markers !== []) {
-            $data['markers'] = array_merge($data['markers'] ?? [], $this->markers);
-        }
+        $this->validateOptions();
+        $data = $this->normalizeData($data);
 
         return view($this->template, [
             'title'       => __($this->title ?? ''),
@@ -253,5 +192,109 @@ class Chart extends Layout
                 'data'    => $data,
             ],
         ]);
+    }
+
+    private function validateOptions(): void
+    {
+        $supported = $this->supportedOptions();
+
+        foreach ($this->options as $option => $value) {
+            if (! in_array($option, $supported, true)) {
+                throw new InvalidArgumentException("Unsupported {$this->type} chart option: {$option}");
+            }
+
+            if (! $this->validOptionValue($option, $value)) {
+                throw new InvalidArgumentException("Invalid type for chart option: {$option}");
+            }
+        }
+
+        $this->validateGradient();
+    }
+
+    /** @return list<string> */
+    private function supportedOptions(): array
+    {
+        $axes = ['axes', 'grid', 'valueLabels', 'frameless'];
+
+        return ['height', 'width', 'colors', 'legend', 'tooltip', ...match ($this->type) {
+            self::TYPE_LINE       => [...$axes, 'smooth', 'dots', 'dotSize', 'line', 'area', 'gradient', 'strokeWidth'],
+            self::TYPE_BAR        => [...$axes, 'stacked', 'horizontal', 'radius'],
+            self::TYPE_MIXED      => [...$axes, 'gradient'],
+            self::TYPE_PIE        => ['maxSlices', 'startAngle', 'padAngle'],
+            self::TYPE_PERCENTAGE => ['maxSlices'],
+        }];
+    }
+
+    private function validOptionValue(string $option, mixed $value): bool
+    {
+        return match ($option) {
+            'height', 'width', 'dotSize', 'strokeWidth', 'radius', 'maxSlices', 'startAngle', 'padAngle' => self::isFiniteNumber($value),
+            'colors'                                                                                     => is_array($value) && array_is_list($value),
+            'gradient'                                                                                   => is_bool($value) || is_array($value),
+            default                                                                                      => is_bool($value),
+        };
+    }
+
+    private function validateGradient(): void
+    {
+        $gradient = $this->options['gradient'] ?? null;
+
+        if (! is_array($gradient)) {
+            return;
+        }
+
+        foreach ($gradient as $endpoint => $opacity) {
+            if (! in_array($endpoint, ['fromOpacity', 'toOpacity'], true)
+                || ! self::isFiniteNumber($opacity) || $opacity < 0 || $opacity > 1) {
+                throw new InvalidArgumentException('Chart gradient expects fromOpacity and toOpacity between 0 and 1.');
+            }
+        }
+    }
+
+    private static function isFiniteNumber(mixed $value): bool
+    {
+        return is_int($value) || (is_float($value) && is_finite($value));
+    }
+
+    /**
+     * @param array{labels: array<mixed>, datasets: array<mixed>, ...} $data
+     *
+     * @return array<string, mixed>
+     */
+    private function normalizeData(array $data): array
+    {
+        if (in_array($this->type, [self::TYPE_PIE, self::TYPE_PERCENTAGE], true) && count($data['datasets']) !== 1) {
+            throw new InvalidArgumentException("A {$this->type} chart requires exactly one dataset.");
+        }
+
+        // Reindex PHP collections so the transport always contains JSON arrays.
+        $data['labels'] = array_values($data['labels']);
+        $labelCount = count($data['labels']);
+        $datasets = [];
+
+        foreach ($data['datasets'] as $dataset) {
+            if (! is_array($dataset) || ! is_array($dataset['values'] ?? null)) {
+                throw new InvalidArgumentException("Chart [{$this->target}] expects an array of dataset values.");
+            }
+
+            $dataset['values'] = array_values(array_map(
+                fn ($value) => is_numeric($value) ? $value + 0 : $value,
+                $dataset['values'],
+            ));
+
+            if (count($dataset['values']) !== $labelCount) {
+                throw new InvalidArgumentException("Chart [{$this->target}] requires a value for every label in each dataset.");
+            }
+
+            $datasets[] = $dataset;
+        }
+
+        $data['datasets'] = $datasets;
+
+        if ($this->markers !== []) {
+            $data['markers'] = array_merge($data['markers'] ?? [], $this->markers);
+        }
+
+        return $data;
     }
 }

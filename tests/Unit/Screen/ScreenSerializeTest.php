@@ -7,6 +7,7 @@ namespace Orchid\Tests\Unit\Screen;
 use Illuminate\Support\Facades\DB;
 use Laravel\SerializableClosure\Serializers\Signed;
 use Orchid\Platform\Models\User;
+use Orchid\Screen\Concerns\ModelStateRetrievable;
 use Orchid\Tests\App\Screens\SerializeRetrievableScreen;
 use Orchid\Tests\App\Screens\SerializeScreen;
 use Orchid\Tests\App\Screens\TypedPropertiesScreen;
@@ -15,9 +16,34 @@ use Orchid\Tests\TestUnitCase;
 use ReflectionClass;
 use ReflectionException;
 use ReflectionProperty;
+use RuntimeException;
 
 class ScreenSerializeTest extends TestUnitCase
 {
+    public function testSerializingScreenStateReadsOnlyPublicProperties(): void
+    {
+        $state = new class
+        {
+            use ModelStateRetrievable;
+
+            public string $message;
+
+            protected string $internal = 'private state';
+
+            protected function getPropertyValue(ReflectionProperty $property): mixed
+            {
+                if (! $property->isPublic()) {
+                    throw new RuntimeException('An internal property was read.');
+                }
+
+                return $property->getValue($this);
+            }
+        };
+        $state->message = 'Welcome';
+
+        $this->assertSame(['message'], array_keys($state->__serialize()));
+    }
+
     public function testRestoresTypedPropertiesWithoutDefaults(): void
     {
         $screen = new TypedPropertiesScreen;
