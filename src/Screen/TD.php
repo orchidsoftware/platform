@@ -29,11 +29,35 @@ class TD extends Cell
      * Align the cell to the right.
      */
     public const ALIGN_RIGHT = 'end';
+
+    /**
+     * Default when filter() is called without a type.
+     */
     public const FILTER_TEXT = 'text';
+
+    /**
+     * Number input for a single value.
+     */
     public const FILTER_NUMERIC = 'number';
+
+    /**
+     * Single date in Y-m-d format.
+     */
     public const FILTER_DATE = 'date';
+
+    /**
+     * Date range with start and end keys.
+     */
     public const FILTER_DATE_RANGE = 'dateRange';
+
+    /**
+     * Numeric range with min and max keys.
+     */
     public const FILTER_NUMBER_RANGE = 'numberRange';
+
+    /**
+     * Multi-select populated by filterOptions().
+     */
     public const FILTER_SELECT = 'select';
     /**
      * @var string|int|float|null

@@ -14,10 +14,29 @@ use Orchid\Screen\Repository;
  */
 class Chart extends Layout
 {
+    /**
+     * Compare categories with bars. Supports horizontal or stacked bars.
+     */
     public const TYPE_BAR = 'bar';
+
+    /**
+     * Show how values change across ordered labels.
+     */
     public const TYPE_LINE = 'line';
+
+    /**
+     * Show proportions as slices. Requires one dataset.
+     */
     public const TYPE_PIE = 'pie';
+
+    /**
+     * Show proportions in a segmented bar. Requires one dataset.
+     */
     public const TYPE_PERCENTAGE = 'percentage';
+
+    /**
+     * Combine bar and line datasets on the same axes.
+     */
     public const TYPE_MIXED = 'mixed';
 
     protected $template = 'orchid::layouts.chart';

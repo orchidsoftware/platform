@@ -18,7 +18,14 @@ class Modal extends Layout
 {
     use HasCommandBar;
 
+    /**
+     * Extra room for wide tables or multi-column forms.
+     */
     public const SIZE_XL = 'modal-xl';
+
+    /**
+     * More room for forms that outgrow the default dialog.
+     */
     public const SIZE_LG = 'modal-lg';
 
     /**
@@ -26,9 +33,19 @@ class Modal extends Layout
      */
     public const SIZE_COMPACT = 'modal-compact';
 
+    /**
+     * Narrow dialog for a short message or confirmation.
+     */
     public const SIZE_SM = 'modal-sm';
 
+    /**
+     * Default dialog placement.
+     */
     public const TYPE_CENTER = '';
+
+    /**
+     * Slide the dialog in from the right edge.
+     */
     public const TYPE_RIGHT = 'slide-right';
 
     /**
