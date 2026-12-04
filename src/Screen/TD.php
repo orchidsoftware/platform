@@ -72,6 +72,8 @@ class TD extends Cell
      */
     protected $class;
     /**
+     * Field instance, input type, or built-in filter name.
+     *
      * @var Field|string|null
      */
     protected $filter;
@@ -108,7 +110,11 @@ class TD extends Cell
      */
     protected $filterOptions = [];
 
-    /** @var (Closure(): array<array-key, string|int>)|null */
+    /**
+     * Memoize filter options for a single heading render.
+     *
+     * @var (Closure(): array<array-key, string|int>)|null
+     */
     private ?Closure $resolveHeadingFilterOptions = null;
 
     /**

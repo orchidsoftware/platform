@@ -32,6 +32,8 @@ abstract class Layout implements JsonSerializable
     protected $layouts = [];
 
     /**
+     * View data local to the layout.
+     *
      * @var array<string, mixed>
      */
     protected $variables = [];

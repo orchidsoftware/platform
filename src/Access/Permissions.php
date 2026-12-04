@@ -28,6 +28,8 @@ use Traversable;
 class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializable
 {
     /**
+     * Explicit permission states keyed by slug, including inactive entries.
+     *
      * @var array<string, bool>
      */
     private array $states;

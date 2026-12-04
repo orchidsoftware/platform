@@ -41,13 +41,20 @@ class Chart extends Layout
 
     protected $template = 'orchid::layouts.chart';
 
+    /**
+     * Repository key for the labels, datasets, and markers.
+     */
     protected string $target = '';
 
     protected ?string $title = null;
 
     protected ?string $description = null;
 
-    /** @var self::TYPE_* */
+    /**
+     * Type used to validate the chart options and dataset count.
+     *
+     * @var self::TYPE_*
+     */
     protected string $type = self::TYPE_LINE;
 
     protected bool $export = false;
@@ -67,7 +74,11 @@ class Chart extends Layout
         ],
     ];
 
-    /** @var list<array<string, mixed>> */
+    /**
+     * Reference markers added to those already in the chart data.
+     *
+     * @var list<array<string, mixed>>
+     */
     protected array $markers = [];
 
     public static function make(string $target, ?string $title = null): static

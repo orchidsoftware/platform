@@ -21,6 +21,8 @@ trait UserAccess
     use StatusAccess;
 
     /**
+     * User and role permission sets cached on this instance.
+     *
      * @var null|Collection<int, Permissions>
      */
     private $cachePermissions;

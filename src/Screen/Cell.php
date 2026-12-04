@@ -21,6 +21,8 @@ abstract class Cell
     use CanSee, Macroable;
 
     /**
+     * Path used to read the cell value from the row.
+     *
      * @var string
      */
     protected $name;
@@ -36,6 +38,8 @@ abstract class Cell
     protected $render;
 
     /**
+     * Request key used for sorting and filtering.
+     *
      * @var string
      */
     protected $column;

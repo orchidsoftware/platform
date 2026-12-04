@@ -21,6 +21,8 @@ class Metric extends Layout
     protected $title;
 
     /**
+     * Repository keys for the metrics, in display order.
+     *
      * @var array<string>
      */
     protected $labels = [];

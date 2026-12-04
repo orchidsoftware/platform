@@ -16,7 +16,11 @@ use UnexpectedValueException;
 final readonly class ChoicePayload implements Stringable
 {
     /**
-     * Create a new choices payload instance.
+     * Configure choices for an Eloquent model.
+     *
+     * `$name` is the primary search column and default label attribute.
+     * `$append` overrides the label attribute. `$key` identifies each choice.
+     * `$chunk` caps lazy results. `$search` stays outside the encrypted token.
      *
      * @param array{name: string, parameters: array<int, mixed>}|null $scope
      * @param array<int, string>                                      $searchColumns

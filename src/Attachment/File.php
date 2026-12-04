@@ -36,6 +36,8 @@ class File
     protected $storage;
 
     /**
+     * Disk name saved with the attachment record.
+     *
      * @var string
      */
     protected $disk;
@@ -46,11 +48,15 @@ class File
     protected $group;
 
     /**
+     * Configured generator for the metadata and storage path.
+     *
      * @var Engine
      */
     protected $engine;
 
     /**
+     * Skip reuse of an existing file with the same hash on this disk.
+     *
      * @var bool
      */
     protected $duplicate = false;
