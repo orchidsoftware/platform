@@ -55,6 +55,7 @@ return Soda::configure()
         ]),
         new Complexity\MaxStatementsPerCallable(20),
         new Complexity\MaxTryCatchBlocks(2),
+        new Complexity\NoAssignmentInCondition(),
         new Complexity\NoChainedAssignments(),
         new Complexity\NoComplexControlConditions(),
         new Complexity\NoEmptyFinallyBlocks(),
