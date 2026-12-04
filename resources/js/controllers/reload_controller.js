@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const DEFAULT_RELOAD_INTERVAL = 1000;
 

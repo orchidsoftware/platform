@@ -1,6 +1,6 @@
 import { BarChart, LineChart, MixedChart, PercentageChart, PieChart } from "@orchidsoftware/charts";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class ChartController extends AppController {
   static targets = [

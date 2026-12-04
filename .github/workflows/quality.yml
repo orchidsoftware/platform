@@ -52,8 +52,12 @@ jobs:
       - name: Lint JavaScript and Sass
         run: npm run lint
 
-      - name: Verify the Vite build
-        run: npm run build
+      - name: Verify the bundled assets
+        run: |
+          npm run build
+          changes=$(git status --short -- public)
+          printf '%s\n' "$changes"
+          test -z "$changes"
 
       - name: Audit production npm dependencies
         run: npm audit --omit=dev --audit-level=high

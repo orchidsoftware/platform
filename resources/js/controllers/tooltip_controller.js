@@ -1,6 +1,6 @@
 import { Tooltip } from "bootstrap";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class TooltipController extends AppController {
   /**

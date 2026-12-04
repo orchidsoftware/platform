@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class TableController extends AppController {
   /**

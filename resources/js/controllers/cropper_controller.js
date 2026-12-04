@@ -1,8 +1,9 @@
 import { Modal } from "bootstrap";
 import Cropper from "cropperjs";
 
-import AppController from "../controller";
 import { uploadFile } from "../helpers/upload";
+
+import AppController from "./application_controller";
 
 const BYTES_PER_MEBIBYTE = 1_048_576;
 const MOVE_DISTANCE = 10;

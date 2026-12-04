@@ -1,7 +1,8 @@
 import SortableList from "sortablejs";
 
-import AppController from "../controller";
 import { uploadFile } from "../helpers/upload";
+
+import AppController from "./application_controller";
 
 const BYTES_PER_MEGABYTE = 1_000_000;
 
@@ -108,10 +109,8 @@ export default class AttachController extends AppController {
    * @param {HTMLElement} element - The element associated with the current operation.
    */
   prepareClone(element) {
-    const { dataset } = element;
-    dataset.attachAttachmentValue = JSON.stringify(this.orderedAttachments());
-    const nullable = element.querySelector('[data-attach-target="nullable"]');
-    nullable.value = "0";
+    element.dataset.attachAttachmentValue = JSON.stringify(this.orderedAttachments());
+    element.querySelector('[data-attach-target="nullable"]').value = "0";
   }
 
   /**

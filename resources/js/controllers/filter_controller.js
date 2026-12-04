@@ -1,7 +1,7 @@
 import * as Turbo from "@hotwired/turbo";
 import qs from "qs";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const FILTER_RIGHT_INSET = 4;
 

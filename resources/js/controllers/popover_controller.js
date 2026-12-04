@@ -1,6 +1,6 @@
 import { Popover } from "bootstrap";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class PopoverController extends AppController {
   /**

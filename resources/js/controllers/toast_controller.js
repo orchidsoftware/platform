@@ -1,6 +1,6 @@
 import { Toast } from "bootstrap";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class ToastController extends AppController {
   /**
@@ -36,10 +36,7 @@ export default class ToastController extends AppController {
   toast(message, type = "warning") {
     const toast = this.template.content.querySelector(".toast").cloneNode(true);
 
-    toast.innerHTML = toast
-      .getHTML()
-      .replace(/{message}/, () => message)
-      .replace(/{type}/, () => type);
+    toast.innerHTML = toast.innerHTML.replace(/{message}/, () => message).replace(/{type}/, () => type);
 
     this.element.append(toast);
     this.showAllToasts();

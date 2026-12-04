@@ -1,6 +1,6 @@
 import L from "leaflet";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const ICON_WIDTH = 25;
 const ICON_HEIGHT = 41;

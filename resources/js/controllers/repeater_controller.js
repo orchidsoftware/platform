@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const CONTROLS_SELECTOR = "input[name], select[name], textarea[name]";
 
@@ -230,7 +230,8 @@ export default class RepeaterController extends AppController {
       return;
     }
 
-    Object.assign(target, { value: source.value, checked: source.checked });
+    target.value = source.value;
+    target.checked = source.checked;
   }
 
   /**

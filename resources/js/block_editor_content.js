@@ -33,7 +33,7 @@ export function escapeHtml(value) {
   const element = document.createElement("div");
   element.textContent = asText(value);
 
-  return element.getHTML();
+  return element.innerHTML;
 }
 
 /**
@@ -71,7 +71,7 @@ export function sanitizeInlineHtml(html) {
   template.innerHTML = asText(html);
   sanitizeChildren(template.content);
 
-  return template.getHTML();
+  return template.innerHTML;
 }
 
 /**
@@ -246,13 +246,14 @@ export function embedHtml(url) {
  * @returns {string | null} - The player URL if the provider and video identifier are recognized.
  */
 function embedSource(url) {
-  const href = linkUrl(url);
+  let parsed;
 
-  if (!URL.canParse(href)) {
+  try {
+    parsed = new URL(linkUrl(url));
+  } catch {
     return null;
   }
 
-  const parsed = new URL(href);
   const host = parsed.hostname.replace(/^www\./, "");
 
   const isWebProtocol = [

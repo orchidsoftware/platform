@@ -1,5 +1,4 @@
-import AppController from "../controller";
-import { openDialog } from "../helpers/dialog";
+import AppController from "./application_controller";
 
 export default class FormController extends AppController {
   static values = {
@@ -214,9 +213,9 @@ export default class FormController extends AppController {
    * Preserves edits by asking before navigation abandons the current form.
    *
    * @param {Event} event - The unload or Turbo navigation event that would discard changes.
-   * @returns {Promise<string | undefined>} - The native unload message when the browser is leaving the page.
+   * @returns {string | undefined} - The native unload message when the browser is leaving the page.
    */
-  async confirmCancel(event) {
+  confirmCancel(event) {
     if (event.type === "turbo:before-fetch-request" || event.target?.activeElement?.type === "submit") {
       return;
     }
@@ -228,14 +227,13 @@ export default class FormController extends AppController {
     event.preventDefault();
 
     if (event.type === "beforeunload") {
-      Object.assign(event, { returnValue: this.confirmCancelMessageValue });
+      event.returnValue = this.confirmCancelMessageValue;
 
-      return this.confirmCancelMessageValue; //Gecko + Webkit, Safari, Chrome etc.
+      return this.confirmCancelMessageValue;
     }
 
-    const confirmNavigation = Turbo.config.forms.confirm ?? openDialog;
-
-    if (await confirmNavigation(this.confirmCancelMessageValue)) {
+    // eslint-disable-next-line no-alert -- Preserve the native navigation confirmation.
+    if (confirm(this.confirmCancelMessageValue)) {
       event.detail.resume();
     }
   }

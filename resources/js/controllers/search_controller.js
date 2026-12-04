@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class SearchController extends AppController {
   static values = {
@@ -66,7 +66,8 @@ export default class SearchController extends AppController {
       this.revealResults();
     } catch {
       if (this.#finishRequest(requestId)) {
-        this.toast(this.failedMessageValue, "danger");
+        // eslint-disable-next-line no-alert -- Preserve the native search failure notice.
+        alert(this.failedMessageValue);
       }
     }
   }

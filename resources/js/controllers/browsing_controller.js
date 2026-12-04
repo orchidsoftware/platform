@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const IFRAME_RESIZE_INTERVAL = 100;
 

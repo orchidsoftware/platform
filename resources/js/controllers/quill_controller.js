@@ -1,8 +1,8 @@
 import Quill from "quill";
 
-import AppController from "../controller";
-import { openDialog } from "../helpers/dialog";
 import { uploadFile } from "../helpers/upload";
+
+import AppController from "./application_controller";
 
 const COLOR_PALETTE = [
   "#000000",
@@ -96,54 +96,30 @@ export default class QuillController extends AppController {
       });
     }
 
-    const field = textarea;
-    this.editor.root.innerHTML = field.value;
-
-    // save value
+    this.editor.root.innerHTML = textarea.value;
     this.editor.on("text-change", () => {
-      // When usage this.editor.root.innerHtml "/n/r" has been lost
-      field.value = this.element.querySelector(".ql-editor").getHTML() || "";
-      field.dispatchEvent(new Event("change"));
+      textarea.value = this.editor.root.innerHTML;
+      textarea.dispatchEvent(new Event("change"));
     });
 
     const toolbar = this.editor.getModule("toolbar");
-    toolbar.addHandler("color", (value) => this.#applyColor("color", value));
-    toolbar.addHandler("background", (value) => this.#applyColor("background", value));
+    toolbar.addHandler("color", (value) => this.editor.format("color", this.customColor(value)));
+    toolbar.addHandler("background", (value) => this.editor.format("background", this.customColor(value)));
   }
 
   /**
-   * Applies a toolbar color while preserving the original editor selection.
+   * Resolves the selected palette entry or collects a custom CSS color.
    *
-   * @param {string} format - The Quill format key to apply.
-   * @param {string} value - The value supplied by the current field or editing action.
-   */
-  async #applyColor(format, value) {
-    const selection = this.editor.getSelection();
-    const color = await this.customColor(value);
-
-    if (color === null) {
-      return;
-    }
-
-    if (selection) {
-      this.editor.setSelection(selection);
-    }
-
-    this.editor.format(format, color);
-  }
-
-  /**
-   * Uses a predefined color or asks the user for a CSS color value.
-   *
-   * @param {string} value - The value supplied by the current field or editing action.
-   * @returns {string | Promise<boolean | string | null>} - Uses a predefined color or asks the user for a CSS color value.
+   * @param {string} value - The color chosen from the toolbar.
+   * @returns {string | null} - The CSS color, or null when the user cancels the prompt.
    */
   customColor(value) {
     if (value !== "custom-color") {
       return value;
     }
 
-    return openDialog("Enter Color Code (#c0ffee or rgba(255, 0, 0, 0.5))", true);
+    // eslint-disable-next-line no-alert -- Preserve Quill's native prompt for custom CSS colors.
+    return prompt("Enter Color Code (#c0ffee or rgba(255, 0, 0, 0.5))");
   }
 
   /**

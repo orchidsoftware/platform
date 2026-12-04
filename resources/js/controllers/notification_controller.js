@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const UNREAD_DOT_THRESHOLD = 10;
 const MILLISECONDS_PER_SECOND = 1000;
@@ -55,7 +55,7 @@ export default class NotificationController extends AppController {
 
     const content =
       total >= UNREAD_DOT_THRESHOLD
-        ? this.element.querySelector("#notification-circle").getHTML().trim()
+        ? this.element.querySelector("#notification-circle").innerHTML.trim()
         : countLabel;
 
     this.countValue = total;

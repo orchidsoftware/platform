@@ -1,6 +1,6 @@
 import TomSelect from "tom-select";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class SelectController extends AppController {
   static targets = [
@@ -63,7 +63,8 @@ export default class SelectController extends AppController {
       return options;
     }
 
-    return Object.assign(options, {
+    return {
+      ...options,
       maxOptions: this.chunkValue,
       valueField: "value",
       labelField: "label",
@@ -73,7 +74,7 @@ export default class SelectController extends AppController {
         { field: "$score" },
       ],
       load: (query, callback) => this.loadChoices(query, callback),
-    });
+    };
   }
 
   /**

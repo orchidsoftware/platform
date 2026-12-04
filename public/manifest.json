@@ -1,10 +1,10 @@
 {
   "resources/js/app.js": {
-    "file": "assets/app.js?v=6a34c018",
+    "file": "assets/app.js?v=a0bf0a3a",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
-    "integrity": "sha384-1pUoq3a8ax9okl07EKeV5sfVVTi9xPlSM67LuGEHD0viYRZpu4gXIcV0OFy5t5ur"
+    "integrity": "sha384-tf3s+zdQ0KjQ1cQauuo3u8pPokOdeow4Pz1WKZXFffpjXWlwlHV3TAaZpzLfSyrg"
   },
   "resources/sass/app.scss": {
     "file": "assets/app.css?v=ab15867d",

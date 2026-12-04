@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class MatrixController extends AppController {
   /**
@@ -52,7 +52,7 @@ export default class MatrixController extends AppController {
     this.index++;
 
     const row = this.template.content.querySelector("tr").cloneNode(true);
-    row.innerHTML = row.getHTML().replaceAll(/{index}/gi, () => this.index);
+    row.innerHTML = row.innerHTML.replaceAll(/{index}/gi, () => this.index);
 
     const creatingRows = this.element.querySelector(".add-row");
 

@@ -13,8 +13,9 @@ import {
 } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 
-import AppController from "../controller";
 import { uploadFile } from "../helpers/upload";
+
+import AppController from "./application_controller";
 
 const markdownHighlightStyle = HighlightStyle.define([
   { tag: tags.heading1, class: "cm-md-token-heading-1" },

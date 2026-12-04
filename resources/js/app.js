@@ -3,14 +3,16 @@ import * as Turbo from "@hotwired/turbo";
 import * as Bootstrap from "bootstrap";
 import { registerControllers } from "stimulus-vite-helpers";
 
-import AppController from "./controller";
+import AppController from "./controllers/application_controller";
 import Orchid from "./orchid";
 
-Object.assign(globalThis, { Turbo, Bootstrap });
-Object.assign(globalThis, { application: Application.start(), Controller: AppController, Orchid });
+globalThis.Turbo = Turbo;
+globalThis.Bootstrap = Bootstrap;
+globalThis.application = Application.start();
+globalThis.Controller = AppController;
+globalThis.Orchid = Orchid;
 
 const controllers = import.meta.glob("./**/*_controller.js", { eager: true });
-application.register("application", AppController);
 registerControllers(application, controllers);
 
 addEventListener("turbo:before-fetch-request", (event) => {

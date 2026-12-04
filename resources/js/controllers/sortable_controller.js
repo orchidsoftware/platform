@@ -1,6 +1,6 @@
 import SortableList from "sortablejs";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class SortableController extends AppController {
   static values = {

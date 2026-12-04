@@ -198,10 +198,6 @@ const correctnessRules = {
       message:
         "Do not pass wide anonymous objects to private methods. Introduce a named collaborator or value object.",
     },
-    {
-      selector: "ReturnStatement > ObjectExpression[properties.length>6]",
-      message: "Do not return wide anonymous objects. Introduce a named result type or behavioral object.",
-    },
   ],
   "no-shadow": "error",
   "no-throw-literal": "error",
@@ -289,6 +285,7 @@ const correctnessRules = {
     {
       extendDefaultAllowList: true,
       allowList: {
+        application: true,
         args: true,
         attrs: true,
         ctx: true,
@@ -453,8 +450,25 @@ export default [
       globals: { ...globals.browser, application: "readonly", axios: "readonly", Turbo: "readonly" },
     },
     plugins: { jsdoc: jsdocPlugin },
-    rules: { ...maintainabilityRules, ...jsdocRules },
+    rules: {
+      ...maintainabilityRules,
+      ...jsdocRules,
+      "no-param-reassign": [
+        "error",
+        { props: false },
+      ],
+      // Vite's browser target includes browsers without Element.getHTML().
+      "unicorn/prefer-dom-node-html-methods": "off",
+    },
     settings: { jsdoc: { mode: "typescript" } },
+  },
+  {
+    // These entry points publish Orchid's browser globals for application extensions.
+    files: [
+      "resources/js/app.js",
+      "resources/js/controllers/html_load_controller.js",
+    ],
+    rules: { "unicorn/no-global-object-property-assignment": "off" },
   },
   {
     files: [

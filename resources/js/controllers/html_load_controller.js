@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class HtmlLoadController extends AppController {
   /**
@@ -21,7 +21,7 @@ export default class HtmlLoadController extends AppController {
    * Creating an instance Axios.
    */
   axios() {
-    Object.assign(globalThis, { axios });
+    globalThis.axios = axios;
   }
 
   /**

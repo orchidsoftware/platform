@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { Modal } from "bootstrap";
 
-import Orchid from "./orchid";
+import Orchid from "../orchid";
 
 export default class AppController extends Controller {
   /**

@@ -8,8 +8,9 @@ import {
   sanitizeInlineHtml,
   textToHtml,
 } from "../block_editor_content";
-import AppController from "../controller";
 import { uploadFile } from "../helpers/upload";
+
+import AppController from "./application_controller";
 
 const DEFAULT_BLOCK = Object.freeze({ type: "paragraph", text: "", html: "" });
 
@@ -306,7 +307,7 @@ export default class BlockEditorController extends AppController {
 
     this.#patchBlock(event, {
       text: event.target.textContent ?? "",
-      html: sanitizeInlineHtml(event.target.getHTML()),
+      html: sanitizeInlineHtml(event.target.innerHTML),
     });
   }
 

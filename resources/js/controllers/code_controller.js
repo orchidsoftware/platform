@@ -19,7 +19,7 @@ import {
 } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const markupHighlightStyle = HighlightStyle.define([
   { tag: tags.keyword, color: "#7c3aed", fontWeight: "600" },

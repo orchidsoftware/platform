@@ -1,7 +1,7 @@
 import flatpickr from "flatpickr";
 import rangePlugin from "flatpickr/dist/plugins/rangePlugin";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 import "flatpickr/dist/l10n";
 
 const DATE_OPTIONS = {

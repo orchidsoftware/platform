@@ -1,6 +1,6 @@
 import { Modal } from "bootstrap";
 
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 export default class ModalController extends AppController {
   static values = {

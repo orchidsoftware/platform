@@ -1,4 +1,4 @@
-import AppController from "../controller";
+import AppController from "./application_controller";
 
 const FIELD_CHANGE_DELAY = 200;
 
