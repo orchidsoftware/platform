@@ -165,7 +165,7 @@ class Field implements \Stringable, Fieldable, Htmlable
             $this->$method($arguments);
         }
 
-        return $this->set($method, $arguments->first() ?? true);
+        return $this->set($method, $arguments->first(default: true));
     }
 
     /**

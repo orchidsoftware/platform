@@ -65,6 +65,16 @@ class InputTest extends TestFieldsUnitCase
         $this->assertStringContainsString($hr, self::renderField($input));
     }
 
+    public function testNullClearsTheTitleWithoutChangingArgumentlessFlags(): void
+    {
+        $input = Input::make('name')->title('Temporary title')->title(null)->required();
+
+        $xpath = $this->xpath(self::renderField($input));
+
+        $this->assertCount(0, $this->elements($xpath, '//label'));
+        $this->assertTrue($this->firstElement($xpath, '//input')->hasAttribute('required'));
+    }
+
     public function testArrayMask(): void
     {
         $input = Input::make('price')
