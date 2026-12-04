@@ -102,11 +102,11 @@ class Button extends Action
      */
     public function novalidate(bool $novalidate = true): static
     {
-        return $this->set('formnovalidate', var_export($novalidate, true));
+        return $this->set('formnovalidate', $novalidate);
     }
 
     /**
-     * Pass the given arguments to the screen method on submit.
+     * Submit to a screen method. Model arguments use their route keys.
      *
      * @param array<array-key, mixed> $parameters
      *
