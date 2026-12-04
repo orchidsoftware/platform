@@ -29,11 +29,35 @@ class TD extends Cell
      * Align the cell to the right.
      */
     public const ALIGN_RIGHT = 'end';
+
+    /**
+     * Default filter for a single free-form search term.
+     */
     public const FILTER_TEXT = 'text';
+
+    /**
+     * Use a number input for a single value without setting a lower or upper bound.
+     */
     public const FILTER_NUMERIC = 'number';
+
+    /**
+     * Submit a single calendar date in Y-m-d format.
+     */
     public const FILTER_DATE = 'date';
+
+    /**
+     * Submit a start and end date as an array.
+     */
     public const FILTER_DATE_RANGE = 'dateRange';
+
+    /**
+     * Submit numeric bounds as a min and max array.
+     */
     public const FILTER_NUMBER_RANGE = 'numberRange';
+
+    /**
+     * Use the column's filter options as the choices in a multi-select field.
+     */
     public const FILTER_SELECT = 'select';
     /**
      * @var string|int|float|null

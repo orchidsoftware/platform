@@ -18,7 +18,14 @@ class Modal extends Layout
 {
     use HasCommandBar;
 
+    /**
+     * Use Bootstrap's widest dialog size for content such as tables and multi-column forms.
+     */
     public const SIZE_XL = 'modal-xl';
+
+    /**
+     * Widen the dialog for forms that need more room than the default size.
+     */
     public const SIZE_LG = 'modal-lg';
 
     /**
@@ -26,9 +33,19 @@ class Modal extends Layout
      */
     public const SIZE_COMPACT = 'modal-compact';
 
+    /**
+     * Narrow the dialog for short messages and confirmation prompts.
+     */
     public const SIZE_SM = 'modal-sm';
 
+    /**
+     * Use the centered modal style without adding a variant class.
+     */
     public const TYPE_CENTER = '';
+
+    /**
+     * Open the dialog against the right edge of the viewport.
+     */
     public const TYPE_RIGHT = 'slide-right';
 
     /**

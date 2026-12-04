@@ -12,22 +12,22 @@ use Illuminate\Session\Store;
 class Toast extends Alert
 {
     /**
-     * @var string The session key for a message.
+     * Flashed toast body rendered by the toast partial on the next request.
      */
     public const SESSION_MESSAGE = 'toast_notification.message';
 
     /**
-     * @var string The session key for level.
+     * Flashed color name used to style the toast.
      */
     public const SESSION_LEVEL = 'toast_notification.level';
 
     /**
-     * @var string The session key for auto hide.
+     * Flashed Bootstrap auto-hide setting, stored as the string 'true' or 'false'.
      */
     public const SESSION_AUTO_HIDE = 'toast_notification.auto_hide';
 
     /**
-     * @var string The session key for delay.
+     * Flash key for the Bootstrap auto-hide delay in milliseconds.
      */
     public const SESSION_DELAY = 'toast_notification.delay';
 
