@@ -6,9 +6,14 @@ namespace Orchid\Tests\Feature\Platform;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use Orchid\Attachment\Models\Attachment;
 use Orchid\Platform\Models\User;
+use Orchid\Screen\Fields\Select;
 use Orchid\Screen\Fields\Support\ChoicePayload;
+use Orchid\Screen\LayoutFactory;
+use Orchid\Screen\Repository;
 use Orchid\Tests\App\EmptyUserModel;
 use Orchid\Tests\TestFeatureCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -175,6 +180,31 @@ class ChoicesTest extends TestFeatureCase
             'value' => $user->id,
             'label' => $user->name,
         ])->values()->all());
+    }
+
+    public function testSelectedAttachmentAndSearchUseTheSameFallbackLabel(): void
+    {
+        $attachment = Attachment::factory()->create(['original_name' => 'Release notes.pdf']);
+        $layout = LayoutFactory::rows([
+            Select::make('attachment')
+                ->lazy()
+                ->fromModel(Attachment::class, 'original_name')
+                ->displayAppend('group'),
+        ]);
+        $form = $layout->build(new Repository(['attachment' => $attachment->id]));
+        $this->assertNotNull($form);
+        $html = $form->render();
+
+        $this->actingAs($this->createAdminUser())
+            ->post(route('orchid.choices'), [
+                'choices' => Str::betweenFirst($html, 'data-select-choices-value="', '"'),
+                'search'  => 'Release notes',
+            ])
+            ->assertExactJson([
+                ['value' => $attachment->id, 'label' => 'Release notes.pdf'],
+            ]);
+
+        $this->assertStringContainsString('<option selected value="'.$attachment->id.'">Release notes.pdf</option>', $html);
     }
 
     public function testChoicePayloadSearchesPrimaryColumn(): void
