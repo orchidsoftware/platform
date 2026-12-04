@@ -1,13 +1,14 @@
 @if (session()->has(\Orchid\Alert\Alert::SESSION_MESSAGE))
     @php
-        $alertLevel = session(\Orchid\Alert\Alert::SESSION_LEVEL);
+        $alertMessage = session()->pull(\Orchid\Alert\Alert::SESSION_MESSAGE);
+        $alertLevel = session()->pull(\Orchid\Alert\Alert::SESSION_LEVEL);
         $alertIsAssertive = in_array($alertLevel, ['danger', 'error', 'warning'], true);
     @endphp
     <div class="alert alert-{{ $alertLevel }} rounded shadow-sm mb-3 p-4 d-flex"
          role="{{ $alertIsAssertive ? 'alert' : 'status' }}"
          aria-live="{{ $alertIsAssertive ? 'assertive' : 'polite' }}"
          data-turbo-temporary>
-        {!! session(\Orchid\Alert\Alert::SESSION_MESSAGE) !!}
+        {!! $alertMessage !!}
 
         @yield('flash_notification.sub_message')
         <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"

@@ -62,6 +62,6 @@
         </div>
     </div>
 
-    @include('orchid::partials.alert')
+    @includeUnless(Orchid::isPartialRequest(), 'orchid::partials.alert')
     @yield('content')
 @endsection
