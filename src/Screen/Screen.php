@@ -328,17 +328,15 @@ abstract class Screen extends Controller
             $route->setParameter($key, $value);
         });
 
-        $original = $route->action['uses'];
+        $originalAction = $route->getAction();
 
-        $route = $route->uses($uses);
+        try {
+            Route::substituteImplicitBindings($route->uses($uses));
 
-        Route::substituteImplicitBindings($route);
-
-        $parameters = $route->parameters();
-
-        $route->uses($original);
-
-        return $parameters;
+            return $route->parameters();
+        } finally {
+            $route->action = $originalAction;
+        }
     }
 
     /**
