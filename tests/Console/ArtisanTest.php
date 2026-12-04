@@ -5,8 +5,15 @@ declare(strict_types=1);
 namespace Orchid\Tests\Console;
 
 use Generator;
+use Illuminate\Console\Command;
+use Illuminate\Foundation\Auth\User as LaravelUser;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Orchid\Access\Permissions;
+use Orchid\Platform\Events\InstallEvent;
 use Orchid\Platform\Models\User;
 use Orchid\Support\Facades\Orchid;
 use Orchid\Tests\TestConsoleCase;
@@ -82,6 +89,94 @@ class ArtisanTest extends TestConsoleCase
         $this->artisan('orchid:install')
             ->expectsOutputToContain("To start the embedded server, run 'artisan serve'")
             ->assertOk();
+    }
+
+    public function testInstallationStopsWhenMigrationFails(): void
+    {
+        $model = $this->createApplicationUserModel();
+        $contents = File::get($model);
+        Event::fake([InstallEvent::class]);
+
+        Artisan::registerCommand(new class extends Command
+        {
+            protected $signature = 'migrate';
+
+            public function handle(): int
+            {
+                return 7;
+            }
+        });
+
+        $storageLink = new class extends Command
+        {
+            protected $signature = 'storage:link';
+
+            public bool $ran = false;
+
+            public function handle(): int
+            {
+                $this->ran = true;
+
+                return self::SUCCESS;
+            }
+        };
+        Artisan::registerCommand($storageLink);
+
+        $this->artisan('orchid:install')
+            ->expectsOutputToContain('migrate')
+            ->doesntExpectOutputToContain('Completed!')
+            ->assertExitCode(7);
+
+        $this->assertFalse($storageLink->ran);
+        $this->assertSame($contents, File::get($model));
+        Event::assertNotDispatched(InstallEvent::class);
+    }
+
+    public function testSuccessfulInstallationPreservesApplicationUserModel(): void
+    {
+        $model = $this->createApplicationUserModel();
+        $contents = File::get($model);
+
+        $this->artisan('orchid:install')->assertOk();
+
+        $this->assertSame($contents, File::get($model));
+    }
+
+    public function testInstallationRequiresAnAuthenticationModelThatSupportsAccessChecks(): void
+    {
+        config([
+            'orchid.guard'               => 'web',
+            'auth.guards.web.provider'   => 'users',
+            'auth.providers.users.model' => LaravelUser::class,
+        ]);
+        Event::fake([InstallEvent::class]);
+
+        $this->artisan('orchid:install')
+            ->expectsOutputToContain('make your authentication model extend '.User::class)
+            ->doesntExpectOutputToContain('Completed!')
+            ->assertFailed();
+
+        Event::assertNotDispatched(InstallEvent::class);
+    }
+
+    private function createApplicationUserModel(): string
+    {
+        $this->app->useAppPath(Storage::fake('orchid-install')->path('app'));
+        $path = app_path('Models/User.php');
+
+        File::ensureDirectoryExists(dirname($path));
+        File::put($path, <<<'PHP'
+            <?php
+
+            namespace App\Models;
+
+            class User extends \Illuminate\Foundation\Auth\User
+            {
+                public const CUSTOM_PROVIDER = 'app';
+            }
+            PHP);
+
+        return $path;
     }
 
     public function testArtisanOrchidLink(): void

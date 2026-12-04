@@ -4,21 +4,17 @@ declare(strict_types=1);
 
 namespace Orchid\Platform\Commands;
 
-use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Traits\Conditionable;
 use Orchid\Platform\Events\InstallEvent;
+use Orchid\Platform\Models\User;
 use Orchid\Platform\Providers\ConsoleServiceProvider;
 use Orchid\Support\Facades\Orchid;
+use ReflectionMethod;
 use Symfony\Component\Console\Attribute\AsCommand;
 
 #[AsCommand(name: 'orchid:install')]
 class InstallCommand extends Command
 {
-    use Conditionable;
-
     /**
      * The console command signature.
      *
@@ -34,17 +30,27 @@ class InstallCommand extends Command
     protected $description = 'Install all of the Orchid files';
 
     /**
-     * Execute the console command.
-     *
-     * @return void
+     * Publish and migrate the Orchid installation.
      */
-    public function handle()
+    public function handle(): int
     {
+        $guard = config('orchid.guard', 'web');
+        $provider = config("auth.guards.{$guard}.provider");
+        $model = config("auth.providers.{$provider}.model");
+
+        if (is_string($model) && (! method_exists($model, 'hasAccess')
+            || ! (new ReflectionMethod($model, 'hasAccess'))->isPublic())) {
+            $this->error('Before installing Orchid, make your authentication model extend '.User::class.'.');
+            $this->line('If your model overrides casts(), include parent::casts() in its return value.');
+
+            return self::FAILURE;
+        }
+
         $this->comment('Installation started. Please wait...');
         $this->info('Version: '.Orchid::version());
 
-        $this
-            ->executeCommand('vendor:publish', [
+        $steps = [
+            'vendor:publish' => [
                 '--provider' => ConsoleServiceProvider::class,
                 '--tag'      => [
                     'orchid-config',
@@ -52,122 +58,28 @@ class InstallCommand extends Command
                     'orchid-app-stubs',
                     'orchid-assets',
                 ],
-            ])
-            ->executeCommand('migrate')
-            ->executeCommand('storage:link')
-            ->changeUserModel()
-            ->when(class_exists(User::class), function () {
-                $this->replaceInFiles(app_path(), 'use Orchid\\Platform\\Models\\User;', 'use App\\Models\\User;');
-            })
-            ->showMeLove();
+            ],
+            'migrate'      => [],
+            'storage:link' => [],
+        ];
+
+        foreach ($steps as $command => $parameters) {
+            $status = $this->call($command, $parameters);
+
+            if ($status !== self::SUCCESS) {
+                $this->error("Orchid installation stopped because {$command} failed.");
+
+                return $status;
+            }
+        }
 
         $this->info('Completed!');
         $this->comment("To create a user, run 'artisan orchid:admin'");
         $this->line("To start the embedded server, run 'artisan serve'");
+        $this->line('Visit https://github.com/orchidsoftware/platform to support Orchid.');
 
         event(new InstallEvent($this));
-    }
 
-    /**
-     * @param array<string, mixed> $parameters
-     *
-     * @return $this
-     */
-    private function executeCommand(string $command, array $parameters = []): self
-    {
-        try {
-            $result = $this->callSilent($command, $parameters);
-        } catch (\Exception $exception) {
-            $result = 1;
-            $this->alert($exception->getMessage());
-        }
-
-        if ($result) {
-            $parameters = http_build_query($parameters, '', ' ');
-            $parameters = str_replace('%5C', '/', $parameters);
-            $this->alert("An error has occurred. The '{$command} {$parameters}' command was not executed");
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return $this
-     */
-    private function changeUserModel(string $path = 'Models/User.php'): self
-    {
-        $this->info('Attempting to set ORCHID User model as parent to App\User');
-
-        if (! file_exists(app_path($path))) {
-            $this->warn('Unable to locate "app/Models/User.php".  Did you move this file?');
-            $this->warn('You will need to update this manually.');
-            $this->warn('Change "extends Authenticatable" to "extends \Orchid\Platform\Models\User" in your User model');
-            $this->warn('Also pay attention to the properties so that they are not overwritten.');
-
-            return $this;
-        }
-
-        $user = File::get(Orchid::path('stubs/app/User.stub'));
-        file_put_contents(app_path($path), $user);
-
-        return $this;
-    }
-
-    /**
-     * @return $this
-     */
-    private function showMeLove(): self
-    {
-        if (App::runningUnitTests() || ! $this->confirm('Would you like to show a little love by starting with ⭐')) {
-            return $this;
-        }
-
-        $repo = 'https://github.com/orchidsoftware/platform';
-
-        match (PHP_OS_FAMILY) {
-            'Darwin'  => exec('open '.$repo),
-            'Windows' => exec('start '.$repo),
-            'Linux'   => exec('xdg-open '.$repo),
-            default   => $this->line('You can find us at '.$repo),
-        };
-
-        $this->line('Thank you! It means a lot to us! 🙏');
-
-        return $this;
-    }
-
-    private function replaceInFiles(string $directory, string $search, string $replace): self
-    {
-        if (! is_dir($directory)) {
-            return $this;
-        }
-
-        $files = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($directory)
-        );
-
-        // Iterate through all files in the directory
-        foreach ($files as $file) {
-            // Skip if not a .php file
-            if ($file->getExtension() !== 'php') {
-                continue;
-            }
-
-            $filePath = $file->getRealPath();
-            $fileContents = File::get($filePath);
-
-            // Skip if the file does not contain the old namespace
-            if (! str_contains($fileContents, $search)) {
-                continue;
-            }
-
-            // Replace the old namespace with the new one
-            $updatedContents = str_replace($search, $replace, $fileContents);
-
-            // Save the changes
-            file_put_contents($filePath, $updatedContents);
-        }
-
-        return $this;
+        return self::SUCCESS;
     }
 }

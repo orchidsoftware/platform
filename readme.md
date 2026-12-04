@@ -55,6 +55,10 @@ Curious but not (yet) in the mood to read the documentation? Click [here](https:
 Orchid's [blog](https://blog.orchid.software/) informs about news and announcements around Laravel Orchid, including related projects.
 -->
 
+## Installing in Laravel
+
+Before running `php artisan orchid:install`, extend `Orchid\Platform\Models\User` from the model used by Orchid's authentication guard. If the model overrides `casts()`, merge `parent::casts()` into its return value. The installer publishes Orchid's files and runs the migrations while preserving your application source.
+
 ## Community
 
 Continually striving to actively include feedback from the community in the development of Orchid greatly benefits its progress.
