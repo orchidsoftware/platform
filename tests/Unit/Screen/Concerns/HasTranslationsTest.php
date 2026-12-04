@@ -5,6 +5,7 @@ namespace Orchid\Tests\Unit\Screen\Concerns;
 use Illuminate\Support\Collection;
 use Orchid\Screen\Concerns\HasTranslations;
 use Orchid\Tests\TestUnitCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class HasTranslationsTest extends TestUnitCase
 {
@@ -47,6 +48,25 @@ class HasTranslationsTest extends TestUnitCase
 
         $this->assertFalse($this->field->shouldTranslate('title'));
         $this->assertTrue($this->field->shouldTranslate('description'));
+    }
+
+    public function testCanExcludeAnAttributeNamedZero(): void
+    {
+        $this->field->translatable(['0', 'title'])->withoutTranslation('0');
+
+        $this->assertFalse($this->field->shouldTranslate('0'));
+        $this->assertTrue($this->field->shouldTranslate('title'));
+    }
+
+    /** @param string|array<string>|null $attributes */
+    #[TestWith([null])]
+    #[TestWith([''])]
+    #[TestWith([[]])]
+    public function testCanClearTranslationsWithoutAnAttribute(string|array|null $attributes): void
+    {
+        $this->field->translatable('title')->withoutTranslation($attributes);
+
+        $this->assertFalse($this->field->shouldTranslate('title'));
     }
 
     public function testCanExcludeMultipleAttributesFromTranslation(): void

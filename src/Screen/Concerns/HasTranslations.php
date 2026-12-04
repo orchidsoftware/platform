@@ -35,7 +35,7 @@ trait HasTranslations
      */
     public function withoutTranslation(string|array|null $value = null): static
     {
-        if (empty($value)) {
+        if ($value === null || $value === '' || $value === []) {
             $this->translations = [];
 
             return $this;
