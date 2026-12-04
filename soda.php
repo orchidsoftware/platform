@@ -87,6 +87,7 @@ return Soda::configure()
         new Structure\NoTrivialDelegatingClasses(),
 
         new Usage\NoNullableCollections(),
+        new Usage\NoNumericArrayIndex(),
         new Usage\NoRedundantArrayKeys(),
         new Usage\NoUnusedPrivateState(),
         new Usage\PreferIncludes(),
