@@ -85,6 +85,21 @@ class PermissionTest extends TestUnitCase
         $this->assertTrue($user->hasAccess('access.role.duplicate'));
     }
 
+    public function testDirectPermissionChangesAreVisibleOnTheSameUser(): void
+    {
+        $user = $this->createUser();
+        $user->addRole($this->createRole());
+
+        $this->assertTrue($user->hasAccess('access.to.public.data'));
+        $this->assertFalse($user->hasAccess('access.to.secret.data'));
+
+        $user->update(['permissions' => ['access.to.secret.data' => true]]);
+
+        $this->assertFalse($user->hasAccess('access.to.public.data'));
+        $this->assertTrue($user->hasAccess('access.to.secret.data'));
+        $this->assertTrue($user->hasAccess('access.roles.to.public.data'));
+    }
+
     private function createUser(): User
     {
         return User::firstOrCreate([

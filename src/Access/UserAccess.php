@@ -21,11 +21,11 @@ trait UserAccess
     use StatusAccess;
 
     /**
-     * User and role permission sets cached on this instance.
+     * Role permission sets cached on this instance.
      *
      * @var null|Collection<int, Permissions>
      */
-    private $cachePermissions;
+    private $cachedRolePermissions;
 
     /**
      * Return the user's role assignments.
@@ -68,17 +68,15 @@ trait UserAccess
      */
     public function hasAccess(string $permit, bool $cache = true): bool
     {
-        if (! $cache || $this->cachePermissions === null) {
-            $this->cachePermissions = $this->roles()
+        if (! $cache || $this->cachedRolePermissions === null) {
+            $this->cachedRolePermissions = $this->roles()
                 ->pluck('permissions')
-                ->prepend($this->permissions)
                 ->map(fn ($permission) => Permissions::make($permission))
                 ->filter(fn (Permissions $permission) => ! $permission->isEmpty());
         }
 
-        return $this->cachePermissions
-            ->filter(fn (Permissions $permissions) => $permissions->allows($permit))
-            ->isNotEmpty();
+        return Permissions::make($this->permissions)->allows($permit)
+            || $this->cachedRolePermissions->contains(fn (Permissions $grants) => $grants->allows($permit));
     }
 
     /**
@@ -250,7 +248,7 @@ trait UserAccess
      */
     public function clearCachePermission(): self
     {
-        $this->cachePermissions = null;
+        $this->cachedRolePermissions = null;
 
         return $this;
     }
