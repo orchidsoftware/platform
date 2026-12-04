@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit;
 
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 use Orchid\Platform\Models\Role;
 use Orchid\Platform\Models\User;
@@ -22,6 +23,16 @@ class DashboardTest extends TestUnitCase
     public function testIsVersion(): void
     {
         $this->assertNotEmpty(OrchidFacade::version());
+    }
+
+    public function testOctaneRequestReceivedClearsDashboardMenu(): void
+    {
+        OrchidFacade::registerMenuElement(Menu::make('Request menu item'));
+        $this->assertFalse(OrchidFacade::isEmptyMenu());
+
+        Event::dispatch('Laravel\\Octane\\Events\\RequestReceived');
+
+        $this->assertTrue(OrchidFacade::isEmptyMenu());
     }
 
     public function testIsModelDefault(): void

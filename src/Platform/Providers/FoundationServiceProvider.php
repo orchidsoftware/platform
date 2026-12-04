@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Orchid\Platform\Providers;
 
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
@@ -91,9 +90,7 @@ class FoundationServiceProvider extends ServiceProvider
      */
     public function registerOctaneEventsListen(): self
     {
-        Event::listen(
-            fn (RequestReceived $request) => Dashboard::flush()
-        );
+        Event::listen(RequestReceived::class, static fn () => Dashboard::flush());
 
         return $this;
     }
@@ -124,10 +121,7 @@ class FoundationServiceProvider extends ServiceProvider
             ->registerTranslations()
             ->registerProviders();
 
-        $this->app->singleton(
-            Orchid::class,
-            static fn (Application $app) => new Orchid
-        );
+        $this->app->singleton(Orchid::class);
 
         $this
             ->registerScreenMacro()

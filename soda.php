@@ -8,6 +8,7 @@ use Cosmira\Soda\Rules\Complexity;
 use Cosmira\Soda\Rules\Documentation;
 use Cosmira\Soda\Rules\Structure;
 use Cosmira\Soda\Rules\Usage;
+use Orchid\Platform\Http\Controllers\AttachmentController;
 
 return Soda::configure()
     ->withPaths([
@@ -95,6 +96,8 @@ return Soda::configure()
         new Usage\NoNullableCollections(),
         new Usage\NoNumericArrayIndex(),
         new Usage\NoRedundantArrayKeys(),
+        // Preserve the public attachment controller signature for existing callers.
+        new Usage\NoUnusedParameters(contracts: [AttachmentController::class.'::destroy']),
         new Usage\NoUnusedPrivateState(),
         new Usage\PreferIncludes(),
         new Usage\PreferStringStartsEndsWith(),
