@@ -171,6 +171,11 @@ class ArtisanTest extends TestConsoleCase
         config(['filesystems.links' => [$link => $target]]);
 
         $this->artisan('orchid:install')->assertOk();
+
+        if (! windows_os()) {
+            config(['filesystems.links' => [$link => '../storage/app/public']]);
+        }
+
         $this->artisan('orchid:install')->doesntExpectOutputToContain('link already exists')->assertOk();
 
         $this->assertSame(realpath($target), realpath($link));

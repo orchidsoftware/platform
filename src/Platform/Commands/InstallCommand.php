@@ -167,15 +167,24 @@ class InstallCommand extends Command
             return true;
         }
 
-        if (! file_exists($link) || ! file_exists($target)) {
+        if (! windows_os() && ! str_starts_with($target, '/')) {
+            $target = dirname($link).'/'.$target;
+        }
+
+        return $this->sameFile($link, $target);
+    }
+
+    private function sameFile(string $left, string $right): bool
+    {
+        if (! file_exists($left) || ! file_exists($right)) {
             return false;
         }
 
-        $destination = stat($link);
-        $source = stat($target);
+        $leftStat = stat($left);
+        $rightStat = stat($right);
 
-        return $destination !== false && $source !== false
-            && $destination['dev'] === $source['dev'] && $destination['ino'] === $source['ino'];
+        return $leftStat !== false && $rightStat !== false
+            && $leftStat['dev'] === $rightStat['dev'] && $leftStat['ino'] === $rightStat['ino'];
     }
 
     /**
