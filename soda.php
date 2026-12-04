@@ -64,6 +64,7 @@ return Soda::configure()
         new Complexity\NoNestedTernary(),
         new Complexity\NoRedundantBooleanComparisons(),
         new Complexity\NoRedundantBooleanReturns(),
+        new Complexity\NoRepeatedCompoundConditions(),
         new Complexity\NoReturnInFinally(),
         new Complexity\NoUnneededTernary(),
         new Complexity\NoUselessConcat(),
