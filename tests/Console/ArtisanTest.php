@@ -168,9 +168,12 @@ class ArtisanTest extends TestConsoleCase
         $target = $disk->path('storage/app/public');
         File::ensureDirectoryExists(dirname($link));
         File::ensureDirectoryExists($target);
+        File::put($target.'/example.txt', 'Linked storage');
         config(['filesystems.links' => [$link => $target]]);
 
-        $this->artisan('orchid:install')->assertOk();
+        $status = Artisan::call('orchid:install');
+        $this->assertSame(0, $status, Artisan::output());
+        $this->assertSame('Linked storage', File::get($link.'/example.txt'));
 
         if (! windows_os()) {
             config(['filesystems.links' => [$link => '../storage/app/public']]);
@@ -178,7 +181,7 @@ class ArtisanTest extends TestConsoleCase
 
         $this->artisan('orchid:install')->doesntExpectOutputToContain('link already exists')->assertOk();
 
-        $this->assertSame(realpath($target), realpath($link));
+        $this->assertSame('Linked storage', File::get($link.'/example.txt'));
     }
 
     public function testInstallationUsesTheOrchidUserInScreensForAnAccessOnlyGuardModel(): void

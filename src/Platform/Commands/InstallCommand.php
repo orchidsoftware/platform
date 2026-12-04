@@ -141,8 +141,7 @@ class InstallCommand extends Command
             return self::SUCCESS;
         }
 
-        // Laravel reports existing links as errors even when they point to the right target.
-        $status = $this->callSilent('storage:link');
+        $status = $this->createStorageLinks($pending);
 
         if ($status !== self::SUCCESS) {
             $this->error('Orchid installation stopped because storage:link failed.');
@@ -161,6 +160,27 @@ class InstallCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * @param array<string, string> $links
+     */
+    private function createStorageLinks(array $links): int
+    {
+        $original = config('filesystems.links');
+        $paths = [];
+
+        foreach ($links as $link => $target) {
+            $paths[str_replace('/', DIRECTORY_SEPARATOR, $link)] = str_replace('/', DIRECTORY_SEPARATOR, $target);
+        }
+
+        config(['filesystems.links' => $paths]);
+
+        try {
+            return $this->call('storage:link');
+        } finally {
+            config(['filesystems.links' => $original]);
+        }
+    }
+
     private function storageLinkMatches(string $link, string $target): bool
     {
         if (is_link($link) && readlink($link) === $target) {
@@ -176,7 +196,10 @@ class InstallCommand extends Command
 
     private function sameFile(string $left, string $right): bool
     {
-        if (! file_exists($left) || ! file_exists($right)) {
+        $left = realpath($left);
+        $right = realpath($right);
+
+        if ($left === false || $right === false) {
             return false;
         }
 
