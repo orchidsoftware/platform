@@ -138,20 +138,20 @@ trait UserAccess
     }
 
     /**
-     * Assign a role, dispatch its event and invalidate cached permissions.
+     * Assign a role and clear cached permissions before notifying listeners.
      */
     public function addRole(Model $role): Model
     {
         $result = $this->roles()->save($role);
 
-        $this->eventAddRole($role);
         $this->clearCachePermission();
+        $this->eventAddRole($role);
 
         return $result;
     }
 
     /**
-     * Detach the role, dispatch its removal event, and clear cached permissions.
+     * Remove a role and clear cached permissions before notifying listeners.
      *
      * @return $this
      */
@@ -159,8 +159,8 @@ trait UserAccess
     {
         $this->roles()->detach($role->getKey());
 
-        $this->eventRemoveRole($role);
         $this->clearCachePermission();
+        $this->eventRemoveRole($role);
 
         return $this;
     }
@@ -226,15 +226,15 @@ trait UserAccess
     }
 
     /**
-     * Detach role assignments before deleting a user without soft deletes.
+     * Keep role assignments during a soft delete.
      *
      * @throws Exception
      */
     public function delete(): bool
     {
-        $isSoftDeleted = array_key_exists(SoftDeletes::class, class_uses($this));
+        $usesSoftDeletes = isset(class_uses_recursive($this)[SoftDeletes::class]);
 
-        if ($this->exists && ! $isSoftDeleted) {
+        if ($this->exists && ! $usesSoftDeletes) {
             $this->roles()->detach();
         }
 

@@ -41,16 +41,15 @@ trait RoleAccess
     }
 
     /**
-     * Override the deleted method to detach the users assigned to the role
-     * before deleting the role
+     * Keep user assignments during a soft delete.
      *
      * @throws Exception
      */
     public function delete(): ?bool
     {
-        $isSoftDeleted = array_key_exists(SoftDeletes::class, class_uses($this));
+        $usesSoftDeletes = isset(class_uses_recursive($this)[SoftDeletes::class]);
 
-        if ($this->exists && ! $isSoftDeleted) {
+        if ($this->exists && ! $usesSoftDeletes) {
             $this->users()->detach();
         }
 
