@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Orchid\Tests\Unit\Screen\Layouts;
 
 use Orchid\Filters\Filter;
+use Orchid\Screen\Fields\Input;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Repository;
 use Orchid\Tests\App\Filters\HiddenFilter;
+use Orchid\Tests\App\Filters\WithoutDisplayFilter;
 use Orchid\Tests\App\Layouts\GroupNameAndEmail;
 use Orchid\Tests\TestUnitCase;
 
@@ -22,6 +24,30 @@ class SelectionTest extends TestUnitCase
         $html = $layout->build(new Repository);
 
         $this->assertNull($html);
+    }
+
+    public function testSelectionWithConditionallyGeneratedFilterFields(): void
+    {
+        $filter = new class extends WithoutDisplayFilter
+        {
+            public $parameters = [];
+
+            /** @return iterable<Input> */
+            public function display(): iterable
+            {
+                if ($this->request->has('advanced')) {
+                    yield Input::make('keyword');
+                }
+            }
+        };
+
+        $layout = LayoutFactory::selection([$filter]);
+
+        $this->assertNull($layout->build(new Repository));
+
+        request()->merge(['advanced' => 'yes']);
+
+        $this->assertStringContainsString('name="keyword"', (string) $layout->build(new Repository));
     }
 
     public function testDisplayFilters(): void

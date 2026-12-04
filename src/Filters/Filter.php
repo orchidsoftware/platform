@@ -7,6 +7,7 @@ namespace Orchid\Filters;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Orchid\Screen\Contracts\Fieldable;
 use Orchid\Screen\Repository;
@@ -139,11 +140,11 @@ abstract class Filter
     }
 
     /**
-     * Hide/show the filter in the selection
+     * Show the filter when it provides at least one display field.
      */
     public function isDisplay(): bool
     {
-        return ! empty($this->display());
+        return Arr::first($this->display()) !== null;
     }
 
     /**
