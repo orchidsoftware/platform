@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Orchid\Tests\Feature\Platform;
 
 use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Notifications\Notification as LaravelNotification;
 use Illuminate\Support\Facades\DB;
 use Orchid\Platform\Components\Notification;
 use Orchid\Platform\Models\User;
 use Orchid\Platform\Notifications\DashboardMessage;
+use Orchid\Platform\Notifications\OrchidChannel;
 use Orchid\Platform\Notifications\OrchidMessage;
 use Orchid\Support\Color;
 use Orchid\Tests\App\Notifications\TaskCompleted;
@@ -60,9 +62,20 @@ class NotificationTest extends TestFeatureCase
     public function testNotificationWithoutATypeUsesTheDefaultColor(): void
     {
         $user = $this->createAdminUser();
-        DatabaseNotificationFactory::new()->for($user, 'notifiable')->createOne([
-            'data' => ['title' => 'Notification without a type'],
-        ]);
+        $user->notify(new class extends LaravelNotification
+        {
+            /** @return list<class-string<OrchidChannel>> */
+            public function via(): array
+            {
+                return [OrchidChannel::class];
+            }
+
+            /** @return array{title: string} */
+            public function toOrchid(): array
+            {
+                return ['title' => 'Notification without a type'];
+            }
+        });
 
         $this->actingAs($user)
             ->post(route('orchid.notifications.index'))
