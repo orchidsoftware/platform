@@ -36,8 +36,6 @@ class TD extends Cell
     public const FILTER_NUMBER_RANGE = 'numberRange';
     public const FILTER_SELECT = 'select';
     /**
-     * Numeric widths are interpreted as pixels.
-     *
      * @var string|int|float|null
      */
     protected $width;
@@ -50,7 +48,7 @@ class TD extends Cell
      */
     protected $class;
     /**
-     * Field instance or built-in filter name.
+     * Field instance, input type, or built-in filter name.
      *
      * @var Field|string|null
      */
