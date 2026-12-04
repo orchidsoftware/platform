@@ -27,6 +27,9 @@ class DeferredModalWithListScreen extends Screen
     {
         return [
             LayoutFactory::table('entries', [TD::make('name')]),
+            LayoutFactory::modal('edit-entry', LayoutFactory::rows([Input::make('entries.internal')]))
+                ->canSee(false)
+                ->deferred('loadEntry'),
             LayoutFactory::modal('edit-entry', LayoutFactory::rows([Input::make('entries.name')]))
                 ->canSee($this->showModal)
                 ->deferred('loadEntry'),

@@ -39,6 +39,7 @@ class AsyncScreenTest extends TestFeatureCase
             ->assertSeeHtml('target="edit-entry"')
             ->assertSeeHtml('target="screen-state"')
             ->assertSeeHtml('name="entries[name]"')
+            ->assertDontSeeHtml('name="entries[internal]"')
             ->assertSeeHtml('value="Selected row"');
     }
 

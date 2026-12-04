@@ -111,12 +111,12 @@ abstract class Screen extends Controller
 
         if ($this->asyncLayoutSlug !== null) {
             $layouts = iterator_to_array($layouts, preserve_keys: false);
-            $modal = Arr::first(
+            $modals = array_filter(
                 $layouts,
                 fn ($layout) => $layout instanceof Modal && $layout->getSlug() === $this->asyncLayoutSlug,
             );
 
-            $layouts = $modal === null ? $layouts : [$modal];
+            $layouts = $modals === [] ? $layouts : $modals;
         }
 
         return LayoutFactory::blank([$layouts])->build($repository);
