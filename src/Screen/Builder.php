@@ -151,7 +151,7 @@ class Builder
     {
         $name = $attributes['name'];
 
-        if (! is_string($name) || empty($name)) {
+        if (! is_string($name) || $name === '') {
             return $attributes;
         }
 

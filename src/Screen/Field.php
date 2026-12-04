@@ -326,7 +326,9 @@ class Field implements \Stringable, Fieldable, Htmlable
      */
     public function generateId(): static
     {
-        if (! empty($this->get('id'))) {
+        $id = $this->get('id');
+
+        if ($id || $id === '0') {
             return $this;
         }
 

@@ -27,6 +27,19 @@ class BuilderTest extends TestUnitCase
         $this->assertStringContainsString('value="Alexandr"', $form);
     }
 
+    public function testBuildBindsAFieldNamedZeroAndKeepsItsId(): void
+    {
+        $builder = new Builder([
+            Input::make('0')->id('0'),
+        ], new Repository(['profile' => ['Bound value']]));
+
+        $form = $builder->setPrefix('profile')->generateForm();
+
+        $this->assertStringContainsString('name="profile[0]"', $form);
+        $this->assertStringContainsString('id="0"', $form);
+        $this->assertStringContainsString('value="Bound value"', $form);
+    }
+
     /**
      * @throws \Throwable
      */
