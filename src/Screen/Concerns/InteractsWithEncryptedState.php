@@ -14,8 +14,8 @@ trait InteractsWithEncryptedState
      * If the '_state' parameter is missing, an empty Repository object is returned.
      * Otherwise, the state is extracted from the encrypted '_state' parameter, deserialized and returned.
      *
-     * @throws ContainerExceptionInterface - If the container cannot provide the dependency injection for a class.
-     * @throws NotFoundExceptionInterface  - If the container cannot find a required dependency injection for a class.
+     * @throws ContainerExceptionInterface If the container cannot resolve a dependency.
+     * @throws NotFoundExceptionInterface  If a required dependency is missing from the container.
      *
      * @return Repository - The extracted state.
      */

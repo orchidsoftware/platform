@@ -43,7 +43,9 @@ class InstallCommand extends Command
             $userModel = class_exists($model) ? new ReflectionClass($model) : null;
 
             if ($userModel === null || ! $this->supportsOrchidAccess($userModel)) {
-                $this->error('Before installing Orchid, make your authentication model extend '.User::class.'.');
+                $this->error(
+                    'Before installing Orchid, make your authentication model extend '.User::class.'.'
+                );
                 $this->line('If your model overrides casts(), include parent::casts() in its return value.');
 
                 return self::FAILURE;
@@ -169,7 +171,11 @@ class InstallCommand extends Command
         $paths = [];
 
         foreach ($links as $link => $target) {
-            $paths[str_replace('/', DIRECTORY_SEPARATOR, $link)] = str_replace('/', DIRECTORY_SEPARATOR, $target);
+            $paths[str_replace('/', DIRECTORY_SEPARATOR, $link)] = str_replace(
+                '/',
+                DIRECTORY_SEPARATOR,
+                $target,
+            );
         }
 
         config(['filesystems.links' => $paths]);
@@ -233,7 +239,10 @@ class InstallCommand extends Command
             $contents = str_replace($imports, $import, $source);
             $path = app_path('Orchid/'.$stub->getRelativePathname());
 
-            if ($contents !== $source && ! is_link($path) && File::isFile($path) && File::get($path) === $source) {
+            if ($contents !== $source
+                && ! is_link($path)
+                && File::isFile($path)
+                && File::get($path) === $source) {
                 File::replace($path, $contents, fileperms($path) & 0777);
             }
         }

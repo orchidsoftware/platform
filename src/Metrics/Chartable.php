@@ -12,12 +12,24 @@ use Illuminate\Support\Facades\DB;
 /**
  * @method        literal-string|null getCreatedAtColumn()
  * @method static GroupCollection     countForGroup(string $groupColumn)
- * @method static TimeCollection      countByDays(string|DateTimeInterface|null $startDate = null, string|DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
- * @method static TimeCollection      averageByDays(literal-string $value, string|DateTimeInterface|null $startDate = null, string|DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
- * @method static TimeCollection      sumByDays(literal-string $value, string|DateTimeInterface|null $startDate = null, string|DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
- * @method static TimeCollection      maxByDays(literal-string $value, string|DateTimeInterface|null $startDate = null, string|DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
- * @method static TimeCollection      minByDays(literal-string $value, string|DateTimeInterface|null $startDate = null, string|DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
- * @method static TimeCollection      valuesByDays(literal-string $value, string|DateTimeInterface|null $startDate = null, string|DateTimeInterface|null $stopDate = null, literal-string $dateColumn = 'created_at')
+ * @method static TimeCollection      countByDays(string
+ *     |DateTimeInterface|null $startDate = null, string
+ *     |DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
+ * @method static TimeCollection      averageByDays(literal-string $value, string
+ *     |DateTimeInterface|null $startDate = null, string
+ *     |DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
+ * @method static TimeCollection      sumByDays(literal-string $value, string
+ *     |DateTimeInterface|null $startDate = null, string
+ *     |DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
+ * @method static TimeCollection      maxByDays(literal-string $value, string
+ *     |DateTimeInterface|null $startDate = null, string
+ *     |DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
+ * @method static TimeCollection      minByDays(literal-string $value, string
+ *     |DateTimeInterface|null $startDate = null, string
+ *     |DateTimeInterface|null $stopDate = null, literal-string|null $dateColumn = null)
+ * @method static TimeCollection      valuesByDays(literal-string $value, string
+ *     |DateTimeInterface|null $startDate = null, string
+ *     |DateTimeInterface|null $stopDate = null, literal-string $dateColumn = 'created_at')
  */
 trait Chartable
 {

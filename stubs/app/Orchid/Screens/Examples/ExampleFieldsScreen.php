@@ -43,7 +43,8 @@ class ExampleFieldsScreen extends Screen
      */
     public function description(): ?string
     {
-        return 'A guide to designing and implementing basic form controls, from input fields to radio buttons.';
+        return 'A guide to designing and implementing basic form controls, '.
+            'from input fields to radio buttons.';
     }
 
     /**
@@ -298,6 +299,9 @@ class ExampleFieldsScreen extends Screen
 
     public function buttonClickProcessing(): void
     {
-        Alert::warning('Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.');
+        Alert::warning(
+            'Provide contextual feedback messages for typical user actions with the handful of available '.
+            'and flexible alert messages.'
+        );
     }
 }

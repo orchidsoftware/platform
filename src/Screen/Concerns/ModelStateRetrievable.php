@@ -52,8 +52,11 @@ trait ModelStateRetrievable
     }
 
     /** @param ReflectionClass<object> $screen */
-    private function serializeScreenValue(mixed $value, ReflectionProperty $property, ReflectionClass $screen): mixed
-    {
+    private function serializeScreenValue(
+        mixed $value,
+        ReflectionProperty $property,
+        ReflectionClass $screen,
+    ): mixed {
         // Unsaved models have no identifier to restore from the database.
         if ($value instanceof Model && ! $value->exists) {
             return $value;
@@ -143,7 +146,9 @@ trait ModelStateRetrievable
 
         return collect($defaultReflection)
             ->filter(fn (ReflectionProperty $property) => $property->isInitialized($default))
-            ->mapWithKeys(fn (ReflectionProperty $property) => [$property->getName() => $property->getValue($default)])
+            ->mapWithKeys(fn (ReflectionProperty $property) => [
+                $property->getName() => $property->getValue($default),
+            ])
             ->all();
     }
 }

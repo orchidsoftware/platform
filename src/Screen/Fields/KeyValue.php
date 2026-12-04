@@ -144,7 +144,10 @@ class KeyValue extends Field
      */
     private function rowCells(array $row): array
     {
-        return ['key' => $row['key'] ?? null, 'value' => array_key_exists('value', $row) ? $row['value'] : ''];
+        return [
+            'key'   => $row['key'] ?? null,
+            'value' => array_key_exists('value', $row) ? $row['value'] : '',
+        ];
     }
 
     private function requireScalarCell(mixed $cell): bool|int|float|string|null

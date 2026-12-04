@@ -67,7 +67,7 @@ class File
      * Class constructor
      *
      * @param UploadedFile $file  - the uploaded file object to store
-     * @param string       $disk  - the disk to use for storage (defaults to the 'public' disk from the config)
+     * @param string       $disk  - the storage disk (defaults to the configured disk or 'public')
      * @param string       $group - the group to associate the file with
      */
     public function __construct(UploadedFile $file, ?string $disk = null, ?string $group = null)
@@ -76,7 +76,7 @@ class File
         abort_if($file->getSize() === false, 415, 'File failed to load.');
 
         $this->file = $file;
-        $this->disk = $disk ?? config('orchid.attachment.disk', 'public'); // get the disk to use from the config or use the default 'public' disk
+        $this->disk = $disk ?? config('orchid.attachment.disk', 'public');
         $this->storage = Storage::disk($this->disk);
 
         /** @var class-string<Engine> $generator */

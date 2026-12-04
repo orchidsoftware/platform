@@ -72,7 +72,10 @@ class ExampleCardsScreen extends Screen
                         : '<i class="text-success">●</i> True'),
                 Sight::make('created_at', 'Created'),
                 Sight::make('updated_at', 'Updated'),
-                Sight::make('Simple Text')->render(fn () => 'This is a wider card with supporting text below as a natural lead-in to additional content.'),
+                Sight::make('Simple Text')->render(
+                    fn () => 'This is a wider card with supporting text below '.
+                        'as a natural lead-in to additional content.'
+                ),
                 Sight::make('Action')->render(fn () => Button::make('Show toast')
                     ->type(Color::BASIC)
                     ->method('showToast')),

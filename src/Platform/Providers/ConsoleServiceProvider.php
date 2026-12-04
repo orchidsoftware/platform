@@ -58,7 +58,9 @@ class ConsoleServiceProvider extends ServiceProvider
             'Version'       => Orchid::version(),
             'Domain'        => config('orchid.domain'),
             'Prefix'        => config('orchid.prefix'),
-            'Assets Status' => Orchid::assetsAreCurrent() ? '<fg=green;options=bold>CURRENT</>' : '<fg=yellow;options=bold>OUTDATED</>',
+            'Assets Status' => Orchid::assetsAreCurrent()
+                ? '<fg=green;options=bold>CURRENT</>'
+                : '<fg=yellow;options=bold>OUTDATED</>',
         ]);
 
         $this

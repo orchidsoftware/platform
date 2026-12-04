@@ -61,14 +61,13 @@ class LocaleTest extends TestUnitCase
     }
 
     /**
-     * This solution checks for the presence of the
-     * passed string in the project source codes.
-     * She can only say that there is definitely no word.
-     * Will give positive results on popular words that
-     * can be used to name variables, properties, classes.
+     * Look for the key in project sources, including PHP literals joined at word boundaries.
      */
     protected function checkUsageTranslateStringInProject(string $string): bool
     {
+        $concat = '[\'"]\s*\.\s*[\'"]';
+        $pattern = str_replace(' ', "(?: | {$concat}|{$concat} )", preg_quote($string, '/'));
+
         return (new Finder)
             ->ignoreUnreadableDirs()
             ->followLinks()
@@ -78,7 +77,7 @@ class LocaleTest extends TestUnitCase
                 Orchid::path('routes'),
                 Orchid::path('resources/views'),
             ])
-            ->contains($string)
+            ->contains('/'.$pattern.'/')
             ->hasResults();
     }
 }

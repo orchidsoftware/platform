@@ -30,8 +30,9 @@ trait AsSource
             return $this->getAttribute($field);
         }
 
-        return $this->getAttribute($field) // Try to get the field value from the object's attributes.
-            ?? Arr::get($this->getRelations(), $field) // Try to get the field value from the object's relations.
-            ?? Arr::get($this->attributesToArray(), $field); // Try to get the field value from the object's array representation.
+        // Check attributes and loaded relations before converting the model's attributes to an array.
+        return $this->getAttribute($field)
+            ?? Arr::get($this->getRelations(), $field)
+            ?? Arr::get($this->attributesToArray(), $field);
     }
 }

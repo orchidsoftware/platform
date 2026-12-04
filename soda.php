@@ -75,6 +75,7 @@ return Soda::configure()
         new Structure\MaxEffectiveMethodsPerClass(40),
         new Structure\MaxFileLoc(700),
         new Structure\MaxInterfacesPerClass(5),
+        new Structure\MaxLineLength(110),
         new Structure\MaxTraitsPerClass(10),
         new Structure\NoEmptyCatchBlocks(),
         new Structure\NoTrivialDelegatingClasses(),

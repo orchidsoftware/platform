@@ -34,7 +34,14 @@ class UserEditScreen extends Screen
     /**
      * Fetch data to be displayed on the screen.
      *
-     * @return array{user: User, permission: Collection<string, Collection<int, array{slug: string, description: string, active: bool}>>}
+     * @return array{
+     *     user: User,
+     *     permission: Collection<string, Collection<int, array{
+     *         slug: string,
+     *         description: string,
+     *         active: bool
+     *     }>>
+     * }
      */
     public function query(User $user): iterable
     {
@@ -85,7 +92,11 @@ class UserEditScreen extends Screen
 
             Button::make(__('Remove'))
                 ->icon('bs.trash3')
-                ->confirm(__('Once the account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.'))
+                ->confirm(__(
+                    'Once the account is deleted, all of its resources and data '.
+                    'will be permanently deleted. Before deleting your account, '.
+                    'please download any data or information that you wish to retain.'
+                ))
                 ->method('remove')
                 ->canSee($this->user->exists),
 
