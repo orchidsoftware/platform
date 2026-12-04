@@ -21,15 +21,7 @@ export default class extends ApplicationController {
      *
      */
     deleteRow(event) {
-        let path = event.path || (event.composedPath && event.composedPath());
-
-        path.forEach(element => {
-            if (element.tagName !== "TR") {
-                return;
-            }
-
-            element.parentNode.removeChild(element);
-        });
+        event.currentTarget.closest("tr")?.remove();
 
         this.detectMaxRows();
         event.preventDefault();

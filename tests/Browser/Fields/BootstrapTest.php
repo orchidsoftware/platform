@@ -57,7 +57,12 @@ class BootstrapTest extends TestCase
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
                         Markdown::make('notes')->readonly()->value('Existing notes'),
                     ]),
-                    'Details' => LayoutFactory::rows([Input::make('details')->value('Saved details')]),
+                    'Details' => LayoutFactory::rows([
+                        Input::make('details')->value('Saved details'),
+                        Matrix::make('groups')->columns(['Group' => 'name', 'Entries' => 'entries'])
+                            ->fields(['entries' => Matrix::make()->columns(['Entry' => 'name'])])
+                            ->value([['name' => 'Parent row', 'entries' => [['name' => 'Nested row']]]]),
+                    ]),
                 ])->build(new Repository())->render();
                 $token = csrf_token();
 
@@ -120,6 +125,24 @@ class BootstrapTest extends TestCase
                 $this->assertSame('Existing notes', $payload['notes']);
                 $this->assertSame('Saved details', $payload['details']);
             }
+        });
+    }
+
+    public function testRemovingANestedMatrixRowKeepsItsParent(): void
+    {
+        $outerMatrix = '[data-controller="matrix"]';
+        $innerMatrix = $outerMatrix.' '.$outerMatrix;
+        $remove = $innerMatrix.' [data-action="matrix#deleteRow"]';
+
+        $this->browse(function (Browser $browser) use ($remove) {
+            $browser->visit('/bootstrap-fields')
+                ->click('[role="tablist"] li:last-child a')
+                ->assertInputValue('groups[0][entries][0][name]', 'Nested row')
+                ->click($remove)
+                ->assertMissing('textarea[name="groups[0][entries][0][name]"]')
+                ->assertVisible('textarea[name="groups[0][name]"]')
+                ->assertInputValue('groups[0][name]', 'Parent row')
+                ->click('[role="tablist"] li:first-child a');
         });
     }
 }
