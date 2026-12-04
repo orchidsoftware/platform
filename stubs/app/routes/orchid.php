@@ -92,9 +92,12 @@ Route::screen('example', ExampleScreen::class)
         ->push('Example Screen'));
 
 Route::screen('/examples/form/fields', ExampleFieldsScreen::class)->name('orchid.example.fields');
-Route::screen('/examples/form/advanced', ExampleFieldsAdvancedScreen::class)->name('orchid.example.advanced');
-Route::screen('/examples/form/editors', ExampleTextEditorsScreen::class)->name('orchid.example.editors');
-Route::screen('/examples/form/actions', ExampleActionsScreen::class)->name('orchid.example.actions');
+Route::screen('/examples/form/advanced', ExampleFieldsAdvancedScreen::class)
+    ->name('orchid.example.advanced');
+Route::screen('/examples/form/editors', ExampleTextEditorsScreen::class)
+    ->name('orchid.example.editors');
+Route::screen('/examples/form/actions', ExampleActionsScreen::class)
+    ->name('orchid.example.actions');
 
 Route::screen('/examples/layouts', ExampleLayoutsScreen::class)->name('orchid.example.layouts');
 Route::screen('/examples/grid', ExampleGridScreen::class)->name('orchid.example.grid');

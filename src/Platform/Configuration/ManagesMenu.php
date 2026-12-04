@@ -43,7 +43,9 @@ trait ManagesMenu
     public function renderMenu(): string
     {
         return collect($this->menuItems)
-            ->sort(fn (Menu $current, Menu $next) => $current->get('sort', 0) <=> $next->get('sort', 0))
+            ->sort(
+                fn (Menu $current, Menu $next) => $current->get('sort', 0) <=> $next->get('sort', 0)
+            )
             ->map(fn (Menu $menu) => (string) $menu->render())
             ->implode('');
     }

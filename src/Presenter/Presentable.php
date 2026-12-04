@@ -47,8 +47,9 @@ trait Presentable
      *
      * @return \ReflectionAttribute<UsePresenter>|null
      */
-    private function findPresenterAttribute(?ReflectionClass $reflectionClass = null): ?\ReflectionAttribute
-    {
+    private function findPresenterAttribute(
+        ?ReflectionClass $reflectionClass = null
+    ): ?\ReflectionAttribute {
         $reflectionClass ??= new ReflectionClass($this);
 
         $attributes = $reflectionClass

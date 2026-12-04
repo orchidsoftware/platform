@@ -152,11 +152,18 @@ class File
      */
     private function save(): Model
     {
-        $storedPath = $this->storage->putFileAs($this->engine->path(), $this->file, $this->engine->fullName(), [
-            'mime_type' => $this->engine->mime(),
-        ]);
+        $storedPath = $this->storage->putFileAs(
+            $this->engine->path(),
+            $this->file,
+            $this->engine->fullName(),
+            ['mime_type' => $this->engine->mime()]
+        );
 
-        throw_if($storedPath === false, UnableToWriteFile::class, "Unable to write attachment to disk [{$this->disk}].");
+        throw_if(
+            $storedPath === false,
+            UnableToWriteFile::class,
+            "Unable to write attachment to disk [{$this->disk}]."
+        );
 
         $attachment = Orchid::modelClass(Attachment::class)
             ->forceFill([

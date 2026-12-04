@@ -27,7 +27,12 @@ class Currency extends Component
      */
     public function render()
     {
-        $value = number_format($this->value, $this->decimals, $this->decimal_separator, $this->thousands_separator);
+        $value = number_format(
+            $this->value,
+            $this->decimals,
+            $this->decimal_separator,
+            $this->thousands_separator
+        );
 
         return Str::of($value)
             ->prepend($this->before.' ')

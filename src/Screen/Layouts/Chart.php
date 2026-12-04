@@ -79,7 +79,13 @@ class Chart extends Layout
 
     public function type(string $type): static
     {
-        if (! in_array($type, [self::TYPE_LINE, self::TYPE_BAR, self::TYPE_MIXED, self::TYPE_PIE, self::TYPE_PERCENTAGE], true)) {
+        if (! in_array($type, [
+            self::TYPE_LINE,
+            self::TYPE_BAR,
+            self::TYPE_MIXED,
+            self::TYPE_PIE,
+            self::TYPE_PERCENTAGE,
+        ], true)) {
             throw new InvalidArgumentException("Unsupported chart type: {$type}");
         }
 
@@ -174,14 +180,27 @@ class Chart extends Layout
 
         $data = $repository->getContent($this->target);
 
-        if (! is_array($data) || ! is_array($data['labels'] ?? null) || ! is_array($data['datasets'] ?? null)) {
-            throw new InvalidArgumentException("Chart [{$this->target}] expects labels and datasets.");
+        if (! is_array($data)
+            || ! is_array($data['labels'] ?? null)
+            || ! is_array($data['datasets'] ?? null)) {
+            throw new InvalidArgumentException(
+                "Chart [{$this->target}] expects labels and datasets."
+            );
         }
 
         $common = ['height', 'width', 'colors', 'legend', 'tooltip'];
         $axes = ['axes', 'grid', 'valueLabels', 'frameless'];
         $supported = match ($this->type) {
-            self::TYPE_LINE       => [...$axes, 'smooth', 'dots', 'dotSize', 'line', 'area', 'gradient', 'strokeWidth'],
+            self::TYPE_LINE       => [
+                ...$axes,
+                'smooth',
+                'dots',
+                'dotSize',
+                'line',
+                'area',
+                'gradient',
+                'strokeWidth',
+            ],
             self::TYPE_BAR        => [...$axes, 'stacked', 'horizontal', 'radius'],
             self::TYPE_MIXED      => [...$axes, 'gradient'],
             self::TYPE_PIE        => ['maxSlices', 'startAngle', 'padAngle'],
@@ -190,14 +209,19 @@ class Chart extends Layout
 
         foreach ($this->options as $option => $value) {
             if (! in_array($option, [...$common, ...$supported], true)) {
-                throw new InvalidArgumentException("Unsupported {$this->type} chart option: {$option}");
+                throw new InvalidArgumentException(
+                    "Unsupported {$this->type} chart option: {$option}"
+                );
             }
 
             $valid = match ($option) {
-                'height', 'width', 'dotSize', 'strokeWidth', 'radius', 'maxSlices', 'startAngle', 'padAngle' => (is_int($value) || is_float($value)) && is_finite((float) $value),
-                'colors'                                                                                     => is_array($value) && array_is_list($value),
-                'gradient'                                                                                   => is_bool($value) || is_array($value),
-                default                                                                                      => is_bool($value),
+                'height', 'width',
+                'dotSize', 'strokeWidth', 'radius',
+                'maxSlices', 'startAngle', 'padAngle' => (is_int($value) || is_float($value))
+                    && is_finite((float) $value),
+                'colors'                            => is_array($value) && array_is_list($value),
+                'gradient'                          => is_bool($value) || is_array($value),
+                default                             => is_bool($value),
             };
 
             if (! $valid) {
@@ -210,20 +234,27 @@ class Chart extends Layout
                 if (! in_array($endpoint, ['fromOpacity', 'toOpacity'], true)
                     || (! is_int($opacity) && ! is_float($opacity)) || ! is_finite((float) $opacity)
                     || $opacity < 0 || $opacity > 1) {
-                    throw new InvalidArgumentException('Chart gradient expects fromOpacity and toOpacity between 0 and 1.');
+                    throw new InvalidArgumentException(
+                        'Chart gradient expects fromOpacity and toOpacity between 0 and 1.'
+                    );
                 }
             }
         }
 
-        if (in_array($this->type, [self::TYPE_PIE, self::TYPE_PERCENTAGE], true) && count($data['datasets']) !== 1) {
-            throw new InvalidArgumentException("A {$this->type} chart requires exactly one dataset.");
+        if (in_array($this->type, [self::TYPE_PIE, self::TYPE_PERCENTAGE], true)
+            && count($data['datasets']) !== 1) {
+            throw new InvalidArgumentException(
+                "A {$this->type} chart requires exactly one dataset."
+            );
         }
 
         // Reindex PHP collections so the transport always contains JSON arrays.
         $data['labels'] = array_values($data['labels']);
         $data['datasets'] = array_values(array_map(function (array $dataset) use ($data) {
             if (! is_array($dataset['values'] ?? null)) {
-                throw new InvalidArgumentException("Chart [{$this->target}] expects an array of dataset values.");
+                throw new InvalidArgumentException(
+                    "Chart [{$this->target}] expects an array of dataset values."
+                );
             }
 
             $dataset['values'] = array_values(array_map(
@@ -232,7 +263,9 @@ class Chart extends Layout
             ));
 
             if (count($dataset['values']) !== count($data['labels'])) {
-                throw new InvalidArgumentException("Chart [{$this->target}] requires a value for every label in each dataset.");
+                throw new InvalidArgumentException(
+                    "Chart [{$this->target}] requires a value for every label in each dataset."
+                );
             }
 
             return $dataset;

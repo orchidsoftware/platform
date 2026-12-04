@@ -62,8 +62,11 @@ abstract class SideMenu extends Layout
      *
      * @param iterable<int, Menu> $navigations
      */
-    private function namespaceNavigations(iterable $navigations, string $prefix, string $parent): void
-    {
+    private function namespaceNavigations(
+        iterable $navigations,
+        string $prefix,
+        string $parent
+    ): void {
         collect($navigations)
             ->values()
             ->each(function (Menu $navigation, int $index) use ($prefix, $parent) {
@@ -79,8 +82,18 @@ abstract class SideMenu extends Layout
                 $navigation
                     ->slug($slug)
                     ->parent($parent)
-                    ->set('class', str_replace('gap-3', 'gap-2', (string) $navigation->get('class')))
-                    ->addClass(['btn', 'btn-block', 'rounded-2', 'px-2', 'text-start', 'justify-content-start'])
+                    ->set(
+                        'class',
+                        str_replace('gap-3', 'gap-2', (string) $navigation->get('class'))
+                    )
+                    ->addClass([
+                        'btn',
+                        'btn-block',
+                        'rounded-2',
+                        'px-2',
+                        'text-start',
+                        'justify-content-start',
+                    ])
                     ->set('disclosure', true)
                     ->set('visibleDivider', true)
                     ->set('list', $children);

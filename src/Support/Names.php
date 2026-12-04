@@ -19,10 +19,14 @@ class Names
     /**
      * Get the current page name class
      */
-    public static function getPageNameClass(string $prefix = 'page', string $separator = '-'): string
-    {
+    public static function getPageNameClass(
+        string $prefix = 'page',
+        string $separator = '-'
+    ): string {
         return Route::currentRouteName()
-            ? (string) Str::of($prefix.$separator.Route::currentRouteName())->replace('.', $separator)->slug()
+            ? (string) Str::of($prefix.$separator.Route::currentRouteName())
+                ->replace('.', $separator)
+                ->slug()
             : $prefix;
     }
 }

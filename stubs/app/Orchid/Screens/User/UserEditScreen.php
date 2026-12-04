@@ -115,7 +115,9 @@ class UserEditScreen extends Screen
 
             Layout::block(UserPasswordLayout::class)
                 ->title(__('Password'))
-                ->description(__('Ensure your account is using a long, random password to stay secure.'))
+                ->description(__(
+                    'Ensure your account is using a long, random password to stay secure.'
+                ))
                 ->commands(
                     Button::make(__('Save'))
                         ->type(Color::BASIC)
@@ -126,7 +128,9 @@ class UserEditScreen extends Screen
 
             Layout::block(UserRoleLayout::class)
                 ->title(__('Roles'))
-                ->description(__('A Role defines a set of tasks a user assigned the role is allowed to perform.'))
+                ->description(__(
+                    'A Role defines a set of tasks a user assigned the role is allowed to perform.'
+                ))
                 ->commands(
                     Button::make(__('Save'))
                         ->type(Color::BASIC)
@@ -137,7 +141,9 @@ class UserEditScreen extends Screen
 
             Layout::block(PermissionLayout::class)
                 ->title(__('Permissions'))
-                ->description(__('Allow the user to perform some actions that are not provided for by his roles'))
+                ->description(__(
+                    'Allow the user to perform some actions that are not provided for by his roles'
+                ))
                 ->commands(
                     Button::make(__('Save'))
                         ->type(Color::BASIC)
@@ -166,8 +172,12 @@ class UserEditScreen extends Screen
         });
 
         $user
-            ->fill($request->collect('user')->except(['password', 'permissions', 'roles'])->toArray())
-            ->forceFill(['permissions' => Permissions::fromEncodedForm($request->input('permissions'))])
+            ->fill(
+                $request->collect('user')->except(['password', 'permissions', 'roles'])->toArray()
+            )
+            ->forceFill([
+                'permissions' => Permissions::fromEncodedForm($request->input('permissions')),
+            ])
             ->save();
 
         $user->replaceRoles($request->input('user.roles'));

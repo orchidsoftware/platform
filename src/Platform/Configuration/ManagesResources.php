@@ -57,7 +57,9 @@ trait ManagesResources
     {
         $publishedPath = public_path('vendor/orchid/manifest.json');
 
-        throw_unless(File::exists($publishedPath), new RuntimeException('Orchid assets are not published. Please run: `php artisan orchid:publish`'));
+        throw_unless(File::exists($publishedPath), new RuntimeException(
+            'Orchid assets are not published. Please run: `php artisan orchid:publish`'
+        ));
 
         return File::get($publishedPath) === File::get(__DIR__.'/../../../public/manifest.json');
     }

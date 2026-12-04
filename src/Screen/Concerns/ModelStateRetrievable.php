@@ -163,7 +163,9 @@ trait ModelStateRetrievable
 
         return collect($defaultReflection)
             ->filter(fn (\ReflectionProperty $property) => $property->isInitialized($default))
-            ->mapWithKeys(fn (\ReflectionProperty $property) => [$property->getName() => $property->getValue($default)])
+            ->mapWithKeys(fn (\ReflectionProperty $property) => [
+                $property->getName() => $property->getValue($default),
+            ])
             ->all();
     }
 }

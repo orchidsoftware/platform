@@ -13,7 +13,10 @@ class Assert
      */
     public static function isIdArray(mixed $array): bool
     {
-        return self::isArrayClosure($array, static fn ($value) => is_string($value) || is_int($value));
+        return self::isArrayClosure(
+            $array,
+            static fn ($value) => is_string($value) || is_int($value)
+        );
     }
 
     /**

@@ -115,7 +115,11 @@ class Breadcrumbs extends Component
     {
         return collect([
             $this->makeBreadcrumbItem($breadcrumbs->first()),
-            ['breadcrumbs' => $breadcrumbs->slice(self::ITEMS_BEFORE_DROPDOWN, -self::ITEMS_AFTER_DROPDOWN)->values()],
+            [
+                'breadcrumbs' => $breadcrumbs
+                    ->slice(self::ITEMS_BEFORE_DROPDOWN, -self::ITEMS_AFTER_DROPDOWN)
+                    ->values(),
+            ],
             $this->makeBreadcrumbItem($breadcrumbs->skip(-self::ITEMS_AFTER_DROPDOWN)->first()),
             $this->makeBreadcrumbItem($breadcrumbs->last(), current: true),
         ]);

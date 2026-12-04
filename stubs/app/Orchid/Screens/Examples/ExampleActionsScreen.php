@@ -145,7 +145,9 @@ class ExampleActionsScreen extends Screen
                     ->action('https://google.com'),
             ]))
                 ->title('Custom Route')
-                ->description('The form is always sent by POST request, but the endpoint can be defined'),
+                ->description(
+                    'The form is always sent by POST request, but the endpoint can be defined'
+                ),
 
         ];
     }

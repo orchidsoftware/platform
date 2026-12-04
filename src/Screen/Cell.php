@@ -166,7 +166,9 @@ abstract class Cell
      */
     public function asComponent(string $component, array $params = []): static
     {
-        return $this->render(fn ($value) => $this->renderComponent($component, $this->getContent($value), $params));
+        return $this->render(
+            fn ($value) => $this->renderComponent($component, $this->getContent($value), $params)
+        );
     }
 
     /**

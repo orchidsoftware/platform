@@ -84,7 +84,10 @@ class Button extends Action
             parse_str((string) parse_url($url, PHP_URL_QUERY), $previousQuery);
 
             $parameters = $this->get('parameters');
-            $query = http_build_query(array_merge($previousQuery, is_array($parameters) ? $parameters : (array) $parameters));
+            $query = http_build_query(array_merge(
+                $previousQuery,
+                is_array($parameters) ? $parameters : (array) $parameters
+            ));
 
             $action = rtrim("{$path}/{$this->get('method')}?{$query}", '/?');
             $this->set('action', $action);

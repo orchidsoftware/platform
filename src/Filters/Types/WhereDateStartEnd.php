@@ -13,8 +13,14 @@ class WhereDateStartEnd extends BaseHttpEloquentFilter
     {
         $value = $this->getHttpValue();
 
-        $builder->when($value['start'] ?? null, fn (Builder $query) => $query->whereDate($this->column, '>=', $value['start']));
-        $builder->when($value['end'] ?? null, fn (Builder $query) => $query->whereDate($this->column, '<=', $value['end']));
+        $builder->when(
+            $value['start'] ?? null,
+            fn (Builder $query) => $query->whereDate($this->column, '>=', $value['start'])
+        );
+        $builder->when(
+            $value['end'] ?? null,
+            fn (Builder $query) => $query->whereDate($this->column, '<=', $value['end'])
+        );
 
         return $builder;
     }

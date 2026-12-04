@@ -359,7 +359,8 @@ class DateTimer extends Field
         $formattedPresets = collect($presets)
             ->map(fn ($value) => collect($value))
             ->map
-            ->map(fn ($value) => Carbon::parse($value)->format($this->attributes['data-datetime-date-format']))
+            ->map(fn ($value) => Carbon::parse($value)
+                ->format($this->attributes['data-datetime-date-format']))
             ->all();
 
         $this->attributes['quickDates'] = $formattedPresets;

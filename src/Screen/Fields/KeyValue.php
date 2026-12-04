@@ -91,20 +91,28 @@ class KeyValue extends Field
         }
 
         if (! is_array($value)) {
-            throw new \InvalidArgumentException('KeyValue expects an array of rows or an associative array.');
+            throw new \InvalidArgumentException(
+                'KeyValue expects an array of rows or an associative array.'
+            );
         }
 
         $rows = [];
 
         foreach ($value as $key => $item) {
-            $row = is_array($item) && ($hasOldInput || (is_int($key) && array_key_exists('key', $item)))
-                ? ['key' => $item['key'] ?? null, 'value' => array_key_exists('value', $item) ? $item['value'] : '']
+            $row = is_array($item)
+                && ($hasOldInput || (is_int($key) && array_key_exists('key', $item)))
+                ? [
+                    'key'   => $item['key'] ?? null,
+                    'value' => array_key_exists('value', $item) ? $item['value'] : '',
+                ]
                 : ['key' => $key, 'value' => $item];
 
             foreach ($row as $column => $cell) {
                 if ($cell !== null && ! is_scalar($cell)) {
                     if (! $hasOldInput) {
-                        throw new \InvalidArgumentException('KeyValue keys and values must be scalar or null.');
+                        throw new \InvalidArgumentException(
+                            'KeyValue keys and values must be scalar or null.'
+                        );
                     }
 
                     $row[$column] = '';

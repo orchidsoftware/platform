@@ -109,7 +109,9 @@ class RoleEditScreen extends Screen
                 PermissionLayout::class,
             ])
                 ->title('Permission/Privilege')
-                ->description('A privilege is necessary to perform certain tasks and operations in an area.'),
+                ->description(
+                    'A privilege is necessary to perform certain tasks and operations in an area.'
+                ),
         ];
     }
 

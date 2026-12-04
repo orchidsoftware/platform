@@ -90,10 +90,14 @@ class ExampleChartsScreen extends Screen
 
             Layout::columns([
                 Layout::chart('distribution', 'Percentage Chart')->type('percentage')->height(88)
-                    ->description('Display data as visually appealing and modern percentage graphs.'),
+                    ->description(
+                        'Display data as visually appealing and modern percentage graphs.'
+                    ),
 
                 Layout::chart('distribution', 'Pie Chart')->type('pie')->height(280)
-                    ->description('Break down data into easy-to-understand pie graphs with modern design.'),
+                    ->description(
+                        'Break down data into easy-to-understand pie graphs with modern design.'
+                    ),
             ]),
         ];
     }
