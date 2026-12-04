@@ -142,6 +142,54 @@ class ArtisanTest extends TestConsoleCase
         $this->assertSame($contents, File::get($model));
     }
 
+    public function testInstallationFailsWhenADirectoryBlocksTheStorageLink(): void
+    {
+        $disk = Storage::fake('orchid-install');
+        $link = $disk->path('public/storage');
+        $target = $disk->path('storage/app/public');
+        File::ensureDirectoryExists($link);
+        File::ensureDirectoryExists($target);
+        config(['filesystems.links' => [$link => $target]]);
+        Event::fake([InstallEvent::class]);
+
+        $this->artisan('orchid:install')
+            ->doesntExpectOutputToContain('Completed!')
+            ->assertFailed();
+
+        $this->assertDirectoryExists($link);
+        $this->assertFalse(is_link($link));
+        Event::assertNotDispatched(InstallEvent::class);
+    }
+
+    public function testInstallationAcceptsTheCorrectStorageLinkOnARetry(): void
+    {
+        $disk = Storage::fake('orchid-install');
+        $link = $disk->path('public/storage');
+        $target = $disk->path('storage/app/public');
+        File::ensureDirectoryExists(dirname($link));
+        File::ensureDirectoryExists($target);
+        config(['filesystems.links' => [$link => $target]]);
+
+        $this->artisan('orchid:install')->assertOk();
+        $this->artisan('orchid:install')->doesntExpectOutputToContain('link already exists')->assertOk();
+
+        $this->assertSame(realpath($target), realpath($link));
+    }
+
+    public function testInstallationUsesTheOrchidUserInScreensForAnAccessOnlyGuardModel(): void
+    {
+        $this->createApplicationUserModel();
+        config(['auth.providers.users.model' => InstallAccessUser::class]);
+
+        $stub = 'Orchid/Screens/User/UserListScreen.php';
+        File::ensureDirectoryExists(dirname(app_path($stub)));
+        File::copy(Orchid::path('stubs/app/'.$stub), app_path($stub));
+
+        $this->artisan('orchid:install')->assertOk();
+
+        $this->assertStringContainsString('use '.User::class.';', File::get(app_path($stub)));
+    }
+
     public function testInstallationUsesTheConfiguredUserInUnmodifiedStubs(): void
     {
         $this->createApplicationUserModel();
@@ -223,5 +271,21 @@ class ArtisanTest extends TestConsoleCase
     {
         $this->artisan('orchid:publish')
             ->assertOk();
+    }
+}
+
+class InstallAccessUser extends LaravelUser
+{
+    public function hasAccess(string $permission): bool
+    {
+        return true;
+    }
+
+    /**
+     * @param iterable<string>|string|null $permissions
+     */
+    public function hasAnyAccess($permissions): bool
+    {
+        return true;
     }
 }

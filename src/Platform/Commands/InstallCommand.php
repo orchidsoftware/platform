@@ -53,6 +53,26 @@ class InstallCommand extends Command
         $this->comment('Installation started. Please wait...');
         $this->info('Version: '.Orchid::version());
 
+        $status = $this->runInstallationSteps();
+
+        if ($status !== self::SUCCESS) {
+            return $status;
+        }
+
+        $this->configureUserStubs($this->screenUserModel($userModel));
+
+        $this->info('Completed!');
+        $this->comment("To create a user, run 'artisan orchid:admin'");
+        $this->line("To start the embedded server, run 'artisan serve'");
+        $this->line('Visit https://github.com/orchidsoftware/platform to support Orchid.');
+
+        event(new InstallEvent($this));
+
+        return self::SUCCESS;
+    }
+
+    private function runInstallationSteps(): int
+    {
         $steps = [
             'vendor:publish' => [
                 '--provider' => ConsoleServiceProvider::class,
@@ -63,8 +83,7 @@ class InstallCommand extends Command
                     'orchid-assets',
                 ],
             ],
-            'migrate'      => [],
-            'storage:link' => [],
+            'migrate' => [],
         ];
 
         foreach ($steps as $command => $parameters) {
@@ -77,18 +96,7 @@ class InstallCommand extends Command
             }
         }
 
-        if ($userModel !== null) {
-            $this->configureUserStubs($userModel);
-        }
-
-        $this->info('Completed!');
-        $this->comment("To create a user, run 'artisan orchid:admin'");
-        $this->line("To start the embedded server, run 'artisan serve'");
-        $this->line('Visit https://github.com/orchidsoftware/platform to support Orchid.');
-
-        event(new InstallEvent($this));
-
-        return self::SUCCESS;
+        return $this->linkStorage();
     }
 
     private function configuredUserModel(): ?string
@@ -120,18 +128,73 @@ class InstallCommand extends Command
         return true;
     }
 
-    /**
-     * @param ReflectionClass<object> $model
-     */
-    private function configureUserStubs(ReflectionClass $model): void
+    private function linkStorage(): int
     {
-        if ($model->isAnonymous()) {
-            return;
+        $links = config('filesystems.links') ?? [public_path('storage') => storage_path('app/public')];
+        $pending = array_filter(
+            $links,
+            fn (string $target, string $link): bool => ! $this->storageLinkMatches($link, $target),
+            ARRAY_FILTER_USE_BOTH
+        );
+
+        if ($pending === []) {
+            return self::SUCCESS;
         }
 
+        // Laravel reports existing links as errors even when they point to the right target.
+        $status = $this->callSilent('storage:link');
+
+        if ($status !== self::SUCCESS) {
+            $this->error('Orchid installation stopped because storage:link failed.');
+
+            return $status;
+        }
+
+        foreach ($pending as $link => $target) {
+            if (! $this->storageLinkMatches($link, $target)) {
+                $this->error("Storage link [{$link}] must point to [{$target}].");
+
+                return self::FAILURE;
+            }
+        }
+
+        return self::SUCCESS;
+    }
+
+    private function storageLinkMatches(string $link, string $target): bool
+    {
+        if (is_link($link) && readlink($link) === $target) {
+            return true;
+        }
+
+        if (! file_exists($link) || ! file_exists($target)) {
+            return false;
+        }
+
+        $destination = stat($link);
+        $source = stat($target);
+
+        return $destination !== false && $source !== false
+            && $destination['dev'] === $source['dev'] && $destination['ino'] === $source['ino'];
+    }
+
+    /**
+     * @param ReflectionClass<object>|null $model
+     */
+    private function screenUserModel(?ReflectionClass $model): string
+    {
+        if ($model === null || $model->isAnonymous() || ! $model->isSubclassOf(User::class)) {
+            return User::class;
+        }
+
+        return $model->getName();
+    }
+
+    private function configureUserStubs(string $model): void
+    {
         $imports = ['use Orchid\\Platform\\Models\\User;', 'use App\\Models\\User;'];
-        $alias = $model->getShortName() === 'User' ? ';' : ' as User;';
-        $import = 'use '.$model->getName().$alias;
+        $alias = class_basename($model) === 'User' ? ';' : ' as User;';
+        $import = 'use '.$model.$alias;
 
         foreach (File::allFiles(Orchid::path('stubs/app/Orchid')) as $stub) {
             $source = File::get($stub->getPathname());
