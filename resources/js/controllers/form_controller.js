@@ -271,11 +271,6 @@ export default class FormController extends AppController {
   }
 
   // Implement this method to return the state value
-  /**
-   * Reads the current serialized screen state.
-   *
-   * @returns {string} - The current serialized screen state.
-   */
   getState() {
     return document.querySelector("#screen-state")?.value || "";
   }

@@ -5,9 +5,6 @@ export default class ToggleController extends AppController {
     "button",
   ];
 
-  /**
-   * Updates the dependent content according to the switch's selected value.
-   */
   toggle() {
     this.buttonTarget.click();
   }

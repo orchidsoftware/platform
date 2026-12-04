@@ -92,13 +92,13 @@ body {
   --#{$prefix}dropdown-link-disabled-color: #{$dropdown-link-disabled-color};
 
   .btn {
-    @extend %bootstrap-dropdown-item;
+    @extend .dropdown-item;
   }
 }
 
 .dropdown-menu {
   .btn {
-    @extend %bootstrap-dropdown-item;
+    @extend .dropdown-item;
   }
 }
 
@@ -143,11 +143,11 @@ body {
 }
 
 .layout {
-  @extend %bootstrap-bg-white;
-  @extend %bootstrap-shadow-sm;
-  @extend %bootstrap-rounded;
-  @extend %bootstrap-p-4;
-  @extend %bootstrap-mb-3;
+  @extend .bg-white;
+  @extend .shadow-sm;
+  @extend .rounded;
+  @extend .p-4;
+  @extend .mb-3;
 }
 
 .layout-wrapper-no-padder {
@@ -162,7 +162,7 @@ body {
   }
 
   > .mb-3:last-child {
-    @extend %bootstrap-mb-0;
+    @extend .mb-0;
   }
 }
 

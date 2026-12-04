@@ -429,8 +429,8 @@ legend {
       color: color.adjust(color.adjust($dark, $lightness: 60%), $saturation: -5%);
       background-color: color.adjust(color.adjust($dark, $lightness: -5%), $saturation: 2.5%);
 
-      @extend %bootstrap-rounded;
-      @extend %bootstrap-shadow-sm;
+      @extend .rounded;
+      @extend .shadow-sm;
     }
   }
 }
@@ -456,7 +456,7 @@ legend {
         color: var(--bs-text-body-emphasis) !important;
         background-color: var(--bs-nav-link-bg) !important;
 
-        @extend %bootstrap-rounded;
+        @extend .rounded;
       }
     }
   }

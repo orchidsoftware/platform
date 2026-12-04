@@ -64,9 +64,6 @@ export default class AttachController extends AppController {
     "nullable",
   ];
 
-  /**
-   * Renders the current attachments and enables preview reordering.
-   */
   connect() {
     const dropzone = this.element.querySelector(".sortable-dropzone");
 
@@ -95,40 +92,22 @@ export default class AttachController extends AppController {
     });
   }
 
-  /**
-   * Releases the sortable instance when the field leaves the page.
-   */
   disconnect() {
     this.sortable?.destroy();
     this.sortable = null;
   }
 
-  /**
-   * Copies attachment metadata into a fresh repeater widget.
-   *
-   * @param {HTMLElement} element - The element associated with the current operation.
-   */
   prepareClone(element) {
     element.dataset.attachAttachmentValue = JSON.stringify(this.orderedAttachments());
     element.querySelector('[data-attach-target="nullable"]').value = "0";
   }
 
-  /**
-   * Checks whether the field may accept attachment changes.
-   *
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   get locked() {
     return (
       this.filesTarget.closest("fieldset:disabled") !== null || this.filesTarget.hasAttribute("readonly")
     );
   }
 
-  /**
-   * Reads the attachment order from the hidden fields in the preview list.
-   *
-   * @returns {object[]} - The attachment records in their current display order.
-   */
   orderedAttachments() {
     const attachments = new Map(
       this.attachmentValue.map((attachment) => [
@@ -142,21 +121,11 @@ export default class AttachController extends AppController {
     ).filter(Boolean);
   }
 
-  /**
-   * Stops the browser from handling a file drag itself.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   preventDefaults(event) {
     event.preventDefault();
     event.stopPropagation();
   }
 
-  /**
-   * Moves dropped files into the normal attachment input flow.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   dropFiles(event) {
     if (this.locked) {
       return;
@@ -167,11 +136,6 @@ export default class AttachController extends AppController {
     this.filesTarget.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
-  /**
-   * Validates file sizes and starts uploads for accepted files.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   selectFiles(event) {
     if (this.locked) {
       return;
@@ -196,11 +160,6 @@ export default class AttachController extends AppController {
     input.files = data.files;
   }
 
-  /**
-   * Uploads one file and adds its preview when the attachment limit permits.
-   *
-   * @param {File} file - The file chosen for upload.
-   */
   async upload(file) {
     if (this.locked) {
       return;
@@ -236,11 +195,6 @@ export default class AttachController extends AppController {
     }
   }
 
-  /**
-   * Removes a preview and its attachment from the field's submitted values.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   remove(event) {
     if (this.locked) {
       return;
@@ -308,11 +262,6 @@ export default class AttachController extends AppController {
     this.containerTarget.insertAdjacentElement("beforebegin", preview);
   }
 
-  /**
-   * Persists the order displayed in the attachment list.
-   *
-   * @returns {Promise<Response> | undefined} - The request that persists the displayed order, when sorting is allowed.
-   */
   reorderElements() {
     if (this.locked) {
       return;

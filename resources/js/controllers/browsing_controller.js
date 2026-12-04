@@ -23,9 +23,6 @@ export default class BrowsingController extends AppController {
     }, IFRAME_RESIZE_INTERVAL);
   }
 
-  /**
-   * Stops the iframe resize timer when the widget is removed.
-   */
   disconnect() {
     clearTimeout(this.resizeTimer);
   }

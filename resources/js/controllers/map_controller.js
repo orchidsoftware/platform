@@ -85,9 +85,6 @@ export default class MapController extends AppController {
     this.#connectTab();
   }
 
-  /**
-   * Recalculates the map dimensions when its containing tab becomes visible.
-   */
   #connectTab() {
     /**
      * @see https://stackoverflow.com/questions/36246815/data-toggle-tab-does-not-download-leaflet-map/36257493#36257493
@@ -148,12 +145,6 @@ export default class MapController extends AppController {
     results.replaceChildren(list);
   }
 
-  /**
-   * Builds a clickable location item from a geocoding result.
-   *
-   * @param {{ boundingbox: string[], display_name: string, lat: string, lon: string, osm_type: string }} position - The name, coordinates and bounds provided by the geocoder.
-   * @returns {HTMLLIElement} - A clickable location item from a geocoding result.
-   */
   #createResult(position) {
     const [
       south,

@@ -34,8 +34,8 @@
   }
 
   .modal-footer {
-    @extend %bootstrap-border-top;
-    @extend %bootstrap-bg-light;
+    @extend .border-top;
+    @extend .bg-light;
 
     padding: 15px 25px;
     margin-top: 0;

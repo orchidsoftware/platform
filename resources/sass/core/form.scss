@@ -127,7 +127,7 @@ button.input-icon-addon {
 .custom-checkbox {
   height: 35px;
 
-  @extend %vertically-centered;
+  @extend .v-center;
 }
 
 .custom-control-label {
@@ -167,8 +167,8 @@ button.input-icon-addon {
   &:focus-visible {
     z-index: 1;
 
-    @extend %bootstrap-bg-secondary;
-    @extend %bootstrap-bg-opacity-10;
+    @extend .bg-secondary;
+    @extend .bg-opacity-10;
 
     outline: none;
 

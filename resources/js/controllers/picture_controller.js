@@ -72,11 +72,6 @@ export default class PictureController extends AppController {
     }
   }
 
-  /**
-   * Shows the uploaded image and updates the form value.
-   *
-   * @param {object} data - The data returned by the endpoint or editor integration.
-   */
   #renderUpload(data) {
     const preview = this.element.querySelector(PREVIEW_SELECTOR);
     const value = this.element.querySelector(VALUE_SELECTOR);

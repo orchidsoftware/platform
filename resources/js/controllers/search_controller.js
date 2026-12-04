@@ -18,17 +18,11 @@ export default class SearchController extends AppController {
     "hidden",
   ];
 
-  /**
-   * Initializes the request state and keyboard selection for search results.
-   */
   connect() {
     this.index = -1;
     this.requestId = 0;
   }
 
-  /**
-   * Schedules search results for the current input.
-   */
   query() {
     const query = this.queryTarget.value.trim();
 
@@ -44,11 +38,6 @@ export default class SearchController extends AppController {
     this.fetchResults(query);
   }
 
-  /**
-   * Refreshes the results for the latest outstanding search.
-   *
-   * @param {string} query - The search text entered in the field.
-   */
   async fetchResults(query) {
     const requestId = ++this.requestId;
     const hasResults = this.resultTarget.childElementCount > 0;
@@ -72,12 +61,6 @@ export default class SearchController extends AppController {
     }
   }
 
-  /**
-   * Posts a search query and reads the returned results fragment.
-   *
-   * @param {string} query - The search text entered in the field.
-   * @returns {Promise<string>} - Completion of the asynchronous operation.
-   */
   async #requestResults(query) {
     const response = await fetch(this.prefix(`/search/${encodeURIComponent(query)}`), {
       method: "POST",
@@ -91,12 +74,6 @@ export default class SearchController extends AppController {
     return response.text();
   }
 
-  /**
-   * Clears the loading state only for the current request.
-   *
-   * @param {number} requestId - The sequence number assigned when the request starts.
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #finishRequest(requestId) {
     if (requestId !== this.requestId) {
       return false;
@@ -108,9 +85,6 @@ export default class SearchController extends AppController {
     return true;
   }
 
-  /**
-   * Animates the refreshed list when reduced motion is disabled.
-   */
   revealResults() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
@@ -128,9 +102,6 @@ export default class SearchController extends AppController {
     );
   }
 
-  /**
-   * Shows the loading placeholder when one is configured.
-   */
   showPlaceholder() {
     if (!this.hasPlaceholderTarget) {
       return;
@@ -139,9 +110,6 @@ export default class SearchController extends AppController {
     this.placeholderTarget.classList.remove(this.hiddenClass);
   }
 
-  /**
-   * Hides the loading placeholder when one is configured.
-   */
   hidePlaceholder() {
     if (!this.hasPlaceholderTarget) {
       return;
@@ -150,11 +118,6 @@ export default class SearchController extends AppController {
     this.placeholderTarget.classList.add(this.hiddenClass);
   }
 
-  /**
-   * Routes keyboard selection and activation within the search results.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   keydown(event) {
     if (this.items.length === 0) {
       return;
@@ -180,11 +143,6 @@ export default class SearchController extends AppController {
     }
   }
 
-  /**
-   * Moves the active result by the requested number of positions.
-   *
-   * @param {number} step - The signed number of search results to move.
-   */
   move(step) {
     this.index += step;
 
@@ -199,19 +157,11 @@ export default class SearchController extends AppController {
     this.items[this.index].focus();
   }
 
-  /**
-   * Activates the currently selected search result.
-   */
   open() {
     const link = this.items[this.index]?.querySelector("a");
     link?.click();
   }
 
-  /**
-   * Finds the selectable items in the rendered search results.
-   *
-   * @returns {HTMLElement[]} - The selectable items in the rendered search results.
-   */
   get items() {
     return [
       ...this.resultTarget.querySelectorAll("[data-search-item]"),

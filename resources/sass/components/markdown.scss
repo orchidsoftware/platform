@@ -17,7 +17,7 @@
   }
 
   .markdown-editor {
-    @extend %bootstrap-form-control;
+    @extend .form-control;
 
     min-height: 16rem;
   }

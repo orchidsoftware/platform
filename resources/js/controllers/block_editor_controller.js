@@ -95,9 +95,6 @@ export default class BlockEditorController extends AppController {
     tools: Array,
   };
 
-  /**
-   * Reads the stored document and renders its blocks on the canvas.
-   */
   connect() {
     this.documentData = null;
     this.blocks = this.#parseBlocks(this.textareaTarget.value);
@@ -109,20 +106,12 @@ export default class BlockEditorController extends AppController {
     this.#render();
   }
 
-  /**
-   * Clears editor state when Stimulus removes the canvas.
-   */
   disconnect() {
     this.connected = false;
     this.pendingLinkRange = null;
     this.pendingLinkAnchor = null;
   }
 
-  /**
-   * Adds a blank text block at the position chosen in the editor toolbar.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   insertParagraph(event) {
     event?.preventDefault();
 
@@ -136,11 +125,6 @@ export default class BlockEditorController extends AppController {
     );
   }
 
-  /**
-   * Converts a block while preserving content that its new type supports.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   changeType(event) {
     if (!this.#canEdit()) {
       return;
@@ -154,11 +138,6 @@ export default class BlockEditorController extends AppController {
     }
   }
 
-  /**
-   * Updates the heading depth without discarding its text.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   changeHeadingLevel(event) {
     if (!this.#canEdit()) {
       return;
@@ -171,11 +150,6 @@ export default class BlockEditorController extends AppController {
     );
   }
 
-  /**
-   * Applies the requested editing command to the active rich-text selection.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   formatInline(event) {
     event.preventDefault();
 
@@ -200,11 +174,6 @@ export default class BlockEditorController extends AppController {
     this.#syncEditable(editable);
   }
 
-  /**
-   * Validates the link field and commits the URL to the saved selection.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   applyLink(event) {
     event.preventDefault();
 
@@ -226,11 +195,6 @@ export default class BlockEditorController extends AppController {
     editable.focus();
   }
 
-  /**
-   * Removes the selected link and synchronizes its rich-text block.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   unlink(event) {
     event.preventDefault();
 
@@ -253,9 +217,6 @@ export default class BlockEditorController extends AppController {
     editable.focus();
   }
 
-  /**
-   * Replaces a saved anchor with text or clears the live selection's link.
-   */
   #removeSelectedLink() {
     if (!this.pendingLinkAnchor) {
       document.execCommand("unlink", false);
@@ -266,21 +227,11 @@ export default class BlockEditorController extends AppController {
     this.pendingLinkAnchor.replaceWith(document.createTextNode(this.pendingLinkAnchor.textContent ?? ""));
   }
 
-  /**
-   * Dismisses the link editor and discards the saved selection.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   cancelLink(event) {
     event.preventDefault();
     this.#closeLinkEditor();
   }
 
-  /**
-   * Removes the selected block and commits the updated document.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   deleteBlock(event) {
     event?.preventDefault();
 
@@ -295,11 +246,6 @@ export default class BlockEditorController extends AppController {
     }
   }
 
-  /**
-   * Copies the edited text and formatted markup into the document.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   updateText(event) {
     if (!this.#canEdit()) {
       return;
@@ -311,11 +257,6 @@ export default class BlockEditorController extends AppController {
     });
   }
 
-  /**
-   * Collects the current list entries without losing the active edit.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   updateList(event) {
     const items = [
       ...event.target.querySelectorAll("li"),
@@ -324,11 +265,6 @@ export default class BlockEditorController extends AppController {
     this.#patchBlock(event, { items: this.#compactListItems(items) });
   }
 
-  /**
-   * Opens the file picker belonging to the selected image block.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   chooseImage(event) {
     event.preventDefault();
 
@@ -339,11 +275,6 @@ export default class BlockEditorController extends AppController {
     this.#blockElement(event)?.querySelector("input[type='file']")?.click();
   }
 
-  /**
-   * Uploads an image and updates the block only while its request is current.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   async uploadImage(event) {
     const input = event.target;
     const file = input.files[0];
@@ -393,12 +324,6 @@ export default class BlockEditorController extends AppController {
     this.#patchBlock(currentIndex, { src: source, name: image.name }, { render: true });
   }
 
-  /**
-   * Displays an upload status alongside its originating image block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @param {string} message - The text to display to the user.
-   */
   #uploadStatus(block, message) {
     const index = this.blocks.indexOf(block);
 
@@ -411,29 +336,14 @@ export default class BlockEditorController extends AppController {
     }
   }
 
-  /**
-   * Persists the current source text of a code block.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   updateCode(event) {
     this.#patchBlock(event, { code: event.target.value });
   }
 
-  /**
-   * Persists the selected syntax language for a code block.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   updateCodeLanguage(event) {
     this.#patchBlock(event, { language: event.target.value.trim() });
   }
 
-  /**
-   * Updates the saved URL and refreshes the matching video preview.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   updateEmbed(event) {
     if (!this.#canEdit()) {
       return;
@@ -451,11 +361,6 @@ export default class BlockEditorController extends AppController {
     }
   }
 
-  /**
-   * Sanitizes rich-text paste and inserts plain text when editing a list item.
-   *
-   * @param {ClipboardEvent} event - The editor paste event that supplied the plain text and HTML.
-   */
   paste(event) {
     if (!this.#canEdit() || !event.clipboardData) {
       return;
@@ -474,11 +379,6 @@ export default class BlockEditorController extends AppController {
     document.execCommand("insertText", false, event.clipboardData.getData("text/plain"));
   }
 
-  /**
-   * Handles keyboard shortcuts for inserting or deleting editor blocks.
-   *
-   * @param {KeyboardEvent} event - The key event from the current editing surface.
-   */
   keydown(event) {
     if (!this.#canEdit()) {
       return;
@@ -502,9 +402,6 @@ export default class BlockEditorController extends AppController {
     }
   }
 
-  /**
-   * Refreshes the canvas from the current document state.
-   */
   #render() {
     if (this.documentData === null) {
       this.canvasTarget.innerHTML =
@@ -518,13 +415,6 @@ export default class BlockEditorController extends AppController {
       this.#addTemplate(0, "below");
   }
 
-  /**
-   * Builds an editor row and keeps unsupported data represented by a placeholder.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @param {number} index - The zero-based position in the editor or row collection.
-   * @returns {string} - The editor markup for this block control.
-   */
   #blockTemplate(block, index) {
     if (!this.#supportedBlock(block)) {
       return `<div class="block-editor-block" data-block="true" data-block-index="${index}">${this.#addTemplate(index, "above")}<p class="text-muted" role="status">Unsupported block. The original data has been preserved.</p>${this.#addTemplate(index + 1, "below")}</div>`;
@@ -545,12 +435,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the label and available editing controls for a block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #headerTemplate(block) {
     return `
             <div class="block-editor-header">
@@ -560,12 +444,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the actions that operate on one block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #toolsTemplate(block) {
     return `
             <div class="block-editor-tools">
@@ -580,13 +458,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds an insert control for the gap above or below a block.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   * @param {string} position - The placement of the insert affordance relative to the row.
-   * @returns {string} - The editor markup for this block control.
-   */
   #addTemplate(index, position) {
     if (!this.#hasTools()) {
       return "";
@@ -608,11 +479,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the formatting controls for a rich-text surface.
-   *
-   * @returns {string} - The editor markup for this block control.
-   */
   #inlineToolbarTemplate() {
     return `
             <div class="block-editor-inline-toolbar" aria-label="Inline formatting">
@@ -634,11 +500,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the field for adding or editing a selected link.
-   *
-   * @returns {string} - The editor markup for this block control.
-   */
   #linkEditorTemplate() {
     return `
             <div class="block-editor-link-editor" data-link-editor="true" hidden>
@@ -650,12 +511,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Selects the editing surface appropriate for the block type.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {unknown} - The editor markup for this block control.
-   */
   #bodyTemplate(block) {
     if (block.type === "image") {
       return this.#imageTemplate(block);
@@ -676,12 +531,6 @@ export default class BlockEditorController extends AppController {
     return this.#textTemplate(block);
   }
 
-  /**
-   * Builds the editable surface for paragraph, quote or heading content.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #textTemplate(block) {
     const tag = block.type === "heading" ? this.#headingTag(block.level) : "p";
     const html = sanitizeInlineHtml(block.html ?? textToHtml(block.text ?? ""));
@@ -699,12 +548,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the editable entries for a list block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #listTemplate(block) {
     const placeholder = htmlAttribute("data-placeholder", this.#placeholder("list"));
 
@@ -719,12 +562,6 @@ export default class BlockEditorController extends AppController {
     return `<ul class="block-editor-body block-editor-list" data-block-content="true" ${placeholder} data-action="input->block-editor#updateList keydown->block-editor#keydown paste->block-editor#paste" contenteditable="${!this.#isLocked()}">${items}</ul>`;
   }
 
-  /**
-   * Builds the image preview and associated file picker.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #imageTemplate(block) {
     const source = imageSource(block.src);
 
@@ -743,12 +580,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the source input for a code block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #codeTemplate(block) {
     return `
             <div class="block-editor-code">
@@ -762,12 +593,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the video URL input and its preview.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #embedTemplate(block) {
     return `
             <div class="block-editor-embed">
@@ -783,12 +608,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the selector for converting a block to another supported format.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #typeTemplate(block) {
     const types = this.#availableTypes();
 
@@ -817,12 +636,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the selector for the heading hierarchy.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #headingLevelTemplate(block) {
     return `
             <select class="form-select form-select-sm block-editor-heading-level"
@@ -839,12 +652,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Builds the syntax-language selector for a code block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The editor markup for this block control.
-   */
   #codeLanguageTemplate(block) {
     return `
             <input type="text"
@@ -857,12 +664,6 @@ export default class BlockEditorController extends AppController {
         `;
   }
 
-  /**
-   * Places a block at the requested position and refreshes the editor.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   * @param {object} block - The block record from the editor document.
-   */
   #insertAt(index, block) {
     const insertAt = Math.min(this.blocks.length, Math.max(0, index));
 
@@ -870,12 +671,6 @@ export default class BlockEditorController extends AppController {
     this.#commitAndFocus(insertAt);
   }
 
-  /**
-   * Places a block immediately after the current block.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   * @param {object} block - The block record from the editor document.
-   */
   #insertAfter(index, block) {
     const insertAt = Math.min(this.blocks.length, Math.max(0, index) + 1);
 
@@ -883,11 +678,6 @@ export default class BlockEditorController extends AppController {
     this.#commitAndFocus(insertAt);
   }
 
-  /**
-   * Removes a block and retains an editable row when necessary.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   */
   #deleteAt(index) {
     this.blocks.splice(index, 1);
 
@@ -900,12 +690,6 @@ export default class BlockEditorController extends AppController {
     this.#commitAndFocus(Math.max(0, index - 1));
   }
 
-  /**
-   * Replaces the selected block using a transformation of its current value.
-   *
-   * @param {number | Event} source - The block index or event that identifies the active row.
-   * @param {(block: object) => object} transform - The operation that produces the replacement block.
-   */
   #replaceBlock(source, transform) {
     this.#withBlock(source, (block, index) => {
       const nextBlock = transform(block, index);
@@ -919,13 +703,6 @@ export default class BlockEditorController extends AppController {
     });
   }
 
-  /**
-   * Merges field changes into the selected block and optionally rerenders it.
-   *
-   * @param {number | Event} source - The block index or event that identifies the active row.
-   * @param {object} patch - The field updates to merge into the existing block.
-   * @param {object} [options] - The configuration for the operation.
-   */
   #patchBlock(source, patch, options = {}) {
     if (!this.#canEdit()) {
       return;
@@ -943,13 +720,6 @@ export default class BlockEditorController extends AppController {
     });
   }
 
-  /**
-   * Runs a callback only when its source identifies an existing block.
-   *
-   * @param {number | Event} source - The block index or event that identifies the active row.
-   * @param {(block: object, index: number) => void} callback - The operation to run for the resolved block and its index.
-   * @returns {unknown} - Runs a callback only when its source identifies an existing block.
-   */
   #withBlock(source, callback) {
     const index = this.#blockIndex(source);
     const block = index === null ? null : this.blocks[index];
@@ -957,27 +727,16 @@ export default class BlockEditorController extends AppController {
     return this.#supportedBlock(block) ? callback(block, index) : null;
   }
 
-  /**
-   * Synchronizes the hidden field and refreshes the canvas.
-   */
   #commit() {
     this.#sync();
     this.#render();
   }
 
-  /**
-   * Commits the edited document and restores focus to the requested row.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   */
   #commitAndFocus(index) {
     this.#commit();
     this.#focusWhenReady(index);
   }
 
-  /**
-   * Serializes the document to the form control and signals a change.
-   */
   #sync() {
     this.textareaTarget.value = JSON.stringify({
       ...this.documentData,
@@ -986,12 +745,6 @@ export default class BlockEditorController extends AppController {
     this.textareaTarget.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
-  /**
-   * Reads saved blocks while retaining unrecognized or invalid source data.
-   *
-   * @param {string} [value] - The value supplied by the current field or editing action.
-   * @returns {unknown[]} - Saved blocks while retaining unrecognized or invalid source data.
-   */
   #parseBlocks(value = "") {
     try {
       const source = value === "" ? '{"blocks":[]}' : value;
@@ -1014,12 +767,6 @@ export default class BlockEditorController extends AppController {
     return [];
   }
 
-  /**
-   * Checks whether the editor understands the block and its known fields.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {boolean} - Whether the editor can interpret the block without losing data.
-   */
   #supportedBlock(block) {
     const hasObjectShape = block !== null && typeof block === "object" && !Array.isArray(block);
 
@@ -1051,12 +798,6 @@ export default class BlockEditorController extends AppController {
     return true;
   }
 
-  /**
-   * Builds a display representation with safe defaults for missing fields.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {object} - A display representation with safe defaults for missing fields.
-   */
   #normalize(block) {
     if (!block || typeof block !== "object") {
       return { ...DEFAULT_BLOCK };
@@ -1097,12 +838,6 @@ export default class BlockEditorController extends AppController {
     return this.#normalizeText(block);
   }
 
-  /**
-   * Supplies empty string defaults for image and code fields.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {object} - Supplies empty string defaults for image and code fields.
-   */
   #normalizeFileBlock(block) {
     if (block.type === "image") {
       return {
@@ -1120,12 +855,6 @@ export default class BlockEditorController extends AppController {
     };
   }
 
-  /**
-   * Builds sanitized display markup for paragraphs, quotes and headings.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {object} - Sanitized display markup for paragraphs, quotes and headings.
-   */
   #normalizeText(block) {
     const text = asText(block.text);
     const html = sanitizeInlineHtml(block.html ?? textToHtml(text));
@@ -1154,13 +883,6 @@ export default class BlockEditorController extends AppController {
     };
   }
 
-  /**
-   * Builds a new block from its type defaults and supplied values.
-   *
-   * @param {string} type - The selected block type or notification style.
-   * @param {object} [attributes] - Fields to override on the block or generated element.
-   * @returns {object} - A new block from its type defaults and supplied values.
-   */
   #newBlock(type, attributes = {}) {
     const base = {
       heading: { type: "heading", level: 2, text: "", html: "" },
@@ -1183,13 +905,6 @@ export default class BlockEditorController extends AppController {
     };
   }
 
-  /**
-   * Translates the current content to the selected block format.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @param {string} type - The selected block type or notification style.
-   * @returns {object} - Translates the current content to the selected block format.
-   */
   #convertBlock(block, type) {
     const text = this.#blockText(block);
 
@@ -1232,12 +947,6 @@ export default class BlockEditorController extends AppController {
     return this.#newBlock(type, { text, html });
   }
 
-  /**
-   * Finds the plain-text representation used when converting a block.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The plain-text representation used when converting a block.
-   */
   #blockText(block) {
     if (block.type === "list") {
       return (block.items ?? []).join("\n");
@@ -1252,12 +961,6 @@ export default class BlockEditorController extends AppController {
     return text ?? block.url ?? "";
   }
 
-  /**
-   * Removes an empty block when the caret is at its start.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @param {number} index - The zero-based position in the editor or row collection.
-   */
   #deleteEmptyBlock(event, index) {
     const content = this.#contentFromEvent(event);
 
@@ -1269,13 +972,6 @@ export default class BlockEditorController extends AppController {
     this.#deleteAt(index);
   }
 
-  /**
-   * Handles Enter when the current block supports a following text row.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @param {number} index - The zero-based position in the editor or row collection.
-   * @param {object} block - The block record from the editor document.
-   */
   #insertAfterEnter(event, index, block) {
     if (block.type === "list" && !this.#isEmpty(event.target)) {
       return;
@@ -1285,12 +981,6 @@ export default class BlockEditorController extends AppController {
     this.#insertAfter(index, this.#newBlock("paragraph"));
   }
 
-  /**
-   * Resolves and validates a block index from an event or numeric position.
-   *
-   * @param {number | Event} source - The block index or event that identifies the active row.
-   * @returns {number | null} - And validates a block index from an event or numeric position.
-   */
   #blockIndex(source) {
     if (Number.isSafeInteger(source)) {
       const isInRange = source >= 0 && source < this.blocks.length;
@@ -1301,12 +991,6 @@ export default class BlockEditorController extends AppController {
     return this.#indexFromEvent(source);
   }
 
-  /**
-   * Reads the block index from the nearest editor row.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @returns {number | null} - The block index from the nearest editor row.
-   */
   #indexFromEvent(event) {
     const index = Number(this.#blockElement(event)?.dataset.blockIndex);
 
@@ -1315,44 +999,20 @@ export default class BlockEditorController extends AppController {
     return isInRange ? index : null;
   }
 
-  /**
-   * Finds the row containing the event target.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @returns {Element | null | undefined} - The row containing the event target.
-   */
   #blockElement(event) {
     return event?.target?.closest("[data-block='true']");
   }
 
-  /**
-   * Finds the editable content containing the event target.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @returns {Element | null} - The editable content containing the event target.
-   */
   #contentFromEvent(event) {
     return event.target.closest(EDITABLE_SELECTOR);
   }
 
-  /**
-   * Finds the requested insertion position or the end of the document.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @returns {number} - The requested insertion position or the end of the document.
-   */
   #insertIndexFromEvent(event) {
     const index = Number(event.currentTarget.dataset.insertIndex);
 
     return Number.isSafeInteger(index) ? index : this.blocks.length;
   }
 
-  /**
-   * Moves focus to the editable field in a given row.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #focus(index) {
     const field = this.canvasTarget.querySelector(
       `[data-block-index="${index}"] [data-block-content="true"], ` +
@@ -1373,11 +1033,6 @@ export default class BlockEditorController extends AppController {
     return document.activeElement === field;
   }
 
-  /**
-   * Schedules focus after the refreshed canvas has been painted.
-   *
-   * @param {number} index - The zero-based position in the editor or row collection.
-   */
   #focusWhenReady(index) {
     requestAnimationFrame(() => {
       if (this.connected) {
@@ -1386,11 +1041,6 @@ export default class BlockEditorController extends AppController {
     });
   }
 
-  /**
-   * Moves the browser selection to the end of an editable field.
-   *
-   * @param {HTMLElement} element - The element associated with the current operation.
-   */
   #placeCaretAtEnd(element) {
     const range = document.createRange();
     const selection = getSelection();
@@ -1401,20 +1051,10 @@ export default class BlockEditorController extends AppController {
     selection?.addRange(range);
   }
 
-  /**
-   * Finds the editor surface that currently holds browser focus.
-   *
-   * @returns {Element | null} - The editor surface that currently holds browser focus.
-   */
   #focusedEditable() {
     return document.activeElement?.matches(EDITABLE_SELECTOR) ? document.activeElement : null;
   }
 
-  /**
-   * Saves the selected range and opens its URL field.
-   *
-   * @param {HTMLElement} editable - The contenteditable element associated with the block.
-   */
   #openLinkEditor(editable) {
     const selection = getSelection();
     const range = this.#rangeInEditable(selection, editable);
@@ -1442,13 +1082,6 @@ export default class BlockEditorController extends AppController {
     input.select();
   }
 
-  /**
-   * Accepts the current browser range only if it belongs to the editable surface.
-   *
-   * @param {Selection | null} selection - The browser selection captured for the current editing action.
-   * @param {HTMLElement} editable - The contenteditable element associated with the block.
-   * @returns {Range | null} - The current browser range only if it belongs to the editable surface.
-   */
   #rangeInEditable(selection, editable) {
     if (!selection?.rangeCount || !editable.contains(selection.anchorNode)) {
       return null;
@@ -1457,9 +1090,6 @@ export default class BlockEditorController extends AppController {
     return selection.getRangeAt(0);
   }
 
-  /**
-   * Hides the URL editor and clears any saved link selection.
-   */
   #closeLinkEditor() {
     for (const editor of this.canvasTarget.querySelectorAll(LINK_EDITOR_SELECTOR)) {
       editor.hidden = true;
@@ -1469,11 +1099,6 @@ export default class BlockEditorController extends AppController {
     this.pendingLinkAnchor = null;
   }
 
-  /**
-   * Applies the URL to the saved anchor or inserts a new anchor.
-   *
-   * @param {string} url - The URL supplied to the current operation.
-   */
   #writeLink(url) {
     const anchor = this.pendingLinkAnchor ?? document.createElement("a");
     anchor.href = url;
@@ -1489,31 +1114,14 @@ export default class BlockEditorController extends AppController {
     this.pendingLinkRange.insertNode(anchor);
   }
 
-  /**
-   * Finds the floating URL editor that received the event.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @returns {Element | null | undefined} - The floating URL editor that received the event.
-   */
   #linkEditorFromEvent(event) {
     return event.currentTarget.closest("[data-link-editor='true']");
   }
 
-  /**
-   * Finds the rich-text surface associated with a URL editor.
-   *
-   * @param {HTMLElement} editor - The link editor panel belonging to this block.
-   * @returns {Element | null | undefined} - The rich-text surface associated with a URL editor.
-   */
   #editableForLinkEditor(editor) {
     return editor?.closest(".block-editor-content")?.querySelector(EDITABLE_SELECTOR);
   }
 
-  /**
-   * Resolves configured block tools and the default set of types.
-   *
-   * @returns {string[]} - Configured block tools and the default set of types.
-   */
   #availableTypes() {
     const types = (this.toolsValue ?? [])
       .map((tool) => tool?.type)
@@ -1524,21 +1132,10 @@ export default class BlockEditorController extends AppController {
     return configured ? types : Object.keys(BLOCKS);
   }
 
-  /**
-   * Checks whether the current editing state allows block controls.
-   *
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #hasTools() {
     return this.#canEdit() && this.#availableTypes().length > 0;
   }
 
-  /**
-   * Selects the label shown in the block header.
-   *
-   * @param {object} block - The block record from the editor document.
-   * @returns {string} - The label shown in the block header.
-   */
   #label(block) {
     if (block.type === "heading") {
       return `H${this.#headingLevel(block.level)}`;
@@ -1547,22 +1144,10 @@ export default class BlockEditorController extends AppController {
     return BLOCKS[block.type]?.shortcut ?? block.type;
   }
 
-  /**
-   * Finds the hint shown for an empty block of the given type.
-   *
-   * @param {string} type - The selected block type or notification style.
-   * @returns {string} - The hint shown for an empty block of the given type.
-   */
   #placeholder(type) {
     return PLACEHOLDERS[type] ?? "Write something useful";
   }
 
-  /**
-   * Trims list entries and retains one editable entry for an empty list.
-   *
-   * @param {string[]} items - The entries stored in a list block.
-   * @returns {string[]} - Trims list entries and retains one editable entry for an empty list.
-   */
   #compactListItems(items) {
     const compacted = items.map((item) => asText(item).trim());
 
@@ -1577,45 +1162,20 @@ export default class BlockEditorController extends AppController {
         ];
   }
 
-  /**
-   * Interprets a saved heading level or a legacy heading tag.
-   *
-   * @param {number | string} level - The configured depth of a heading.
-   * @param {string} tag - A heading tag retained in older block documents.
-   * @returns {number} - Interprets a saved heading level or a legacy heading tag.
-   */
   #headingLevel(level, tag) {
     const parsed = Number(level ?? asText(tag).replace("h", ""));
 
     return HEADING_LEVELS.includes(parsed) ? parsed : 2;
   }
 
-  /**
-   * Builds the HTML tag for the normalized heading depth.
-   *
-   * @param {number | string} level - The configured depth of a heading.
-   * @returns {string} - The HTML tag for the normalized heading depth.
-   */
   #headingTag(level) {
     return `h${this.#headingLevel(level)}`;
   }
 
-  /**
-   * Treats whitespace-only editable content as empty.
-   *
-   * @param {HTMLElement} element - The element associated with the current operation.
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #isEmpty(element) {
     return (element?.textContent ?? "").replaceAll(/\s+/g, "").length === 0;
   }
 
-  /**
-   * Checks whether the browser caret is at the start of the field.
-   *
-   * @param {HTMLElement} element - The element associated with the current operation.
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #isSelectionAtStart(element) {
     const selection = getSelection();
 
@@ -1636,47 +1196,22 @@ export default class BlockEditorController extends AppController {
     return probe.toString().length === 0;
   }
 
-  /**
-   * Checks whether the editor has a valid document and accepts changes.
-   *
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #canEdit() {
     return this.documentData !== null && !this.#isLocked();
   }
 
-  /**
-   * Detects read-only or disabled editor state.
-   *
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #isLocked() {
     return this.readonlyValue || this.disabledValue;
   }
 
-  /**
-   * Builds the disabled attribute for controls that cannot be used.
-   *
-   * @returns {string} - The disabled attribute for controls that cannot be used.
-   */
   #disabledAttr() {
     return this.#isLocked() ? "disabled" : "";
   }
 
-  /**
-   * Builds the readonly attribute for text surfaces.
-   *
-   * @returns {string} - The readonly attribute for text surfaces.
-   */
   #readonlyAttr() {
     return this.readonlyValue ? "readonly" : "";
   }
 
-  /**
-   * Sends a bubbling input event after a programmatic rich-text change.
-   *
-   * @param {HTMLElement} editable - The contenteditable element associated with the block.
-   */
   #syncEditable(editable) {
     editable.dispatchEvent(new Event("input", { bubbles: true }));
   }

@@ -42,9 +42,6 @@ export default class ToastController extends AppController {
     this.showAllToasts();
   }
 
-  /**
-   * Displays pending Bootstrap toasts and removes them when dismissed.
-   */
   showAllToasts() {
     for (const element of this.element.querySelectorAll(".toast")) {
       if (Toast.getInstance(element) !== null) {

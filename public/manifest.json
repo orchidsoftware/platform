@@ -7,13 +7,13 @@
     "integrity": "sha384-tf3s+zdQ0KjQ1cQauuo3u8pPokOdeow4Pz1WKZXFffpjXWlwlHV3TAaZpzLfSyrg"
   },
   "resources/sass/app.scss": {
-    "file": "assets/app.css?v=ab15867d",
+    "file": "assets/app.css?v=376beba3",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/sass/app.scss",
     "isEntry": true,
-    "integrity": "sha384-uY4sU2osCiP8LDwO0pN7tOf6HD8XshkgHbMPzR48tx+bb9mgNh4abXWJ9tPWj4jT"
+    "integrity": "sha384-SqI7+SjPWDnZO2h9re8xiWa1nf4Nv7DmMxt825aWn4EXDMeqRRYk35XDPuwjQkQt"
   }
 }

@@ -6,20 +6,12 @@ import AppController from "./application_controller";
 const FILTER_RIGHT_INSET = 4;
 
 export default class FilterController extends AppController {
-  /**
-   * Lists the dropdown panels managed by this controller.
-   *
-   * @returns {string[]} - Lists the dropdown panels managed by this controller.
-   */
   static get targets() {
     return [
       "filterItem",
     ];
   }
 
-  /**
-   * Sets up dropdown focus and keyboard submission.
-   */
   connect() {
     // set focus first element for open dropdown
     this.element.addEventListener("show.bs.dropdown", () => {
@@ -49,11 +41,6 @@ export default class FilterController extends AppController {
     event.preventDefault();
   }
 
-  /**
-   * Opens or toggles the chosen panel and positions it beside its trigger.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   onFilterClick(event) {
     const currentIndex = this.filterItemTargets.findIndex((target) => target.classList.contains("show"));
     const element = event.currentTarget;
@@ -75,11 +62,6 @@ export default class FilterController extends AppController {
     filterItem.style.left = `${element.offsetParent.offsetWidth - FILTER_RIGHT_INSET}px`;
   }
 
-  /**
-   * Keeps dropdown clicks from reaching the surrounding menu handler.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   onMenuClick(event) {
     event.stopPropagation();
   }

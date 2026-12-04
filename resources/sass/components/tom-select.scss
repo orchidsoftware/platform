@@ -4,8 +4,8 @@
   font-size: 1rem;
   box-shadow: none !important;
 
-  @extend %bootstrap-d-flex;
-  @extend %bootstrap-gap-1;
+  @extend .d-flex;
+  @extend .gap-1;
 }
 
 .ts-wrapper.focus {

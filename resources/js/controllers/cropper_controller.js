@@ -141,11 +141,6 @@ export default class CropperController extends AppController {
       .toBlob((blob) => this.#saveCrop(blob), this.typeValue);
   }
 
-  /**
-   * Stores the cropped image and updates the preview and submitted value.
-   *
-   * @param {Blob} blob - The encoded image produced by the cropper.
-   */
   async #saveCrop(blob) {
     try {
       const data = await uploadFile(this.prefix("/files"), blob, {
@@ -188,81 +183,48 @@ export default class CropperController extends AppController {
     this.cropper.move(-MOVE_DISTANCE, 0);
   }
 
-  /**
-   * Moves the image horizontally toward the right edge.
-   */
   moveright() {
     this.cropper.move(MOVE_DISTANCE, 0);
   }
 
-  /**
-   * Moves the image vertically toward the top edge.
-   */
   moveup() {
     this.cropper.move(0, -MOVE_DISTANCE);
   }
 
-  /**
-   * Moves the image vertically toward the bottom edge.
-   */
   movedown() {
     this.cropper.move(0, MOVE_DISTANCE);
   }
 
-  /**
-   * Increases the cropper preview magnification by one step.
-   */
   zoomin() {
     this.cropper.zoom(ZOOM_STEP);
   }
 
-  /**
-   * Decreases the cropper preview magnification by one step.
-   */
   zoomout() {
     this.cropper.zoom(-ZOOM_STEP);
   }
 
-  /**
-   * Rotates the preview counterclockwise by one step.
-   */
   rotateleft() {
     this.cropper.rotate(-ROTATION_STEP);
   }
 
-  /**
-   * Rotates the preview clockwise by one step.
-   */
   rotateright() {
     this.cropper.rotate(ROTATION_STEP);
   }
 
-  /**
-   * Applies the horizontal flip selected by the field controls.
-   */
   scalex() {
     const dataScaleX = this.element.querySelector(".cropper-dataScaleX");
     this.cropper.scaleX(-dataScaleX.value);
   }
 
-  /**
-   * Applies the vertical flip selected by the field controls.
-   */
   scaley() {
     const dataScaleY = this.element.querySelector(".cropper-dataScaleY");
     this.cropper.scaleY(-dataScaleY.value);
   }
 
-  /**
-   * Restores the aspect ratio from the configured width and height.
-   */
   aspectratiowh() {
     this.cropper.setAspectRatio(this.data.get("width") / this.data.get("height"));
   }
 
-  /**
-   * Allows resizing the crop box without a fixed aspect ratio.
-   */
   aspectratiofree() {
     this.cropper.setAspectRatio(NaN);
   }

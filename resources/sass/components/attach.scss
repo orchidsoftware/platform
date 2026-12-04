@@ -20,8 +20,8 @@
       text-wrap: pretty;
       overflow-wrap: anywhere;
 
-      @extend %bootstrap-p-3;
-      @extend %bootstrap-small;
+      @extend .p-3;
+      @extend .small;
     }
   }
 

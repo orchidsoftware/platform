@@ -33,9 +33,6 @@ export default class ModalController extends AppController {
   // Define a constant for the session storage key
   static SESSION_KEY_FOR_LAST_OPEN_MODAL = "last-open-modal";
 
-  /**
-   * Binds the modal event handlers to the controller instance.
-   */
   initialize() {
     // Bind 'this' context to class methods for event handling
     this.show = this.show.bind(this);
@@ -59,9 +56,6 @@ export default class ModalController extends AppController {
     this.openLastModal();
   }
 
-  /**
-   * Removes the modal lifecycle listeners when the element is detached.
-   */
   disconnect() {
     // Remove event listeners when the controller disconnects
     this.element.removeEventListener("shown.bs.modal", this.show);

@@ -20,9 +20,6 @@ export default class SortableController extends AppController {
     },
   };
 
-  /**
-   * Enables drag reordering of the configured items.
-   */
   connect() {
     this.sortable = new SortableList(this.element, {
       animation: 150,
@@ -31,37 +28,18 @@ export default class SortableController extends AppController {
     });
   }
 
-  /**
-   * Destroys the sortable instance when the field is removed.
-   */
   disconnect() {
     this.sortable?.destroy();
   }
 
-  /**
-   * Moves the item before its previous sibling.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   moveUp(event) {
     this.moveItem(event, -1);
   }
 
-  /**
-   * Moves the item after its next sibling.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   moveDown(event) {
     this.moveItem(event, 1);
   }
 
-  /**
-   * Moves the focused item by one position and saves the new order.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   * @param {number} direction - The relative movement, with negative values moving toward the start.
-   */
   moveItem(event, direction) {
     event.preventDefault();
 

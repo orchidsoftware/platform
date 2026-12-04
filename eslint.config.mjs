@@ -9,124 +9,11 @@ import unicorn from "eslint-plugin-unicorn";
 import globals from "globals";
 
 const MAX_CONSECUTIVE_DECLARATIONS = 8;
-const MINIMUM_MULTILINE_ARRAY_ITEMS = 3;
-const MINIMUM_MULTILINE_RETURN_PROPERTIES = 2;
 const declarationSequence = Array.from(
   { length: MAX_CONSECUTIVE_DECLARATIONS + 1 },
   () => "VariableDeclaration",
 ).join(" + ");
 const declarationWallSelector = `:matches(FunctionDeclaration, FunctionExpression, ArrowFunctionExpression) BlockStatement > ${declarationSequence}`;
-
-function hasOneItemPerLine(sourceCode, containerNode, items) {
-  const boundaryTokens = [
-    sourceCode.getFirstToken(containerNode),
-    ...items,
-    sourceCode.getLastToken(containerNode),
-  ];
-
-  return boundaryTokens.every((token, index) => {
-    const previousToken = boundaryTokens[index - 1];
-
-    return previousToken === undefined || previousToken.loc.end.line < token.loc.start.line;
-  });
-}
-
-function multilineContainerFixes(fixer, sourceCode, containerNode, items) {
-  const openingToken = sourceCode.getFirstToken(containerNode);
-  const closingToken = sourceCode.getLastToken(containerNode);
-  const fixes =
-    openingToken.loc.end.line === items[0].loc.start.line
-      ? [
-          fixer.insertTextAfter(openingToken, "\n"),
-        ]
-      : [];
-
-  for (let index = 1; index < items.length; index += 1) {
-    const previousItem = items[index - 1];
-    const item = items[index];
-
-    if (previousItem.loc.end.line === item.loc.start.line) {
-      fixes.push(fixer.insertTextBefore(item, "\n"));
-    }
-  }
-
-  if (items.at(-1).loc.end.line === closingToken.loc.start.line) {
-    fixes.push(fixer.insertTextBefore(closingToken, "\n"));
-  }
-
-  return fixes;
-}
-
-const multilineArrayRule = {
-  meta: {
-    type: "layout",
-    docs: { description: "Require arrays with three or more elements to use one line per element." },
-    messages: { multiline: "Arrays with three or more elements must place each element on its own line." },
-    schema: [],
-  },
-  create(context) {
-    const sourceCode = context.sourceCode;
-
-    return {
-      ArrayExpression(arrayNode) {
-        const elements = arrayNode.elements.filter(Boolean);
-
-        if (elements.length < MINIMUM_MULTILINE_ARRAY_ITEMS) {
-          return;
-        }
-
-        if (!hasOneItemPerLine(sourceCode, arrayNode, elements)) {
-          context.report({ messageId: "multiline", node: arrayNode });
-        }
-      },
-    };
-  },
-};
-
-const multilineReturnObjectRule = {
-  meta: {
-    type: "layout",
-    docs: {
-      description: "Require returned objects with two or more properties to use one line per property.",
-    },
-    messages: {
-      multiline: "Returned objects with two or more properties must place each property on its own line.",
-    },
-    fixable: "whitespace",
-    schema: [],
-  },
-  create(context) {
-    const sourceCode = context.sourceCode;
-
-    return {
-      ReturnStatement(returnNode) {
-        const objectNode = returnNode.argument;
-
-        if (
-          objectNode?.type !== "ObjectExpression" ||
-          objectNode.properties.length < MINIMUM_MULTILINE_RETURN_PROPERTIES
-        ) {
-          return;
-        }
-
-        if (!hasOneItemPerLine(sourceCode, objectNode, objectNode.properties)) {
-          context.report({
-            fix: (fixer) => multilineContainerFixes(fixer, sourceCode, objectNode, objectNode.properties),
-            messageId: "multiline",
-            node: objectNode,
-          });
-        }
-      },
-    };
-  },
-};
-
-const orchidPlugin = {
-  rules: {
-    "multiline-array": multilineArrayRule,
-    "multiline-return-object": multilineReturnObjectRule,
-  },
-};
 
 const correctnessRules = {
   ...eslint.configs.recommended.rules,
@@ -228,8 +115,6 @@ const correctnessRules = {
   "prefer-template": "error",
   "require-atomic-updates": "error",
   "require-await": "error",
-  "orchid/multiline-array": "error",
-  "orchid/multiline-return-object": "error",
   "import-x/first": "error",
   "import-x/newline-after-import": "error",
   "import-x/no-named-as-default": "error",
@@ -399,16 +284,7 @@ const jsdocRules = {
   "jsdoc/require-description": "error",
   "jsdoc/require-description-complete-sentence": "error",
   "jsdoc/require-hyphen-before-param-description": "error",
-  "jsdoc/require-jsdoc": [
-    "error",
-    {
-      contexts: [
-        "FunctionDeclaration",
-        "MethodDefinition",
-        "Property[method=true]",
-      ],
-    },
-  ],
+  "jsdoc/require-jsdoc": "off",
   "jsdoc/require-param-description": "error",
   "jsdoc/require-returns-description": "error",
   "jsdoc/tag-lines": [
@@ -433,7 +309,6 @@ export default [
     ],
     linterOptions: { reportUnusedDisableDirectives: "error" },
     plugins: {
-      orchid: orchidPlugin,
       "import-x": importX,
       promise,
       security,

@@ -71,9 +71,6 @@ export default class DatetimeController extends AppController {
     this.fp = flatpickr(this.element.querySelector("input"), config);
   }
 
-  /**
-   * Destroys the picker when Stimulus disconnects the field.
-   */
   disconnect() {
     this.fp?.destroy();
     this.fp = null;

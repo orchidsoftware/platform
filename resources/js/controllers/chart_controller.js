@@ -38,21 +38,11 @@ export default class ChartController extends AppController {
     padAngle: { type: Number, default: 1.5 },
   };
 
-  /**
-   * Stores the chart mount element and renders the configured series.
-   *
-   * @param {HTMLElement} canvas - The mount element declared as the chart canvas target.
-   */
   canvasTargetConnected(canvas) {
     this.canvas = canvas;
     this.render();
   }
 
-  /**
-   * Destroys the rendered chart when its active mount disappears.
-   *
-   * @param {HTMLElement} canvas - The mount element declared as the chart canvas target.
-   */
   canvasTargetDisconnected(canvas) {
     if (this.canvas !== canvas) {
       return;
@@ -63,37 +53,22 @@ export default class ChartController extends AppController {
     this.canvas = null;
   }
 
-  /**
-   * Renders again after the category labels change.
-   */
   labelsValueChanged() {
     this.render();
   }
 
-  /**
-   * Renders again after the series data changes.
-   */
   datasetsValueChanged() {
     this.render();
   }
 
-  /**
-   * Renders again after reference markers change.
-   */
   markersValueChanged() {
     this.render();
   }
 
-  /**
-   * Renders again after the shaded regions change.
-   */
   regionsValueChanged() {
     this.render();
   }
 
-  /**
-   * Builds and renders a replacement chart from the active Stimulus values.
-   */
   render() {
     if (!this.canvas || document.readyState !== "complete") {
       return;
@@ -124,11 +99,6 @@ export default class ChartController extends AppController {
     this.chart = builder.render();
   }
 
-  /**
-   * Applies optional presentation overrides without replacing chart defaults.
-   *
-   * @param {object} builder - The Charts or CodeMirror builder that receives the configured values.
-   */
   #applyDisplayOptions(builder) {
     if (this.hasWidthValue) {
       builder.width(this.widthValue);
@@ -163,11 +133,6 @@ export default class ChartController extends AppController {
     }
   }
 
-  /**
-   * Resolves the optional area gradient from its configured opacities.
-   *
-   * @returns {{ fromOpacity: number, toOpacity: number } | false} - The optional area gradient from its configured opacities.
-   */
   get gradient() {
     return this.gradientValue
       ? {
@@ -177,11 +142,6 @@ export default class ChartController extends AppController {
       : false;
   }
 
-  /**
-   * Selects the Charts builder for the requested visualization.
-   *
-   * @returns {object} - The Charts builder for the requested visualization.
-   */
   createBuilder() {
     switch (this.typeValue) {
       case "bar": {
@@ -217,18 +177,10 @@ export default class ChartController extends AppController {
     }
   }
 
-  /**
-   * Downloads the currently rendered chart.
-   */
   export() {
     this.chart?.download();
   }
 
-  /**
-   * Applies line- and area-specific settings to the chart builder.
-   *
-   * @returns {object} - Applies line- and area-specific settings to the chart builder.
-   */
   #createLineChart() {
     return LineChart.make(this.canvas)
       .frameless(this.framelessValue)

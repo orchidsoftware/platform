@@ -19,35 +19,21 @@ export default class NotificationController extends AppController {
   #pollingTimer = null;
   #intersectionObserver = null;
 
-  /**
-   * Starts either the unread-badge behavior or infinite scrolling for the sentinel.
-   */
   connect() {
     this.cursorValue ? this.#initSentinel() : this.#initBadge();
   }
 
-  /**
-   * Stops notification polling and releases the intersection observer.
-   */
   disconnect() {
     clearInterval(this.#pollingTimer);
     this.#intersectionObserver?.disconnect();
   }
 
-  /**
-   * Loads the notification panel as a Turbo Stream.
-   */
   fetch() {
     this.loadStream(this.prefix("/notifications"));
   }
 
   // --- Badge (bell icon) mode ---
 
-  /**
-   * Updates the badge from the unread count and shows a dot for larger totals.
-   *
-   * @param {number | string} count - The unread total reported by the notification endpoint.
-   */
   render(count) {
     const total = parseInt(count) || 0;
 
@@ -63,9 +49,6 @@ export default class NotificationController extends AppController {
     this.badgeTarget.innerHTML = content;
   }
 
-  /**
-   * Displays the initial badge value and starts polling for changes.
-   */
   #initBadge() {
     this.render(this.countValue);
     this.#pollingTimer = setInterval(
@@ -74,9 +57,6 @@ export default class NotificationController extends AppController {
     );
   }
 
-  /**
-   * Fetches the latest unread count and notifies the page of any update.
-   */
   async #pollUnreadCount() {
     try {
       const { data } = await axios({ method: this.methodValue, url: this.urlValue });
@@ -93,9 +73,6 @@ export default class NotificationController extends AppController {
 
   // --- Sentinel (infinite scroll) mode ---
 
-  /**
-   * Observes the marker that requests the next notification page.
-   */
   #initSentinel() {
     const root = this.element.closest(".modal-body") ?? null;
 
@@ -109,11 +86,6 @@ export default class NotificationController extends AppController {
     this.#intersectionObserver.observe(this.element);
   }
 
-  /**
-   * Requests the next page once the sentinel enters view.
-   *
-   * @param {IntersectionObserverEntry} entry - The intersection change for the page sentinel.
-   */
   #onIntersect(entry) {
     if (!entry.isIntersecting) {
       return;

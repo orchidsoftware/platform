@@ -5,6 +5,9 @@ export default {
   ],
   rules: {
     "no-descending-specificity": null,
-    "selector-class-pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+    // Orchid extends Bootstrap utility classes in component styles.
+    "scss/at-extend-no-missing-placeholder": null,
+    // Select2 defines its own class names.
+    "selector-class-pattern": "^(?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*|select2-selection--single)$",
   },
 };

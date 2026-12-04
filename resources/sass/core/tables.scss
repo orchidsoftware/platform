@@ -1,5 +1,5 @@
 .table {
-  @extend %bootstrap-rounded;
+  @extend .rounded;
 
   thead {
     tr {
@@ -68,7 +68,7 @@
           display: inline-flex;
           width: auto;
 
-          @extend %bootstrap-btn-sm;
+          @extend .btn-sm;
         }
       }
     }

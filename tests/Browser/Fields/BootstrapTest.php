@@ -122,4 +122,21 @@ class BootstrapTest extends TestCase
             }
         });
     }
+
+    public function testDropdownStylesComposeWithMarkdownStyles(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields')->waitFor('.markdown-editor');
+
+            $styles = $browser->script(<<<'JS'
+const editor = document.querySelector('.markdown-editor');
+editor.style.transition = 'none';
+editor.classList.add('ts-dropdown');
+const style = getComputedStyle(editor);
+return [style.boxShadow !== 'none', style.padding];
+JS)[0];
+
+            $this->assertSame([true, '0px'], $styles);
+        });
+    }
 }

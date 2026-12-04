@@ -58,11 +58,11 @@
   .spinner-loading {
     background: inherit;
 
-    @extend %bootstrap-w-100;
-    @extend %bootstrap-h-100;
-    @extend %bootstrap-d-flex;
-    @extend %bootstrap-align-items-center;
-    @extend %bootstrap-justify-content-center;
+    @extend .w-100;
+    @extend .h-100;
+    @extend .d-flex;
+    @extend .align-items-center;
+    @extend .justify-content-center;
   }
 
   span:not(.spinner-loading, .spinner-border) {

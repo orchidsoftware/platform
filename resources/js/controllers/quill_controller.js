@@ -82,11 +82,6 @@ export default class QuillController extends AppController {
     this.#connectToolbar(textarea);
   }
 
-  /**
-   * Synchronizes the editor with the form and installs custom toolbar handlers.
-   *
-   * @param {HTMLTextAreaElement} textarea - The original form field synchronized with the editor.
-   */
   #connectToolbar(textarea) {
     const isBase64Format = JSON.parse(this.data.get("base64"));
 
@@ -122,22 +117,12 @@ export default class QuillController extends AppController {
     return prompt("Enter Color Code (#c0ffee or rgba(255, 0, 0, 0.5))");
   }
 
-  /**
-   * Returns a fresh copy of the toolbar's color palette.
-   *
-   * @returns {string[]} - A fresh copy of the toolbar's color palette.
-   */
   colors() {
     return [
       ...COLOR_PALETTE,
     ];
   }
 
-  /**
-   * Builds toolbar groups in the order configured on the field.
-   *
-   * @returns {unknown[]} - Toolbar groups in the order configured on the field.
-   */
   containerToolbar() {
     const controlsGroup = {
       text: [
@@ -175,11 +160,6 @@ export default class QuillController extends AppController {
     return JSON.parse(this.data.get("toolbar")).map((tool) => controlsGroup[tool]);
   }
 
-  /**
-   * Builds the toolbar entries for the supported heading depths.
-   *
-   * @returns {{ header: string }[]} - The toolbar entries for the supported heading depths.
-   */
   #headingOptions() {
     return [
       "1",

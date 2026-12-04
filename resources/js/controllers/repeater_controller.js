@@ -11,9 +11,6 @@ export default class RepeaterController extends AppController {
     "empty",
   ];
 
-  /**
-   * Indexes the initial rows and enables readonly values to join form submission.
-   */
   connect() {
     this.reindexRows();
     this.onFormData = (event) => this.appendReadonlyValues(event);
@@ -21,18 +18,10 @@ export default class RepeaterController extends AppController {
     this.detectMaxRows();
   }
 
-  /**
-   * Removes this repeater's form-data listener.
-   */
   disconnect() {
     document.removeEventListener("formdata", this.onFormData);
   }
 
-  /**
-   * Adds values that a readonly fieldset would otherwise omit from submission.
-   *
-   * @param {FormDataEvent} event - The form-data event that receives readonly field values.
-   */
   appendReadonlyValues(event) {
     if (
       this.data.get("readonly") !== "true" ||
@@ -66,13 +55,6 @@ export default class RepeaterController extends AppController {
     }
   }
 
-  /**
-   * Checks whether a control represents a successful field for this form.
-   *
-   * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control - The native control belonging to the current repeater row.
-   * @param {HTMLFormElement} form - The form whose field values are being collected.
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   #canSubmitReadonlyControl(control, form) {
     const ignoredTypes = [
       "file",
@@ -101,12 +83,6 @@ export default class RepeaterController extends AppController {
     return this.#isInsideEnabledFieldsets(control);
   }
 
-  /**
-   * Checks whether an ancestor fieldset suppresses this control.
-   *
-   * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control - The native control belonging to the current repeater row.
-   * @returns {boolean} - Whether the control is submitted by its ancestor fieldsets.
-   */
   #isInsideEnabledFieldsets(control) {
     for (let parent = control.parentElement; parent; parent = parent.parentElement) {
       if (
@@ -129,11 +105,6 @@ export default class RepeaterController extends AppController {
     return true;
   }
 
-  /**
-   * Appends an editable row if the repeater can accept another entry.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   addRow(event) {
     event.preventDefault();
     if (this.locked || this.atLimit) {
@@ -144,11 +115,6 @@ export default class RepeaterController extends AppController {
     this.changed();
   }
 
-  /**
-   * Removes the row targeted by the action.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   deleteRow(event) {
     event.preventDefault();
     const row = this.findRow(event.target);
@@ -161,11 +127,6 @@ export default class RepeaterController extends AppController {
     this.changed();
   }
 
-  /**
-   * Copies a row and initializes widgets without sharing their original nodes.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   cloneRow(event) {
     event.preventDefault();
     const row = this.findRow(event.target);
@@ -182,12 +143,6 @@ export default class RepeaterController extends AppController {
     this.changed();
   }
 
-  /**
-   * Matches native controls by their field-name suffix and occurrence.
-   *
-   * @param {HTMLElement} row - The row whose fields or placement are being updated.
-   * @param {HTMLElement} clone - The destination row containing the corresponding controls.
-   */
   #copyRowControls(row, clone) {
     const controls = [
       ...row.querySelectorAll(CONTROLS_SELECTOR),
@@ -210,12 +165,6 @@ export default class RepeaterController extends AppController {
     }
   }
 
-  /**
-   * Transfers the selected option or value into the cloned control.
-   *
-   * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} source - The original control holding the current value.
-   * @param {HTMLElement} target - The cloned element receiving the original field state.
-   */
   #copyControl(source, target) {
     if (target.tagName === "SELECT") {
       target.replaceChildren(
@@ -234,12 +183,6 @@ export default class RepeaterController extends AppController {
     target.checked = source.checked;
   }
 
-  /**
-   * Lets each Stimulus widget copy state to its cloned element.
-   *
-   * @param {HTMLElement} source - The original row holding the live Stimulus widgets.
-   * @param {HTMLElement} target - The cloned element receiving the original field state.
-   */
   prepareWidgetClones(source, target) {
     const sources = new Map();
 
@@ -271,11 +214,6 @@ export default class RepeaterController extends AppController {
     }
   }
 
-  /**
-   * Places the selected row above its previous sibling.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   moveUp(event) {
     event.preventDefault();
     const row = this.findRow(event.target);
@@ -289,11 +227,6 @@ export default class RepeaterController extends AppController {
     this.changed();
   }
 
-  /**
-   * Places the selected row below its next sibling.
-   *
-   * @param {Event} event - The browser event dispatched for the controller action.
-   */
   moveDown(event) {
     event.preventDefault();
     const row = this.findRow(event.target);
@@ -307,11 +240,6 @@ export default class RepeaterController extends AppController {
     this.changed();
   }
 
-  /**
-   * Clones the template and replaces identifiers with a fresh row index.
-   *
-   * @returns {HTMLElement} - Clones the template and replaces identifiers with a fresh row index.
-   */
   createRow() {
     const row = this.templateTarget.content.firstElementChild.cloneNode(true);
     const index = Number(this.data.get("index")) || 0;
@@ -333,18 +261,12 @@ export default class RepeaterController extends AppController {
     return row;
   }
 
-  /**
-   * Reindexes rows and notifies the form that the collection changed.
-   */
   changed() {
     this.reindexRows();
     this.detectMaxRows();
     this.emptyTarget.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
-  /**
-   * Renames visible rows and retains each radio button's selected state.
-   */
   reindexRows() {
     const radios = this.rowTargets
       .flatMap((row) => [
@@ -371,12 +293,6 @@ export default class RepeaterController extends AppController {
     }
   }
 
-  /**
-   * Rewrites nested field indices for a row in its new position.
-   *
-   * @param {HTMLElement} row - The row whose fields or placement are being updated.
-   * @param {number} index - The zero-based position in the editor or row collection.
-   */
   renameRow(row, index) {
     const prefix = `${this.data.get("name")}[`;
     this.mapAttributes(
@@ -396,13 +312,6 @@ export default class RepeaterController extends AppController {
     );
   }
 
-  /**
-   * Transforms field references and traverses nested row templates.
-   *
-   * @param {DocumentFragment | Element} root - The DOM subtree whose attributes are transformed.
-   * @param {string[]} attributes - The attribute names eligible for transformation.
-   * @param {(value: string) => string} transform - The transformation applied to the existing text or attribute.
-   */
   mapAttributes(root, attributes, transform) {
     for (const element of root.querySelectorAll("*")) {
       for (const attribute of element.attributes) {
@@ -421,41 +330,22 @@ export default class RepeaterController extends AppController {
     }
   }
 
-  /**
-   * Finds a row owned by this repeater from a descendant element.
-   *
-   * @param {HTMLElement} element - The element associated with the current operation.
-   * @returns {HTMLElement | null} - The owning row, if the element belongs to this collection.
-   */
   findRow(element) {
     const row = element.closest("[data-repeater-row]");
 
     return this.rowTargets.includes(row) ? row : null;
   }
 
-  /**
-   * Checks whether the configured maximum row count has been reached.
-   *
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   get atLimit() {
     const value = this.data.get("rows");
 
     return value !== null && value !== "" && this.rowTargets.length >= Number(value);
   }
 
-  /**
-   * Checks whether readonly or disabled state blocks row edits.
-   *
-   * @returns {boolean} - Whether the current state satisfies the check.
-   */
   get locked() {
     return this.data.get("readonly") === "true" || this.data.get("disabled") === "true";
   }
 
-  /**
-   * Updates the availability of the add and duplicate controls.
-   */
   detectMaxRows() {
     this.addRowTarget.classList.toggle("d-none", this.locked || this.atLimit);
     for (const button of this.element.querySelectorAll("[data-repeater-clone]")) {
