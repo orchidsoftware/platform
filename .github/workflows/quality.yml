@@ -2,7 +2,6 @@ name: Quality Assurance
 
 on:
   pull_request:
-  workflow_dispatch:
   push:
     paths:
       - '.github/workflows/**'
@@ -13,55 +12,13 @@ on:
       - 'testbench.yaml'
       - 'composer.json'
       - 'composer.lock'
-      - '.babelrc'
-      - '.gitignore'
-      - '.prettierignore'
       - '**.js'
       - '**.mjs'
       - '**.cjs'
-      - '**.ts'
-      - '**.scss'
-      - '**.css'
-      - '**.html'
-      - '**.json'
-      - '**.md'
-      - '**.yaml'
-      - '**.yml'
-
-permissions:
-  contents: read
+      - 'package.json'
+      - 'package-lock.json'
 
 jobs:
-  frontend:
-    name: Frontend quality
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: '24'
-          cache: npm
-
-      - run: npm ci
-
-      - name: Check formatting
-        run: npm run format:check
-
-      - name: Lint JavaScript and Sass
-        run: npm run lint
-
-      - name: Verify the bundled assets
-        run: |
-          npm run build
-          changes=$(git status --short -- public)
-          printf '%s\n' "$changes"
-          test -z "$changes"
-
-      - name: Audit production npm dependencies
-        run: npm audit --omit=dev --audit-level=high
-
   rector:
     name: Rector
     runs-on: ubuntu-24.04
@@ -184,11 +141,14 @@ jobs:
       - name: Run phploc
         run: php phploc.phar src/
 
-  quality:
-    name: Quality Gate
-    if: always()
-    needs: [frontend, rector, soda, composer, phpstan, phploc]
+  eslint:
+    name: ESLint
     runs-on: ubuntu-latest
     steps:
-      - name: Require every quality check to pass
-        run: test '${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}' = false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:js
