@@ -28,6 +28,7 @@ export default class extends ApplicationController {
             position: "position",
             shorthandCurrentMonth: "shorthand-current-month",
             showMonths: "show-months",
+            weekNumbers: "week-numbers",
             allowEmpty: "allowEmpty",
             placeholder: "placeholder",
             enable: "enable",

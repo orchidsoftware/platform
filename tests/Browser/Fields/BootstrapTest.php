@@ -51,7 +51,8 @@ class BootstrapTest extends TestCase
                         DateRange::make('period')->format('Y-m-d')->disableMobile()
                             ->value(['start' => '2026-10-10', 'end' => '2026-10-12']),
                         NumberRange::make('price')->value(['min' => 10, 'max' => 20]),
-                        DateTimer::make('appointment')->format('Y-m-d')->allowEmpty()->disableMobile()->value('2026-10-10'),
+                        DateTimer::make('appointment')->format('Y-m-d')
+                            ->allowEmpty()->disableMobile()->weekNumbers()->value('2026-10-10'),
                         DateTimer::make('locked')->allowEmpty()->readonly()->value('2026-10-10'),
                         RadioButtons::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->value('draft'),
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
@@ -120,6 +121,17 @@ class BootstrapTest extends TestCase
                 $this->assertSame('Existing notes', $payload['notes']);
                 $this->assertSame('Saved details', $payload['details']);
             }
+        });
+    }
+
+    public function testDateTimerDisplaysWeekNumbersWhenRequested(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields')
+                ->waitUntil('document.querySelector("[name=appointment]")._flatpickr !== undefined')
+                ->click('input[name="appointment"]')
+                ->waitFor('.flatpickr-calendar.open')
+                ->assertVisible('.flatpickr-calendar.open .flatpickr-weekwrapper');
         });
     }
 }
