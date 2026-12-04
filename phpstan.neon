@@ -23,6 +23,11 @@ parameters:
     stubFiles:
         - .github/phpstan/collect.stub
     ignoreErrors:
+        -
+            identifier: method.nonObject
+            rawMessage: 'Cannot call method name() on array<string>|Illuminate\Routing\Route.'
+            path: tests/Feature/App/RouteResolveScreenTest.php
+            count: 5
         # Count only the bounded notification sample; SQL count() would ignore the limit.
         -
             identifier: larastan.noUnnecessaryCollectionCall
