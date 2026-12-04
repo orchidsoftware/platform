@@ -46,6 +46,8 @@ class ModalToggle extends Button
     }
 
     /**
+     * Target a modal and optionally pass arguments to its deferred loader.
+     *
      * @param array<array-key, mixed> $options
      *
      * @return $this

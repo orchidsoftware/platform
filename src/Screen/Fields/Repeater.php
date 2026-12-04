@@ -94,6 +94,9 @@ class Repeater extends Field
         return parent::value($value instanceof \Closure ? $value : $this->normalizeRows($value));
     }
 
+    /**
+     * Keep old input row keys so validation errors stay with their rows.
+     */
     protected function updateFieldValue(): static
     {
         if ($this->get('cloneableRows')) {
@@ -117,6 +120,8 @@ class Repeater extends Field
     }
 
     /**
+     * Treat null and empty strings as empty lists. Require an array of rows otherwise.
+     *
      * @return list<array<array-key, mixed>>
      */
     private function normalizeRows(mixed $value): array

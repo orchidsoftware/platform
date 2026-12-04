@@ -193,6 +193,9 @@ class Attachment extends Model
         return $type ?? 'unknown';
     }
 
+    /**
+     * Accept a MIME pattern such as image/*.
+     */
     public function isMime(string $type): bool
     {
         return Str::of($this->mime)->is($type);
@@ -204,6 +207,8 @@ class Attachment extends Model
     }
 
     /**
+     * Use the original filename for the download.
+     *
      * @param array<string, string|list<string>> $headers
      *
      * @return mixed

@@ -97,12 +97,17 @@ class Button extends Action
         });
     }
 
+    /**
+     * Skip browser form validation for this submit button.
+     */
     public function novalidate(bool $novalidate = true): static
     {
-        return $this->set('formnovalidate', var_export($novalidate, true));
+        return $this->set('formnovalidate', $novalidate);
     }
 
     /**
+     * Submit to a screen method. Model arguments use their route keys.
+     *
      * @param array<array-key, mixed> $parameters
      *
      * @return $this

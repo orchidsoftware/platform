@@ -125,6 +125,8 @@ class TD extends Cell
     protected $callbackFilterValue;
 
     /**
+     * Interpret numbers as pixels. Strings can include another unit.
+     *
      * @param string|int|float $width
      */
     public function width($width): self
@@ -382,6 +384,9 @@ class TD extends Cell
         return $this;
     }
 
+    /**
+     * Replace the sort parameter with this column's next sort direction.
+     */
     public function buildSortUrl(): string
     {
         $query = request()->collect()->put('sort', revert_sort($this->column))->toArray();

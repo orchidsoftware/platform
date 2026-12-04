@@ -6,8 +6,11 @@ namespace Orchid\Tests\Unit;
 
 use App\Orchid\Layouts\User\PermissionLayout;
 use Exception;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Schema;
 use Orchid\Access\PermissionGroup;
 use Orchid\Access\Permissions;
 use Orchid\Platform\Events\AddRoleEvent;
@@ -655,6 +658,72 @@ class PermissionTest extends TestUnitCase
         $this->assertCount(2, $events);
     }
 
+    public function testRoleChangeListenersSeeUpdatedPermissions(): void
+    {
+        $user = $this->createNoPermissionsUser();
+        $role = Role::factory()->create(['permissions' => ['role.access' => true]]);
+
+        $this->assertFalse($user->hasAccess('role.access'));
+
+        $grants = [];
+        Event::listen([AddRoleEvent::class, RemoveRoleEvent::class], function ($event) use (&$grants) {
+            $grants[] = $event->user->hasAccess('role.access');
+        });
+
+        $user->addRole($role);
+        $this->assertTrue($user->hasAccess('role.access'));
+        $user->removeRole($role);
+
+        $this->assertSame([true, false], $grants);
+    }
+
+    public function testRoleListenerCanRevokeAPermissionItAlreadyChecked(): void
+    {
+        $user = $this->createNoPermissionsUser();
+        $role = Role::factory()->create(['permissions' => ['role.access' => true]]);
+
+        Event::listen(AddRoleEvent::class, function (AddRoleEvent $event) use ($role): void {
+            $this->assertTrue($event->user->hasAccess('role.access'));
+            $role->update(['permissions' => ['role.access' => false]]);
+        });
+
+        $user->addRole($role);
+
+        $this->assertFalse($user->hasAccess('role.access'));
+    }
+
+    public function testRestoringUserWithInheritedSoftDeletesPreservesRoles(): void
+    {
+        $user = $this->createUser();
+        $role = $this->createRole();
+        $user->addRole($role);
+        Schema::table('users', fn (Blueprint $table) => $table->softDeletes());
+
+        $model = new class extends SoftDeletingPermissionUser {};
+        $record = $model->newQuery()->whereKey($user->getKey())->firstOrFail();
+        $record->delete();
+        $this->assertTrue($record->trashed());
+        $record->restore();
+
+        $this->assertTrue($record->inRole($role));
+    }
+
+    public function testRestoringRoleWithInheritedSoftDeletesPreservesUsers(): void
+    {
+        $user = $this->createUser();
+        $role = $this->createRole();
+        $user->addRole($role);
+        Schema::table('roles', fn (Blueprint $table) => $table->softDeletes());
+
+        $model = new class extends SoftDeletingPermissionRole {};
+        $record = $model->newQuery()->whereKey($role->getKey())->firstOrFail();
+        $record->delete();
+        $this->assertTrue($record->trashed());
+        $record->restore();
+
+        $this->assertTrue($user->inRole($record));
+    }
+
     /**
      * @throws Exception
      */
@@ -925,4 +994,14 @@ class PermissionTest extends TestUnitCase
         $this->instance(Collection::class, $resultPermissions);
         $this->assertEquals($expectedPermissions, $resultPermissions);
     }
+}
+
+class SoftDeletingPermissionUser extends User
+{
+    use SoftDeletes;
+}
+
+class SoftDeletingPermissionRole extends Role
+{
+    use SoftDeletes;
 }

@@ -15,10 +15,7 @@ use Orchid\Support\Facades\Orchid;
 trait Attachable
 {
     /**
-     * @deprecated Use the `attachment` method instead.
-     * This method will be removed in the next major release.
-     *
-     * Get all the attachments associated with the given model.
+     * @deprecated Use attachments(). This alias will be removed in the next major release.
      *
      * @return MorphToMany<Model, $this>
      */
@@ -28,7 +25,7 @@ trait Attachable
     }
 
     /**
-     * Get all the attachments associated with the given model.
+     * Return the model's attachments in sort order, optionally filtered by group.
      *
      * @return MorphToMany<Model, $this>
      */

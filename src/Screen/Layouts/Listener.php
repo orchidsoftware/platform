@@ -21,6 +21,8 @@ abstract class Listener extends Layout
     protected $targets = [];
 
     /**
+     * Layouts to render initially and rebuild when a watched field changes.
+     *
      * @return iterable<Layout|string>
      */
     abstract protected function layouts(): iterable;

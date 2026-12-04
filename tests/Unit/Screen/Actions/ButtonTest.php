@@ -89,6 +89,15 @@ class ButtonTest extends TestFieldsUnitCase
         );
     }
 
+    public function testButtonCanRestoreFormValidation(): void
+    {
+        $button = Button::make('Save')->method('save');
+
+        $this->assertStringNotContainsString('formnovalidate', self::renderField($button));
+        $this->assertStringContainsString('formnovalidate', self::renderField($button->novalidate()));
+        $this->assertStringNotContainsString('formnovalidate', self::renderField($button->novalidate(false)));
+    }
+
     public function testButtonDisableTurbolinks(): void
     {
         $button = Button::make('About')

@@ -151,6 +151,9 @@ class HttpFilter
         return $this;
     }
 
+    /**
+     * Check the named sort. Without a property, check whether the sort list is empty.
+     */
     public function isSort(?string $property = null): bool
     {
         if ($property === null) {
@@ -168,6 +171,9 @@ class HttpFilter
         return false;
     }
 
+    /**
+     * Toggle the sort key. Start with ascending order.
+     */
     public function revertSort(string $property): string
     {
         return $this->getSort($property) === 'asc'
@@ -175,6 +181,9 @@ class HttpFilter
             : $property;
     }
 
+    /**
+     * Return asc for an explicit ascending sort key and desc otherwise.
+     */
     public function getSort(string $property): string
     {
         return $this->sorts->search($property, true) !== false
@@ -183,6 +192,8 @@ class HttpFilter
     }
 
     /**
+     * Read a filter value by key, with dot notation for nested values.
+     *
      * @return mixed
      */
     public function getFilter(string $property)

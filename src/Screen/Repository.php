@@ -28,6 +28,8 @@ class Repository extends \Illuminate\Config\Repository implements Countable
     }
 
     /**
+     * Read by key, with dot notation for nested values.
+     *
      * @param mixed|null $default
      *
      * @return mixed
@@ -56,6 +58,8 @@ class Repository extends \Illuminate\Config\Repository implements Countable
     }
 
     /**
+     * Set a dot-notated key or an array of key-value pairs.
+     *
      * @param array<string, mixed>|string $key
      * @param mixed                       $value
      *

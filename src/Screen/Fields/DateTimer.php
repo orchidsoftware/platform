@@ -331,6 +331,9 @@ class DateTimer extends Field
         return $this;
     }
 
+    /**
+     * Pick the start and end dates in one input.
+     */
     public function range(): static
     {
         $this->set('data-datetime-mode', 'range');

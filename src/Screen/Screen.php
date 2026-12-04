@@ -173,6 +173,8 @@ abstract class Screen extends Controller
     }
 
     /**
+     * Render with a supplied repository or build one by running the screen query.
+     *
      * @param array<array-key, mixed>|Repository $httpQueryArguments
      *
      * @throws \Throwable
@@ -221,6 +223,8 @@ abstract class Screen extends Controller
     }
 
     /**
+     * Restore state and authorize the request before dispatching the screen method.
+     *
      * @param mixed ...$arguments
      *
      * @throws BindingResolutionException
