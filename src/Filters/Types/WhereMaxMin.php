@@ -15,14 +15,17 @@ class WhereMaxMin extends BaseHttpEloquentFilter
     public function run(Builder $builder): Builder
     {
         $value = $this->getHttpValue();
+        $minimum = $value['min'] ?? null;
+        $maximum = $value['max'] ?? null;
 
+        // Zero is a valid bound in a numeric range.
         $builder->when(
-            $value['min'] ?? null,
-            fn (Builder $query) => $query->where($this->column, '>=', $value['min']),
+            $minimum || is_numeric($minimum),
+            fn (Builder $query) => $query->where($this->column, '>=', $minimum),
         );
         $builder->when(
-            $value['max'] ?? null,
-            fn (Builder $query) => $query->where($this->column, '<=', $value['max']),
+            $maximum || is_numeric($maximum),
+            fn (Builder $query) => $query->where($this->column, '<=', $maximum),
         );
 
         return $builder;

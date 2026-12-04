@@ -127,6 +127,20 @@ class HttpFilterTest extends TestUnitCase
         $this->assertStringContainsString('"WhereMaxMin" >= ?', $sql);
     }
 
+    public function testFilterRangeKeepsZeroBounds(): void
+    {
+        request()->merge([
+            'filter' => [
+                'WhereMaxMin' => ['min' => 0, 'max' => '0'],
+            ],
+        ]);
+
+        $builder = $this->getModelBuilder();
+
+        $this->assertStringContainsString('"WhereMaxMin" >= ? and "WhereMaxMin" <= ?', $builder->toSql());
+        $this->assertSame([0, '0'], $builder->getBindings());
+    }
+
     public function testFilterDateRange(): void
     {
         request()->merge([
