@@ -156,8 +156,6 @@ class Attachment extends Model
     }
 
     /**
-     * Delete the file only for the last attachment with this hash on the disk.
-     *
      * @throws Exception
      *
      * @return bool|null

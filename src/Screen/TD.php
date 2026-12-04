@@ -355,7 +355,7 @@ class TD extends Cell
     }
 
     /**
-     * Reverse this column's sort direction and keep other query parameters.
+     * Replace the sort parameter with this column's next sort direction.
      */
     public function buildSortUrl(): string
     {

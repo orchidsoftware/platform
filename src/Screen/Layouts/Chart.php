@@ -117,7 +117,7 @@ class Chart extends Layout
     }
 
     /**
-     * Accept a flag or fromOpacity and toOpacity values between 0 and 1.
+     * Toggle the gradient or set either endpoint opacity between 0 and 1.
      *
      * @param bool|array<string, scalar> $gradient
      */

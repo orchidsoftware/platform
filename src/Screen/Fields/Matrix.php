@@ -83,7 +83,7 @@ class Matrix extends Field
     }
 
     /**
-     * Key the field editors by matrix column name.
+     * Key the editors by the column values passed to columns().
      *
      * @param Field[] $fields
      */
