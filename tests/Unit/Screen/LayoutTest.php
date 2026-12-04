@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Layout;
 use Orchid\Screen\LayoutFactory;
+use Orchid\Screen\Layouts\Modal;
 use Orchid\Screen\Repository;
 use Orchid\Screen\Screen;
 use Orchid\Tests\TestUnitCase;
@@ -139,6 +140,15 @@ class LayoutTest extends TestUnitCase
 
         $notFound = $outer->findByType('NonExistentClass');
         $this->assertNull($notFound);
+    }
+
+    public function testFindByTypeMatchesAConcreteLayoutDirectlyAndWhenNested(): void
+    {
+        $modal = new Modal('editor');
+        $group = LayoutFactory::columns([$modal]);
+
+        $this->assertSame($modal, $modal->findByType(Modal::class));
+        $this->assertSame($modal, $group->findByType(Modal::class));
     }
 
     public function testJsonSerialize(): void
