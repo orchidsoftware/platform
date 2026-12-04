@@ -47,7 +47,7 @@ abstract class Filter
      */
     public function query(): iterable
     {
-        return $this->request->only($this->parameters(), []);
+        return $this->request->only($this->parameters() ?? []);
     }
 
     /**
@@ -151,7 +151,7 @@ abstract class Filter
      */
     public function value(): string
     {
-        $params = $this->request->only($this->parameters(), []);
+        $params = $this->request->only($this->parameters() ?? []);
         $values = collect($params)->flatten()->implode(static::$delimiter);
 
         return $this->name().': '.$values;

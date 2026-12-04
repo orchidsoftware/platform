@@ -66,6 +66,16 @@ class FiltersTest extends TestUnitCase
         $this->assertEquals('WithoutDisplayFilter', $name);
     }
 
+    public function testFilterWithoutParametersDoesNotReadUnrelatedInput(): void
+    {
+        request()->merge(['name' => 'Unrelated search']);
+
+        $filter = new WithoutDisplayFilter;
+
+        $this->assertSame([], $filter->query());
+        $this->assertSame('WithoutDisplayFilter: ', $filter->value());
+    }
+
     public function testPatternValue(): void
     {
         request()->merge([
