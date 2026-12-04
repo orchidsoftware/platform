@@ -30,11 +30,6 @@ class Turbo
      */
     public function handle(Request $request, Closure $next)
     {
-        // Fallback header if dd/die/etc. functions are encountered during code execution
-        if ($this->turboVisit($request) && ! headers_sent()) {
-            header($request->getProtocolVersion().' 303 See Other', true, 303);
-        }
-
         $response = $next($request);
 
         if (! $this->turboVisit($request)) {
@@ -49,10 +44,7 @@ class Turbo
             $request->session()->reflash();
         }
 
-        // Turbo expects a 303 redirect. We are also changing the default behavior of Laravel's failed
-        // validation redirection to send the user to a page where the form of the current resource
-        // is rendered (instead of just "back"), since Frames could have been used in many pages.
-
+        // Turbo follows form redirects with a GET when the status is 303.
         return $response
             ->setStatusCode(303)
             ->setTargetUrl($response->getTargetUrl());

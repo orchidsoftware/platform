@@ -28,6 +28,7 @@ return Soda::configure()
         // Check required constructor dependencies within the Composer package.
         new Architecture\NoDependencyCycles(modules: ['Orchid']),
         new Architecture\NoDirectFilesystemMutation(),
+        new Architecture\NoDirectResponseGlobals(),
         new Architecture\NoDynamicProperties(),
         new Architecture\NoEmptyLocalInterfaces(),
         new Architecture\NoEnvironmentReads(ignorePathPrefixes: [__DIR__.'/config']),
