@@ -162,15 +162,8 @@ class HttpFilter
             return $this->sorts->isEmpty();
         }
 
-        if ($this->sorts->search($property, true) !== false) {
-            return true;
-        }
-
-        if ($this->sorts->search('-'.$property, true) !== false) {
-            return true;
-        }
-
-        return false;
+        return $this->sorts->search($property, true) !== false
+            || $this->sorts->search('-'.$property, true) !== false;
     }
 
     /**
