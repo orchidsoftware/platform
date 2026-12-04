@@ -30,7 +30,8 @@ return Soda::configure()
         // LayoutFactory instantiates anonymous implementations of the layout types.
         (new NoAnonymousClasses())->exclude([__DIR__.'/src/Screen/LayoutFactory.php']),
         new NoCatchAllExceptions(),
-        new NoDependencyCycles(),
+        // Check required constructor dependencies within the Composer package.
+        new NoDependencyCycles(modules: ['Orchid']),
         new NoDirectFilesystemMutation(),
         // TD uses this marker to identify fields that accept array filters.
         new NoEmptyLocalInterfaces(protocols: [ComplexFieldConcern::class]),
