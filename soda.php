@@ -71,6 +71,7 @@ return Soda::configure()
         new Complexity\PreferNullCoalesceAssignment(),
 
         new Documentation\MultilineConstantPhpDoc(['public', 'protected', 'private']),
+        new Documentation\NoConsecutiveBlockComments(),
 
         new Structure\MaxClassesPerFile(1),
         new Structure\MaxDependencies(8),
