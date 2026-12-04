@@ -68,6 +68,29 @@ class NotificationTest extends TestFeatureCase
             ->assertSee('Task Completed');
     }
 
+    public function testCursorIncludesEveryNotificationWithTheSameTimestamp(): void
+    {
+        $this->freezeSecond();
+        $user = $this->createAdminUser();
+        $notifications = DatabaseNotificationFactory::new()->count(16)->for($user, 'notifiable')
+            ->state(['data' => ['type' => Color::INFO->name()]])
+            ->createMany();
+
+        $this->actingAs($user);
+        $url = route('orchid.notifications.index');
+        $firstPage = $this->post($url)->assertOk()->getContent();
+        $this->assertIsString($firstPage);
+        $this->assertSame(1, preg_match('/data-notification-cursor-value="([^"]+)"/', $firstPage, $cursor));
+
+        $secondPage = $this->post($url, ['cursor' => $cursor[1]])->assertOk()->getContent();
+        $this->assertIsString($secondPage);
+
+        foreach ($notifications as $notification) {
+            $readUrl = route('orchid.notifications.markAsRead', $notification);
+            $this->assertSame(1, substr_count($firstPage.$secondPage, $readUrl), $readUrl);
+        }
+    }
+
     public function testMarkAllNotificationsAsRead(): void
     {
         $user = $this->createNotifyUser();

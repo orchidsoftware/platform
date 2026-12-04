@@ -2,7 +2,6 @@
 
 namespace Orchid\Platform\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
@@ -23,10 +22,10 @@ class NotificationController extends Controller
      */
     public function index(Request $request)
     {
-        /** @var Collection|DatabaseNotification[] $notifications */
         $notifications = $request->user()
             ->notifications()
             ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
+            ->orderByDesc('id')
             ->cursorPaginate();
 
         return view('orchid::partials.notification.notification', [
