@@ -68,6 +68,15 @@ class BootstrapTest extends TestCase
                     .$layout.'<button class="btn btn-default" type="submit">Save fields</button></form></main></body></html>';
             });
             Route::post('/bootstrap-fields', fn (Request $request) => response()->json($request->except('_token')));
+            Route::get('/bootstrap-frames', function () {
+                $repository = new Repository;
+                $sandboxed = LayoutFactory::browsing('about:blank')->name('sandboxed')
+                    ->srcdoc('<p>Sandboxed content</p>')->sandbox('')->build($repository)->render();
+                $local = LayoutFactory::browsing('about:blank')->name('local')
+                    ->srcdoc('<p>Local content</p>')->build($repository)->render();
+
+                return '<!doctype html><script type="module" src="/bootstrap-assets/app.js"></script>'.$sandboxed.$local;
+            });
         });
 
         Route::get('/bootstrap-assets/{file}', function (string $file) {
@@ -120,6 +129,21 @@ class BootstrapTest extends TestCase
                 $this->assertSame('Existing notes', $payload['notes']);
                 $this->assertSame('Saved details', $payload['details']);
             }
+        });
+    }
+
+    public function testAutoResizeSkipsAnIsolatedFrame(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-frames')
+                ->assertScript("document.querySelector('iframe[name=sandboxed]').contentDocument === null", true)
+                ->waitUntil("document.querySelector('iframe[name=local]').style.height.endsWith('px')");
+
+            $errors = array_filter(
+                $browser->driver->manage()->getLog('browser'),
+                static fn (array $entry) => str_contains($entry['message'], "Cannot read properties of null (reading 'body')"),
+            );
+            $this->assertSame([], $errors);
         });
     }
 }

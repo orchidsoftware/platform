@@ -10,13 +10,14 @@ export default class extends ApplicationController {
 
         // Resize for SPA
         this.resizeTimer = setInterval(() => {
-            // Set color background
-            iframe.contentDocument.body.style.backgroundColor = "initial";
-            iframe.contentDocument.body.style.overflow = "hidden";
+            const body = iframe.contentDocument?.body;
+            if (!body) {
+                return;
+            }
 
-            let body = iframe.contentWindow.document.body;
-
-            iframe.contentDocument.body.style.height = "inherit";
+            body.style.backgroundColor = "initial";
+            body.style.overflow = "hidden";
+            body.style.height = "inherit";
             iframe.style.height =
                 Math.max(body.scrollHeight, body.offsetHeight) + "px";
         }, 100);
