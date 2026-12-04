@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-import { resolve } from "path";
 import fs from "fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -96,7 +95,7 @@ export default defineConfig(() => {
             },
         },
         resolve: {
-            root: resolve(__dirname, "./"),
+            root: path.resolve(__dirname, "./"),
         },
     };
 });
