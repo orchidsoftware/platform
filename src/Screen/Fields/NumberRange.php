@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Orchid\Screen\Fields;
 
+use Illuminate\Support\Str;
 use Orchid\Screen\Field;
 
 /**
@@ -34,4 +35,14 @@ class NumberRange extends Field
         'step',
         'type',
     ];
+
+    /**
+     * Keep the name-based default ID used by both range inputs.
+     */
+    public function generateId(): static
+    {
+        return filled($this->get('id'))
+            ? $this
+            : $this->set('id', Str::slug($this->get('name')));
+    }
 }

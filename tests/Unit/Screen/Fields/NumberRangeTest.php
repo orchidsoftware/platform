@@ -20,6 +20,8 @@ class NumberRangeTest extends TestFieldsUnitCase
 
         $this->assertStringContainsString('name="num[min]"', $view);
         $this->assertStringContainsString('name="num[max]"', $view);
+        $this->assertStringContainsString('id="min_num"', $view);
+        $this->assertStringContainsString('id="max_num"', $view);
     }
 
     public function testValueInstance(): void
