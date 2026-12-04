@@ -386,13 +386,17 @@ class TD extends Cell
     }
 
     /**
-     * Replace the sort parameter with this column's next sort direction.
+     * Cycle this column between ascending, descending, and cleared.
      */
     public function buildSortUrl(): string
     {
-        $query = request()->collect()->put('sort', revert_sort($this->column))->toArray();
+        $sorts = request()->collect('sort');
+        $descending = '-'.$this->column;
+        $sort = $sorts->containsStrict($descending)
+            ? $sorts->diff([$this->column, $descending])->values()->all()
+            : revert_sort($this->column);
 
-        return url()->current().'?'.http_build_query($query);
+        return url()->query(url()->current(), request()->except('sort') + ['sort' => $sort]);
     }
 
     /**

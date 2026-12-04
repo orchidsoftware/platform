@@ -18,6 +18,33 @@ class TDForTableTest extends TestUnitCase
         );
     }
 
+    public function testSortLinkCyclesThroughAscendingDescendingAndCleared(): void
+    {
+        $column = TD::make('name')->sort();
+        request()->query->replace(['tab' => 'all']);
+
+        foreach (['name', '-name', null] as $sort) {
+            $view = (string) $column->buildTh();
+            $link = $this->firstElement($this->xpath($view), '//th//a');
+            parse_str((string) parse_url($link->getAttribute('href'), PHP_URL_QUERY), $query);
+
+            $this->assertSame($sort, $query['sort'] ?? null);
+            $this->assertSame('all', $query['tab']);
+
+            request()->query->set('sort', $query['sort'] ?? null);
+        }
+    }
+
+    public function testClearingAColumnSortKeepsTheOtherSortKeys(): void
+    {
+        request()->query->replace(['sort' => ['-name', 'id']]);
+
+        $url = TD::make('name')->buildSortUrl();
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+
+        $this->assertSame(['id'], $query['sort']);
+    }
+
     public function testShowPopover(): void
     {
         $popover = 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.';
