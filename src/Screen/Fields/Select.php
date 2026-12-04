@@ -369,7 +369,16 @@ class Select extends Field
      */
     private function setFromEloquent(Model|Collection $source, string $name, string $key): static
     {
-        $this->set('options', $source->pluck($name, $key));
+        $options = $source instanceof Model
+            ? $source->pluck($name, $key)
+            : $source->toBase()->mapWithKeys(function (Model $model) use ($name, $key) {
+                $optionKey = $this->enumValue(data_get($model, $key));
+                $optionKey = $optionKey instanceof \Stringable ? (string) $optionKey : $optionKey;
+
+                return [$optionKey => data_get($model, $name)];
+            });
+
+        $this->set('options', $options);
 
         return $this->addBeforeRender(function () use ($key): void {
             if ($this->get('isLazy')) {

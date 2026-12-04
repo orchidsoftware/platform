@@ -61,6 +61,18 @@ class SelectWithEnumTest extends TestFieldsUnitCase
         $this->assertStringContainsString($option, $view);
     }
 
+    public function testFromQueryCanUseEnumAttributeAsKey(): void
+    {
+        $select = Select::make('choice')
+            ->fromQuery(RoleWithEnum::query(), 'name', 'name')
+            ->value('admin');
+
+        $view = self::minifyRenderField($select);
+
+        $this->assertStringContainsString('<option value="admin" selected>admin</option>', $view);
+        $this->assertStringContainsString('<option value="user">user</option>', $view);
+    }
+
     public function testLazyFromModelCanSelectEnumAttributeValue(): void
     {
         /** @var RoleWithEnum $role */
