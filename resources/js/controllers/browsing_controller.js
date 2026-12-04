@@ -14,7 +14,7 @@ export default class extends ApplicationController {
             iframe.contentDocument.body.style.backgroundColor = "initial";
             iframe.contentDocument.body.style.overflow = "hidden";
 
-            const body = iframe.contentWindow.document.body;
+            let body = iframe.contentWindow.document.body;
 
             iframe.contentDocument.body.style.height = "inherit";
             iframe.style.height =

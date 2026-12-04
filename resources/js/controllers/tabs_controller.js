@@ -13,7 +13,7 @@ export default class extends ApplicationController {
         [].slice
             .call(this.element.querySelectorAll('a[role="tablist"]'))
             .forEach(function (element) {
-                const tab = Tab.getOrCreateInstance(element);
+                let tab = Tab.getOrCreateInstance(element);
 
                 element.addEventListener("click", event => {
                     event.preventDefault();

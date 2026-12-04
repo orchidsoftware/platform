@@ -9,12 +9,10 @@ export default class ApplicationController extends Controller {
      * @returns {*}
      */
     prefix(path) {
-        const prefix = document.head.querySelector(
-            'meta[name="orchid-prefix"]'
-        );
+        let prefix = document.head.querySelector('meta[name="orchid-prefix"]');
 
         // Remove double slashes from url
-        const pathname = `${prefix.content}${path}`.replace(/\/\/+/g, "/");
+        let pathname = `${prefix.content}${path}`.replace(/\/\/+/g, "/");
 
         return `${location.protocol}//${location.hostname}${location.port ? `:${location.port}` : ""}${pathname}`;
     }
@@ -26,14 +24,11 @@ export default class ApplicationController extends Controller {
      * @param type
      */
     alert(title, message, type = "warning") {
-        const toastWrapper = document.querySelector(
-            '[data-controller="toast"]'
+        let toastWrapper = document.querySelector('[data-controller="toast"]');
+        let toastController = application.getControllerForElementAndIdentifier(
+            toastWrapper,
+            "toast"
         );
-        const toastController =
-            application.getControllerForElementAndIdentifier(
-                toastWrapper,
-                "toast"
-            );
         toastController.alert(title, message, type);
     }
 
@@ -43,14 +38,11 @@ export default class ApplicationController extends Controller {
      * @param type
      */
     toast(message, type = "warning") {
-        const toastWrapper = document.querySelector(
-            '[data-controller="toast"]'
+        let toastWrapper = document.querySelector('[data-controller="toast"]');
+        let toastController = application.getControllerForElementAndIdentifier(
+            toastWrapper,
+            "toast"
         );
-        const toastController =
-            application.getControllerForElementAndIdentifier(
-                toastWrapper,
-                "toast"
-            );
         toastController.toast(message, type);
     }
 
@@ -59,7 +51,7 @@ export default class ApplicationController extends Controller {
      * @param elem
      */
     formToObject(elem) {
-        const output = {};
+        let output = {};
 
         new FormData(elem).forEach((value, key) => {
             if (!Object.prototype.hasOwnProperty.call(output, key)) {

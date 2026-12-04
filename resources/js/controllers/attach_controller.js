@@ -123,7 +123,7 @@ export default class extends ApplicationController {
     selectFiles(event) {
         if (this.locked) return;
         [...event.target.files].forEach(file => {
-            const sizeMB = file.size / 1000 / 1000; //MB (Not MiB)
+            let sizeMB = file.size / 1000 / 1000; //MB (Not MiB)
 
             if (this.sizeValue > 0 && sizeMB > this.sizeValue) {
                 this.toast(this.errorSizeValue.replace(":name", file.name));
@@ -135,7 +135,7 @@ export default class extends ApplicationController {
         });
 
         // clear
-        const data = new DataTransfer();
+        let data = new DataTransfer();
         event.target.files = data.files;
     }
 
@@ -156,7 +156,7 @@ export default class extends ApplicationController {
                 this.element.ariaBusy = "false";
                 this.loadingValue = this.loadingValue - 1;
 
-                const limit = this.attachmentValue.length < this.countValue;
+                let limit = this.attachmentValue.length < this.countValue;
 
                 if (!limit && this.countValue > 0) {
                     return;
@@ -197,7 +197,7 @@ export default class extends ApplicationController {
      *
      */
     togglePlaceholderShow() {
-        const toggle =
+        let toggle =
             this.attachmentValue.length >= this.countValue &&
             this.countValue !== 0;
 
@@ -220,7 +220,7 @@ export default class extends ApplicationController {
      * @param replace
      */
     renderPreview(attachment, replace = null) {
-        const preview = this.templateTarget.content
+        let preview = this.templateTarget.content
             .querySelector("*")
             .cloneNode(true);
 
@@ -258,7 +258,7 @@ export default class extends ApplicationController {
         if (this.locked) return;
         this.attachmentValue = this.orderedAttachments();
         const items = {};
-        const elements = this.element.querySelectorAll(`:scope .pip`);
+        let elements = this.element.querySelectorAll(`:scope .pip`);
 
         elements.forEach((preview, index) => {
             const id = preview.querySelector("input").value;

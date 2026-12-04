@@ -26,14 +26,14 @@ export default class extends ApplicationController {
      */
     connect() {
         const element = this.element.querySelector("input");
-        const mask = this.mask;
+        let mask = this.mask;
 
         // mask
         if (mask.length < 1) {
             return;
         }
 
-        const form = element.form || this.element.closest("form");
+        let form = element.form || this.element.closest("form");
 
         form.addEventListener("orchid:screen-submit", () => {
             if (mask.removeMaskOnSubmit) {

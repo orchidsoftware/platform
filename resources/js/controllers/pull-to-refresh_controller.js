@@ -28,10 +28,6 @@ export default class extends Controller {
         }
     }
 
-    /**
-     *
-     * @param event
-     */
     touchend() {
         if (this.willRefresh) {
             Turbo.visit(window.location.toString(), { action: "replace" });

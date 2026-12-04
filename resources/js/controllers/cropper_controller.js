@@ -29,7 +29,7 @@ export default class extends ApplicationController {
      *
      */
     connect() {
-        const image = this.data.get("url")
+        let image = this.data.get("url")
             ? this.data.get("url")
             : this.data.get(`value`);
 
@@ -42,7 +42,7 @@ export default class extends ApplicationController {
             this.element.querySelector(".cropper-remove").classList.add("none");
         }
 
-        const cropPanel = this.element.querySelector(".upload-panel");
+        let cropPanel = this.element.querySelector(".upload-panel");
 
         cropPanel.width = this.data.get("width");
         cropPanel.height = this.data.get("height");
@@ -72,7 +72,7 @@ export default class extends ApplicationController {
      * @param event
      */
     upload(event) {
-        const maxFileSize = this.data.get("max-file-size");
+        let maxFileSize = this.data.get("max-file-size");
 
         if (this.keepOriginalTypeValue) {
             this.typeValue = event.target.files[0].type;
@@ -91,7 +91,7 @@ export default class extends ApplicationController {
             return;
         }
 
-        const reader = new FileReader();
+        let reader = new FileReader();
         reader.readAsDataURL(event.target.files[0]);
 
         reader.onloadend = () => {
@@ -129,7 +129,7 @@ export default class extends ApplicationController {
                 fillColor: this.data.get("fill-color"),
             })
             .toBlob(blob => {
-                const element = this.element;
+                let element = this.element;
                 uploadFile(this.prefix("/files"), blob, {
                     data: {
                         storage: this.data.get("storage"),
@@ -139,8 +139,8 @@ export default class extends ApplicationController {
                     },
                 })
                     .then(data => {
-                        const image = data.url;
-                        const targetValue = this.data.get("target");
+                        let image = data.url;
+                        let targetValue = this.data.get("target");
 
                         element.querySelector(".cropper-preview").src = image;
                         element

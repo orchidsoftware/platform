@@ -9,7 +9,6 @@ export default defineConfig(
         rules: {
             "array-callback-return": "error",
             eqeqeq: "error",
-            "prefer-const": "error",
         },
     },
     {

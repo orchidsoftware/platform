@@ -18,6 +18,7 @@ use Orchid\Screen\Fields\Markdown;
 use Orchid\Screen\Fields\Matrix;
 use Orchid\Screen\Fields\NumberRange;
 use Orchid\Screen\Fields\RadioButtons;
+use Orchid\Screen\Fields\UTM;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Repository;
 
@@ -57,6 +58,7 @@ class BootstrapTest extends TestCase
                         RadioButtons::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->value('draft'),
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
                         Markdown::make('notes')->readonly()->value('Existing notes'),
+                        UTM::make('campaign_url'),
                         BlockEditor::make('content')->value([
                             'blocks' => [
                                 ['type' => ['toString' => null], 'custom' => 'Keep this block'],
@@ -145,6 +147,26 @@ class BootstrapTest extends TestCase
 
             $this->assertSame(['type' => ['toString' => null], 'custom' => 'Keep this block'], $blocks[0]);
             $this->assertSame('Editable paragraph updated', $blocks[1]['text']);
+        });
+    }
+
+    public function testUtmGeneratorAcceptsWebAndNonHttpUrls(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $urls = [
+                'https://user:pass@example.test/items?ref=archive#fragment'    => 'https://example.test/items?utm_source=email-and-web',
+                'urn:uuid:550e8400-e29b-41d4-a716-446655440000'                => 'urn:uuid:550e8400-e29b-41d4-a716-446655440000?utm_source=email-and-web',
+            ];
+
+            foreach ($urls as $input => $expected) {
+                $browser->visit('/bootstrap-fields')
+                    ->type('campaign_url', $input)
+                    ->press('Generate UTM')
+                    ->waitFor('[data-utm-target="source"]')
+                    ->type('[data-utm-target="source"]', 'Email & web')
+                    ->press('Generate URL')
+                    ->assertInputValue('campaign_url', $expected);
+            }
         });
     }
 

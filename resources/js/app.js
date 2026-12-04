@@ -15,7 +15,7 @@ const controllers = import.meta.glob("./**/*_controller.js", { eager: true });
 registerControllers(application, controllers);
 
 window.addEventListener("turbo:before-fetch-request", event => {
-    const state = document.getElementById("screen-state")?.value;
+    let state = document.getElementById("screen-state")?.value;
 
     if (state && state.length > 0) {
         event.detail?.fetchOptions?.body?.append("_state", state);

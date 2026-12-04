@@ -7,7 +7,7 @@ export default class extends ApplicationController {
      * @returns {boolean}
      */
     confirm(event) {
-        const button = this.element.outerHTML
+        let button = this.element.outerHTML
             .replace("btn-link", "btn-dark")
             .replace(/data-action="(.*?)"/g, "");
 

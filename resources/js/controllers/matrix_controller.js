@@ -21,7 +21,7 @@ export default class extends ApplicationController {
      *
      */
     deleteRow(event) {
-        const path = event.path || (event.composedPath && event.composedPath());
+        let path = event.path || (event.composedPath && event.composedPath());
 
         path.forEach(element => {
             if (element.tagName !== "TR") {
@@ -42,10 +42,10 @@ export default class extends ApplicationController {
     addRow(event) {
         this.index++;
 
-        const row = this.template.content.querySelector("tr").cloneNode(true);
+        let row = this.template.content.querySelector("tr").cloneNode(true);
         row.innerHTML = row.innerHTML.replace(/{index}/gi, this.index);
 
-        const creatingRows = this.element.querySelector(".add-row");
+        let creatingRows = this.element.querySelector(".add-row");
 
         this.element.querySelector("tbody").insertBefore(row, creatingRows);
 
@@ -80,10 +80,10 @@ export default class extends ApplicationController {
             return;
         }
 
-        const current = this.element.querySelectorAll(
+        let current = this.element.querySelectorAll(
             "tbody tr:not(.add-row)"
         ).length;
-        const addRow = this.element.querySelector(".add-row th");
+        let addRow = this.element.querySelector(".add-row th");
         addRow.style.display = max <= current ? "none" : "";
     }
 }

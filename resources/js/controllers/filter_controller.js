@@ -91,7 +91,7 @@ export default class extends ApplicationController {
      */
     removeEmpty(filter) {
         Object.keys(filter).forEach(key => {
-            const value = filter[key];
+            let value = filter[key];
 
             if (value === null || value === undefined || value === "") {
                 delete filter[key];

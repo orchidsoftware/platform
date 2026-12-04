@@ -60,7 +60,6 @@ export default class extends ApplicationController {
 
     /**
      * Handle the modal show event.
-     * @param event - The event object for the 'shown.bs.modal' event.
      */
     show() {
         this.updateTurboCacheControl("no-cache");
@@ -71,7 +70,6 @@ export default class extends ApplicationController {
 
     /**
      * Handle the modal hide event.
-     * @param event - The event object for the 'hide.bs.modal' event.
      */
     hidden() {
         this.updateTurboCacheControl("cache");
@@ -141,7 +139,7 @@ export default class extends ApplicationController {
         this.element.classList.add("modal-loading");
 
         // Create query string from parameters
-        const query = new URLSearchParams(params).toString();
+        let query = new URLSearchParams(params).toString();
 
         // Load data via stream and update modal state
         this.loadStream(`${this.urlValue}?${query}`, {

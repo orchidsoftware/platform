@@ -37,14 +37,14 @@ export default class extends ApplicationController {
         this.editor = new quill(`#${selector}`, options);
 
         // quill editor add image handler
-        const isBase64Format = JSON.parse(this.data.get("base64"));
+        let isBase64Format = JSON.parse(this.data.get("base64"));
         if (!isBase64Format) {
             this.editor.getModule("toolbar").addHandler("image", () => {
                 this.selectLocalImage();
             });
         }
 
-        const value = textarea.value;
+        let value = textarea.value;
 
         // set value
         this.editor.root.innerHTML = textarea.value = value;

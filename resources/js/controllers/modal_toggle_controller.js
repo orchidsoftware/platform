@@ -58,7 +58,7 @@ export default class extends ApplicationController {
      * @returns {HTMLElement}
      */
     get modal() {
-        const modal = document.getElementById(`screen-modal-${this.keyValue}`);
+        let modal = document.getElementById(`screen-modal-${this.keyValue}`);
 
         if (modal === null) {
             this.toast("The modal element does not exist.", "warning");
