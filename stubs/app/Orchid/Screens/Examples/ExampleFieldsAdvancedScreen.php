@@ -126,13 +126,18 @@ class ExampleFieldsAdvancedScreen extends Screen
                         ->mask('9999-9999-9999-9999')
                         ->title('Credit card:')
                         ->placeholder('Credit card number')
-                        ->help('Number is the long set of digits displayed across the front your plastic card'),
+                        ->help(
+                            'Number is the long set of digits displayed across the front your plastic card'
+                        ),
 
                     Input::make('currency')
                         ->title('Currency dollar:')
                         ->mask([
                             'alias' => 'currency',
-                        ])->help('Some aliases found in the extensions are: email, currency, decimal, integer, date, datetime, dd/mm/yyyy, etc.'),
+                        ])->help(
+                            'Some aliases found in the extensions are: email, currency, decimal, integer, '.
+                            'date, datetime, dd/mm/yyyy, etc.'
+                        ),
 
                     Input::make('currency')
                         ->title('Currency euro:')
@@ -283,7 +288,10 @@ class ExampleFieldsAdvancedScreen extends Screen
                 Attach::make('image')
                     ->title('Upload Image')
                     ->accept('image/*')
-                    ->help('Select an image file. You can upload files in any image format, such as JPG, PNG, or GIF.')
+                    ->help(
+                        'Select an image file. You can upload files in any image format, '.
+                        'such as JPG, PNG, or GIF.'
+                    )
                     ->horizontal(),
 
                 Attach::make('files')

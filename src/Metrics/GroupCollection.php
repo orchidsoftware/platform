@@ -13,7 +13,7 @@ class GroupCollection extends Collection
     /**
      * Formats the collection data into a format that can be used in a chart.
      *
-     * @param \Closure|null $closure The closure that formats the label. It receives a string and returns a string.
+     * @param \Closure|null $closure Formats a label string and returns the formatted string.
      *
      * @return array{labels: list<mixed>, datasets: list<array{values: list<int>}>}
      */

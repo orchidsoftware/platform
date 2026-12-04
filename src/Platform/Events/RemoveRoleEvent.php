@@ -22,8 +22,8 @@ class RemoveRoleEvent
     /**
      * Create a new event instance.
      *
-     * @param mixed                                                  $user The user object this event relates to.
-     * @param Arrayable<array-key, mixed>|iterable<mixed>|int|string $role The role(s) to remove. Can accept either a Collection or an array.
+     * @param mixed                                                  $user User whose roles are removed.
+     * @param Arrayable<array-key, mixed>|iterable<mixed>|int|string $role The roles to remove.
      */
     public function __construct(public mixed $user, mixed $role)
     {

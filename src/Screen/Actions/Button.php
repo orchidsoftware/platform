@@ -79,7 +79,8 @@ class Button extends Action
                 ? url()->previous()
                 : url()->current();
 
-            // Split off the previous query string so the method isn't appended after it (#2845), but keep it for filters.
+            // Separate the query string so the method can be appended to the path (#2845).
+            // Preserve the query parameters for filters.
             $path = strtok($url, '?');
             parse_str((string) parse_url($url, PHP_URL_QUERY), $previousQuery);
 

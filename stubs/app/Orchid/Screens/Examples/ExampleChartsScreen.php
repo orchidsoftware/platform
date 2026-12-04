@@ -11,7 +11,10 @@ class ExampleChartsScreen extends Screen
     /**
      * Fetch data to be displayed on the screen.
      *
-     * @return array<string, array{labels: list<string>, datasets: list<array{name?: string, values: list<int>}>}>
+     * @return array<string, array{
+     *     labels: list<string>,
+     *     datasets: list<array{name?: string, values: list<int>}>
+     * }>
      */
     public function query(): iterable
     {
@@ -77,7 +80,11 @@ class ExampleChartsScreen extends Screen
             Layout::chart('trend', 'Actions with a Tweet')
                 ->height(300)->smooth()->gradient()
                 ->marker('Medium', 40, ['lineStyle' => 'dashed'])
-                ->description('The total number of interactions a user has with a tweet. This includes all clicks on any links in the tweet (including hashtags, links, avatar, username, and expand button), retweets, replies, likes, and additions to the read list.'),
+                ->description(
+                    'The total number of interactions a user has with a tweet. This includes all clicks on '.
+                    'any links in the tweet (including hashtags, links, avatar, username, '.
+                    'and expand button), retweets, replies, likes, and additions to the read list.'
+                ),
 
             Layout::columns([
                 Layout::chart('charts', 'Line Chart')

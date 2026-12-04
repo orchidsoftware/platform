@@ -153,8 +153,10 @@ abstract class Table extends Layout
     /**
      * Determine if table header should be displayed.
      *
-     * @param Collection<array-key, TD>                                                                  $columns
-     * @param Collection<array-key, mixed>|Paginator<array-key, mixed>|CursorPaginator<array-key, mixed> $row
+     * @param Collection<array-key, TD> $columns
+     * @param (
+     *     Collection<array-key, mixed>|Paginator<array-key, mixed>|CursorPaginator<array-key, mixed>
+     * ) $row
      */
     protected function hasHeader(
         Collection $columns,

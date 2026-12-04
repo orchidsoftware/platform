@@ -355,7 +355,10 @@ class DateTimer extends Field
     /**
      * Set quick date options for selection near an input field.
      *
-     * @param array<string, string|\DateTimeInterface|int|float|array<string|\DateTimeInterface|int|float>> $presets An array of preset date values
+     * @param array<
+     *     string,
+     *     string|\DateTimeInterface|int|float|array<string|\DateTimeInterface|int|float>
+     * > $presets Preset date values.
      */
     public function withQuickDates(array $presets): static
     {

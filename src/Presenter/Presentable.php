@@ -37,7 +37,8 @@ trait Presentable
         }
 
         throw new RuntimeException(sprintf(
-            'No presenter found for [%s]. Add #[UsePresenter(YourPresenter::class)] to the class or call presenter($class) at runtime.',
+            'No presenter found for [%s]. Add #[UsePresenter(YourPresenter::class)] to the class '
+                .'or call presenter($class) at runtime.',
             static::class,
         ));
     }

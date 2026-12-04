@@ -26,7 +26,7 @@ class AddRoleEvent
     /**
      * Create a new event instance.
      *
-     * @param mixed                                                  $user The user to whom the role(s) is added
+     * @param mixed                                                  $user The user receiving the roles.
      * @param Arrayable<array-key, mixed>|iterable<mixed>|int|string $role The role(s) to be added
      */
     public function __construct(public mixed $user, mixed $role)

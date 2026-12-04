@@ -20,7 +20,11 @@ use Illuminate\Support\Traits\Conditionable;
  */
 class MakesHttpRequestsWrapper
 {
-    use Conditionable, InteractsWithAuthentication, InteractsWithExceptionHandling, InteractsWithSession, MakesHttpRequests;
+    use Conditionable,
+        InteractsWithAuthentication,
+        InteractsWithExceptionHandling,
+        InteractsWithSession,
+        MakesHttpRequests;
 
     /**
      * Creates a new wrapper instance.

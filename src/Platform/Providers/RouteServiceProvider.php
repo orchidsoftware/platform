@@ -67,7 +67,7 @@ class RouteServiceProvider extends ServiceProvider
         /*
          * Application routes.
          *
-         * If the 'routes/orchid.php' file exists, its routes have a subdomain of the orchid.domain config value,
+         * If 'routes/orchid.php' exists, its routes use the domain set by orchid.domain,
          * a prefix consisting of the Orchid::prefix() method return value,
          * and middleware from the orchid.middleware.private config value.
          */

@@ -28,7 +28,10 @@ class TimeCollection extends Collection
     /**
      * Convert to a format suitable for a chart
      *
-     * @return array{labels: list<mixed>, datasets: list<array{name: string, values: list<int|float|numeric-string|null>}>}
+     * @return array{
+     *     labels: list<mixed>,
+     *     datasets: list<array{name: string, values: list<int|float|numeric-string|null>}>
+     * }
      */
     public function toChart(string $name, ?\Closure $closure = null): array
     {

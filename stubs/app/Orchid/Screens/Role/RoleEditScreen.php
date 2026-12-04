@@ -28,7 +28,14 @@ class RoleEditScreen extends Screen
     /**
      * Fetch data to be displayed on the screen.
      *
-     * @return array{role: Role, permission: Collection<string, Collection<int, array{slug: string, description: string, active: bool}>>}
+     * @return array{
+     *     role: Role,
+     *     permission: Collection<string, Collection<int, array{
+     *         slug: string,
+     *         description: string,
+     *         active: bool
+     *     }>>
+     * }
      */
     public function query(Role $role): iterable
     {
@@ -103,7 +110,10 @@ class RoleEditScreen extends Screen
                 ]),
             ])
                 ->title('Role')
-                ->description('Defines a set of privileges that grant users access to various services and allow them to perform specific tasks or operations.'),
+                ->description(
+                    'Defines a set of privileges that grant users access to various services '.
+                    'and allow them to perform specific tasks or operations.'
+                ),
 
             Layout::block([
                 PermissionLayout::class,

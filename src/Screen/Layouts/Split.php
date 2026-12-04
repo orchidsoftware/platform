@@ -30,7 +30,7 @@ abstract class Split extends Layout
     /**
      * Split constructor.
      *
-     * @param array<Layout|string|array<Layout|string>> $layouts The layouts that will be contained in this split layout.
+     * @param array<Layout|string|array<Layout|string>> $layouts Layouts to place in the split.
      */
     public function __construct(array $layouts = [])
     {

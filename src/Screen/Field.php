@@ -429,7 +429,7 @@ class Field implements \Stringable, Fieldable, Htmlable
     }
 
     /**
-     * Modifies the 'name' attribute of the field by adding a prefix and/or language identifier if they are set.
+     * Add the configured prefix and language identifier to the field name when present.
      *
      * If both prefix and language are set, the name will be modified as "prefix[lang]name".
      * If only the prefix is set, the name will be modified as "prefixname".
@@ -462,7 +462,7 @@ class Field implements \Stringable, Fieldable, Htmlable
      * Modifies the 'value' attribute of the field.
      *
      * Uses the bound value only when the field is absent from the old input.
-     * If the value is a Closure, it will be executed with the current attributes and its result will be used as the value.
+     * If the value is a Closure, call it with the current attributes and use its result.
      *
      * @return static Returns the current instance for method chaining.
      */

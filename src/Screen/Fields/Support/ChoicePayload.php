@@ -78,7 +78,15 @@ final readonly class ChoicePayload implements Stringable
     /**
      * Convert the payload into its encrypted array representation.
      *
-     * @return array{model: string, name: string, key: string, chunk: int, scope: array{name: string, parameters: array<int, mixed>}|null, append: string|null, searchColumns: array<int, string>}
+     * @return array{
+     *     model: string,
+     *     name: string,
+     *     key: string,
+     *     chunk: int,
+     *     scope: array{name: string, parameters: array<int, mixed>}|null,
+     *     append: string|null,
+     *     searchColumns: array<int, string>
+     * }
      */
     public function toArray(): array
     {

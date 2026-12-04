@@ -78,8 +78,11 @@ trait ManagesSearch
             return null;
         }
 
-        // @phpstan-ignore method.notFound (Larastan's paginator stub omits through()), method.notFound (Search models provide Presentable.)
-        $result->through(static fn (Model $model) => $model->presenter());
+        // @phpstan-ignore method.notFound (Larastan's paginator stub omits through().)
+        $result->through(
+            // @phpstan-ignore method.notFound (Search models provide Presentable.)
+            static fn (Model $model) => $model->presenter(),
+        );
 
         return [
             'label'  => $presenter->label(),

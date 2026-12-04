@@ -15,9 +15,7 @@ trait ManagesScreens
     private ?Screen $currentScreen = null;
 
     /**
-     * Determines whether the current request is a partial request or not.
-     * A partial request is a request that only loads a specific part of the page, such as a modal window or a section of content,
-     * instead of loading the entire page.
+     * Whether the current request loads only part of the page, such as a modal or a section of content.
      *
      * @var bool Set to true if the current request is a partial request, false otherwise.
      */
@@ -51,11 +49,7 @@ trait ManagesScreens
     }
 
     /**
-     * Determines whether the current request is a partial request or not.
-     *
-     * A partial request is a request that only loads a specific part of the page, such as a modal window or a section of content,
-     * instead of loading the entire page. This method returns a boolean value indicating whether the current request is a partial
-     * request or not, based on the value of the $partialRequest property.
+     * Determine whether the request loads only part of the page, such as a modal or content section.
      *
      * @return bool True if the current request is a partial request, false otherwise.
      */

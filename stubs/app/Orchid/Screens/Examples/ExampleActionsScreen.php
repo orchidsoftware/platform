@@ -129,7 +129,10 @@ class ExampleActionsScreen extends Screen
                     ->method('buttonClickProcessing'),
             ]))
                 ->title('Icons Button')
-                ->description('This type of button is often used to save space on a user interface and make the action more visually appealing.'),
+                ->description(
+                    'This type of button is often used to save space on a user interface '.
+                    'and make the action more visually appealing.'
+                ),
 
             Layout::block(Layout::rows([
                 Button::make('Download')
@@ -138,7 +141,10 @@ class ExampleActionsScreen extends Screen
                     ->rawClick(),
             ]))
                 ->title('Download Button')
-                ->description('This button is typically used when a user wants to download a file, such as a document or an image, to their local device.'),
+                ->description(
+                    'This button is typically used when a user wants to download a file, '.
+                    'such as a document or an image, to their local device.'
+                ),
 
             Layout::block(Layout::rows([
                 Button::make('Google')
