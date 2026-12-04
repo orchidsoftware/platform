@@ -55,8 +55,8 @@
         "orchestra/testbench-dusk": "^10.0 || ^11.0",
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-phpunit": "^2.1",
-        "phpunit/phpunit": "^11.0 || ^12.0",
-        "rector/rector": "dev-main#62e5153e252c289c39fc2822f424c495a67fded3 as 2.9.x-dev"
+        "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0",
+        "rector/rector": "^2.9"
     },
     "autoload": {
         "psr-4": {
