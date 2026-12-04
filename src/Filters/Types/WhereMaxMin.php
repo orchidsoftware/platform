@@ -16,14 +16,8 @@ class WhereMaxMin extends BaseHttpEloquentFilter
     {
         $value = $this->getHttpValue();
 
-        $builder->when(
-            $value['min'] ?? null,
-            fn (Builder $query) => $query->where($this->column, '>=', $value['min'])
-        );
-        $builder->when(
-            $value['max'] ?? null,
-            fn (Builder $query) => $query->where($this->column, '<=', $value['max'])
-        );
+        $builder->when($value['min'] ?? null, fn (Builder $query) => $query->where($this->column, '>=', $value['min']));
+        $builder->when($value['max'] ?? null, fn (Builder $query) => $query->where($this->column, '<=', $value['max']));
 
         return $builder;
     }
