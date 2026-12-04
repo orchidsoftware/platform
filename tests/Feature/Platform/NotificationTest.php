@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchid\Tests\Feature\Platform;
 
 use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Pagination\Cursor;
 use Illuminate\Support\Facades\DB;
 use Orchid\Platform\Components\Notification;
 use Orchid\Platform\Models\User;
@@ -89,6 +90,23 @@ class NotificationTest extends TestFeatureCase
             $readUrl = route('orchid.notifications.markAsRead', $notification);
             $this->assertSame(1, substr_count($firstPage.$secondPage, $readUrl), $readUrl);
         }
+    }
+
+    public function testAPreviouslyIssuedCursorStillLoadsTheNextPage(): void
+    {
+        $this->freezeSecond();
+        $user = $this->createAdminUser();
+        $factory = DatabaseNotificationFactory::new()->for($user, 'notifiable')
+            ->state(['data' => ['type' => Color::INFO->name()]]);
+        $older = $factory->createOne(['created_at' => now()->subMinute()]);
+        $newer = $factory->createOne(['created_at' => now()->addMinute()]);
+        $cursor = new Cursor(['created_at' => now()->toDateTimeString()]);
+
+        $this->actingAs($user)
+            ->post(route('orchid.notifications.index'), ['cursor' => $cursor->encode()])
+            ->assertOk()
+            ->assertSee(route('orchid.notifications.markAsRead', $older))
+            ->assertDontSee(route('orchid.notifications.markAsRead', $newer));
     }
 
     public function testMarkAllNotificationsAsRead(): void

@@ -5,6 +5,7 @@ namespace Orchid\Platform\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Pagination\CursorPaginator;
 use Illuminate\View\View;
 use Orchid\Platform\Notifications\DashboardMessage;
 use Orchid\Platform\Notifications\OrchidMessage;
@@ -22,14 +23,18 @@ class NotificationController extends Controller
      */
     public function index(Request $request)
     {
-        $notifications = $request->user()
+        $cursor = CursorPaginator::resolveCurrentCursor();
+        $query = $request->user()
             ->notifications()
-            ->whereIn('type', [OrchidMessage::class, DashboardMessage::class])
-            ->orderByDesc('id')
-            ->cursorPaginate();
+            ->whereIn('type', [OrchidMessage::class, DashboardMessage::class]);
+
+        // Previously issued cursors contain only the creation date.
+        if ($cursor === null || isset($cursor->toArray()['id'])) {
+            $query->orderByDesc('id');
+        }
 
         return view('orchid::partials.notification.notification', [
-            'notifications' => $notifications,
+            'notifications' => $query->cursorPaginate(cursor: $cursor),
         ]);
     }
 
