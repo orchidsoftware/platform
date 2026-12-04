@@ -84,10 +84,10 @@ class TimeCollection extends Collection
     }
 
     /**
-     * Delete segment if at least one of the values is missing.
+     * Remove days whose numeric value is zero.
      */
     public function withoutZeroValues(): TimeCollection
     {
-        return $this->filter(fn (array $item) => $item['value'] !== 0);
+        return $this->filter(fn (array $item) => $item['value'] === null || (float) $item['value'] !== 0.0);
     }
 }
