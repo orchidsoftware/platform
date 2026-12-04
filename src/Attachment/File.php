@@ -98,9 +98,14 @@ class File
     public function load(): Model
     {
         $attachment = $this->getMatchesHash();
+        $path = $attachment?->physicalPath();
 
-        if ($attachment === null) {
+        if ($attachment === null || $path === null) {
             return $this->save();
+        }
+
+        if (! $this->storage->exists($path)) {
+            $this->writeFile(dirname($path), basename($path));
         }
 
         $attachment = $attachment->replicate()
@@ -158,19 +163,7 @@ class File
      */
     private function save(): Model
     {
-        $storedPath = $this->storage->putFileAs(
-            $this->engine->path(),
-            $this->file,
-            $this->engine->fullName(),
-            ['mime_type' => $this->engine->mime()]
-        );
-
-        throw_if(
-            $storedPath === false,
-            UnableToWriteFile::class,
-            "Unable to write attachment to disk [{$this->disk}]."
-        );
-
+        $this->writeFile($this->engine->path(), $this->engine->fullName());
         $attachment = Orchid::modelClass(Attachment::class)
             ->forceFill([
                 'name'          => $this->engine->name(),
@@ -191,6 +184,19 @@ class File
         event(new UploadFileEvent($attachment, $this->engine->time()));
 
         return $attachment;
+    }
+
+    private function writeFile(string $directory, string $name): void
+    {
+        $storedPath = $this->storage->putFileAs($directory, $this->file, $name, [
+            'mime_type' => $this->engine->mime(),
+        ]);
+
+        throw_if(
+            $storedPath === false,
+            UnableToWriteFile::class,
+            "Unable to write attachment to disk [{$this->disk}]."
+        );
     }
 
     /**

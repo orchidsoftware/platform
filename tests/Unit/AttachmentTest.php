@@ -199,6 +199,25 @@ class AttachmentTest extends TestUnitCase
         $this->assertNotNull($clone->url());
     }
 
+    public function testReuploadRestoresTheMissingFileForExistingAttachments(): void
+    {
+        $disk = Storage::fake($this->disk);
+        $file = UploadedFile::fake()->createWithContent('note.txt', 'A saved note');
+        $original = (new File($file, $this->disk))->load();
+        $path = $original->physicalPath();
+        $this->assertNotNull($path);
+
+        $disk->delete($path);
+        $disk->assertMissing($path);
+
+        $restored = (new File($file, $this->disk))->load();
+
+        $disk->assertExists($path);
+        $this->assertSame('A saved note', $disk->get($path));
+        $this->assertSame($path, $restored->physicalPath());
+        $this->assertNotSame($original->getKey(), $restored->getKey());
+    }
+
     public function testAttachmentUploadAllowingDuplicate(): void
     {
         $file = UploadedFile::fake()->create('duplicate.jpg');
