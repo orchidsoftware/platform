@@ -57,9 +57,6 @@ class BootstrapTest extends TestCase
                         RadioButtons::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->value('draft'),
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
                         Markdown::make('notes')->readonly()->value('Existing notes'),
-                    ]),
-                    'Details' => LayoutFactory::rows([
-                        Input::make('details')->value('Saved details'),
                         BlockEditor::make('content')->value([
                             'blocks' => [
                                 ['type' => ['toString' => null], 'custom' => 'Keep this block'],
@@ -67,6 +64,7 @@ class BootstrapTest extends TestCase
                             ],
                         ]),
                     ]),
+                    'Details' => LayoutFactory::rows([Input::make('details')->value('Saved details')]),
                 ])->build(new Repository())->render();
                 $token = csrf_token();
 
@@ -136,7 +134,6 @@ class BootstrapTest extends TestCase
     {
         $this->browse(function (Browser $browser) {
             $browser->visit('/bootstrap-fields')
-                ->click('[role="tablist"] li:last-child a')
                 ->waitForText('Editable paragraph')
                 ->assertSee('Unsupported block.')
                 ->keys('[data-block-type="paragraph"] [contenteditable="true"]', '{end}', ' updated')
