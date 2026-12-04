@@ -60,4 +60,27 @@ class LoginTest extends TestBrowserCase
                 ->assertSee('Use another account');
         });
     }
+
+    public function testLogoutSkipsValidationWhenTheEmailFieldKeepsFocus(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->loginAs($this->createAdminUser())
+                ->visitRoute('orchid.profile')
+                ->waitUntil(<<<'JS'
+                    Boolean(window.application?.getControllerForElementAndIdentifier(
+                        document.getElementById('post-form'), 'form'
+                    ))
+                    JS)
+                ->type('user[email]', 'invalid-email')
+                ->assertScript('document.activeElement.name', 'user[email]')
+                ->assertScript('document.activeElement.validity.valid', false);
+
+            $browser->script(<<<'JS'
+                const logout = document.querySelector('button[formaction$="/logout"]');
+                logout.form.requestSubmit(logout);
+                JS);
+
+            $browser->waitForRoute('orchid.login')->assertGuest();
+        });
+    }
 }

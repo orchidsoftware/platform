@@ -107,11 +107,11 @@ export default class extends ApplicationController {
      * @returns {boolean}
      */
     validateForm(event) {
-        // Cancellation
+        const submitter = event.submitter;
+
         if (
-            this.getActiveElementAttr("data-novalidate") === "true" ||
-            this.getActiveElementAttr("formnovalidate") === "true" ||
-            this.getActiveElementAttr("formnovalidate") === "formnovalidate"
+            submitter?.formNoValidate ||
+            submitter?.dataset.novalidate === "true"
         ) {
             return true;
         }
