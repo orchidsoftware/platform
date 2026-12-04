@@ -95,7 +95,7 @@ export default class MapController extends AppController {
       return;
     }
 
-    const tabId = CSS.escape(tabPane.id);
+    const tabId = tabPane.id;
 
     const tab = document.querySelector(
       `a[data-bs-toggle="tab"][data-bs-target="#${CSS.escape(tabId)}"], a[data-bs-toggle="tab"][href="#${CSS.escape(tabId)}"]`,

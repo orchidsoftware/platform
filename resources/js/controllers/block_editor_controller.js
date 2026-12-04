@@ -770,7 +770,7 @@ export default class BlockEditorController extends AppController {
   #supportedBlock(block) {
     const hasObjectShape = block !== null && typeof block === "object" && !Array.isArray(block);
 
-    if (!hasObjectShape || !Object.hasOwn(BLOCKS, block.type) || typeof block.type !== "string") {
+    if (!hasObjectShape || typeof block.type !== "string" || !Object.hasOwn(BLOCKS, block.type)) {
       return false;
     }
 

@@ -10,6 +10,7 @@ use Laravel\Dusk\Browser;
 use Orchestra\Testbench\Dusk\Options;
 use Orchestra\Testbench\Dusk\TestCase;
 use Orchid\Platform\Providers\FoundationServiceProvider;
+use Orchid\Screen\Fields\BlockEditor;
 use Orchid\Screen\Fields\DateRange;
 use Orchid\Screen\Fields\DateTimer;
 use Orchid\Screen\Fields\Input;
@@ -57,7 +58,15 @@ class BootstrapTest extends TestCase
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
                         Markdown::make('notes')->readonly()->value('Existing notes'),
                     ]),
-                    'Details' => LayoutFactory::rows([Input::make('details')->value('Saved details')]),
+                    'Details' => LayoutFactory::rows([
+                        Input::make('details')->value('Saved details'),
+                        BlockEditor::make('content')->value([
+                            'blocks' => [
+                                ['type' => ['toString' => null], 'custom' => 'Keep this block'],
+                                ['type' => 'paragraph', 'text' => 'Editable paragraph'],
+                            ],
+                        ]),
+                    ]),
                 ])->build(new Repository())->render();
                 $token = csrf_token();
 
@@ -120,6 +129,64 @@ class BootstrapTest extends TestCase
                 $this->assertSame('Existing notes', $payload['notes']);
                 $this->assertSame('Saved details', $payload['details']);
             }
+        });
+    }
+
+    public function testBlockEditorPreservesAnUnsupportedBlockWhenEditingTheNextBlock(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields')
+                ->click('[role="tablist"] li:last-child a')
+                ->waitForText('Editable paragraph')
+                ->assertSee('Unsupported block.')
+                ->keys('[data-block-type="paragraph"] [contenteditable="true"]', '{end}', ' updated')
+                ->press('Save fields')
+                ->waitForText('Editable paragraph updated');
+
+            $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
+            $blocks = json_decode($payload['content'], true, 512, JSON_THROW_ON_ERROR)['blocks'];
+
+            $this->assertSame(['type' => ['toString' => null], 'custom' => 'Keep this block'], $blocks[0]);
+            $this->assertSame('Editable paragraph updated', $blocks[1]['text']);
+        });
+    }
+
+    public function testMapResizesWhenOpeningATabWithACustomId(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->driver->executeCustomCommand('/session/:sessionId/goog/cdp/execute', 'POST', [
+                'cmd'    => 'Network.setBlockedURLs',
+                'params' => ['urls' => ['*://*.tile.openstreetmap.org/*']],
+            ]);
+            $browser->visit('/bootstrap-fields')->waitUntil('Boolean(window.application)');
+            $browser->script(<<<'JS'
+document.querySelector('main').insertAdjacentHTML('beforeend', `
+    <div class="nav" role="tablist">
+        <a data-bs-toggle="tab" href="#geo:details">Open map</a>
+    </div>
+    <div class="tab-content">
+        <div class="tab-pane" id="geo:details">
+            <div data-controller="map" data-map-id="preview-map" data-map-zoom="12">
+                <div id="preview-map" style="width: 320px; height: 160px"></div>
+                <input data-map-target="lat" value="48.85">
+                <input data-map-target="lng" value="2.35">
+            </div>
+        </div>
+    </div>
+`);
+JS);
+
+            $browser->waitUntil('document.querySelector("#preview-map").classList.contains("leaflet-container")')
+                ->click('a[href="#geo:details"]')
+                ->assertVisible('#preview-map');
+
+            $size = $browser->script(<<<'JS'
+const element = document.querySelector('[data-controller="map"]');
+const { x, y } = window.application.getControllerForElementAndIdentifier(element, 'map').leafletMap.getSize();
+return [x, y];
+JS)[0];
+
+            $this->assertSame([320, 160], $size);
         });
     }
 

@@ -49,7 +49,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install Dependencies 🔧
-        run: npm install --no-package-lock
+        run: npm ci
 
       - name: Run Prettier
         run: npx prettier . --write
