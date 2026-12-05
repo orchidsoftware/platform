@@ -203,7 +203,9 @@ class Attachment extends Model
 
     public function isPhysicalExists(): bool
     {
-        return Storage::disk($this->disk)->exists($this->physicalPath());
+        $path = $this->physicalPath();
+
+        return $path !== null && Storage::disk($this->disk)->exists($path);
     }
 
     /**

@@ -242,7 +242,7 @@ trait UserAccess
             $this->roles()->detach();
         }
 
-        return parent::delete();
+        return parent::delete() ?? false;
     }
 
     /**

@@ -160,6 +160,7 @@ class AttachmentTest extends TestUnitCase
     {
         $upload = new Attachment;
 
+        $this->assertFalse($upload->isPhysicalExists());
         $this->assertNull($upload->url());
         $this->assertEquals('default', $upload->url('default'));
     }
