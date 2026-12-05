@@ -45,12 +45,13 @@ class LoginTest extends TestBrowserCase
                 ->visitRoute('orchid.login')
                 ->waitForRoute(config('orchid.index'));
 
-            // Logout
-            $browser
-                ->visitRoute('orchid.profile')
-                ->waitForText('Sign out')
-                ->press('Sign out')
-                ->waitForRoute('orchid.login');
+            $browser->visitRoute('orchid.profile')->waitForText('Sign out');
+
+            // ChromeDriver can acknowledge a mouse click without dispatching it.
+            $browser->script(<<<'JS'
+document.querySelector('button[formaction$="/logout"]').click();
+JS);
+            $browser->waitForRoute('orchid.login');
 
             // Redirect to login
             $browser
