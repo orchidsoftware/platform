@@ -92,42 +92,49 @@ class BootstrapTest extends TestCase
     public function testExistingValuesNativeControlsAndMatrixSurviveAtDesktopAndMobileWidths(): void
     {
         $this->browse(function (Browser $browser) {
-            foreach ([1440, 390] as $width) {
-                $browser->driver->executeCustomCommand('/session/:sessionId/goog/cdp/execute', 'POST', [
-                    'cmd'    => 'Emulation.setDeviceMetricsOverride',
-                    'params' => ['width' => $width, 'height' => 1000, 'deviceScaleFactor' => 1, 'mobile' => false],
-                ]);
-                $browser->resize($width, 1000)->visit('/bootstrap-fields')
-                    ->waitUntil('document.querySelector("[name=appointment]")._flatpickr !== undefined');
-                $this->assertSame($width, $browser->script('return window.innerWidth')[0]);
-                $this->assertSame('true', $browser->attribute('[role="tab"].active', 'aria-selected'));
-                $this->assertTrue($browser->script('return document.documentElement.scrollWidth <= window.innerWidth')[0]);
-                $this->assertTrue($browser->script('return document.querySelector("[name=locked]").closest("[data-controller=datetime]").querySelector("button").disabled')[0]);
-                $this->assertTrue($browser->script('return [...document.querySelectorAll("[data-controller=markdown] button")].every(button => button.disabled)')[0]);
-                $radioId = $browser->attribute('input[name="status"][value="published"]', 'id');
-                $browser->click('label[for="'.$radioId.'"]')
-                    ->click('[data-action="matrix#addRow"]')
-                    ->type('items[1][name]', 'Added')
-                    ->assertMissing('[data-action="matrix#addRow"]')
-                    ->click('[data-controller="matrix"] tbody tr:first-child [data-action="matrix#deleteRow"]')
-                    ->assertVisible('[data-action="matrix#addRow"]')
-                    ->click('[name="appointment"] + button')
-                    ->assertInputValue('appointment', '')
-                    ->click('[role="tablist"] li:last-child a')
-                    ->assertVisible('input[name="details"]')
-                    ->click('[role="tablist"] li:first-child a');
-                $this->assertSame('true', $browser->attribute('[role="tab"].active', 'aria-selected'));
-                if ($directory = getenv('ORCHID_UI_SCREENSHOTS')) {
-                    $browser->driver->takeScreenshot($directory.'/bootstrap-'.$width.'.png');
+            try {
+                foreach ([1440, 390] as $width) {
+                    $browser->driver->executeCustomCommand('/session/:sessionId/goog/cdp/execute', 'POST', [
+                        'cmd'    => 'Emulation.setDeviceMetricsOverride',
+                        'params' => ['width' => $width, 'height' => 1000, 'deviceScaleFactor' => 1, 'mobile' => false],
+                    ]);
+                    $browser->visit('/bootstrap-fields')
+                        ->waitUntil('document.querySelector("[name=appointment]")._flatpickr !== undefined');
+                    $this->assertSame($width, $browser->script('return window.innerWidth')[0]);
+                    $this->assertSame('true', $browser->attribute('[role="tab"].active', 'aria-selected'));
+                    $this->assertTrue($browser->script('return document.documentElement.scrollWidth <= window.innerWidth')[0]);
+                    $this->assertTrue($browser->script('return document.querySelector("[name=locked]").closest("[data-controller=datetime]").querySelector("button").disabled')[0]);
+                    $this->assertTrue($browser->script('return [...document.querySelectorAll("[data-controller=markdown] button")].every(button => button.disabled)')[0]);
+                    $radioId = $browser->attribute('input[name="status"][value="published"]', 'id');
+                    $browser->click('label[for="'.$radioId.'"]')
+                        ->click('[data-action="matrix#addRow"]')
+                        ->type('items[1][name]', 'Added')
+                        ->assertMissing('[data-action="matrix#addRow"]')
+                        ->click('[data-controller="matrix"] tbody tr:first-child [data-action="matrix#deleteRow"]')
+                        ->assertVisible('[data-action="matrix#addRow"]')
+                        ->click('[name="appointment"] + button')
+                        ->assertInputValue('appointment', '')
+                        ->click('[role="tablist"] li:last-child a')
+                        ->assertVisible('input[name="details"]')
+                        ->click('[role="tablist"] li:first-child a');
+                    $this->assertSame('true', $browser->attribute('[role="tab"].active', 'aria-selected'));
+                    if ($directory = getenv('ORCHID_UI_SCREENSHOTS')) {
+                        $browser->driver->takeScreenshot($directory.'/bootstrap-'.$width.'.png');
+                    }
+                    $browser->press('Save fields')->waitForText('Added');
+                    $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
+                    $this->assertSame(['start' => '2026-10-10', 'end' => '2026-10-12'], $payload['period']);
+                    $this->assertSame(['min' => '10', 'max' => '20'], $payload['price']);
+                    $this->assertSame('published', $payload['status']);
+                    $this->assertSame(['Added'], array_column($payload['items'], 'name'));
+                    $this->assertSame('Existing notes', $payload['notes']);
+                    $this->assertSame('Saved details', $payload['details']);
                 }
-                $browser->press('Save fields')->waitForText('Added');
-                $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
-                $this->assertSame(['start' => '2026-10-10', 'end' => '2026-10-12'], $payload['period']);
-                $this->assertSame(['min' => '10', 'max' => '20'], $payload['price']);
-                $this->assertSame('published', $payload['status']);
-                $this->assertSame(['Added'], array_column($payload['items'], 'name'));
-                $this->assertSame('Existing notes', $payload['notes']);
-                $this->assertSame('Saved details', $payload['details']);
+            } finally {
+                $browser->driver->executeCustomCommand('/session/:sessionId/goog/cdp/execute', 'POST', [
+                    'cmd'    => 'Emulation.clearDeviceMetricsOverride',
+                    'params' => (object) [],
+                ]);
             }
         });
     }
@@ -170,7 +177,7 @@ class BootstrapTest extends TestCase
         });
     }
 
-    public function testMapResizesWhenOpeningATabWithACustomId(): void
+    public function testMapCentersTheMarkerWhenOpeningATabWithACustomId(): void
     {
         $this->browse(function (Browser $browser) {
             $browser->driver->executeCustomCommand('/session/:sessionId/goog/cdp/execute', 'POST', [
@@ -197,15 +204,17 @@ JS);
 
             $browser->waitUntil('document.querySelector("#preview-map").classList.contains("leaflet-container")')
                 ->click('a[href="#geo:details"]')
-                ->assertVisible('#preview-map');
+                ->waitFor('#preview-map .leaflet-marker-icon');
 
-            $size = $browser->script(<<<'JS'
-const element = document.querySelector('[data-controller="map"]');
-const { x, y } = window.application.getControllerForElementAndIdentifier(element, 'map').leafletMap.getSize();
-return [x, y];
+            [$x, $y] = $browser->script(<<<'JS'
+const map = document.querySelector('#preview-map');
+const bounds = map.getBoundingClientRect();
+const marker = map.querySelector('.leaflet-marker-icon').getBoundingClientRect();
+return [marker.left + marker.width / 2 - bounds.left, marker.bottom - bounds.top];
 JS)[0];
 
-            $this->assertSame([320, 160], $size);
+            $this->assertEqualsWithDelta(160, $x, 1);
+            $this->assertEqualsWithDelta(80, $y, 1);
         });
     }
 }
