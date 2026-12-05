@@ -8,7 +8,6 @@ on:
       - 'phpunit.xml'
       - 'composer.json'
       - 'composer.lock'
-      - '.prettierrc'
       - '.prettierignore'
       - '**.php'
       - '**.js'

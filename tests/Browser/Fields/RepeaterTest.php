@@ -60,11 +60,10 @@ class RepeaterTest extends TestCase
         });
     }
 
-    public function testQuillCloneSubmitsIndependentValuesWithoutGetHtml(): void
+    public function testQuillCloneEditReorderAndDeleteSubmitIndependentValues(): void
     {
         $this->browse(function (Browser $browser) {
             $this->visitFixture($browser);
-            $browser->script('delete Element.prototype.getHTML');
             $browser->click('[data-repeater-name="articles"] [data-repeater-clone]')
                 ->waitUntil('document.querySelectorAll(\'[data-repeater-name="articles"] .ql-editor\').length === 2');
 

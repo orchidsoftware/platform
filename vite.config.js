@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { resolve } from "path";
 import fs from "fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -34,13 +35,11 @@ function addQueryHashToManifest() {
              * @returns {string} - File path with appended version query parameter.
              */
             const appendHash = filePath => {
-                const baseFilePath = filePath.split("?", 1)[0];
+                const [baseFilePath] = filePath.split("?");
                 const absolutePath = path.resolve(publicDir, baseFilePath);
 
-                if (
-                    !absolutePath.startsWith(publicDir + path.sep) ||
-                    !fs.existsSync(absolutePath)
-                ) {
+                // Return the original filePath if the file does not exist.
+                if (!fs.existsSync(absolutePath)) {
                     return filePath;
                 }
 
@@ -95,7 +94,7 @@ export default defineConfig(() => {
             },
         },
         resolve: {
-            root: path.resolve(__dirname, "./"),
+            root: resolve(__dirname, "./"),
         },
     };
 });
