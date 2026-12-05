@@ -9,7 +9,7 @@ use Orchid\Tests\TestBrowserCase;
 
 class LoginTest extends TestBrowserCase
 {
-    public function testLogout(): void
+    public function testLogin(): void
     {
         $this->browse(function (Browser $browser) {
             $user = $this->createAdminUser();
@@ -43,21 +43,26 @@ class LoginTest extends TestBrowserCase
             // Redirect to home
             $browser
                 ->visitRoute('orchid.login')
-                ->waitForRoute(config('orchid.index'));
+                ->waitForRoute(config('orchid.index'))
+                ->logout()
+                ->visitRoute('orchid.login')
+                ->waitForText('Welcome back')
+                ->assertSee('Use another account');
+        });
+    }
 
-            // Logout
+    public function testLogout(): void
+    {
+        $this->browse(function (Browser $browser) {
             $browser
+                ->loginAs($this->createAdminUser())
                 ->visitRoute('orchid.profile')
                 ->waitForText('Sign out')
                 ->press('Sign out')
-                ->waitForRoute('orchid.login');
-
-            // Redirect to login
-            $browser
+                ->waitForRoute('orchid.login')
                 ->visitRoute('orchid.main')
-                ->waitForLocation('/dashboard/login')
-                ->assertSee('Welcome back')
-                ->assertSee('Use another account');
+                ->waitForRoute('orchid.login')
+                ->assertGuest();
         });
     }
 }
