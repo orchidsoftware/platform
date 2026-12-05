@@ -20,6 +20,8 @@ const INLINE_BUTTONS = Object.freeze([
     ["italic", "I"],
     ["link", "Link"],
 ]);
+// eslint-disable-next-line no-control-regex -- URL validation rejects embedded ASCII controls and spaces.
+const URL_CONTROL_OR_SPACE = /[\u0000-\u0020\u007f]/;
 const INLINE_TAGS = new Set([
     "A",
     "B",
@@ -1170,7 +1172,7 @@ export default class extends ApplicationController {
     #linkUrl(value) {
         const url = String(value ?? "").trim();
 
-        if (!url || /[\u0000-\u0020\u007f]/.test(url)) {
+        if (!url || URL_CONTROL_OR_SPACE.test(url)) {
             return null;
         }
 
@@ -1184,7 +1186,7 @@ export default class extends ApplicationController {
     #safeHref(value) {
         const href = String(value ?? "").trim();
 
-        if (/[\u0000-\u0020\u007f]/.test(href) || href.includes("\\")) {
+        if (URL_CONTROL_OR_SPACE.test(href) || href.includes("\\")) {
             return null;
         }
 

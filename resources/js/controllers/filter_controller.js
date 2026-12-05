@@ -147,7 +147,7 @@ export default class extends ApplicationController {
      * @returns {string}
      */
     getUrlParameter(property) {
-        const name = property.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+        const name = property.replace(/\[/, "\\[").replace(/\]/, "\\]");
         const regex = new RegExp("[\\?&]" + name + "=([^&#]*)");
         const results = regex.exec(window.location.search);
         return results === null

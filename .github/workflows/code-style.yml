@@ -8,7 +8,6 @@ on:
       - 'phpunit.xml'
       - 'composer.json'
       - 'composer.lock'
-      - '.prettierrc'
       - '.prettierignore'
       - '**.php'
       - '**.js'
@@ -49,10 +48,10 @@ jobs:
           package-manager-cache: false
 
       - name: Install Dependencies 🔧
-        run: npm install --no-package-lock
+        run: npm ci
 
       - name: Run Prettier
-        run: npx prettier . --write
+        run: npm run format
 
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v7

@@ -60,9 +60,8 @@ export default class extends ApplicationController {
 
     /**
      * Handle the modal show event.
-     * @param event - The event object for the 'shown.bs.modal' event.
      */
-    show(event) {
+    show() {
         this.updateTurboCacheControl("no-cache");
 
         // Focus on the element with 'autofocus' attribute, if available
@@ -71,9 +70,8 @@ export default class extends ApplicationController {
 
     /**
      * Handle the modal hide event.
-     * @param event - The event object for the 'hide.bs.modal' event.
      */
-    hidden(event) {
+    hidden() {
         this.updateTurboCacheControl("cache");
 
         // Clear the stored last open modal from session storage

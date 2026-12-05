@@ -58,7 +58,7 @@ export default class extends ApplicationController {
 
             try {
                 config[key] = JSON.parse(this.data.get(value));
-            } catch (error) {
+            } catch {
                 config[key] = this.data.get(value);
             }
         });

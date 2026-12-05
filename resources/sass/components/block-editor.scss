@@ -226,7 +226,8 @@
     margin: 0;
     outline: none;
     white-space: pre-wrap;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: anywhere;
 }
 
 .block-editor-body:focus {

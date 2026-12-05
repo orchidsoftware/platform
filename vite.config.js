@@ -54,7 +54,7 @@ function addQueryHashToManifest() {
             };
 
             // Process each manifest entry to append a version query hash.
-            Object.entries(manifest).forEach(([key, value]) => {
+            Object.values(manifest).forEach(value => {
                 if (value.file) {
                     value.file = appendHash(value.file);
                 }

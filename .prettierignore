@@ -1,2 +1,2 @@
-# Ignore everything
-public
+public/
+/package-lock.json

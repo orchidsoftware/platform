@@ -15,7 +15,7 @@ export default class extends ApplicationController {
                 mask.autoUnmask || mask.removeMaskOnSubmit || undefined;
 
             return mask;
-        } catch (e) {
+        } catch {
             // as string
             return mask;
         }

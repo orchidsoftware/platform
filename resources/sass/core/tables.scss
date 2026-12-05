@@ -45,7 +45,8 @@
                 padding: 0.8rem 1rem;
                 font-size: $font-size-sm;
                 vertical-align: middle;
-                word-break: break-word;
+                word-break: normal;
+                overflow-wrap: anywhere;
                 &:first-child {
                     padding-left: 1.5rem;
                 }
