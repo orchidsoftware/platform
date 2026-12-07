@@ -1,22 +1,22 @@
 .table {
-    @extend .rounded;
+    border-radius: var(--radius);
     thead {
         tr {
             th {
                 font-weight: 600;
                 font-size: 0.9em;
                 vertical-align: top;
-                border-top: 0;
-                color: rgba($dark, 0.55);
+                border-block-start: 0;
+                color: light-dark(rgb(28 27 34 / 55%), var(--muted));
                 &:first-child {
-                    padding-left: 1.5rem;
+                    padding-inline-start: 1.5rem;
                 }
                 &:last-child {
-                    padding-right: 1.5rem;
+                    padding-inline-end: 1.5rem;
                 }
                 .form-group.row {
                     select.form-control {
-                        padding-left: 0.6rem;
+                        padding-inline-start: 0.6rem;
                     }
                     input.form-control {
                         padding: 0 0.3rem;
@@ -41,21 +41,25 @@
     tbody {
         tr {
             td {
-                border-top: 0;
+                border-block-start: 0;
                 padding: 0.8rem 1rem;
-                font-size: $font-size-sm;
+                font-size: var(--font-small);
+                color: var(--heading);
                 vertical-align: middle;
                 word-break: break-word;
                 &:first-child {
-                    padding-left: 1.5rem;
+                    padding-inline-start: 1.5rem;
                 }
                 &:last-child {
-                    padding-right: 1.5rem;
+                    padding-inline-end: 1.5rem;
                 }
                 > div > .form-group > .btn {
                     display: inline-flex;
                     width: auto;
-                    @extend .btn-sm;
+                    --btn-inset-block: var(--step);
+                    --btn-inset-inline: calc(2 * var(--step));
+                    --btn-size: var(--font-small);
+                    --btn-radius: var(--radius-small);
                 }
             }
         }
@@ -63,20 +67,23 @@
 }
 
 .table-compact {
-    // stylelint-disable-next-line selector-max-universal
     > :not(caption) > * > * {
-        padding: $table-cell-padding-y-sm $table-cell-padding-x-sm !important;
+        padding: var(--step) var(--step) !important;
     }
 }
 
 .fht-table {
-    margin-bottom: 0 !important;
+    margin-block-end: 0 !important;
 }
 
 .table tbody tr:hover td .stretched-link::after {
-    background-color: $table-hover-bg;
+    background-color: color-mix(in srgb, var(--heading) 4.5%, transparent);
 }
 
 .table tbody tr:hover td .stretched-link:hover {
     background-color: transparent !important;
+}
+
+.table-bordered > thead > tr > th {
+    border-block-start: 1px solid var(--table-rule);
 }

@@ -1,9 +1,9 @@
 .ql-editor {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset-block-start: 0;
+    inset-inline-start: 0;
     height: 100%;
-    bottom: 0;
+    inset-block-end: 0;
     width: 100%;
     padding: 15px;
     .ql-video {
@@ -37,7 +37,11 @@
 
 .ql-toolbar.ql-snow,
 .ql-container.ql-snow {
-    border: 1px solid $form-control-border-color;
-    font-size: $font-size-base;
-    font-family: $font-family-base;
+    border: 1px solid var(--control);
+    font-size: 1rem;
+    font-family: var(--type);
+}
+
+.ql-toolbar.ql-snow + .ql-container.ql-snow {
+    border-block-start: 0;
 }

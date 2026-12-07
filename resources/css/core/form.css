@@ -1,0 +1,299 @@
+.form-control {
+    background: var(--surface) none;
+    border: 1px solid var(--control);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    color: var(--heading);
+    outline: 0;
+    line-height: normal;
+    font-weight: normal;
+    vertical-align: middle;
+    min-height: var(--control-height);
+    transition:
+        all 0.12s ease,
+        background 0.2s linear;
+    box-shadow: none;
+    border-radius: 0.125rem;
+
+    &::placeholder {
+        color: var(--control-placeholder);
+        opacity: 1;
+    }
+
+    &:focus {
+        border-color: var(--control-focus-border);
+        background-color: var(--control-focus-bg);
+        outline: 0 !important;
+        outline-offset: 0;
+        color: var(--heading);
+        box-shadow: var(--control-focus-shadow);
+
+        &::placeholder {
+            color: var(--inverse);
+        }
+    }
+
+    &:disabled,
+    fieldset[disabled] & {
+        background: var(--rule);
+        color: var(--muted);
+    }
+
+    &[readonly]:not(:disabled) {
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    select {
+        -moz-appearance: none;
+        text-indent: 0.01px;
+        text-overflow: "";
+    }
+
+    &::-webkit-datetime-edit {
+        display: block;
+        padding: 0;
+    }
+
+    &::file-selector-button {
+        min-block-size: var(--control-height);
+        padding: calc(2 * var(--step)) var(--gutter);
+        margin: calc(-2 * var(--step)) calc(-1 * var(--gutter));
+        margin-inline-end: var(--gutter);
+        color: light-dark(#212529, var(--text));
+        background: var(--subtle);
+        border: 0;
+        border-inline-end: 1px solid var(--control);
+        font: inherit;
+        pointer-events: none;
+    }
+
+    &[type="file"] {
+        overflow: hidden;
+
+        &:hover:not(:disabled)::file-selector-button {
+            background: var(--rule);
+        }
+    }
+}
+
+[data-controller~="datetime"]:not([data-field-readonly])
+    .flatpickr-input[readonly]:not(:disabled) {
+    background-color: var(--surface);
+    color: var(--heading);
+}
+
+.input-group {
+    max-width: 600px;
+
+    .input-group-btn {
+        .btn-default {
+            height: 35px;
+        }
+    }
+
+    > :is(.form-control, .form-select, .btn, .input-group-text):not(
+            :last-child
+        ) {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+    > :is(.form-control, .form-select, .btn, .input-group-text):not(
+            :first-child
+        ),
+    > .input-group-append > .btn {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+    > :is(
+            .form-control,
+            .form-select,
+            .btn,
+            .input-group-append,
+            .input-group-text
+        ):not(:first-child) {
+        margin-inline-start: -1px;
+    }
+}
+
+textarea {
+    &.form-control {
+        height: auto;
+    }
+}
+
+select {
+    &.form-control {
+        height: 35px !important;
+    }
+}
+
+/**
+ Icon input
+ */
+.input-icon {
+    max-width: 600px;
+    position: relative;
+
+    .form-control:not(:last-child) {
+        padding-inline-end: 2.5rem;
+    }
+
+    .form-control:not(:first-child) {
+        padding-inline-start: 2.5rem;
+    }
+}
+
+.input-icon-addon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    color: var(--control-placeholder);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+
+    &:last-child {
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+    }
+}
+
+button.input-icon-addon {
+    background: transparent;
+    border: 0;
+    padding: 0;
+
+    &:focus-visible {
+        border-radius: var(--radius-control);
+        box-shadow: inset 0 0 0 var(--focus-width) var(--focus-ring);
+        outline: 0;
+    }
+}
+
+.custom-checkbox {
+    height: 35px;
+    display: flex;
+    align-items: center;
+}
+
+.custom-control-label {
+    padding-block-start: 0.1em;
+}
+
+.bg-dark {
+    .form-control,
+    .form-control:focus {
+        border: 1px solid rgba(233, 236, 239, 0.05);
+    }
+
+    .input-icon-addon {
+        color: #667780;
+    }
+}
+
+.form-label {
+    display: block;
+    margin-block-end: 0.375rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.picture-preview,
+.cropper-preview {
+    max-width: calc(var(--cropper-width, 600) * 1px);
+    max-height: calc(var(--cropper-height, 600) * 1px);
+    object-fit: cover;
+}
+
+.form-control,
+.form-range {
+    max-width: 600px;
+}
+
+/* Search result item hover/focus effect */
+.search-result-item {
+    &:hover,
+    &:focus,
+    &:focus-visible {
+        z-index: 1;
+        background-color: color-mix(in srgb, var(--secondary) 10%, transparent);
+        outline: none;
+
+        .search-result-item-icon {
+            visibility: visible;
+        }
+    }
+}
+
+.search-result-item-icon {
+    visibility: hidden;
+}
+
+::-webkit-datetime-edit-fields-wrapper,
+::-webkit-datetime-edit-text,
+::-webkit-datetime-edit-hour-field,
+::-webkit-datetime-edit-day-field,
+::-webkit-datetime-edit-month-field,
+::-webkit-datetime-edit-year-field {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.form-range {
+    --range-thumb: var(--primary);
+    --range-track: var(--rule);
+    --range-shadow: none;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 1.5rem;
+    padding: 0;
+    background: transparent;
+
+    &:active:not(:disabled) {
+        --range-thumb: light-dark(#b3d7f2, var(--focus));
+    }
+    &:focus-visible {
+        --range-shadow: 0 0 0 1px var(--canvas), var(--control-focus-shadow);
+        @media (forced-colors: none) {
+            outline: 0;
+        }
+    }
+    &:disabled {
+        --range-thumb: var(--muted);
+        pointer-events: none;
+    }
+    &::-webkit-slider-runnable-track {
+        block-size: 0.5rem;
+        background: var(--range-track);
+        border-radius: 1rem;
+    }
+    &::-moz-range-track {
+        block-size: 0.5rem;
+        background: var(--range-track);
+        border-radius: 1rem;
+    }
+    &::-webkit-slider-thumb {
+        appearance: none;
+        inline-size: 1rem;
+        block-size: 1rem;
+        margin-block-start: -0.25rem;
+        background: var(--range-thumb);
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: var(--range-shadow);
+    }
+    &::-moz-range-thumb {
+        inline-size: 1rem;
+        block-size: 1rem;
+        background: var(--range-thumb);
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: var(--range-shadow);
+    }
+}

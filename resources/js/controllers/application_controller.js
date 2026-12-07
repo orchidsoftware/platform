@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
 import Orchid from "../orchid";
-import { Modal } from "bootstrap";
 
 export default class ApplicationController extends Controller {
     /**
@@ -133,18 +132,13 @@ export default class ApplicationController extends Controller {
     }
 
     /**
-     * Get the currently open Bootstrap modal instance.
+     * Get the active dialog.
      *
-     * @returns {bootstrap.Modal|null}
+     * @returns {HTMLDialogElement|null}
      */
     getActiveModal() {
-        const modals = document.querySelectorAll(".modal.show");
-        const element = modals[modals.length - 1];
-
-        if (!element) {
-            return null;
-        }
-
-        return Modal.getOrCreateInstance(element);
+        return (
+            Array.from(document.querySelectorAll("dialog:modal")).at(-1) ?? null
+        );
     }
 }

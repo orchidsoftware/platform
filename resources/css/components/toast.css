@@ -1,17 +1,17 @@
 .toast-wrapper {
     position: fixed;
-    top: 1.5em;
-    right: 1.5em;
-    z-index: $zindex-fixed;
+    inset-block-start: 1.5em;
+    inset-inline-end: 1.5em;
+    z-index: var(--layer-fixed);
     width: 20em;
 }
 
-@include media-breakpoint-down(sm) {
+@media (width < 576px) {
     .toast-wrapper {
         width: 100vw;
-        top: 1.5em;
-        right: 0;
-        left: 0;
+        inset-block-start: 1.5em;
+        inset-inline-end: 0;
+        inset-inline-start: 0;
         overflow: hidden;
 
         .toast {

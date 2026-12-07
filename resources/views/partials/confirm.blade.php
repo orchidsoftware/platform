@@ -1,10 +1,9 @@
-<div class="modal fade center-scale"
+<dialog class="modal fade center-scale"
      id="confirm-dialog"
      data-controller="confirm"
      role="dialog"
      aria-labelledby="confirm-dialog-title"
-     tabindex="-1"
-     aria-hidden="true">
+>
     <div class="modal-dialog modal-compact">
         <div class="modal-content">
             <div class="modal-header align-items-baseline gap-3">
@@ -35,4 +34,4 @@
             </div>
         </div>
     </div>
-</div>
+</dialog>

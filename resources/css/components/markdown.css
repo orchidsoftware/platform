@@ -17,7 +17,6 @@
     }
 
     .markdown-editor {
-        @extend .form-control;
         min-height: 16rem;
     }
 
@@ -40,13 +39,13 @@
 
     .cm-scroller {
         min-height: 16rem;
-        font-family: $font-family-monospace;
+        font-family: var(--type-mono);
         font-size: 0.875rem;
         line-height: 1.6;
     }
 
     .cm-placeholder {
-        color: $text-muted;
+        color: var(--control-placeholder);
     }
 
     .cm-md-heading-1 {
@@ -75,11 +74,11 @@
     }
 
     .cm-md-marker {
-        color: $text-muted;
+        color: var(--control-placeholder);
     }
 
     .cm-md-code-fence {
-        color: $purple;
+        color: var(--purple);
         font-weight: 500;
     }
 
@@ -88,44 +87,44 @@
     .cm-md-token-heading-3,
     .cm-md-token-heading-4,
     .cm-md-token-heading-5 {
-        color: $dark;
+        color: light-dark(var(--inverse), var(--heading));
         font-weight: 700;
     }
 
     .cm-md-token-strong {
-        color: $dark;
+        color: light-dark(var(--inverse), var(--heading));
         font-weight: 700;
     }
 
     .cm-md-token-emphasis {
-        color: $dark;
+        color: light-dark(var(--inverse), var(--heading));
         font-style: italic;
     }
 
     .cm-md-token-link {
-        color: $primary;
+        color: var(--primary);
         text-decoration: underline;
         text-underline-offset: 0.16em;
     }
 
     .cm-md-token-url {
-        color: $info;
+        color: var(--info);
     }
 
     .cm-md-token-quote {
-        color: $grey;
+        color: var(--secondary);
         font-style: italic;
     }
 
     .cm-md-token-code {
-        color: $pink;
-        background: rgba($pink, 0.08);
+        color: var(--pink);
+        background: color-mix(in srgb, var(--pink) 8%, transparent);
         border-radius: 0.125rem;
         padding: 0 0.125rem;
     }
 
     .cm-md-token-separator,
     .cm-md-token-markup {
-        color: $text-muted;
+        color: var(--control-placeholder);
     }
 }

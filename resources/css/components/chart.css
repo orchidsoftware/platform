@@ -1,0 +1,20 @@
+[data-controller~="chart"] {
+    --orchid-charts-label-color: light-dark(#212529, var(--text));
+    --orchid-charts-secondary-label-color: var(--control-placeholder);
+    --orchid-charts-axis-line-color: var(--rule);
+    --orchid-charts-tooltip-bg: var(--surface);
+    --orchid-charts-tooltip-value: var(--orchid-charts-label-color);
+    --orchid-charts-mark-separator: var(--canvas);
+    --orchid-charts-point-fill: var(--canvas);
+    --orchid-charts-hover-fill: color-mix(
+        in srgb,
+        var(--canvas) 50%,
+        transparent
+    );
+    --orchid-charts-hover-blend-mode: multiply;
+
+    .orchid-charts-label,
+    .orchid-charts-legend {
+        font-size: var(--font-small);
+    }
+}

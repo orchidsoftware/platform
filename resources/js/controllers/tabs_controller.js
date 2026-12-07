@@ -1,68 +1,79 @@
 import ApplicationController from "./application_controller";
-import { Tab } from "bootstrap";
 
 export default class extends ApplicationController {
-    /**
-     *
-     */
     connect() {
         const tabs = this.tabs();
-        const location = window.location.href.split(/[?#]/)[0];
-        const activeId = tabs[location][this.data.get("slug")];
-
-        [].slice
-            .call(this.element.querySelectorAll('a[role="tablist"]'))
-            .forEach(function (element) {
-                let tab = Tab.getOrCreateInstance(element);
-
-                element.addEventListener("click", event => {
-                    event.preventDefault();
-                    tab.show();
-                });
-            });
-
-        if (activeId !== null && !this.data.get("active-tab")) {
-            Tab.getOrCreateInstance(document.getElementById(activeId)).show();
-        }
+        const saved = document.getElementById(tabs[this.location]?.[this.slug]);
+        const active = this.data.get("active-tab") ? null : saved;
+        this.activate(
+            active ?? this.controls.find(tab => tab.ariaSelected === "true")
+        );
     }
 
-    /**
-     *
-     * @param event
-     */
+    get location() {
+        return location.href.split(/[?#]/)[0];
+    }
+
+    get slug() {
+        return this.data.get("slug");
+    }
+
+    get controls() {
+        return Array.from(this.element.querySelectorAll('[role="tab"]')).filter(
+            tab => tab.closest('[data-controller~="tabs"]') === this.element
+        );
+    }
+
     setActiveTab(event) {
-        const activeId = event.target.id;
-        const tabs = this.tabs();
-        const location = window.location.href.split(/[?#]/)[0];
-
-        tabs[location][this.data.get("slug")] = activeId;
-        localStorage.setItem("tabs", JSON.stringify(tabs));
-
-        Tab.getOrCreateInstance(document.getElementById(activeId)).show();
-
-        return event.preventDefault();
+        event.preventDefault();
+        this.select(event.currentTarget);
     }
 
-    /**
-     *
-     * @returns {any}
-     */
+    navigate(event) {
+        const tabs = this.controls;
+        const index = tabs.indexOf(event.target);
+        if (index < 0) return;
+
+        let next;
+        if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            const step = event.key === "ArrowLeft" ? -1 : 1;
+            const direction =
+                getComputedStyle(this.element).direction === "rtl" ? -1 : 1;
+            next = (index + step * direction + tabs.length) % tabs.length;
+        } else return;
+
+        event.preventDefault();
+        tabs[next].focus();
+        this.select(tabs[next]);
+    }
+
+    select(tab) {
+        this.activate(tab);
+        const tabs = this.tabs();
+        tabs[this.location] ??= {};
+        tabs[this.location][this.slug] = tab.id;
+        localStorage.setItem("tabs", JSON.stringify(tabs));
+    }
+
+    activate(active) {
+        const tabs = this.controls;
+        if (!tabs.includes(active)) return;
+
+        for (const tab of tabs) {
+            const selected = tab === active;
+            tab.ariaSelected = String(selected);
+            tab.tabIndex = selected ? 0 : -1;
+            tab.classList.toggle("active", selected);
+            document
+                .getElementById(tab.getAttribute("aria-controls"))
+                ?.classList.toggle("active", selected);
+        }
+        active.dispatchEvent(new Event("shown.bs.tab", { bubbles: true }));
+    }
+
     tabs() {
-        let tabs = JSON.parse(localStorage.getItem("tabs"));
-        const location = window.location.href.split(/[?#]/)[0];
-
-        if (tabs === null) {
-            tabs = {};
-        }
-
-        if (tabs[location] === undefined) {
-            tabs[location] = {};
-        }
-
-        if (tabs[location][this.data.get("slug")] === undefined) {
-            tabs[location][this.data.get("slug")] = null;
-        }
-
-        return tabs;
+        return JSON.parse(localStorage.getItem("tabs")) ?? {};
     }
 }

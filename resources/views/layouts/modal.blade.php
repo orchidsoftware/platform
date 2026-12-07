@@ -1,5 +1,5 @@
 @push('modals-container')
-    <div class="modal fade center-scale {{$type}}"
+    <dialog class="modal fade center-scale {{$type}}"
          id="screen-modal-{{$key}}"
          role="dialog"
          aria-labelledby="screen-modal-title-{{$key}}"
@@ -112,5 +112,5 @@
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 @endpush

@@ -1,0 +1,62 @@
+.ts-wrapper.form-control {
+    padding: 0;
+}
+
+.ts-control {
+    box-shadow: none !important;
+    padding: calc(1.5 * var(--step)) 1rem calc(1.5 * var(--step))
+        calc(2 * var(--step));
+    min-block-size: var(--control-height);
+    font-size: 1rem;
+    color: light-dark(#343a40, var(--heading));
+    background: transparent;
+    border: 0;
+    display: flex;
+    gap: var(--step);
+    align-items: center;
+    border-radius: var(--radius-control);
+}
+
+.ts-wrapper.single .ts-control {
+    padding-inline-end: calc(9 * var(--step));
+    white-space: nowrap;
+}
+
+.ts-wrapper.focus {
+    border-color: var(--control-focus-border);
+    box-shadow: var(--control-focus-shadow);
+}
+
+.ts-control > input {
+    min-inline-size: auto;
+    color: inherit;
+}
+
+.ts-wrapper.multi .ts-control > div {
+    margin: 0;
+    color: var(--heading);
+    background: var(--subtle);
+}
+
+.ts-dropdown {
+    color: light-dark(#343a40, var(--heading));
+    background: var(--surface);
+    border: 1px solid light-dark(rgb(21 20 26 / 17.6%), var(--rule));
+    border-radius: var(--radius);
+    box-shadow: 0 6px 12px rgb(0 0 0 / 17.6%);
+    font-size: 1rem;
+    line-height: var(--leading);
+    white-space: nowrap;
+
+    .ts-dropdown-content {
+        padding-block: 5px;
+    }
+    .option {
+        padding: 3px var(--gutter);
+    }
+
+    .active {
+        color: light-dark(#212529, var(--heading));
+        background: var(--subtle);
+    }
+}

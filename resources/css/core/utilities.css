@@ -35,38 +35,38 @@
     }
     i {
         position: absolute;
-        left: 0;
-        top: 0;
+        inset-inline-start: 0;
+        inset-block-start: 0;
         width: 10px;
         height: 10px;
         margin: 2px;
         border: 2px solid;
         border-radius: 100%;
         &.right {
-            left: auto;
-            right: 0;
+            inset-inline-start: auto;
+            inset-inline-end: 0;
         }
         &.bottom {
-            left: auto;
-            top: auto;
-            bottom: 0;
-            right: 0;
+            inset-inline-start: auto;
+            inset-block-start: auto;
+            inset-block-end: 0;
+            inset-inline-end: 0;
         }
         &.left {
-            top: auto;
-            bottom: 0;
+            inset-block-start: auto;
+            inset-block-end: 0;
         }
         &.on {
-            background-color: $success;
+            background-color: var(--success);
         }
         &.off {
-            background-color: $text-muted;
+            background-color: var(--muted);
         }
         &.busy {
-            background-color: $danger;
+            background-color: var(--danger);
         }
         &.away {
-            background-color: $warning;
+            background-color: var(--warning);
         }
     }
 
@@ -84,7 +84,7 @@
 }
 
 .avatar-group .thumb-xs {
-    margin-left: -0.40625rem;
+    margin-inline-start: -0.40625rem;
 }
 
 .w-md {
@@ -103,24 +103,50 @@
     }
 }
 
-@each $name, $size in $thumb-sizes {
-    img.thumb-#{$name},
-    .thumb-#{$name} img {
-        @include broken-image;
-        display: inline-block;
-        width: $size;
-        height: auto;
-        aspect-ratio: 1;
-        object-fit: cover;
-        font-size: 0;
+.thumb-xs {
+    --thumbnail-size: 34px;
+}
+.thumb-sm {
+    --thumbnail-size: 40px;
+}
+.thumb-md {
+    --thumbnail-size: 3.5rem;
+}
+img.thumb-xs,
+.thumb-xs img,
+img.thumb-sm,
+.thumb-sm img,
+img.thumb-md,
+.thumb-md img {
+    position: relative;
 
-        &::after {
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23868e96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E")
-                center /
-                50%
-                50%
-                no-repeat;
-        }
+    &::before,
+    &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+    &::before {
+        content: "";
+        background-color: var(--tertiary);
+    }
+    &::after {
+        content: "";
+        display: grid;
+        place-content: center;
+        text-align: center;
+    }
+    display: inline-block;
+    inline-size: var(--thumbnail-size);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    font-size: 0;
+
+    &::after {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23868e96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E")
+            center / 50% 50% no-repeat;
     }
 }
 
@@ -148,8 +174,8 @@
 
 .bottom-left {
     position: absolute !important;
-    bottom: 1px;
-    left: 0;
+    inset-block-end: 1px;
+    inset-inline-start: 0;
 }
 
 .cursor {
@@ -174,11 +200,11 @@
 }
 
 .divider {
-    border-bottom: 1px solid rgba(233, 236, 239, 0.05);
+    border-block-end: 1px solid rgba(233, 236, 239, 0.05);
 }
 
 .border-dashed {
-    border: 1px dashed $border-color !important;
+    border: 1px dashed var(--rule) !important;
 }
 
 .content-read {

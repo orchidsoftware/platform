@@ -1,23 +1,23 @@
 .block-editor-wrapper {
     max-width: 48rem;
     min-width: 0;
-    border: 1px solid var(--bs-border-color, #dee2e6);
+    border: 1px solid var(--rule, #dee2e6);
     border-radius: 0.375rem;
     background: #fff;
-    color: var(--bs-body-color, #212529);
+    color: var(--text, #212529);
 
     &:focus-within {
-        border-color: var(--bs-primary, #0078d4);
+        border-color: var(--primary, #0078d4);
         box-shadow: 0 0 0 0.2rem rgba(0, 120, 212, 0.15);
     }
 
     &[data-block-editor-readonly-value="true"],
     &[data-block-editor-disabled-value="true"] {
-        background: var(--bs-tertiary-bg, #f8f9fa);
+        background: var(--tertiary, #f8f9fa);
     }
 
     &:has(textarea.is-invalid) {
-        border-color: var(--bs-danger, #dc3545);
+        border-color: var(--danger, #dc3545);
     }
 }
 
@@ -52,11 +52,11 @@
 }
 
 .block-editor-add-above {
-    margin-bottom: -0.125rem;
+    margin-block-end: -0.125rem;
 }
 
 .block-editor-add-below {
-    margin-top: -0.125rem;
+    margin-block-start: -0.125rem;
 }
 
 .block-editor-add-button {
@@ -68,16 +68,16 @@
     padding: 0;
     border: 0;
     border-radius: 0.25rem;
-    background: var(--bs-body-bg);
-    color: var(--bs-secondary-color);
+    background: var(--canvas);
+    color: var(--muted);
     line-height: 1;
-    box-shadow: 0 0 0 1px var(--bs-border-color);
+    box-shadow: 0 0 0 1px var(--rule);
 }
 
 .block-editor-add-button:hover,
 .block-editor-add-button:focus {
-    background: var(--bs-tertiary-bg);
-    color: var(--bs-body-color);
+    background: var(--tertiary);
+    color: var(--text);
 }
 
 .block-editor-content {
@@ -89,8 +89,8 @@
 
 .block-editor-block:hover .block-editor-content,
 .block-editor-block:focus-within .block-editor-content {
-    border-color: var(--bs-border-color);
-    background: var(--bs-body-bg);
+    border-color: var(--rule);
+    background: var(--canvas);
 }
 
 .block-editor-header {
@@ -98,13 +98,13 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    margin-block-end: 0.5rem;
 }
 
 .block-editor-label {
     flex: 0 0 auto;
-    padding-top: 0.3125rem;
-    color: var(--bs-secondary-color);
+    padding-block-start: 0.3125rem;
+    color: var(--muted);
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -149,8 +149,8 @@
 .block-editor-code-language {
     height: 1.5rem;
     width: auto;
-    padding-top: 0.125rem;
-    padding-bottom: 0.125rem;
+    padding-block-start: 0.125rem;
+    padding-block-end: 0.125rem;
     font-size: 0.75rem;
 }
 
@@ -165,8 +165,8 @@
 .block-editor-code-language {
     width: 6rem;
     min-width: 5rem;
-    padding-right: 0.375rem;
-    padding-left: 0.375rem;
+    padding-inline-end: 0.375rem;
+    padding-inline-start: 0.375rem;
 }
 
 .block-editor-remove {
@@ -188,11 +188,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
-    margin-bottom: 0.5rem;
+    margin-block-end: 0.5rem;
     padding: 0.375rem;
-    border: 1px solid var(--bs-border-color);
+    border: 1px solid var(--rule);
     border-radius: 0.375rem;
-    background: var(--bs-body-bg);
+    background: var(--canvas);
     box-shadow: 0 0.375rem 1rem rgba(0, 0, 0, 0.12);
 }
 
@@ -212,13 +212,13 @@
     border: 0;
     border-radius: 0.25rem;
     background: transparent;
-    color: var(--bs-body-color);
+    color: var(--text);
     font-size: 0.75rem;
     font-weight: 600;
 }
 
 .block-editor-inline-button:hover {
-    background: var(--bs-tertiary-bg);
+    background: var(--tertiary);
 }
 
 .block-editor-body {
@@ -235,7 +235,7 @@
 
 .block-editor-body:empty::before {
     content: attr(data-placeholder);
-    color: var(--bs-secondary-color);
+    color: var(--muted);
     pointer-events: none;
 }
 
@@ -267,14 +267,14 @@ h6.block-editor-heading {
 }
 
 .block-editor-quote {
-    padding-left: 0.75rem;
-    border-left: 0.25rem solid var(--bs-border-color);
-    color: var(--bs-secondary-color);
+    padding-inline-start: 0.75rem;
+    border-inline-start: 0.25rem solid var(--rule);
+    color: var(--muted);
 }
 
 .block-editor-list {
     margin: 0;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
     line-height: 1.45;
 }
 
@@ -286,7 +286,7 @@ h6.block-editor-heading {
 
 .block-editor-list li:empty::before {
     content: attr(data-placeholder);
-    color: var(--bs-secondary-color);
+    color: var(--muted);
     pointer-events: none;
 }
 
@@ -302,7 +302,7 @@ h6.block-editor-heading {
     max-height: 26rem;
     object-fit: contain;
     border-radius: 0.375rem;
-    background-color: var(--bs-tertiary-bg);
+    background-color: var(--tertiary);
 }
 
 .block-editor-image-actions {
@@ -314,7 +314,7 @@ h6.block-editor-heading {
 
 .block-editor-image-name {
     overflow: hidden;
-    color: var(--bs-secondary-color);
+    color: var(--muted);
     font-size: 0.8125rem;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -335,13 +335,13 @@ h6.block-editor-heading {
 }
 
 .block-editor-code-input {
-    font-family: var(--bs-font-monospace);
+    font-family: var(--type-mono);
 }
 
 .block-editor-embed-preview {
     overflow: hidden;
     border-radius: 0.375rem;
-    background: var(--bs-tertiary-bg);
+    background: var(--tertiary);
 }
 
 .block-editor-embed-preview iframe {
@@ -373,7 +373,7 @@ h6.block-editor-heading {
     }
 
     .block-editor-label {
-        padding-top: 0;
+        padding-block-start: 0;
     }
 
     .block-editor-tools {

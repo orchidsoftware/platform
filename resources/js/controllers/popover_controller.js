@@ -1,27 +1,17 @@
 import ApplicationController from "./application_controller";
-import { Popover } from "bootstrap";
+import { attachHint } from "../helpers/hint";
 
 export default class extends ApplicationController {
-    /**
-     *
-     */
     connect() {
-        this.popover = new Popover(this.element);
+        const { bsContent, bsPlacement } = this.element.dataset;
+        this.disposeHint = attachHint(this.element, {
+            text: bsContent,
+            placement: bsPlacement,
+            type: "popover",
+        });
     }
 
-    /**
-     *
-     * @param event
-     */
-    trigger(event) {
-        event.preventDefault();
-        this.popover.toggle();
-    }
-
-    /**
-     * Destroy popover on disconnect
-     */
     disconnect() {
-        this.popover.dispose();
+        this.disposeHint?.();
     }
 }

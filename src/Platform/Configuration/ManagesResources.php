@@ -7,7 +7,6 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
-use Orchid\Support\Locale;
 use RuntimeException;
 
 trait ManagesResources
@@ -68,14 +67,6 @@ trait ManagesResources
             ->useManifestFilename('manifest.json')
             ->useStyleTagAttributes(['data-turbo-track' => 'reload'])
             ->useScriptTagAttributes(['data-turbo-track' => 'reload'])
-            ->withEntryPoints(['resources/js/app.js', 'resources/sass/app.scss'])
-            ->createAssetPathsUsing(function (string $path, ?bool $secure) {
-
-                if (Locale::isRtl() && Str::endsWith($path, '.css')) {
-                    $path = Str::replaceLast('.css', '.rtl.css', $path);
-                }
-
-                return asset($path, $secure);
-            });
+            ->withEntryPoints(['resources/js/app.js', 'resources/css/app.css']);
     }
 }

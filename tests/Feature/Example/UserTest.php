@@ -33,7 +33,9 @@ class UserTest extends TestFeatureCase
 
         $response->assertOk()
             ->assertSee($this->createAdminUser()->name)
-            ->assertSee($this->createAdminUser()->email);
+            ->assertSee($this->createAdminUser()->email)
+            ->assertSee('<meta name="color-scheme" content="light dark">', false)
+            ->assertSee('<dialog', false);
     }
 
     public function testRouteSystemsUsersCreate(): void

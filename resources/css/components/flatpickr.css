@@ -4,7 +4,7 @@
 
 .flatpickr-input {
     &.form-control[readonly] {
-        background: $white;
-        color: $black;
+        background: var(--surface);
+        color: var(--heading);
     }
 }

@@ -7,11 +7,11 @@
     }
     .modal-content {
         overflow: hidden;
-        border-radius: $border-radius;
+        border-radius: var(--radius);
         box-shadow: none;
     }
     .modal-header {
-        border-bottom: 0;
+        border-block-end: 0;
         padding: 1.5rem 1.5rem 0 1.5rem;
         p {
             color: #8b91a0;
@@ -28,10 +28,10 @@
         }
     }
     .modal-footer {
-        @extend .border-top;
-        @extend .bg-light;
+        border-block-start: 1px solid var(--rule);
+        background-color: var(--subtle);
         box-shadow: none;
-        margin-top: 0;
+        margin-block-start: 0;
         padding: 15px 25px;
 
         &:has(> [hidden]:only-child) {
@@ -60,9 +60,9 @@
         &.stick-up {
             .modal-dialog {
                 transform: translate3d(0, -100%, 0);
-                margin-top: -5px;
+                margin-block-start: -5px;
             }
-            &.show {
+            &:open {
                 .modal-dialog {
                     transform: translate3d(0, 0, 0);
                 }
@@ -71,9 +71,9 @@
 
         &.slide-up {
             height: 100%;
-            top: auto;
+            inset-block-start: auto;
 
-            &.show {
+            &:open {
                 .modal-dialog {
                     transform: translate3d(0, 0, 0);
                 }
@@ -95,7 +95,7 @@
         &.center-scale {
             transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
 
-            &.show {
+            &:open {
                 .modal-dialog {
                     opacity: 1;
                     transform: scale(1);
@@ -110,8 +110,8 @@
             background-color: rgba(255, 255, 255, 0);
             transition: background-color 0.3s;
             & > .close {
-                margin-top: 20px;
-                margin-right: 20px;
+                margin-block-start: 20px;
+                margin-inline-end: 20px;
                 opacity: 0.6;
                 & > i {
                     font-size: 16px;
@@ -127,10 +127,10 @@
                 border: 0;
                 background: transparent;
                 .modal-header {
-                    border-bottom: 0;
+                    border-block-end: 0;
                 }
             }
-            &.show {
+            &:open {
                 background-color: rgba(255, 255, 255, 0.85);
                 .modal-dialog {
                     opacity: 1;
@@ -145,19 +145,19 @@
         &.slide-right {
             .close {
                 position: absolute;
-                top: 1.5em;
-                right: 0;
-                margin-right: 10px;
+                inset-block-start: 1.5em;
+                inset-inline-end: 0;
+                margin-inline-end: 10px;
                 z-index: 10;
             }
-            &.show {
+            &:open {
                 .modal-dialog {
                     transform: translate3d(0, 0, 0);
                 }
             }
             .modal-dialog {
                 position: absolute;
-                right: 0;
+                inset-inline-end: 0;
                 margin: 0;
                 transform: translate3d(100%, 0, 0);
                 .modal-content-wrapper {
@@ -193,20 +193,12 @@
 }
 
 .modal-compact {
-    --bs-modal-width: 25rem;
+    --dialog-width: 25rem;
 }
 
 .fill-in-modal {
-    .modal-backdrop {
+    .modal::backdrop {
         background-color: transparent;
-    }
-}
-
-.modal-backdrop {
-    opacity: 0;
-    transition: none;
-    &.fade {
-        transition: opacity 200ms ease-in-out;
     }
 }
 

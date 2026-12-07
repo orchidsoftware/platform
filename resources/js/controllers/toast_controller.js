@@ -1,5 +1,4 @@
 import ApplicationController from "./application_controller";
-import { Toast } from "bootstrap";
 
 export default class extends ApplicationController {
     /**
@@ -34,6 +33,7 @@ export default class extends ApplicationController {
         const toast = this.template.content
             .querySelector(".toast")
             .cloneNode(true);
+        toast.dataset.turboTemporary = "";
 
         toast.innerHTML = toast.innerHTML
             .replace(/{message}/, message)
@@ -44,20 +44,27 @@ export default class extends ApplicationController {
     }
 
     showAllToasts() {
-        this.element.querySelectorAll(".toast").forEach(el => {
-            if (Toast.getInstance(el) !== null) {
-                return;
-            }
+        this.element.querySelectorAll(".toast:not(.show)").forEach(toast => {
+            toast.classList.add("show");
+            if (toast.dataset.bsAutohide === "false") return;
 
-            el.addEventListener(
-                "hidden.bs.toast",
-                event => {
-                    event.target.remove();
-                },
-                { once: true }
-            );
+            let timer;
+            const pause = () => clearTimeout(timer);
+            const resume = () => {
+                pause();
+                if (!toast.matches(":hover, :focus-within")) {
+                    timer = setTimeout(
+                        () => toast.remove(),
+                        Number(toast.dataset.bsDelay ?? 5000)
+                    );
+                }
+            };
 
-            new Toast(el).show();
+            toast.addEventListener("pointerenter", pause);
+            toast.addEventListener("pointerleave", resume);
+            toast.addEventListener("focusin", pause);
+            toast.addEventListener("focusout", () => queueMicrotask(resume));
+            resume();
         });
     }
 }

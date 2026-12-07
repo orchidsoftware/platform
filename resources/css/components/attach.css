@@ -13,13 +13,31 @@
         aspect-ratio: 1/1;
         width: 100%;
         border: 1px solid #000;
-        @include broken-image(attr(title));
+        position: relative;
+
+        &::before,
+        &::after {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+        &::before {
+            content: "";
+            background-color: var(--tertiary);
+        }
+        &::after {
+            content: attr(title);
+            display: grid;
+            place-content: center;
+            text-align: center;
+        }
 
         &::after {
             text-wrap: pretty;
             word-break: break-word;
-            @extend .p-3;
-            @extend .small;
+            padding: 1rem;
+            font-size: var(--font-small);
         }
     }
 
@@ -47,6 +65,6 @@
 
 .was-validated {
     .attach-image-placeholder:has(input:invalid) {
-        border: 1px solid $danger !important;
+        border: 1px solid var(--danger) !important;
     }
 }

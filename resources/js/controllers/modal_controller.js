@@ -1,5 +1,4 @@
 import ApplicationController from "./application_controller";
-import { Modal } from "bootstrap";
 
 export default class extends ApplicationController {
     static values = {
@@ -40,12 +39,11 @@ export default class extends ApplicationController {
      */
     connect() {
         // Add event listeners for modal show and hide events
-        this.element.addEventListener("shown.bs.modal", this.show);
-        this.element.addEventListener("hide.bs.modal", this.hidden);
+        this.element.addEventListener("close", this.hidden);
 
         // Show the modal if the 'open' value is true
         if (this.openValue) {
-            new Modal(this.element).show();
+            this.showModal();
         }
 
         // Open the last opened modal if validation errors are present
@@ -54,15 +52,13 @@ export default class extends ApplicationController {
 
     disconnect() {
         // Remove event listeners when the controller disconnects
-        this.element.removeEventListener("shown.bs.modal", this.show);
-        this.element.removeEventListener("hide.bs.modal", this.hidden);
+        this.element.removeEventListener("close", this.hidden);
     }
 
     /**
      * Handle the modal show event.
-     * @param event - The event object for the 'shown.bs.modal' event.
      */
-    show(event) {
+    show() {
         this.updateTurboCacheControl("no-cache");
 
         // Focus on the element with 'autofocus' attribute, if available
@@ -71,9 +67,8 @@ export default class extends ApplicationController {
 
     /**
      * Handle the modal hide event.
-     * @param event - The event object for the 'hide.bs.modal' event.
      */
-    hidden(event) {
+    hidden() {
         this.updateTurboCacheControl("cache");
 
         // Clear the stored last open modal from session storage
@@ -111,8 +106,14 @@ export default class extends ApplicationController {
         // Store the last open modal options
         this.storeLastOpenModal(options);
 
-        // Toggle the modal visibility
-        new Modal(this.element).toggle();
+        this.showModal();
+    }
+
+    showModal() {
+        if (this.element.open) return;
+
+        this.element.showModal();
+        this.show();
     }
 
     /**

@@ -1,0 +1,17 @@
+.leaflet-touch .leaflet-control-zoom-in,
+.leaflet-touch .leaflet-control-zoom-out {
+    font-size: 1rem;
+}
+.osmap-map {
+    .leaflet-top,
+    .leaflet-bottom {
+        z-index: calc(var(--layer-dropdown) - 1);
+    }
+}
+
+.leaflet-container a {
+    color: light-dark(#0078a8, var(--focus));
+}
+.leaflet-container .leaflet-bar a {
+    color: #000;
+}

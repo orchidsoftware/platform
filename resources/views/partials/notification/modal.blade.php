@@ -1,5 +1,4 @@
-<div class="modal fade center-scale"
-     tabindex="-1"
+<dialog class="modal fade center-scale"
      data-controller="modal"
      role="dialog"
      id="notification-modal"
@@ -44,4 +43,4 @@
             </div>
         </div>
     </div>
-</div>
+</dialog>

@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
         @yield('title', config('app.name'))
         @hasSection('title')
@@ -16,6 +16,7 @@
     <meta name="csrf_token" content="{{ csrf_token() }}" id="csrf_token">
     <meta name="auth" content="{{ Auth::check() }}" id="auth">
 
+    <meta name="color-scheme" content="light dark">
     {{ Orchid::vite() }}
 
     @stack('head')
@@ -46,7 +47,7 @@
     @endif
 </head>
 
-<body class="{{ \Orchid\Support\Names::getPageNameClass() }}" data-controller="pull-to-refresh">
+<body @class([\Orchid\Support\Names::getPageNameClass(), 'users-screen' => request()->routeIs('orchid.users', 'orchid.users.create', 'orchid.users.edit')]) data-controller="pull-to-refresh">
 
 <div class="container-fluid" data-controller="@yield('controller')" @yield('controller-data')>
 

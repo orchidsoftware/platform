@@ -8,7 +8,7 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="utm-{{$id}}" tabindex="-1" role="dialog" aria-hidden="true">
+    <dialog class="modal fade" id="utm-{{$id}}" role="dialog">
         <div class="modal-dialog modal-fullscreen-md-down modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -72,5 +72,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 </div>

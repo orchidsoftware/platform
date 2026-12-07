@@ -1,5 +1,4 @@
 import ApplicationController from "./application_controller";
-import { Modal } from "bootstrap";
 
 export default class extends ApplicationController {
     /**
@@ -35,7 +34,7 @@ export default class extends ApplicationController {
         this.setButton(options.button).setMessage(options.message);
 
         this.element.addEventListener(
-            "hidden.bs.modal",
+            "close",
             () => {
                 if (options.trigger?.isConnected) {
                     options.trigger.focus();
@@ -53,6 +52,6 @@ export default class extends ApplicationController {
             });
         });
 
-        new Modal(this.element).show(options.trigger);
+        this.element.showModal();
     }
 }

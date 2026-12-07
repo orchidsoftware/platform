@@ -3,7 +3,6 @@ import { resolve } from "path";
 import fs from "fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import viteRtlCssPlugin from "vite-plugin-rtl-css";
 import manifestSRI from "vite-plugin-manifest-sri";
 
 /**
@@ -72,20 +71,14 @@ function addQueryHashToManifest() {
 
 export default defineConfig(() => {
     return {
-        plugins: [viteRtlCssPlugin(), manifestSRI(), addQueryHashToManifest()],
-        css: {
-            preprocessorOptions: {
-                scss: {
-                    additionalData: `@use "sass:color";`,
-                },
-            },
-        },
+        plugins: [manifestSRI(), addQueryHashToManifest()],
         build: {
             outDir: "public",
             emptyOutDir: false,
+            cssTarget: "esnext",
             manifest: "manifest.json",
             rollupOptions: {
-                input: ["resources/js/app.js", "resources/sass/app.scss"],
+                input: ["resources/js/app.js", "resources/css/app.css"],
                 output: {
                     assetFileNames: "assets/[name].[ext]",
                     chunkFileNames: "assets/[name].js",

@@ -2,7 +2,7 @@
     max-width: 600px;
 
     .markup-editor {
-        background: $white;
+        background: var(--surface);
         border-radius: 0.125rem;
     }
 
@@ -17,12 +17,12 @@
 
     .cm-scroller {
         min-height: inherit;
-        font-family: $font-family-monospace;
+        font-family: var(--type-mono);
         font-size: 0.875rem;
         line-height: 1.6;
     }
 
     .cm-placeholder {
-        color: $text-muted;
+        color: var(--control-placeholder);
     }
 }

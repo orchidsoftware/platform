@@ -1,0 +1,72 @@
+:root {
+    color-scheme: light dark;
+    font-size: 95%;
+
+    --step: 0.25rem;
+    --inset: calc(6 * var(--step));
+    --gutter: calc(3 * var(--step));
+    --radius: calc(2 * var(--step));
+    --radius-small: 0.35rem;
+    --radius-large: 0.685rem;
+    --radius-control: 0.2rem;
+    --stroke: 1px;
+    --type:
+        system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+        "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --type-mono:
+        SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+    --font-small: 0.875rem;
+    --leading: 1.5;
+    --control-height: 2.45rem;
+    --sidebar-width: 20em;
+    --sidebar-max-width: 280px;
+
+    --canvas: light-dark(#edeef0, #15141a);
+    --surface: light-dark(#fff, #222128);
+    --subtle: light-dark(#f8f9fa, #292831);
+    --tertiary: light-dark(#f8f9fa, #292831);
+    --text: light-dark(#394247, #dfdfe5);
+    --heading: light-dark(#15141a, #f8f7fd);
+    --muted: light-dark(rgb(33 37 41 / 75%), #b5b4c0);
+    --label: light-dark(#444054, #d6d3e4);
+    --link: light-dark(#171b1d, #edeaf7);
+    --link-hover: light-dark(#000, #fff);
+    --control: light-dark(rgb(21 20 26 / 10%), #777484);
+    --control-placeholder: light-dark(#667780, var(--muted));
+    --rule: light-dark(#e9ecef, #3e3b48);
+    --table-rule: light-dark(#eff1f4, #3e3b48);
+    --danger: light-dark(#d13438, #ffa1a7);
+    --focus: light-dark(#0099bc, #8bdfff);
+    --focus-ring: light-dark(rgb(0 120 212 / 25%), rgb(139 223 255 / 40%));
+    --focus-width: var(--step);
+    --control-focus-border: light-dark(#80bcea, var(--focus));
+    --control-focus-bg: light-dark(#edeeee, var(--subtle));
+    --control-focus-shadow: 0 0 0 var(--focus-width) var(--focus-ring);
+    --primary: #0078d4;
+    --secondary: light-dark(#6c757d, #aaa7b5);
+    --success: light-dark(#107c10, #8ee391);
+    --warning: light-dark(#ffb900, #ffd373);
+    --info: light-dark(#0099bc, #8bdfff);
+    --purple: light-dark(#8764b8, #cbb4f4);
+    --pink: light-dark(#c239b3, #efa5e4);
+    --inverse: #1c1b22;
+    --inverse-text: #f8f7fd;
+    --shadow: 0 0.125rem 0.25rem rgb(21 20 26 / 7.5%);
+    --layer-dropdown: 1000;
+    --layer-fixed: 1030;
+}
+
+:root[data-orchid-theme="light"] {
+    color-scheme: light;
+}
+:root[data-orchid-theme="dark"],
+.aside {
+    color-scheme: dark;
+}
+
+.aside {
+    --heading: #fff;
+    --muted: rgb(222 226 230 / 75%);
+}

@@ -27,7 +27,7 @@
         </div>
     @endempty
 
-    <div class="markdown-editor border" data-markdown-target="editor"></div>
+    <div class="markdown-editor form-control border" data-markdown-target="editor"></div>
 
     <textarea
         data-markdown-target="textarea"

@@ -1,6 +1,5 @@
 import ApplicationController from "./application_controller";
 import Cropper from "cropperjs";
-import { Modal } from "bootstrap";
 import { uploadFile } from "../helpers/upload";
 
 export default class extends ApplicationController {
@@ -54,16 +53,8 @@ export default class extends ApplicationController {
         });
     }
 
-    /**
-     *
-     * @returns {Modal}
-     */
     getModal() {
-        if (!this.modal) {
-            this.modal = new Modal(this.element.querySelector(".modal"));
-        }
-
-        return this.modal;
+        return this.element.querySelector("dialog");
     }
 
     /**
@@ -74,11 +65,14 @@ export default class extends ApplicationController {
     upload(event) {
         let maxFileSize = this.data.get("max-file-size");
 
+        const [file] = event.target.files;
+        if (!file) return;
+
         if (this.keepOriginalTypeValue) {
-            this.typeValue = event.target.files[0].type;
+            this.typeValue = file.type;
         }
 
-        if (event.target.files[0].size / 1024 / 1024 > maxFileSize) {
+        if (file.size / 1024 / 1024 > maxFileSize) {
             this.toast(
                 this.maxSizeMessageValue.replace(/{value}/, maxFileSize)
             );
@@ -86,19 +80,14 @@ export default class extends ApplicationController {
             return;
         }
 
-        if (!event.target.files[0]) {
-            this.getModal().show();
-            return;
-        }
-
         let reader = new FileReader();
-        reader.readAsDataURL(event.target.files[0]);
+        reader.readAsDataURL(file);
 
         reader.onloadend = () => {
             this.cropper.replace(reader.result);
         };
 
-        this.getModal().show();
+        this.getModal().showModal();
     }
 
     /**
@@ -109,7 +98,7 @@ export default class extends ApplicationController {
             return;
         }
 
-        this.getModal().show();
+        this.getModal().showModal();
     }
 
     /**
@@ -157,9 +146,7 @@ export default class extends ApplicationController {
                             .querySelector(".cropper-path")
                             .dispatchEvent(new Event("change"));
 
-                        console.log(this.getModal(), this.getModal().hide());
-
-                        this.getModal().hide();
+                        this.getModal().close();
                     })
                     .catch(error => {
                         this.alert(

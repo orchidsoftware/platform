@@ -1,6 +1,7 @@
 <div
     class="mb-3"
     data-controller="tabs"
+    data-action="keydown->tabs#navigate"
     data-tabs-slug="{{$templateSlug}}"
     data-tabs-active-tab="{{$activeTab}}"
 >
