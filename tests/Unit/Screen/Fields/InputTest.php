@@ -93,6 +93,33 @@ class InputTest extends TestFieldsUnitCase
         $this->assertStringNotContainsString('required', $input);
     }
 
+    public function testReadonlyRangeRetainsItsSubmittedValue(): void
+    {
+        $input = Input::make('amount')->type('range')->readonly()->value(25)->min(10)->max(30)->form('external');
+        $document = new \DOMDocument;
+        $document->loadHTML(self::renderField($input));
+        $xpath = new \DOMXPath($document);
+
+        $this->firstElement($xpath, '//input[@disabled and @data-field-readonly]');
+        $value = $this->firstElement($xpath, '//input[@hidden and not(@disabled)]');
+
+        $this->assertSame('range', $value->getAttribute('type'));
+        $this->assertSame('amount', $value->getAttribute('name'));
+        $this->assertSame('25', $value->getAttribute('value'));
+        $this->assertSame('external', $value->getAttribute('form'));
+    }
+
+    public function testDisabledReadonlyRangeDoesNotSubmitAValue(): void
+    {
+        $input = Input::make('amount')->type('range')->readonly()->disabled()->value(25);
+        $document = new \DOMDocument;
+        $document->loadHTML(self::renderField($input));
+        $xpath = new \DOMXPath($document);
+
+        $this->firstElement($xpath, '//input[@name="amount" and @disabled]');
+        $this->assertSame(1, $document->getElementsByTagName('input')->length);
+    }
+
     public function testDataListAttribute(): void
     {
         $input = (string) Input::make('browser')->datalist([

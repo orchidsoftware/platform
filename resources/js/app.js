@@ -114,6 +114,8 @@ document.addEventListener(
             const dialog = targetFor(trigger);
             if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
 
+            // Let the dialog restore focus to the control that opened it.
+            trigger.focus({ preventScroll: true });
             const controller = application.getControllerForElementAndIdentifier(
                 dialog,
                 "modal"

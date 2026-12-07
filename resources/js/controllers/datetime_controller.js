@@ -63,7 +63,15 @@ export default class extends ApplicationController {
             }
         });
 
-        this.fp = flatpickr(this.element.querySelector("input"), config);
+        const input = this.element.querySelector("input");
+        if (input.readOnly || input.matches(":disabled")) {
+            config.allowInput = false;
+            config.clickOpens = false;
+            config.disableMobile = true;
+            config.inline = false;
+        }
+
+        this.fp = flatpickr(input, config);
     }
 
     disconnect() {
@@ -76,14 +84,31 @@ export default class extends ApplicationController {
      * @param event
      */
     setValue(event) {
-        const value = JSON.parse(event.target.dataset.value);
-        this.fp.setDate(value, true);
+        if (this.locked) return;
+
+        const value = JSON.parse(event.currentTarget.dataset.value);
+        // Flatpickr's redraw hooks expect a calendar on desktop.
+        this.fp.setDate(value, !this.fp.isMobile);
+
+        if (this.fp.isMobile) {
+            this.fp.input.dispatchEvent(new Event("change", { bubbles: true }));
+            this.fp.input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
     }
 
     /**
      * Clear input time
      */
     clear() {
+        if (this.locked) return;
+
         this.fp.clear();
+    }
+
+    get locked() {
+        return (
+            this.element.hasAttribute("data-field-readonly") ||
+            this.fp.input.matches(":disabled")
+        );
     }
 }

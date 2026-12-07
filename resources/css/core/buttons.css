@@ -61,11 +61,6 @@
     & + .btn {
         position: relative;
 
-        &:hover {
-            color: var(--btn-ink);
-            background: var(--btn-bg);
-            border-color: var(--btn-border);
-        }
         &:not(:last-child) {
             border-start-end-radius: 0;
             border-end-end-radius: 0;
@@ -79,22 +74,24 @@
         opacity: 0.65;
         pointer-events: none;
     }
-    &:checked + .btn {
+    &:enabled:not(:checked) + .btn:hover:not(:active) {
+        background: var(--subtle);
+    }
+    &:checked + .btn,
+    &:enabled + .btn:active {
         z-index: 1;
-        color: var(--btn-hover-ink);
-        background: var(--btn-active);
-        border-color: var(--btn-active-border);
+        color: var(--heading);
+        background: var(--canvas);
+        border-color: var(--control);
+    }
+    &:enabled + .btn:active {
+        background: var(--rule);
     }
     &:focus-visible + .btn {
         z-index: 1;
         outline: var(--focus-width) solid transparent;
-        border-color: var(--btn-hover-border);
-        box-shadow: 0 0 0 var(--focus-width)
-            color-mix(
-                in srgb,
-                color-mix(in srgb, var(--btn-ink) 15%, var(--btn-border)) 50%,
-                transparent
-            );
+        border-color: var(--control-focus-border);
+        box-shadow: var(--control-focus-shadow);
     }
 }
 

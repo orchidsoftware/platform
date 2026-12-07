@@ -20,8 +20,9 @@
     @endif
 
     @foreach($quickDates as $name => $value)
-        <label class="btn btn-default" data-action="click->datetime#setValue" data-value="{{ $value }}">
+        <button type="button" class="btn btn-default" data-action="click->datetime#setValue" data-value="{{ $value }}"
+                @disabled(($attributes['disabled'] ?? false) || ($attributes['readonly'] ?? false))>
             {{ $name }}
-        </label>
+        </button>
     @endforeach
 </div>

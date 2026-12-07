@@ -8,6 +8,7 @@
             data-show-label="{{ __('Show password') }}"
             data-hide-label="{{ __('Hide password') }}"
             data-action="click->password#change"
+            @disabled($attributes['disabled'] ?? false)
             aria-label="{{ __('Show password') }}">
 
         <span data-password-target="iconShow" aria-hidden="true">

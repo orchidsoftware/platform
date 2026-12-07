@@ -272,16 +272,16 @@ class ExampleFieldsScreen extends Screen
                     CheckBox::make('readonly_checkbox')
                         ->title('Readonly Checkbox')
                         ->placeholder('Remember me')
-                        ->disabled(),
+                        ->readonly(),
 
                     Group::make([
-                        Radio::make('radio')
+                        Radio::make('disabled_radio')
                             ->placeholder('Yes')
                             ->value(1)
                             ->title('Radio')
                             ->disabled(),
 
-                        Radio::make('radio')
+                        Radio::make('disabled_radio')
                             ->placeholder('No')
                             ->value(0)
                             ->disabled(),
@@ -290,10 +290,10 @@ class ExampleFieldsScreen extends Screen
                         ->alignEnd(),
 
                     TextArea::make('readonly_textarea')
-                        ->title('Readonlyd textarea')
-                        ->placeholder('Readonlyd textarea')
+                        ->title('Readonly textarea')
+                        ->placeholder('Readonly textarea')
                         ->rows(7)
-                        ->disabled(),
+                        ->readonly(),
 
                 ])->title('Input States'),
             ]),

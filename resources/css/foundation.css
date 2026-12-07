@@ -413,7 +413,13 @@ body {
         border-radius: 50%;
     }
     &:disabled {
+        pointer-events: none;
+        filter: none;
         opacity: 0.5;
+
+        ~ .form-check-label {
+            opacity: 0.5;
+        }
     }
     &:focus {
         border-color: var(--control-focus-border);
@@ -727,6 +733,7 @@ body {
 }
 
 .modal {
+    --modal-backdrop: color-mix(in srgb, var(--inverse) 80%, transparent);
     position: fixed;
     inset: 0;
     margin: auto;
@@ -741,7 +748,7 @@ body {
     overflow: auto;
     pointer-events: none;
     &::backdrop {
-        background: color-mix(in srgb, var(--inverse) 80%, transparent);
+        background: var(--modal-backdrop);
         pointer-events: auto;
     }
 }

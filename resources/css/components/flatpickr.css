@@ -2,9 +2,6 @@
     width: 100%;
 }
 
-.flatpickr-input {
-    &.form-control[readonly] {
-        background: var(--surface);
-        color: var(--heading);
-    }
+[data-field-readonly] .flatpickr-input[readonly] {
+    cursor: text;
 }

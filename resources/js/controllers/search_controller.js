@@ -13,7 +13,6 @@ export default class extends ApplicationController {
     static classes = ["hidden"];
 
     connect() {
-        this.index = -1;
         this.requestId = 0;
     }
 
@@ -111,44 +110,28 @@ export default class extends ApplicationController {
     }
 
     keydown(event) {
-        if (!this.items.length) {
+        const items = this.items;
+        if (!items.length) {
             return;
         }
 
-        switch (event.key) {
-            case "ArrowDown":
-                event.preventDefault();
-                this.move(1);
-                break;
-
-            case "ArrowUp":
-                event.preventDefault();
-                this.move(-1);
-                break;
-
-            case "Enter":
-                this.open();
-                break;
-        }
-    }
-
-    move(step) {
-        this.index += step;
-
-        if (this.index < 0) {
-            this.index = this.items.length - 1;
+        const item = event.target.closest("[data-search-item]");
+        if (event.key === "Enter" && event.target === item) {
+            event.preventDefault();
+            item.querySelector("a")?.click();
         }
 
-        if (this.index >= this.items.length) {
-            this.index = 0;
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+            return;
         }
 
-        this.items[this.index].focus();
-    }
-
-    open() {
-        const link = this.items[this.index]?.querySelector("a");
-        link?.click();
+        event.preventDefault();
+        const index = items.indexOf(item);
+        const next =
+            event.key === "ArrowDown"
+                ? (index + 1) % items.length
+                : (index <= 0 ? items.length : index) - 1;
+        items[next].focus();
     }
 
     get items() {

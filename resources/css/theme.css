@@ -69,4 +69,5 @@
 .aside {
     --heading: #fff;
     --muted: rgb(222 226 230 / 75%);
+    --nav-focus-shadow: 0 0 0 var(--focus-width) rgb(0 120 212 / 25%);
 }

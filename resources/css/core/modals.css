@@ -196,6 +196,41 @@
     --dialog-width: 25rem;
 }
 
+#search-modal {
+    .btn-close:focus-visible {
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &.fade {
+            transition:
+                display 340ms allow-discrete,
+                overlay 340ms allow-discrete !important;
+
+            &::backdrop {
+                background-color: transparent;
+                transition:
+                    background-color 150ms ease,
+                    display 150ms allow-discrete,
+                    overlay 150ms allow-discrete;
+            }
+            &:open::backdrop {
+                background-color: var(--modal-backdrop);
+            }
+
+            @starting-style {
+                &:open .modal-dialog {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+                &:open::backdrop {
+                    background-color: transparent;
+                }
+            }
+        }
+    }
+}
+
 .fill-in-modal {
     .modal::backdrop {
         background-color: transparent;

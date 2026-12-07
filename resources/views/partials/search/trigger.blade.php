@@ -6,7 +6,7 @@
                         data-bs-toggle="modal"
                         data-bs-target="#search-modal"
                         aria-label="{{ __('Search') }}"
-                        class="form-control bg-dark text-white text-start">
+                        class="search-trigger form-control bg-dark text-white text-start">
                     <span class="opacity-50">{{ __('What to search...') }}</span>
                 </button>
                 <div class="input-icon-addon">

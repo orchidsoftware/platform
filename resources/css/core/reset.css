@@ -421,10 +421,6 @@ legend {
     }
 }
 
-.aside .nav-pills {
-    --nav-focus-shadow: 0 0 0 var(--focus-width) rgb(0 120 212 / 25%);
-}
-
 .nav-pills {
     --nav-highlight: var(--canvas);
     --nav-active: var(--canvas);

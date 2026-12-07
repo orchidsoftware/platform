@@ -33,15 +33,19 @@
         }
     }
 
-    &:disabled,
-    fieldset[disabled] & {
+    &:disabled {
         background: var(--rule);
         color: var(--muted);
+        cursor: default;
     }
 
-    &[readonly]:not(:disabled) {
-        background: var(--surface);
-        color: var(--text);
+    &:is([readonly]:enabled, [data-field-readonly]) {
+        background: var(--canvas);
+        color: light-dark(#212529, var(--text));
+
+        &::placeholder {
+            color: var(--control-placeholder);
+        }
     }
 
     select {
@@ -71,9 +75,17 @@
     &[type="file"] {
         overflow: hidden;
 
-        &:hover:not(:disabled)::file-selector-button {
-            background: var(--rule);
+        &:enabled:not([readonly]) {
+            cursor: pointer;
+
+            &:hover::file-selector-button {
+                background: var(--rule);
+            }
         }
+    }
+
+    &[type="color"]:enabled:not([readonly]) {
+        cursor: pointer;
     }
 }
 
@@ -211,6 +223,16 @@ button.input-icon-addon {
 .form-control,
 .form-range {
     max-width: 600px;
+}
+
+.aside .search-trigger {
+    --control-focus-shadow: var(--nav-focus-shadow);
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+
+    & + .input-icon-addon {
+        pointer-events: none;
+    }
 }
 
 /* Search result item hover/focus effect */

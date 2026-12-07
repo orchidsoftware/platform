@@ -1,7 +1,7 @@
 <div data-controller="input"
      data-input-mask="{{$mask ?? ''}}"
 >
-    <input {{ $attributes }}>
+    @include('orchid::partials.fields.nativeInput', ['input' => $attributes])
 </div>
 
 @empty(!$datalist)
