@@ -21,12 +21,22 @@ const owners = {
     "core/form.css": [
         ".form-control",
         ".form-select",
-        ".form-check-input",
-        ".form-range",
         ".input-group",
+        ".input-icon",
     ],
+    "core/form-choices.css": [
+        ".form-check",
+        ".form-check-input",
+        ".form-switch",
+    ],
+    "core/form-range.css": [".form-range"],
     "core/layout.css": [".layout", ".layout-wrapper"],
-    "core/modals.css": [".modal", ".modal-dialog", ".modal-content"],
+    "core/modals.css": [
+        ".modal",
+        ".modal-dialog",
+        ".modal-content",
+        ".modal-animated",
+    ],
     "core/navigation.css": [".nav", ".nav-link", ".nav-pills", ".breadcrumb"],
     "core/surfaces.css": [
         ".badge",
@@ -39,7 +49,8 @@ const owners = {
     "core/toolbar.css": [".command-bar", ".command-bar-panel"],
     "components/avatar.css": [".avatar", ".thumb-xs", ".thumb-sm", ".thumb-md"],
     "components/chart.css": [".chart-panel"],
-    "components/search.css": [".search-dialog", ".search-result-item"],
+    "components/image-preview.css": [".picture-preview", ".cropper-preview"],
+    "components/search.css": [".search-result-item"],
     "components/toast.css": [".toast"],
 };
 

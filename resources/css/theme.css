@@ -44,6 +44,13 @@
     --focus: light-dark(#0099bc, #8bdfff);
     --focus-ring: light-dark(rgb(0 120 212 / 25%), rgb(139 223 255 / 40%));
     --focus-width: var(--step);
+    --focus-outline-width: calc(2 * var(--stroke));
+    --focus-outline-color: var(--focus);
+    --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color);
+    --control-disabled-bg: var(--rule);
+    --control-disabled-ink: var(--muted);
+    --control-readonly-bg: var(--canvas);
+    --control-readonly-ink: light-dark(#212529, var(--text));
     --control-focus-border: light-dark(#80bcea, var(--focus));
     --control-focus-bg: light-dark(#edeeee, var(--subtle));
     --control-focus-shadow: 0 0 0 var(--focus-width) var(--focus-ring);
@@ -59,6 +66,12 @@
     --shadow: 0 0.125rem 0.25rem rgb(21 20 26 / 7.5%);
     --layer-dropdown: 1000;
     --layer-fixed: 1030;
+}
+
+@media (forced-colors: active) {
+    :root {
+        --focus-outline-color: Highlight;
+    }
 }
 
 :root[data-orchid-theme="light"] {

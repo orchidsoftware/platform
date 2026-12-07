@@ -4,8 +4,7 @@
         border: none !important;
     }
 
-    .form-control,
-    .select2-selection--single {
+    .form-control {
         border: none !important;
         height: 40px !important;
         font-weight: 400;

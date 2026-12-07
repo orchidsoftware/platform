@@ -1,0 +1,57 @@
+.form-range {
+    --range-thumb: var(--primary);
+    --range-track: var(--rule);
+    --range-shadow: none;
+    appearance: none;
+    inline-size: 100%;
+    max-inline-size: var(--field-max-width);
+    block-size: 1.5rem;
+    padding: 0;
+    background: transparent;
+
+    &:active:not(:disabled) {
+        --range-thumb: light-dark(#b3d7f2, var(--focus));
+    }
+    &:focus-visible {
+        --range-shadow: 0 0 0 1px var(--canvas), var(--control-focus-shadow);
+        @media (forced-colors: none) {
+            outline: 0;
+        }
+        @media (forced-colors: active) {
+            outline: var(--focus-outline);
+            outline-offset: var(--focus-outline-width);
+        }
+    }
+    &:disabled {
+        --range-thumb: var(--muted);
+        pointer-events: none;
+    }
+    &::-webkit-slider-runnable-track {
+        block-size: 0.5rem;
+        background: var(--range-track);
+        border-radius: 1rem;
+    }
+    &::-moz-range-track {
+        block-size: 0.5rem;
+        background: var(--range-track);
+        border-radius: 1rem;
+    }
+    &::-webkit-slider-thumb {
+        appearance: none;
+        inline-size: 1rem;
+        block-size: 1rem;
+        margin-block-start: -0.25rem;
+        background: var(--range-thumb);
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: var(--range-shadow);
+    }
+    &::-moz-range-thumb {
+        inline-size: 1rem;
+        block-size: 1rem;
+        background: var(--range-thumb);
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: var(--range-shadow);
+    }
+}

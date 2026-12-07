@@ -8,6 +8,9 @@
 @import "./components/avatar.css";
 @import "./core/tables.css";
 @import "./core/form.css";
+@import "./core/form-choices.css";
+@import "./core/form-range.css";
+@import "./components/image-preview.css";
 @import "./components/flatpickr.css";
 @import "./components/quill.css";
 @import "./components/chart.css";

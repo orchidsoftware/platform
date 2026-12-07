@@ -1,0 +1,6 @@
+.picture-preview,
+.cropper-preview {
+    max-width: calc(var(--cropper-width, 600) * 1px);
+    max-height: calc(var(--cropper-height, 600) * 1px);
+    object-fit: cover;
+}

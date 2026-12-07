@@ -202,6 +202,12 @@
     &:hover {
         opacity: 0.75;
     }
+
+    &:focus-visible {
+        opacity: 1;
+        outline: var(--focus-outline);
+        outline-offset: var(--focus-outline-width);
+    }
 }
 .icon-link {
     display: inline-flex;
@@ -260,7 +266,7 @@
         box-shadow: var(--control-focus-shadow);
 
         @media (forced-colors: active) {
-            outline-color: Highlight;
+            outline-color: var(--focus-outline-color);
         }
     }
 }

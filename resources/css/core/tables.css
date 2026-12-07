@@ -77,9 +77,8 @@
             box-shadow: none;
         }
         &:focus-visible {
-            @media (forced-colors: none) {
-                outline: 0;
-            }
+            outline: var(--focus-outline);
+            outline-offset: calc(-1 * var(--focus-outline-width));
         }
     }
 

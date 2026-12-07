@@ -1,4 +1,4 @@
-.ts-wrapper.form-control {
+.ts-wrapper:is(.form-control, .form-select) {
     padding: 0;
 }
 
@@ -23,8 +23,38 @@
 }
 
 .ts-wrapper.focus {
-    border-color: var(--control-focus-border);
     box-shadow: var(--control-focus-shadow);
+
+    &:not(.is-invalid) {
+        --field-border: var(
+            --field-context-focus-border,
+            var(--control-focus-border)
+        );
+    }
+
+    @media (forced-colors: active) {
+        &:has(:focus-visible) {
+            outline: var(--focus-outline);
+            outline-offset: var(--focus-outline-width);
+        }
+    }
+}
+
+.ts-wrapper.disabled,
+select:disabled + .ts-wrapper {
+    --field-bg: var(--control-disabled-bg);
+    --field-ink: var(--control-disabled-ink);
+    cursor: default;
+    pointer-events: none;
+
+    .ts-control,
+    &.multi .ts-control > div {
+        color: var(--control-disabled-ink);
+    }
+
+    .ts-control {
+        opacity: 1;
+    }
 }
 
 .ts-control > input {

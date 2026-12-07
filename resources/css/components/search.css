@@ -1,38 +1,3 @@
-.search-dialog {
-    .btn-close:focus-visible {
-        opacity: 1;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        &.fade.center-scale {
-            transition:
-                display 340ms allow-discrete,
-                overlay 340ms allow-discrete !important;
-
-            &::backdrop {
-                background-color: transparent;
-                transition:
-                    background-color 150ms ease,
-                    display 150ms allow-discrete,
-                    overlay 150ms allow-discrete;
-            }
-            &:open::backdrop {
-                background-color: var(--modal-backdrop);
-            }
-
-            @starting-style {
-                &:open .modal-dialog {
-                    opacity: 0;
-                    transform: scale(0.8);
-                }
-                &:open::backdrop {
-                    background-color: transparent;
-                }
-            }
-        }
-    }
-}
-
 .aside .search-trigger {
     --control-focus-shadow: var(--nav-focus-shadow);
     -webkit-tap-highlight-color: transparent;
@@ -48,20 +13,14 @@
     &:is(:hover, :focus) {
         z-index: 1;
         background-color: color-mix(in srgb, var(--secondary) 10%, transparent);
-        @media (forced-colors: none) {
-            outline: none;
-        }
-
         .search-result-item-icon {
             visibility: visible;
         }
     }
 
-    @media (forced-colors: active) {
-        &:focus-visible {
-            outline: 2px solid Highlight;
-            outline-offset: -2px;
-        }
+    &:focus-visible {
+        outline: var(--focus-outline);
+        outline-offset: calc(-1 * var(--focus-outline-width));
     }
 }
 

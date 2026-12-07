@@ -2,12 +2,12 @@
     width: 100%;
 }
 
-[data-field-readonly] .flatpickr-input[readonly] {
-    cursor: text;
+/* Flatpickr sets readonly on its input when dates must be picked from the calendar. */
+.datetime-control:not([data-field-readonly]) {
+    --control-readonly-bg: var(--surface);
+    --control-readonly-ink: var(--heading);
 }
 
-.datetime-control:not([data-field-readonly])
-    .flatpickr-input[readonly]:not(:disabled) {
-    background-color: var(--surface);
-    color: var(--heading);
+.datetime-control[data-field-readonly] input[readonly]:enabled {
+    cursor: text;
 }
