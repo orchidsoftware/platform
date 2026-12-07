@@ -8,8 +8,6 @@
     --hint-tip-fill-y: 0px;
     position: fixed;
     inset: auto;
-    left: var(--hint-left, 0px);
-    top: var(--hint-top, 0px);
     margin: 0;
     inline-size: max-content;
     max-inline-size: min(276px, 100vw);
@@ -113,20 +111,4 @@
     border: 0;
     border-radius: var(--radius-control);
     text-align: center;
-}
-
-@supports (position-anchor: auto) and (left: anchor(left, 0px)) {
-    .orchid-hint {
-        position-anchor: auto;
-
-        /* Retain the chosen placement even when the invoker moves between events. */
-        left: calc(
-            anchor(left, var(--hint-source-x, 0px)) + var(--hint-left, 0px) -
-                var(--hint-source-x, 0px)
-        );
-        top: calc(
-            anchor(top, var(--hint-source-y, 0px)) + var(--hint-top, 0px) -
-                var(--hint-source-y, 0px)
-        );
-    }
 }

@@ -17,6 +17,7 @@
 @import "./components/leaflet.css";
 @import "./components/toast.css";
 @import "./components/hint.css";
+@import "./core/overlay-position.css";
 @import "./components/search.css";
 @import "./components/matrix.css";
 @import "./components/d2-grid.css";

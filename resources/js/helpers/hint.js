@@ -1,3 +1,5 @@
+import { anchorPopover } from "./overlay";
+
 let nextId = 0;
 
 export function attachHint(
@@ -240,10 +242,7 @@ function positionHint(hint, trigger, placement, gap) {
     const top = snap(Math.max(0, Math.min(y, viewportHeight - height)));
 
     hint.dataset.placement = side;
-    hint.style.setProperty("--hint-left", `${left}px`);
-    hint.style.setProperty("--hint-top", `${top}px`);
-    hint.style.setProperty("--hint-source-x", `${target.left}px`);
-    hint.style.setProperty("--hint-source-y", `${target.top}px`);
+    anchorPopover(hint, target, left, top);
     hint.style.setProperty(
         "--hint-trigger-span",
         `${side === "left" || side === "right" ? target.height : target.width}px`

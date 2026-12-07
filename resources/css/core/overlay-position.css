@@ -1,0 +1,18 @@
+.orchid-anchored-popover {
+    left: var(--popover-left);
+    top: var(--popover-top);
+
+    @supports (position-anchor: auto) and (left: anchor(left, 0px)) {
+        position-anchor: auto;
+
+        /* Keep the chosen placement as the invoker moves between events. */
+        left: calc(
+            anchor(left, var(--popover-source-x)) + var(--popover-left) -
+                var(--popover-source-x)
+        );
+        top: calc(
+            anchor(top, var(--popover-source-y)) + var(--popover-top) -
+                var(--popover-source-y)
+        );
+    }
+}

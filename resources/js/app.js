@@ -2,6 +2,7 @@ import * as Turbo from "@hotwired/turbo";
 import { Application } from "@hotwired/stimulus";
 import ApplicationController from "./controllers/application_controller";
 import Orchid from "./orchid";
+import { anchorPopover } from "./helpers/overlay";
 import { registerControllers } from "stimulus-vite-helpers";
 
 window.Turbo = Turbo;
@@ -35,8 +36,15 @@ function openDropdown(trigger) {
         return;
     }
 
+    // Measure the menu without the previous placement affecting its intrinsic width.
+    menu.classList.remove("orchid-anchored-popover");
     menu.showPopover({ source: trigger });
     trigger.ariaExpanded = "true";
+    positionDropdown(menu, trigger);
+    trigger.dispatchEvent(new Event("show.bs.dropdown", { bubbles: true }));
+}
+
+function positionDropdown(menu, trigger) {
     const anchor = trigger.getBoundingClientRect();
     const { width, height } = menu.getBoundingClientRect();
     const alignedRight =
@@ -60,9 +68,12 @@ function openDropdown(trigger) {
         ? snap(anchor.top - gap, origin?.top) - height
         : snap(anchor.bottom + gap, origin?.top);
 
-    menu.style.left = `${Math.max(4, Math.min(left, innerWidth - width - 4))}px`;
-    menu.style.top = `${Math.max(4, top)}px`;
-    trigger.dispatchEvent(new Event("show.bs.dropdown", { bubbles: true }));
+    anchorPopover(
+        menu,
+        anchor,
+        Math.max(4, Math.min(left, innerWidth - width - 4)),
+        Math.max(4, top)
+    );
 }
 
 const collapseTriggers = '[data-bs-toggle="collapse"]';
