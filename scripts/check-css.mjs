@@ -23,6 +23,7 @@ const owners = {
         ".form-select",
         ".input-group",
         ".input-icon",
+        ".form-horizontal",
     ],
     "core/form-choices.css": [
         ".form-check",
@@ -47,6 +48,8 @@ const owners = {
     ],
     "core/tables.css": [".table", ".table-responsive", ".pagination"],
     "core/toolbar.css": [".command-bar", ".command-bar-panel"],
+    "components/attach.css": [".attach", ".attach-grid"],
+    "components/block-editor.css": [".block-editor", ".block-editor-wrapper"],
     "components/avatar.css": [".avatar", ".thumb-xs", ".thumb-sm", ".thumb-md"],
     "components/chart.css": [".chart-panel"],
     "components/image-preview.css": [".picture-preview", ".cropper-preview"],

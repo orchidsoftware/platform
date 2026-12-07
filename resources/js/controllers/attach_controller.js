@@ -55,7 +55,7 @@ export default class extends ApplicationController {
     static targets = ["files", "preview", "container", "template", "nullable"];
 
     connect() {
-        const dropzone = this.element.querySelector(".sortable-dropzone");
+        const dropzone = this.previewTarget;
         if (this.previewElement !== dropzone) {
             this.attachmentValue.forEach(attachment =>
                 this.renderPreview(attachment)
@@ -202,7 +202,8 @@ export default class extends ApplicationController {
             this.countValue !== 0;
 
         this.containerTarget.classList.toggle("d-none", toggle);
-        this.filesTarget.disabled = toggle;
+        this.filesTarget.disabled =
+            toggle || this.filesTarget.hasAttribute("readonly");
 
         // Disable the nullable field if there is at least one valid value and the count equals 1.
         // If there are no values or if there are multiple values, the field will remain enabled and be sent to the server as `null`.

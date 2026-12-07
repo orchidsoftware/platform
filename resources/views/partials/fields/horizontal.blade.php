@@ -1,6 +1,6 @@
-<div class="form-group row row-cols-sm-2 align-items-stretch">
+<div class="form-group row form-horizontal">
     @if($field->has('title'))
-        <label for="{{ $field->get('id') }}" class="col-sm-3 text-wrap form-label text-balance">
+        <label for="{{ $field->get('id') }}" class="form-horizontal-label text-wrap form-label text-balance">
             {{ $field->get('title') }}
 
             <x-orchid-popover :content="$field->get('popover', '')"/>
@@ -11,7 +11,7 @@
         </label>
     @endif
 
-    <div class="col col-md-8">
+    <div class="form-horizontal-control">
         {!! $slot !!}
 
         @php

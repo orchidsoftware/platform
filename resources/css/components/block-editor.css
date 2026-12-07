@@ -1,6 +1,8 @@
 .block-editor-wrapper {
-    max-width: 48rem;
-    min-width: 0;
+    container: block-editor / inline-size;
+    inline-size: 100%;
+    max-inline-size: 48rem;
+    min-inline-size: 0;
     border: 1px solid var(--rule, #dee2e6);
     border-radius: 0.375rem;
     background: var(--surface);
@@ -22,8 +24,8 @@
 }
 
 .block-editor {
-    max-width: 48rem;
-    min-height: 12rem;
+    max-inline-size: 48rem;
+    min-block-size: 12rem;
     padding: 0.5rem 0 1rem;
 }
 
@@ -35,18 +37,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 0.25rem;
+    block-size: 0.25rem;
     opacity: 0;
     pointer-events: none;
-    transition:
-        height 0.15s ease,
-        opacity 0.15s ease;
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            block-size 0.15s ease,
+            opacity 0.15s ease;
+    }
 }
 
 .block-editor-block:hover .block-editor-add,
 .block-editor-block:focus-within .block-editor-add,
 .block-editor > .block-editor-add {
-    height: 1.25rem;
+    block-size: 1.25rem;
     opacity: 1;
     pointer-events: auto;
 }
@@ -63,8 +67,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
     padding: 0;
     border: 0;
     border-radius: 0.25rem;
@@ -81,7 +85,7 @@
 }
 
 .block-editor-content {
-    min-width: 0;
+    min-inline-size: 0;
     padding: 0.625rem 0.75rem 0.75rem;
     border: 1px solid transparent;
     border-radius: 0.5rem;
@@ -110,7 +114,9 @@
     letter-spacing: 0.06em;
     opacity: 0.5;
     text-transform: uppercase;
-    transition: opacity 0.15s ease;
+    @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 0.15s ease;
+    }
 }
 
 .block-editor-block:hover .block-editor-label,
@@ -125,10 +131,12 @@
     align-items: center;
     justify-content: flex-end;
     gap: 0.25rem;
-    min-width: 0;
+    min-inline-size: 0;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s ease;
+    @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 0.15s ease;
+    }
 }
 
 .block-editor-block:hover .block-editor-tools,
@@ -147,24 +155,24 @@
 .block-editor-type,
 .block-editor-heading-level,
 .block-editor-code-language {
-    height: 1.5rem;
-    width: auto;
+    block-size: 1.5rem;
+    inline-size: auto;
     padding-block-start: 0.125rem;
     padding-block-end: 0.125rem;
     font-size: 0.75rem;
 }
 
 .block-editor-type {
-    min-width: 7rem;
+    min-inline-size: 7rem;
 }
 
 .block-editor-heading-level {
-    min-width: 4rem;
+    min-inline-size: 4rem;
 }
 
 .block-editor-code-language {
-    width: 6rem;
-    min-width: 5rem;
+    inline-size: 6rem;
+    min-inline-size: 5rem;
     padding-inline-end: 0.375rem;
     padding-inline-start: 0.375rem;
 }
@@ -198,7 +206,7 @@
 
 .block-editor-link-editor .form-control {
     flex: 1 1 14rem;
-    min-width: 0;
+    min-inline-size: 0;
 }
 
 .block-editor-link-editor[hidden] {
@@ -206,8 +214,8 @@
 }
 
 .block-editor-inline-button {
-    min-width: 1.75rem;
-    height: 1.5rem;
+    min-inline-size: 1.75rem;
+    block-size: 1.5rem;
     padding: 0 0.375rem;
     border: 0;
     border-radius: 0.25rem;
@@ -222,7 +230,7 @@
 }
 
 .block-editor-body {
-    min-height: 1.75rem;
+    min-block-size: 1.75rem;
     margin: 0;
     outline: none;
     white-space: pre-wrap;
@@ -281,7 +289,7 @@ h6.block-editor-heading {
 .block-editor-list li {
     margin: 0;
     padding: 0;
-    min-height: 1.45em;
+    min-block-size: 1.45em;
 }
 
 .block-editor-list li:empty::before {
@@ -298,8 +306,8 @@ h6.block-editor-heading {
 
 .block-editor-image img {
     display: block;
-    max-width: 100%;
-    max-height: 26rem;
+    max-inline-size: 100%;
+    max-block-size: 26rem;
     object-fit: contain;
     border-radius: 0.375rem;
     background-color: var(--tertiary);
@@ -325,13 +333,13 @@ h6.block-editor-heading {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    width: 100%;
+    inline-size: 100%;
 }
 
 .block-editor-code-input,
 .block-editor-embed-input {
-    width: 100%;
-    min-width: 0;
+    inline-size: 100%;
+    min-inline-size: 0;
 }
 
 .block-editor-code-input {
@@ -346,20 +354,15 @@ h6.block-editor-heading {
 
 .block-editor-embed-preview iframe {
     display: block;
-    width: 100%;
-    min-height: 20rem;
+    inline-size: 100%;
+    min-block-size: 20rem;
     border: 0;
 }
 
-@media (max-width: 575.98px) {
+@container block-editor (inline-size < 36rem) {
     .block-editor-block:hover .block-editor-add,
     .block-editor-block:focus-within .block-editor-add {
-        height: 1.5rem;
-    }
-
-    .block-editor-add-button {
-        width: 1.5rem;
-        height: 1.5rem;
+        block-size: 1.5rem;
     }
 
     .block-editor-content {
@@ -377,13 +380,9 @@ h6.block-editor-heading {
     }
 
     .block-editor-tools {
-        display: flex;
         flex: none;
-        flex-wrap: wrap;
-        align-items: center;
         justify-content: flex-start;
-        gap: 0.25rem;
-        width: 100%;
+        inline-size: 100%;
     }
 
     .block-editor-inline-toolbar,
@@ -391,7 +390,7 @@ h6.block-editor-heading {
         display: flex;
         justify-content: flex-start;
         gap: 0.25rem;
-        width: 100%;
+        inline-size: 100%;
     }
 
     .block-editor-inline-toolbar {
@@ -400,8 +399,8 @@ h6.block-editor-heading {
     }
 
     .block-editor-inline-button {
-        min-width: 1.75rem;
-        height: 1.75rem;
+        min-inline-size: 1.75rem;
+        block-size: 1.75rem;
     }
 
     .block-editor-settings {
@@ -411,21 +410,21 @@ h6.block-editor-heading {
 
     .block-editor-type {
         flex: 1 1 8rem;
-        min-width: 0;
+        min-inline-size: 0;
     }
 
     .block-editor-heading-level {
         flex: 0 1 6rem;
-        min-width: 0;
+        min-inline-size: 0;
     }
 
     .block-editor-code-language {
         flex: 0 1 6rem;
-        min-width: 5rem;
+        min-inline-size: 5rem;
     }
 
     .block-editor-remove {
-        min-height: 1.75rem;
+        min-block-size: 1.75rem;
     }
 
     .block-editor-link-editor {
@@ -433,7 +432,7 @@ h6.block-editor-heading {
     }
 
     .block-editor-embed-preview iframe {
-        min-height: 12rem;
+        min-block-size: 12rem;
     }
 }
 
@@ -444,7 +443,7 @@ h6.block-editor-heading {
     }
 
     .block-editor-add {
-        height: 1.5rem;
+        block-size: 1.5rem;
         opacity: 1;
         pointer-events: auto;
     }

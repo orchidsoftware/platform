@@ -287,3 +287,24 @@ button.input-icon-addon {
     font-weight: 500;
     font-size: var(--font-small);
 }
+
+.form-horizontal {
+    container: horizontal-field / inline-size;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    > :is(.form-horizontal-label, .form-horizontal-control) {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+    }
+}
+
+@container horizontal-field (inline-size >= 32rem) {
+    .form-horizontal > .form-horizontal-label {
+        grid-column: span 3;
+    }
+
+    .form-horizontal > .form-horizontal-control {
+        grid-column: span 8;
+    }
+}

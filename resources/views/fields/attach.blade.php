@@ -23,10 +23,10 @@
          dragleave->attach#preventDefaults
      "
 >
-    <div data-target="attach.preview" class="row row-cols-4 row-cols-lg-6 gy-3 sortable-dropzone">
-        <div class="col order-last attach-file-uploader" data-attach-target="container">
+    <div data-attach-target="preview" class="attach-grid">
+        <div class="attach-file-uploader" data-attach-target="container">
             <label for="{{$id}}" class="border rounded bg-light attach-image-placeholder pointer-event h-100">
-                <input class="form-control d-none"
+                <input class="visually-hidden"
                        type="file"
                        data-attach-target="files"
                        data-action="change->attach#selectFiles"
@@ -51,7 +51,7 @@
 
 
     <template data-attach-target="template">
-        <div class="pip col position-relative">
+        <div class="pip position-relative">
             <input type="hidden" name="{name}" value="{id}" @if($form ?? null) form="{{ $form }}" @endif>
 
 
