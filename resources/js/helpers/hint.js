@@ -10,18 +10,27 @@ export function attachHint(
     hint.setAttribute("role", "tooltip");
     hint.popover = "manual";
     hint.textContent = text;
+
+    const bridge = document.createElement("span");
+    bridge.className = "orchid-hint-bridge";
+    bridge.setAttribute("aria-hidden", "true");
+    hint.append(bridge);
+
+    const gap = type === "popover" ? 8 : 6;
+    hint.style.setProperty("--hint-gap", `${gap}px`);
     trigger.after(hint);
 
     const baseDescription = trigger.getAttribute("aria-describedby");
-    let pointer = false;
+    let hoveringTrigger = false;
+    let hoveringHint = false;
     let focused = false;
+    let dismissed = false;
     let timer;
-
-    const gap = type === "popover" ? 8 : 6;
     let tracking;
     let frame;
 
     function clearOpenState() {
+        hoveringHint = false;
         tracking?.abort();
         tracking = undefined;
         if (frame !== undefined) {
@@ -51,6 +60,16 @@ export function attachHint(
             frame = undefined;
             if (!positionHint(hint, trigger, placement, gap)) hide();
         });
+    }
+
+    function dismissOnEscape(event) {
+        if (event.key !== "Escape") return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        dismissed = true;
+        clearTimeout(timer);
+        hide();
     }
 
     function update(open) {
@@ -83,9 +102,20 @@ export function attachHint(
                 };
                 window.addEventListener("scroll", schedulePosition, options);
                 window.addEventListener("resize", schedulePosition, options);
+                window.addEventListener("keydown", dismissOnEscape, {
+                    capture: true,
+                    signal: tracking.signal,
+                });
             },
             open ? showDelay : hideDelay
         );
+    }
+
+    function updateFromInteraction() {
+        const active = hoveringTrigger || hoveringHint || focused;
+        if (!active) dismissed = false;
+
+        update(active && !dismissed);
     }
 
     const controller = new AbortController();
@@ -93,16 +123,16 @@ export function attachHint(
     trigger.addEventListener(
         "pointerenter",
         () => {
-            pointer = true;
-            update(true);
+            hoveringTrigger = true;
+            updateFromInteraction();
         },
         options
     );
     trigger.addEventListener(
         "pointerleave",
         () => {
-            pointer = false;
-            update(focused);
+            hoveringTrigger = false;
+            updateFromInteraction();
         },
         options
     );
@@ -110,7 +140,7 @@ export function attachHint(
         "focus",
         () => {
             focused = true;
-            update(true);
+            updateFromInteraction();
         },
         options
     );
@@ -118,19 +148,23 @@ export function attachHint(
         "blur",
         () => {
             focused = false;
-            update(pointer);
+            updateFromInteraction();
         },
         options
     );
-    trigger.addEventListener(
-        "keydown",
-        event => {
-            if (event.key === "Escape" && hint.matches(":popover-open")) {
-                event.preventDefault();
-                event.stopPropagation();
-                clearTimeout(timer);
-                hide();
-            }
+    hint.addEventListener(
+        "pointerenter",
+        () => {
+            hoveringHint = true;
+            updateFromInteraction();
+        },
+        options
+    );
+    hint.addEventListener(
+        "pointerleave",
+        () => {
+            hoveringHint = false;
+            updateFromInteraction();
         },
         options
     );
@@ -210,6 +244,10 @@ function positionHint(hint, trigger, placement, gap) {
     hint.style.setProperty("--hint-top", `${top}px`);
     hint.style.setProperty("--hint-source-x", `${target.left}px`);
     hint.style.setProperty("--hint-source-y", `${target.top}px`);
+    hint.style.setProperty(
+        "--hint-trigger-span",
+        `${side === "left" || side === "right" ? target.height : target.width}px`
+    );
     hint.style.setProperty(
         "--hint-anchor-x",
         `${Math.max(8, Math.min(centerX - left, width - 8))}px`

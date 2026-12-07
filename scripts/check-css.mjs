@@ -52,7 +52,11 @@ const owners = {
     "components/block-editor.css": [".block-editor", ".block-editor-wrapper"],
     "components/avatar.css": [".avatar", ".thumb-xs", ".thumb-sm", ".thumb-md"],
     "components/chart.css": [".chart-panel"],
-    "components/hint.css": [".orchid-hint", ".orchid-hint-tooltip"],
+    "components/hint.css": [
+        ".orchid-hint",
+        ".orchid-hint-bridge",
+        ".orchid-hint-tooltip",
+    ],
     "components/image-preview.css": [".picture-preview", ".cropper-preview"],
     "components/search.css": [".search-result-item"],
     "components/toast.css": [".toast"],

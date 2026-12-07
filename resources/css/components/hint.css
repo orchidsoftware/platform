@@ -21,7 +21,7 @@
     font: 400 var(--font-small) / var(--leading) var(--type);
     overflow: visible;
     overflow-wrap: anywhere;
-    pointer-events: none;
+    pointer-events: auto;
 
     &::before,
     &::after {
@@ -60,6 +60,50 @@
         --hint-tip-fill-y: -1px;
     }
 }
+.orchid-hint-bridge {
+    --hint-bridge-span: min(100%, var(--hint-trigger-span));
+    --hint-bridge-depth: calc(var(--hint-gap) + 2 * var(--stroke));
+    position: absolute;
+}
+
+.orchid-hint:is([data-placement="left"], [data-placement="right"])
+    > .orchid-hint-bridge {
+    inline-size: var(--hint-bridge-depth);
+    block-size: var(--hint-bridge-span);
+    top: clamp(
+        0px,
+        var(--hint-anchor-y) - var(--hint-bridge-span) / 2,
+        100% - var(--hint-bridge-span)
+    );
+}
+
+.orchid-hint:is([data-placement="top"], [data-placement="bottom"])
+    > .orchid-hint-bridge {
+    inline-size: var(--hint-bridge-span);
+    block-size: var(--hint-bridge-depth);
+    left: clamp(
+        0px,
+        var(--hint-anchor-x) - var(--hint-bridge-span) / 2,
+        100% - var(--hint-bridge-span)
+    );
+}
+
+.orchid-hint[data-placement="left"] > .orchid-hint-bridge {
+    left: 100%;
+}
+
+.orchid-hint[data-placement="right"] > .orchid-hint-bridge {
+    right: 100%;
+}
+
+.orchid-hint[data-placement="top"] > .orchid-hint-bridge {
+    top: 100%;
+}
+
+.orchid-hint[data-placement="bottom"] > .orchid-hint-bridge {
+    bottom: 100%;
+}
+
 .orchid-hint-tooltip {
     --hint-bg: var(--inverse);
     --hint-border: var(--inverse);
