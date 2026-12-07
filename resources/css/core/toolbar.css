@@ -1,0 +1,53 @@
+.command-bar-wrapper {
+    position: sticky;
+    inset-block-end: 0;
+    inset-inline: 0;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    z-index: 5;
+}
+
+.command-bar {
+    --action-inset: var(--step) 1rem;
+    --menu-item-color: var(--action-text);
+    --menu-item-hover-color: var(--heading);
+}
+
+.command-bar-actions {
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap-reverse;
+    gap: calc(2 * var(--step));
+}
+
+@media (width >= 576px) {
+    .command-bar-actions {
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+}
+
+@media (width < 768px) {
+    .command-bar-panel {
+        --layout-padding: 1.5em 0;
+        margin-block-start: 0.3em;
+        border-block-start: var(--stroke) solid var(--rule);
+    }
+
+    .command-bar {
+        display: inline-block;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        inline-size: 100%;
+        position: static;
+        vertical-align: middle;
+        text-align: center;
+
+        > li {
+            display: inline-block;
+        }
+    }
+}

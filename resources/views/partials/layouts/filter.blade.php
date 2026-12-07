@@ -14,7 +14,7 @@
         </div>
 
         <div class="bg-light p-3">
-            <button type="submit" form="filters" class="btn btn-link btn-sm w-100 border">
+            <button type="submit" form="filters" class="btn btn-link btn-sm dropdown-action-accent w-100 border">
                 <span class="w-100 text-center">{{__('Apply')}}</span>
             </button>
         </div>

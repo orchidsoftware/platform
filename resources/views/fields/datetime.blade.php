@@ -1,6 +1,6 @@
 <div
     data-controller="datetime"
-    class="input-group"
+    class="input-group datetime-control"
     @if($attributes['readonly'] ?? false) data-field-readonly @endif
     {{ $dataAttributes }}>
     <input type="text"

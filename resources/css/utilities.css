@@ -713,3 +713,97 @@
 
 @media (width >= 1400px) {
 }
+
+.line-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.show {
+    visibility: visible;
+}
+
+.line {
+    width: 100%;
+    height: 2px;
+    margin: 10px 0;
+    font-size: 0;
+    overflow: hidden;
+}
+
+.line-dashed {
+    border-style: dashed !important;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.w-md {
+    min-width: 240px;
+}
+
+.img-full {
+    width: 100%;
+    img {
+        width: 100%;
+    }
+}
+
+.img-card {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.v-center {
+    display: flex;
+    align-items: center;
+}
+
+.no-resize {
+    resize: none;
+}
+
+.bottom-left {
+    position: absolute !important;
+    inset-block-end: 1px;
+    inset-inline-start: 0;
+}
+
+.cursor {
+    cursor: pointer;
+}
+
+.cursor-wait {
+    cursor: wait;
+}
+
+.cursor-move {
+    cursor: move;
+}
+
+.w-b-k {
+    word-wrap: break-word;
+    word-break: keep-all;
+}
+
+.opacity {
+    opacity: 0.5;
+}
+
+.divider {
+    border-block-end: 1px solid rgba(233, 236, 239, 0.05);
+}
+
+.border-dashed {
+    border: 1px dashed var(--rule) !important;
+}
+
+.content-read {
+    max-width: 680px;
+}
+
+.aspect-ratio-1x1 {
+    aspect-ratio: 1/1;
+}

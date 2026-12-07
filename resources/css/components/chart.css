@@ -1,4 +1,4 @@
-[data-controller~="chart"] {
+.chart-panel {
     --orchid-charts-label-color: light-dark(#212529, var(--text));
     --orchid-charts-secondary-label-color: var(--control-placeholder);
     --orchid-charts-axis-line-color: var(--rule);

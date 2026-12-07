@@ -5,3 +5,9 @@
 [data-field-readonly] .flatpickr-input[readonly] {
     cursor: text;
 }
+
+.datetime-control:not([data-field-readonly])
+    .flatpickr-input[readonly]:not(:disabled) {
+    background-color: var(--surface);
+    color: var(--heading);
+}

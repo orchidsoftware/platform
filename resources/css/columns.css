@@ -1,3 +1,56 @@
+:where(.container, .container-md, .container-xl, .container-fluid) {
+    --layout-gutter: calc(6 * var(--step));
+    inline-size: 100%;
+    padding-inline: calc(var(--layout-gutter) / 2);
+    margin-inline: auto;
+}
+.row {
+    --layout-gutter: calc(6 * var(--step));
+    --layout-row-gap: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: calc(-0.5 * var(--layout-gutter));
+    margin-block-start: calc(-1 * var(--layout-row-gap));
+}
+.row > * {
+    flex: 0 0 auto;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    padding-inline: calc(var(--layout-gutter) / 2);
+    margin-block-start: var(--layout-row-gap);
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 12), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 1), 1fr);
+    gap: var(--grid-gap, calc(6 * var(--step)));
+}
+@media (width >= 576px) {
+    .container {
+        max-inline-size: 540px;
+    }
+}
+@media (width >= 768px) {
+    :is(.container, .container-md) {
+        max-inline-size: 720px;
+    }
+}
+@media (width >= 992px) {
+    :is(.container, .container-md) {
+        max-inline-size: 960px;
+    }
+}
+@media (width >= 1200px) {
+    :is(.container, .container-md, .container-xl) {
+        max-inline-size: 1140px;
+    }
+}
+@media (width >= 1400px) {
+    :is(.container, .container-md, .container-xl) {
+        max-inline-size: 1320px;
+    }
+}
+
 /* Row layout spans 12 columns at every breakpoint. */
 .col {
     flex: 1 0 0%;

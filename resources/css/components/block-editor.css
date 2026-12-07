@@ -3,7 +3,7 @@
     min-width: 0;
     border: 1px solid var(--rule, #dee2e6);
     border-radius: 0.375rem;
-    background: #fff;
+    background: var(--surface);
     color: var(--text, #212529);
 
     &:focus-within {

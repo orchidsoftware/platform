@@ -1,7 +1,8 @@
 {
     "private": true,
     "scripts": {
-        "build": "vite build"
+        "build": "vite build",
+        "check:css": "node scripts/check-css.mjs"
     },
     "dependencies": {
         "@babel/plugin-proposal-class-properties": "^7.13.0",

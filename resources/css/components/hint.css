@@ -1,0 +1,68 @@
+.orchid-hint {
+    --hint-bg: var(--surface);
+    --hint-border: light-dark(rgb(21 20 26 / 17.6%), var(--rule));
+    --hint-tip-x: 0%;
+    --hint-tip-y: var(--hint-anchor-y);
+    --hint-tip-turn: 0deg;
+    --hint-tip-fill-x: 1px;
+    --hint-tip-fill-y: 0px;
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    max-inline-size: min(276px, 100vw);
+    padding: 1rem;
+    border: 1px solid var(--hint-border);
+    border-radius: var(--radius-large);
+    color: light-dark(#212529, var(--text));
+    background: var(--hint-bg);
+    font: 400 var(--font-small) / var(--leading) var(--type);
+    overflow: visible;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+        position: absolute;
+        inset: auto;
+        left: var(--hint-tip-x);
+        top: var(--hint-tip-y);
+        inline-size: 1rem;
+        block-size: 1rem;
+        content: "";
+        transform: translate(-50%, -50%) rotate(var(--hint-tip-turn));
+        clip-path: polygon(0 50%, 50% 0, 50% 100%);
+        background: var(--hint-border);
+    }
+    &::after {
+        left: calc(var(--hint-tip-x) + var(--hint-tip-fill-x));
+        top: calc(var(--hint-tip-y) + var(--hint-tip-fill-y));
+        background: var(--hint-bg);
+    }
+    &[data-placement="left"] {
+        --hint-tip-x: 100%;
+        --hint-tip-turn: 180deg;
+        --hint-tip-fill-x: -1px;
+    }
+    &[data-placement="top"],
+    &[data-placement="bottom"] {
+        --hint-tip-x: var(--hint-anchor-x);
+        --hint-tip-y: 0%;
+        --hint-tip-turn: 90deg;
+        --hint-tip-fill-x: 0px;
+        --hint-tip-fill-y: 1px;
+    }
+    &[data-placement="top"] {
+        --hint-tip-y: 100%;
+        --hint-tip-turn: -90deg;
+        --hint-tip-fill-y: -1px;
+    }
+}
+.orchid-hint-tooltip {
+    --hint-bg: var(--inverse);
+    --hint-border: var(--inverse);
+    max-inline-size: min(200px, 100vw);
+    padding: 0.25rem 0.5rem;
+    color: var(--inverse-text);
+    border: 0;
+    border-radius: var(--radius-control);
+    text-align: center;
+}

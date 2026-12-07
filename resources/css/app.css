@@ -1,4 +1,4 @@
-@layer vendor, theme, base, grid, orchid, users, utilities;
+@layer vendor, theme, base, grid, orchid, utilities;
 @import "dropzone/dist/basic.css" layer(vendor);
 @import "cropperjs/dist/cropper.css" layer(vendor);
 @import "flatpickr/dist/flatpickr.min.css" layer(vendor);
@@ -10,7 +10,6 @@
 @import "./foundation.css" layer(base);
 @import "./columns.css" layer(grid);
 @import "./orchid.css" layer(orchid);
-@import "./users.css" (width < 768px);
 @import "./utilities.css" layer(utilities);
 
 /* CodeMirror injects its base styles outside cascade layers. */

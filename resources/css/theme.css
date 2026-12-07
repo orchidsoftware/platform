@@ -20,6 +20,8 @@
     --font-small: 0.875rem;
     --leading: 1.5;
     --control-height: 2.45rem;
+    --text-control-radius: 0.125rem;
+    --field-max-width: 600px;
     --sidebar-width: 20em;
     --sidebar-max-width: 280px;
 
@@ -33,6 +35,7 @@
     --label: light-dark(#444054, #d6d3e4);
     --link: light-dark(#171b1d, #edeaf7);
     --link-hover: light-dark(#000, #fff);
+    --action-text: light-dark(#212529, var(--heading));
     --control: light-dark(rgb(21 20 26 / 10%), #777484);
     --control-placeholder: light-dark(#667780, var(--muted));
     --rule: light-dark(#e9ecef, #3e3b48);

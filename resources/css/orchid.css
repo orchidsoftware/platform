@@ -1,8 +1,11 @@
-@import "./core/reset.css";
 @import "./core/layout.css";
 @import "./core/buttons.css";
+@import "./core/navigation.css";
+@import "./core/toolbar.css";
+@import "./core/dropdowns.css";
+@import "./core/surfaces.css";
 @import "./core/modals.css";
-@import "./core/utilities.css";
+@import "./components/avatar.css";
 @import "./core/tables.css";
 @import "./core/form.css";
 @import "./components/flatpickr.css";
@@ -10,6 +13,8 @@
 @import "./components/chart.css";
 @import "./components/leaflet.css";
 @import "./components/toast.css";
+@import "./components/hint.css";
+@import "./components/search.css";
 @import "./components/matrix.css";
 @import "./components/d2-grid.css";
 @import "./components/scroll-to-top.css";

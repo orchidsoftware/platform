@@ -1,3 +1,16 @@
+.toast:not(.show) {
+    display: none;
+}
+.toast {
+    max-inline-size: 100%;
+    pointer-events: auto;
+}
+
+.toast {
+    border-radius: var(--radius);
+    border: none;
+}
+
 .toast-wrapper {
     position: fixed;
     inset-block-start: 1.5em;

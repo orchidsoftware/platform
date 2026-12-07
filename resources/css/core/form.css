@@ -1,32 +1,175 @@
-.form-control {
-    background: var(--surface) none;
-    border: 1px solid var(--control);
-    -webkit-appearance: none;
-    -moz-appearance: none;
+.form-control,
+.form-select {
+    display: block;
+    inline-size: 100%;
+    padding: calc(2 * var(--step)) var(--gutter);
     color: var(--heading);
-    outline: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-control);
+    font: inherit;
+    &:focus {
+        box-shadow: var(--control-focus-shadow);
+        border-color: var(--control-focus-border);
+
+        @media (forced-colors: none) {
+            outline: 0;
+        }
+    }
+
+    @media (forced-colors: active) {
+        &:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: 2px;
+        }
+    }
+    &:disabled {
+        background-color: var(--rule);
+        opacity: 1;
+    }
+    &.is-invalid {
+        border-color: var(--danger);
+    }
+}
+.form-control-sm,
+.form-select-sm {
+    padding: var(--step) calc(2 * var(--step));
+    font-size: var(--font-small);
+}
+.form-select {
+    appearance: none;
+    padding-inline-end: calc(9 * var(--step));
+}
+.form-select:not([multiple]) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--gutter) center;
+    background-size: 16px 12px;
+    &:dir(rtl) {
+        background-position: left var(--gutter) center;
+    }
+}
+.form-text {
+    margin-block-start: var(--step);
+    font-size: var(--font-small);
+    color: var(--muted);
+}
+.form-check {
+    display: block;
+    min-block-size: 1.5rem;
+    padding-inline-start: 1.7em;
+    margin-block-end: 0.125rem;
+}
+.form-check-input {
+    appearance: none;
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    margin-block-start: 0.15em;
+    margin-inline-start: -1.7em;
+    float: inline-start;
+    background-color: var(--canvas);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border: 1px solid var(--rule);
+    &:active {
+        filter: brightness(90%);
+    }
+    &[type="checkbox"] {
+        border-radius: 0.25em;
+    }
+    &[type="radio"] {
+        border-radius: 50%;
+    }
+    &:disabled {
+        pointer-events: none;
+        filter: none;
+        opacity: 0.5;
+
+        ~ .form-check-label {
+            opacity: 0.5;
+        }
+    }
+    &:focus {
+        border-color: var(--control-focus-border);
+        box-shadow: var(--control-focus-shadow);
+        @media (forced-colors: none) {
+            outline: 0;
+        }
+    }
+    &:checked,
+    &[type="checkbox"]:indeterminate {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+    &[type="checkbox"]:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3E%3C/svg%3E");
+    }
+    &[type="radio"]:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='2' fill='%23fff'/%3E%3C/svg%3E");
+    }
+    &[type="checkbox"]:indeterminate {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-width='3' d='M6 10h8'/%3E%3C/svg%3E");
+    }
+
+    @media (forced-colors: active) {
+        appearance: auto;
+    }
+}
+.form-switch {
+    padding-inline-start: 2.5em;
+    .form-check-input {
+        inline-size: 2em;
+        margin-inline-start: -2.5em;
+        border-radius: 2em;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3' fill='%23000' fill-opacity='.25'/%3E%3C/svg%3E");
+        background-position: left center;
+        &:focus {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3' fill='%2380bcea'/%3E%3C/svg%3E");
+        }
+        &:checked {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3' fill='%23fff'/%3E%3C/svg%3E");
+            background-position: right center;
+        }
+        &:dir(rtl) {
+            background-position: right center;
+            &:checked {
+                background-position: left center;
+            }
+        }
+    }
+}
+:where(.invalid-feedback, .valid-feedback) {
+    font-size: var(--font-small);
+    margin-block-start: var(--step);
+}
+.invalid-feedback {
+    color: var(--danger);
+}
+.form-control {
+    appearance: none;
     line-height: normal;
-    font-weight: normal;
     vertical-align: middle;
     min-height: var(--control-height);
-    transition:
-        all 0.12s ease,
-        background 0.2s linear;
-    box-shadow: none;
-    border-radius: 0.125rem;
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            color 120ms ease,
+            border-color 120ms ease,
+            box-shadow 120ms ease,
+            background-color 200ms linear;
+    }
+    border-radius: var(--text-control-radius);
+    font-weight: normal;
 
     &::placeholder {
         color: var(--control-placeholder);
         opacity: 1;
     }
 
-    &:focus {
+    &:focus,
+    &.is-invalid:focus {
         border-color: var(--control-focus-border);
         background-color: var(--control-focus-bg);
-        outline: 0 !important;
-        outline-offset: 0;
-        color: var(--heading);
-        box-shadow: var(--control-focus-shadow);
 
         &::placeholder {
             color: var(--inverse);
@@ -34,7 +177,6 @@
     }
 
     &:disabled {
-        background: var(--rule);
         color: var(--muted);
         cursor: default;
     }
@@ -46,12 +188,6 @@
         &::placeholder {
             color: var(--control-placeholder);
         }
-    }
-
-    select {
-        -moz-appearance: none;
-        text-indent: 0.01px;
-        text-overflow: "";
     }
 
     &::-webkit-datetime-edit {
@@ -89,14 +225,19 @@
     }
 }
 
-[data-controller~="datetime"]:not([data-field-readonly])
-    .flatpickr-input[readonly]:not(:disabled) {
-    background-color: var(--surface);
-    color: var(--heading);
-}
-
 .input-group {
-    max-width: 600px;
+    max-width: var(--field-max-width);
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    inline-size: 100%;
+
+    > :is(.form-control, .form-select) {
+        flex: 1 1 auto;
+        inline-size: 1%;
+        min-inline-size: 0;
+    }
 
     .input-group-btn {
         .btn-default {
@@ -144,7 +285,7 @@ select {
  Icon input
  */
 .input-icon {
-    max-width: 600px;
+    max-width: var(--field-max-width);
     position: relative;
 
     .form-control:not(:last-child) {
@@ -181,7 +322,9 @@ button.input-icon-addon {
     &:focus-visible {
         border-radius: var(--radius-control);
         box-shadow: inset 0 0 0 var(--focus-width) var(--focus-ring);
-        outline: 0;
+        @media (forced-colors: none) {
+            outline: 0;
+        }
     }
 }
 
@@ -222,36 +365,7 @@ button.input-icon-addon {
 
 .form-control,
 .form-range {
-    max-width: 600px;
-}
-
-.aside .search-trigger {
-    --control-focus-shadow: var(--nav-focus-shadow);
-    -webkit-tap-highlight-color: transparent;
-    cursor: pointer;
-
-    & + .input-icon-addon {
-        pointer-events: none;
-    }
-}
-
-/* Search result item hover/focus effect */
-.search-result-item {
-    &:hover,
-    &:focus,
-    &:focus-visible {
-        z-index: 1;
-        background-color: color-mix(in srgb, var(--secondary) 10%, transparent);
-        outline: none;
-
-        .search-result-item-icon {
-            visibility: visible;
-        }
-    }
-}
-
-.search-result-item-icon {
-    visibility: hidden;
+    max-width: var(--field-max-width);
 }
 
 ::-webkit-datetime-edit-fields-wrapper,

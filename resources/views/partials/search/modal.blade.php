@@ -1,4 +1,4 @@
-<dialog class="modal fade center-scale"
+<dialog class="modal fade center-scale search-dialog"
      data-controller="modal"
      role="dialog"
      id="search-modal"

@@ -3,12 +3,6 @@
     background-color: var(--primary);
 }
 
-.dropdown-menu {
-    &.show {
-        animation: smooth-appearance 240ms ease-in;
-    }
-}
-
 .media-results * {
     animation: smooth-appearance 240ms ease-in;
 }

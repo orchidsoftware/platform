@@ -1,0 +1,136 @@
+import { readdir, readFile } from "node:fs/promises";
+import { relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import postcss from "postcss";
+
+const cssRoot = fileURLToPath(new URL("../resources/css/", import.meta.url));
+
+const owners = {
+    "core/buttons.css": [
+        ".btn",
+        ".btn-group",
+        ".btn-close",
+        ".btn-check",
+        ".icon-link",
+    ],
+    "core/dropdowns.css": [
+        ".dropdown-menu",
+        ".dropdown-item",
+        ".dropdown-header",
+    ],
+    "core/form.css": [
+        ".form-control",
+        ".form-select",
+        ".form-check-input",
+        ".form-range",
+        ".input-group",
+    ],
+    "core/layout.css": [".layout", ".layout-wrapper"],
+    "core/modals.css": [".modal", ".modal-dialog", ".modal-content"],
+    "core/navigation.css": [".nav", ".nav-link", ".nav-pills", ".breadcrumb"],
+    "core/surfaces.css": [
+        ".badge",
+        ".alert",
+        ".card",
+        ".list-group",
+        ".progress",
+    ],
+    "core/tables.css": [".table", ".table-responsive", ".pagination"],
+    "core/toolbar.css": [".command-bar", ".command-bar-panel"],
+    "components/avatar.css": [".avatar", ".thumb-xs", ".thumb-sm", ".thumb-md"],
+    "components/chart.css": [".chart-panel"],
+    "components/search.css": [".search-dialog", ".search-result-item"],
+    "components/toast.css": [".toast"],
+};
+
+const ownerFor = new Map(
+    Object.entries(owners).flatMap(([file, selectors]) =>
+        selectors.map(selector => [selector, file])
+    )
+);
+
+// CodeMirror appends its own unlayered styles at runtime.
+const unlayeredImports = new Set([
+    '"./components/markdown.css"',
+    '"./components/markup-editor.css"',
+]);
+
+const problems = [];
+const entries = await readdir(cssRoot, {
+    recursive: true,
+    withFileTypes: true,
+});
+
+for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith(".css")) continue;
+
+    const path = resolve(entry.parentPath, entry.name);
+    const file = relative(cssRoot, path).split(sep).join("/");
+    const stylesheet = postcss.parse(await readFile(path, "utf8"), {
+        from: path,
+    });
+    const report = (node, message) => {
+        problems.push(
+            `resources/css/${file}:${node.source.start.line} ${message}`
+        );
+    };
+
+    stylesheet.walkRules(rule => {
+        if (file === "app.css") {
+            report(rule, "Put style rules in an imported stylesheet.");
+        }
+
+        let scope = rule.parent;
+        while (scope.type === "atrule") scope = scope.parent;
+
+        for (const selector of rule.selectors) {
+            const owner = ownerFor.get(selector);
+            if (scope.type === "root" && owner && owner !== file) {
+                report(rule, `Define ${selector} in ${owner}.`);
+            }
+
+            if (
+                /\[\s*data-(?:controller|action|[\w-]+-target)(?=[\s~|^$*=\]])/i.test(
+                    selector
+                )
+            ) {
+                report(
+                    rule,
+                    `Use a component class instead of a Stimulus hook in ${selector}.`
+                );
+            }
+
+            // Attribute values can contain hashes without being ID selectors.
+            const withoutAttributes = selector.replace(/\[[^\]]*\]/g, "");
+            if (
+                /(?:#[\w-]+|\.(?:page-orchid-[\w-]+|users-screen)\b)/.test(
+                    withoutAttributes
+                )
+            ) {
+                report(
+                    rule,
+                    `Use a component class instead of a DOM ID or route in ${selector}.`
+                );
+            }
+        }
+    });
+
+    if (file === "app.css") {
+        stylesheet.walkAtRules("import", rule => {
+            if (
+                !/\blayer\([\w-]+\)/.test(rule.params) &&
+                !unlayeredImports.has(rule.params)
+            ) {
+                report(
+                    rule,
+                    `Assign a cascade layer to @import ${rule.params}.`
+                );
+            }
+        });
+    }
+}
+
+if (problems.length) {
+    console.error(problems.join("\n"));
+    process.exitCode = 1;
+}

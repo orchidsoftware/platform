@@ -13,6 +13,8 @@ on:
       - '**.php'
       - '**.js'
       - '**.scss'
+      - '**.css'
+      - '**.mjs'
       - '**.json'
       - '**.md'
       - '**.yaml'
@@ -50,6 +52,9 @@ jobs:
 
       - name: Install Dependencies 🔧
         run: npm install --no-package-lock
+
+      - name: Check CSS architecture
+        run: npm run check:css
 
       - name: Run Prettier
         run: npx prettier . --write

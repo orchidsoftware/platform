@@ -47,7 +47,7 @@
     @endif
 </head>
 
-<body @class([\Orchid\Support\Names::getPageNameClass(), 'users-screen' => request()->routeIs('orchid.users', 'orchid.users.create', 'orchid.users.edit')]) data-controller="pull-to-refresh">
+<body class="{{ \Orchid\Support\Names::getPageNameClass() }}" data-controller="pull-to-refresh">
 
 <div class="container-fluid" data-controller="@yield('controller')" @yield('controller-data')>
 

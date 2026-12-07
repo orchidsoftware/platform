@@ -1,4 +1,120 @@
 .table {
+    inline-size: 100%;
+    margin-block-end: 1rem;
+    border-collapse: collapse;
+    vertical-align: top;
+}
+.table > :not(caption) > * > * {
+    padding: 0.5rem;
+    border-block-end: 1px solid var(--table-rule);
+    background-color: var(--surface);
+}
+.table thead {
+    vertical-align: bottom;
+}
+.table tbody {
+    vertical-align: inherit;
+}
+.table :is(th, td) {
+    text-align: start;
+}
+.table td {
+    --action-inset: var(--step) 0.5rem;
+    --menu-item-x: 0.5rem;
+    --menu-item-color: var(--action-text);
+    --menu-item-hover-color: var(--heading);
+}
+.table-bordered > :not(caption) > * > * {
+    border: 1px solid var(--table-rule);
+}
+.table-striped > tbody > :nth-child(odd) > * {
+    background: var(--subtle);
+}
+.table-responsive {
+    overflow-x: auto;
+}
+.pagination {
+    display: flex;
+    list-style: none;
+    padding-inline-start: 0;
+}
+.page-link {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+.page-item:first-child > .page-link {
+    border-start-start-radius: var(--radius);
+    border-end-start-radius: var(--radius);
+}
+.page-item:last-child > .page-link {
+    border-start-end-radius: var(--radius);
+    border-end-end-radius: var(--radius);
+}
+.page-item + .page-item > .page-link {
+    margin-inline-start: -1px;
+}
+.page-item.active > .page-link {
+    color: var(--inverse-text);
+    background: var(--primary);
+}
+.page-item.disabled > .page-link {
+    color: var(--control-placeholder);
+    pointer-events: none;
+}
+
+.pagination {
+    margin: 0;
+
+    .page-link {
+        border: none;
+        &:hover,
+        &:focus {
+            border-color: initial;
+            background-color: initial;
+            text-decoration: underline;
+            box-shadow: none;
+        }
+        &:focus-visible {
+            @media (forced-colors: none) {
+                outline: 0;
+            }
+        }
+    }
+
+    .active .page-link {
+        z-index: 3;
+        background-color: inherit;
+        border-color: inherit;
+        cursor: default;
+        color: var(--control-placeholder);
+    }
+}
+
+.table {
+    > tbody,
+    > tfoot {
+        > tr {
+            &:has(.stretched-link) {
+                position: relative;
+                transform: translate(0);
+                clip-path: inset(0);
+                overflow: clip;
+            }
+            > td {
+                padding: 8px 15px;
+                border-block-start: 1px solid var(--table-rule);
+            }
+        }
+    }
+    > thead > tr > th {
+        padding: 1em;
+        border-block-end: 1px solid var(--table-rule);
+    }
+}
+
+.table {
     border-radius: var(--radius);
     thead {
         tr {
@@ -59,7 +175,6 @@
                     --btn-inset-block: var(--step);
                     --btn-inset-inline: calc(2 * var(--step));
                     --btn-size: var(--font-small);
-                    --btn-radius: var(--radius-small);
                 }
             }
         }

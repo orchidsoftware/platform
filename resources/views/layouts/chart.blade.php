@@ -1,4 +1,5 @@
-<div data-controller="chart"
+<div class="chart-panel"
+     data-controller="chart"
      data-action="load@window->chart#render"
      data-chart-type-value="{{ $chart['type'] }}"
      data-chart-labels-value="{{ json_encode($chart['data']['labels']) }}"
