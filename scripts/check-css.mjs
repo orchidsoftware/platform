@@ -40,6 +40,7 @@ const owners = {
     "core/shell.css": [
         ".app-shell",
         ".app-shell-layout",
+        ".app-shell-skip-link",
         ".app-shell-content",
         ".workspace-frame",
         ".workspace",

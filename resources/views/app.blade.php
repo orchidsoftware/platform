@@ -51,12 +51,16 @@
 
 <div class="app-shell" data-controller="@yield('controller')" @yield('controller-data')>
 
+    @hasSection('aside')
+        <a class="app-shell-skip-link" href="#orchid-main-content" data-turbo="false">{{ __('Skip to content') }}</a>
+    @endif
+
     <div class="app-shell-layout">
         @yield('aside')
 
-        <div class="app-shell-content">
+        <main class="app-shell-content" id="orchid-main-content" tabindex="-1">
             @yield('body')
-        </div>
+        </main>
     </div>
 
     @include('orchid::partials.toast')

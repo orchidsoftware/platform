@@ -5,6 +5,24 @@
     margin-inline: auto;
 }
 
+.app-shell-skip-link {
+    position: fixed;
+    z-index: var(--layer-fixed);
+    inset-block-start: var(--step);
+    inset-inline-start: var(--step);
+    padding: calc(2 * var(--step)) var(--gutter);
+    color: var(--heading);
+    background-color: var(--surface);
+    border-radius: var(--radius-control);
+    clip-path: inset(50%);
+
+    &:focus {
+        clip-path: none;
+        outline: var(--focus-outline-strong);
+        outline-offset: var(--focus-outline-width);
+    }
+}
+
 .app-shell-layout {
     display: flex;
     flex-wrap: wrap;
@@ -151,7 +169,13 @@
         block-size: calc(1.325rem + 0.9vw + 2em);
     }
 
-    .app-shell-layout:has(> .aside .header-toggler[aria-expanded="true"]) {
+    .app-shell:has(
+        > .app-shell-layout > .aside .header-toggler[aria-expanded="true"]
+    ) {
+        > .app-shell-skip-link {
+            display: none;
+        }
+
         .aside-collapse {
             min-block-size: calc(100vh - 4rem);
             display: flex !important;
