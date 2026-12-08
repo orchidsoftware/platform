@@ -4,7 +4,9 @@
 }
 
 .media-results * {
-    animation: smooth-appearance 240ms ease-in;
+    @media (prefers-reduced-motion: no-preference) {
+        animation: smooth-appearance 240ms ease-in;
+    }
 }
 
 @keyframes smooth-appearance {

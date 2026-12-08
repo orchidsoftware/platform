@@ -3,7 +3,6 @@
     display: block;
     border-radius: 500px;
     white-space: nowrap;
-    transition: all 340ms;
     img {
         border-radius: 500px;
         width: 100%;

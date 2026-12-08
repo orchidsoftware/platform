@@ -25,12 +25,14 @@ body {
     .aside-collapse {
         visibility: hidden;
         opacity: 0;
-        transition: all 1ms ease !important;
+        @media (prefers-reduced-motion: no-preference) {
+            transition-property: opacity, visibility;
+            transition-duration: 1ms;
+        }
     }
 
     .aside {
         height: calc(1.325rem + 0.9vw + 2em);
-        transition: all 300ms ease;
     }
 
     body.menu-open {

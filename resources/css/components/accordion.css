@@ -1,6 +1,8 @@
 .accordion-heading {
-    svg {
-        transition: all 340ms;
+    @media (prefers-reduced-motion: no-preference) {
+        svg {
+            transition: transform 340ms;
+        }
     }
 
     &:not(.collapsed) {
