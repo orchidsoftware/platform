@@ -49,12 +49,12 @@
 
 <body class="{{ \Orchid\Support\Names::getPageNameClass() }}" data-controller="pull-to-refresh">
 
-<div class="container-fluid" data-controller="@yield('controller')" @yield('controller-data')>
+<div class="app-shell" data-controller="@yield('controller')" @yield('controller-data')>
 
-    <div class="row justify-content-center d-md-flex h-100">
+    <div class="app-shell-layout">
         @yield('aside')
 
-        <div class="col-xxl col-lg-9 col-xl-9 col-12 mx-auto">
+        <div class="app-shell-content">
             @yield('body')
         </div>
     </div>

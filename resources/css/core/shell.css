@@ -1,0 +1,125 @@
+.app-shell {
+    --shell-gutter: var(--inset);
+    inline-size: 100%;
+    padding-inline: calc(var(--shell-gutter) / 2);
+    margin-inline: auto;
+}
+
+.app-shell-layout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    block-size: 100%;
+    margin-inline: calc(-1 * var(--shell-gutter) / 2);
+
+    > * {
+        flex: 0 0 auto;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        padding-inline: calc(var(--shell-gutter) / 2);
+    }
+}
+
+.app-shell-content {
+    margin-inline: auto;
+}
+
+@media (width >= 992px) {
+    .app-shell-content {
+        inline-size: 75%;
+    }
+}
+
+@media (width >= 1400px) {
+    .app-shell-content {
+        flex: 1 0 0%;
+    }
+}
+
+.workspace-frame {
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.workspace-frame-compact {
+    margin-inline: auto;
+
+    @media (width >= 1200px) {
+        max-inline-size: 1140px;
+    }
+
+    @media (width >= 1400px) {
+        max-inline-size: 1320px;
+    }
+}
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding-block-start: calc(4 * var(--step));
+    margin-block-end: var(--inset);
+
+    @media (width >= 768px) {
+        padding-block-start: var(--inset);
+        margin-block-end: 0;
+    }
+}
+
+.workspace-limit {
+    max-inline-size: calc(1120px + 4 * var(--step));
+    overscroll-behavior-block: none;
+}
+
+@media (width >= 992px) {
+    .aside {
+        inline-size: min(var(--sidebar-width), 25%);
+        max-inline-size: var(--sidebar-max-width);
+        min-block-size: 100vh;
+
+        nav {
+            block-size: 100%;
+        }
+    }
+}
+
+@media (width < 992px) {
+    .aside-collapse {
+        visibility: hidden;
+        opacity: 0;
+        @media (prefers-reduced-motion: no-preference) {
+            transition-property: opacity, visibility;
+            transition-duration: 1ms;
+        }
+    }
+
+    .aside {
+        block-size: calc(1.325rem + 0.9vw + 2em);
+    }
+
+    body.menu-open {
+        .aside-collapse {
+            min-block-size: calc(100vh - 4rem);
+            display: flex !important;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .aside {
+            block-size: auto !important;
+            min-block-size: 100vh;
+        }
+
+        .workspace {
+            display: none !important;
+        }
+    }
+
+    body:not(.menu-open) {
+        .aside-collapse {
+            .sub-menu {
+                visibility: hidden !important;
+            }
+        }
+    }
+}

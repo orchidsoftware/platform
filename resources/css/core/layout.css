@@ -9,59 +9,6 @@ body {
     overflow-x: hidden;
 }
 
-@media (width >= 992px) {
-    .aside {
-        width: min(var(--sidebar-width), 25%);
-        max-width: var(--sidebar-max-width);
-        min-height: 100vh;
-
-        nav {
-            height: 100%;
-        }
-    }
-}
-
-@media (width < 992px) {
-    .aside-collapse {
-        visibility: hidden;
-        opacity: 0;
-        @media (prefers-reduced-motion: no-preference) {
-            transition-property: opacity, visibility;
-            transition-duration: 1ms;
-        }
-    }
-
-    .aside {
-        height: calc(1.325rem + 0.9vw + 2em);
-    }
-
-    body.menu-open {
-        .aside-collapse {
-            min-height: calc(100vh - 4rem);
-            display: flex !important;
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .aside {
-            height: auto !important;
-            min-height: 100vh;
-        }
-
-        .workspace {
-            display: none !important;
-        }
-    }
-
-    body:not(.menu-open) {
-        .aside-collapse {
-            .sub-menu {
-                visibility: hidden !important;
-            }
-        }
-    }
-}
-
 .full-height {
     height: 100vh;
     overflow: auto;
@@ -134,9 +81,4 @@ body {
     overflow: hidden;
     outline: 0;
     border: none;
-}
-
-.workspace-limit {
-    max-width: calc(1120px + calc(4 * var(--step)));
-    overscroll-behavior-y: none;
 }

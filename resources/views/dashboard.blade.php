@@ -1,7 +1,7 @@
 @extends(config('orchid.workspace', 'orchid::workspace.compact'))
 
 @section('aside')
-    <div class="aside col-xs-12 col-lg-3 col-xl-2 bg-dark d-flex flex-column"
+    <div class="aside bg-dark d-flex flex-column"
          data-controller="menu"
          data-action="keydown.esc->menu#close">
         <header class="p-3 mt-lg-4 w-100 d-flex align-items-center">
