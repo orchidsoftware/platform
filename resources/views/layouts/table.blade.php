@@ -13,7 +13,10 @@
      data-table-slug="{{$slug}}"
 >
 
-    <div class="table-responsive">
+    <div class="table-responsive"
+         data-controller="table-scroll"
+         data-action="keydown.left->table-scroll#scroll keydown.right->table-scroll#scroll"
+         data-table-scroll-label-value="{{ ($title ?? null) ?: __('Table') }}">
         <table @class([
                     'table',
                     'mb-0'           => $rows->isEmpty(),

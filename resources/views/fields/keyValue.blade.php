@@ -7,7 +7,10 @@
 >
     <input type="hidden" name="{{ $name }}[0][key]" value="" data-key-value-target="empty" @if($form ?? null) form="{{ $form }}" @endif @disabled($disabled || count($value) > 0)>
     <input type="hidden" name="{{ $name }}[0][value]" value="" data-key-value-target="empty" @if($form ?? null) form="{{ $form }}" @endif @disabled($disabled || count($value) > 0)>
-    <div class="table-responsive">
+    <div class="table-responsive"
+         data-controller="table-scroll"
+         data-action="keydown.left->table-scroll#scroll keydown.right->table-scroll#scroll"
+         data-table-scroll-label-value="{{ ($title ?? null) ?: __('Table') }}">
         <table class="table table-bordered mb-0">
             <thead>
             <tr>

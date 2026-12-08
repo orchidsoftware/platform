@@ -3,7 +3,10 @@
      data-matrix-rows="{{ $maxRows }}"
      data-matrix-key-value="{{ var_export($keyValue) }}"
 >
-    <div class="table-responsive">
+    <div class="table-responsive"
+         data-controller="table-scroll"
+         data-action="keydown.left->table-scroll#scroll keydown.right->table-scroll#scroll"
+         data-table-scroll-label-value="{{ ($title ?? null) ?: __('Table') }}">
         <table class="matrix table table-bordered">
             <thead>
             <tr>

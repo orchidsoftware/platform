@@ -32,6 +32,12 @@
 }
 .table-responsive {
     overflow-x: auto;
+    overflow-inline: auto;
+
+    &:focus-visible {
+        outline: var(--focus-outline-strong);
+        outline-offset: calc(-1 * var(--focus-outline-width));
+    }
 }
 .pagination {
     display: flex;
