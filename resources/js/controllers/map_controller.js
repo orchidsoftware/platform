@@ -30,9 +30,15 @@ export default class extends ApplicationController {
             shadowUrl: base64shadow,
         });
 
+        const animate = !window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches;
+
         this.leafletMap = L.map(this.data.get("id"), {
             center: [default_lat, default_lng],
             zoom: default_zoom,
+            fadeAnimation: animate,
+            zoomAnimation: animate,
+            markerZoomAnimation: animate,
         });
 
         this.leafLayer = L.tileLayer(

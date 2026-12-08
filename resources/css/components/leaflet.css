@@ -9,9 +9,40 @@
     }
 }
 
-.leaflet-container a {
-    color: light-dark(#0078a8, var(--focus));
-}
-.leaflet-container .leaflet-bar a {
-    color: #000;
+@scope (.leaflet-container) {
+    :scope {
+        background-color: light-dark(#ddd, var(--canvas));
+    }
+
+    a {
+        color: light-dark(#0078a8, var(--focus));
+    }
+
+    .leaflet-bar a {
+        color: light-dark(#000, var(--heading));
+        background-color: light-dark(#fff, var(--surface));
+        border-block-end-color: light-dark(#ccc, var(--rule));
+
+        &:is(:hover, :focus) {
+            background-color: light-dark(#f4f4f4, var(--subtle));
+        }
+
+        &:focus-visible {
+            outline: var(--focus-outline-strong);
+            outline-offset: calc(-1 * var(--focus-outline-width));
+        }
+
+        &[aria-disabled="true"] {
+            color: light-dark(#bbb, var(--control-disabled-ink));
+            background-color: light-dark(#f4f4f4, var(--control-disabled-bg));
+        }
+    }
+
+    .leaflet-control-attribution {
+        color: light-dark(#333, var(--text));
+        background-color: light-dark(
+            rgb(255 255 255 / 80%),
+            color-mix(in srgb, var(--surface) 94%, transparent)
+        );
+    }
 }
