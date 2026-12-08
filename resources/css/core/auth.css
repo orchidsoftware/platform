@@ -1,0 +1,63 @@
+.form-signin {
+    --auth-wide-inset: calc(2 * var(--inset));
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: 100svb;
+}
+
+.auth-brand {
+    display: flex;
+    justify-content: center;
+    margin-block-end: var(--inset);
+}
+
+.auth-panel-row {
+    display: flex;
+    justify-content: center;
+    margin-inline: calc(-1 * var(--inset) / 2);
+}
+
+.auth-panel-column {
+    flex: 0 0 auto;
+    inline-size: 100%;
+    padding-inline: calc(var(--inset) / 2);
+}
+
+.auth-panel {
+    padding: var(--inset);
+    background-color: var(--surface);
+    border: var(--stroke) solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+@media (width >= 576px) {
+    .auth-brand {
+        padding-inline: var(--auth-wide-inset);
+    }
+
+    .auth-panel {
+        padding: var(--auth-wide-inset);
+    }
+}
+
+@media (width >= 768px) {
+    .auth-panel-column {
+        inline-size: calc(10 * 100% / 12);
+        padding-inline: var(--auth-wide-inset);
+    }
+}
+
+@media (width >= 992px) {
+    .auth-panel-column {
+        inline-size: 50%;
+    }
+}
+
+@media (width >= 1400px) {
+    .auth-panel-column {
+        inline-size: calc(5 * 100% / 12);
+    }
+}
