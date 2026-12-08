@@ -44,7 +44,39 @@ function openDropdown(trigger) {
     menu.showPopover({ source: trigger });
     trigger.ariaExpanded = "true";
     positionDropdown(menu, trigger);
+    watchTableDropdown(menu, trigger);
     trigger.dispatchEvent(new Event("show.bs.dropdown", { bubbles: true }));
+}
+
+function watchTableDropdown(menu, trigger) {
+    const scroller = trigger.closest(".table-responsive");
+    if (!scroller) return;
+
+    // An anchor touching the clip edge can intersect with zero visible area.
+    const observer = new IntersectionObserver(
+        entries => {
+            const { width, height } = entries.at(-1).intersectionRect;
+            if (width > 0 && height > 0) return;
+
+            observer.disconnect();
+            if (!menu.matches(":popover-open")) return;
+
+            const { activeElement } = document;
+            const hadFocus =
+                activeElement === trigger || menu.contains(activeElement);
+
+            menu.hidePopover();
+            if (hadFocus && scroller.tabIndex === 0) {
+                scroller.focus({ preventScroll: true });
+            }
+        },
+        { root: scroller, threshold: Number.EPSILON }
+    );
+
+    menu.addEventListener("beforetoggle", () => observer.disconnect(), {
+        once: true,
+    });
+    observer.observe(trigger);
 }
 
 function positionDropdown(menu, trigger) {
