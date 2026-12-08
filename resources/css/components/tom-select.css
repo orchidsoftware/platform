@@ -89,6 +89,29 @@
         }
     }
 
+    button.clear-button {
+        appearance: none;
+        border: 0;
+        padding: 2px 6px;
+        color: var(--heading);
+        inset-inline: auto 2px;
+        visibility: hidden;
+
+        &:focus-visible {
+            opacity: 1;
+            outline: var(--focus-outline);
+            outline-offset: calc(-1 * var(--focus-outline-width));
+        }
+    }
+
+    :scope.form-select button.clear-button {
+        inset-inline-end: max(var(--ts-pr-caret), 8px);
+    }
+
+    :scope.has-items:not(.locked, select:disabled + *) button.clear-button {
+        visibility: visible;
+    }
+
     .ts-dropdown {
         color: var(--select-ink);
         background: var(--surface);

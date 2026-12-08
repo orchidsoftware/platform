@@ -52,6 +52,14 @@ export default class extends ApplicationController {
             maxItems: this.maxItems,
             render: this.renderers,
             onDelete: () => this.allowEmptyValue,
+            onClear: function () {
+                if (
+                    document.activeElement?.matches("button.clear-button") &&
+                    this.control.contains(document.activeElement)
+                ) {
+                    this.control_input.focus();
+                }
+            },
             onItemAdd: function () {
                 this.setTextboxValue("");
                 this.refreshOptions(false);
@@ -79,9 +87,28 @@ export default class extends ApplicationController {
      * @returns {string[]}
      */
     get plugins() {
-        return this.select.hasAttribute("multiple")
-            ? ["change_listener", "remove_button", "clear_button"]
-            : ["change_listener"];
+        if (!this.select.multiple) {
+            return ["change_listener"];
+        }
+
+        return [
+            "change_listener",
+            "remove_button",
+            {
+                name: "clear_button",
+                options: {
+                    html: ({ className, title }) => {
+                        const button = document.createElement("button");
+                        button.className = className;
+                        button.type = "button";
+                        button.title = title;
+                        button.setAttribute("aria-label", title);
+                        button.textContent = "×";
+                        return button;
+                    },
+                },
+            },
+        ];
     }
 
     /**
