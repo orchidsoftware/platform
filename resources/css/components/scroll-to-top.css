@@ -1,7 +1,49 @@
+.scroll-to-top-region {
+    position: relative;
+    display: none;
+    inline-size: 100%;
+    block-size: 100%;
+    margin-block-start: calc(12 * var(--step));
+    cursor: pointer;
+
+    @media (width >= 768px) {
+        display: flex;
+    }
+}
+
+.scroll-to-top-position {
+    position: absolute;
+    inset-block-end: 1px;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    margin-block-end: calc(2 * var(--step));
+    padding-inline-start: calc(4 * var(--step));
+    overflow: hidden;
+}
+
 .scroll-to-top {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--step));
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: var(--font-small);
+    text-align: start;
+    cursor: pointer;
+    visibility: hidden;
     opacity: 0;
 
     &.show {
+        visibility: visible;
         opacity: 1;
+    }
+
+    &:focus-visible {
+        outline: var(--focus-outline-strong);
+        outline-offset: calc(-1 * var(--focus-outline-width));
     }
 }

@@ -45,10 +45,19 @@ export default class extends ApplicationController {
             "XMLHttpRequest";
     }
 
-    /**
-     *
-     */
-    goToTop() {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    goToTop(event) {
+        if (event?.detail === 0) {
+            this.element
+                .querySelector(".header-brand")
+                ?.focus({ preventScroll: true });
+        }
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+        window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "instant" : "smooth",
+        });
     }
 }

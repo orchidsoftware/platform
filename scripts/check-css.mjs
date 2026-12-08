@@ -93,6 +93,11 @@ const owners = {
     "components/image-preview.css": [".picture-preview", ".cropper-preview"],
     "components/quill.css": [".quill-field"],
     "components/search.css": [".search-result-item"],
+    "components/scroll-to-top.css": [
+        ".scroll-to-top-region",
+        ".scroll-to-top-position",
+        ".scroll-to-top",
+    ],
     "components/toast.css": [".toast"],
     "components/tom-select.css": [".ts-wrapper"],
 };
