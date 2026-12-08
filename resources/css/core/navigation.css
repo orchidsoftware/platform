@@ -1,14 +1,23 @@
 .header-toggler {
     appearance: none;
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--step));
+    margin-inline-end: auto;
     padding: 0;
     border: 0;
     background: transparent;
+    line-height: 1;
     text-align: start;
     cursor: pointer;
 
     &:focus-visible {
         outline: var(--focus-outline);
         outline-offset: var(--focus-outline-width);
+    }
+
+    @media (width >= 992px) {
+        display: none;
     }
 }
 
@@ -128,7 +137,7 @@
     }
 }
 
-.bg-dark {
+:is(.aside, .bg-dark) {
     .nav {
         .dropdown-item.active {
             color: #aaa7b5;

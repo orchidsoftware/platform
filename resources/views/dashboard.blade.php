@@ -1,32 +1,32 @@
 @extends(config('orchid.workspace', 'orchid::workspace.compact'))
 
 @section('aside')
-    <div class="aside bg-dark d-flex flex-column"
+    <div class="aside"
          data-controller="menu"
          data-action="keydown.esc->menu#close">
-        <header class="p-3 mt-lg-4 w-100 d-flex align-items-center">
+        <header class="aside-header">
             <button type="button"
-                    class="header-toggler d-lg-none me-auto order-first d-flex align-items-center lh-1 link-body-emphasis"
+                    class="header-toggler"
                     data-menu-target="toggle"
                     data-action="menu#toggle"
                     aria-controls="headerMenuCollapse"
                     aria-expanded="false">
                 <x-orchid-icon path="bs.three-dots-vertical" class="icon-menu" aria-hidden="true"/>
 
-                <span class="ms-2">@yield('title')</span>
+                <span>@yield('title')</span>
                 <span class="visually-hidden">{{ __('Navigation') }}</span>
             </button>
 
-            <a class="header-brand order-last link-body-emphasis" href="{{ route(config('orchid.index')) }}">
+            <a class="header-brand" href="{{ route(config('orchid.index')) }}">
                 @includeFirst([config('orchid.template.header'), 'orchid::header'])
             </a>
         </header>
 
-        <nav class="aside-collapse w-100 d-lg-flex flex-column collapse-horizontal text-body-emphasis" id="headerMenuCollapse">
+        <nav class="aside-collapse" id="headerMenuCollapse">
 
             @include('orchid::partials.search.trigger')
 
-            <ul class="nav nav-pills flex-column mb-md-1 mb-auto ps-0 gap-1">
+            <ul class="nav nav-pills aside-menu">
                 {!! Orchid::renderMenu() !!}
             </ul>
 
@@ -43,8 +43,8 @@
                 </div>
             </div>
 
-            <footer class="position-sticky bottom-0">
-                <div class="bg-dark position-relative overflow-hidden" style="padding-bottom: 10px;">
+            <footer class="aside-footer">
+                <div class="aside-footer-content">
                     @includeWhen(Auth::check(), 'orchid::partials.profile')
                 </div>
             </footer>

@@ -279,7 +279,7 @@ button.input-icon-addon {
     padding-block-start: 0.1em;
 }
 
-.bg-dark {
+:is(.aside, .bg-dark) {
     --field-context-border: rgb(233 236 239 / 5%);
     --field-context-focus-border: var(--field-context-border);
     --input-icon-ink: #667780;
