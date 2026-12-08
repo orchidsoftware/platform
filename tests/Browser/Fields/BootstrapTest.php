@@ -52,11 +52,14 @@ class BootstrapTest extends TestCase
                         DateRange::make('period')->format('Y-m-d')->disableMobile()
                             ->value(['start' => '2026-10-10', 'end' => '2026-10-12']),
                         NumberRange::make('price')->value(['min' => 10, 'max' => 20]),
-                        DateTimer::make('appointment')->format('Y-m-d')->allowEmpty()->disableMobile()->value('2026-10-10'),
+                        DateTimer::make('appointment')->format('Y-m-d')->allowEmpty()->disableMobile()->value('2026-10-10')->hr(),
                         DateTimer::make('locked')->allowEmpty()->readonly()->value('2026-10-10'),
                         RadioButtons::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->value('draft'),
                         Matrix::make('items')->columns(['Name' => 'name'])->maxRows(2)->value([['name' => 'Existing']]),
                         Markdown::make('notes')->readonly()->value('Existing notes'),
+                        DateTimer::make('inline')->inline()->disableMobile(),
+                        DateTimer::make('popup')->inline(false)->disableMobile(),
+                        DateTimer::make('locked_inline')->inline()->readonly()->value('2026-10-10'),
                     ]),
                     'Details' => Rows::make([Input::make('details')->value('Saved details')]),
                 ])->build(new Repository())->render();
@@ -64,7 +67,7 @@ class BootstrapTest extends TestCase
 
                 return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                     .'<link rel="stylesheet" href="/bootstrap-assets/app.css"><script type="module" src="/bootstrap-assets/app.js"></script>'
-                    .'</head><body class="bg-light"><main class="content-frame py-3"><h1 class="h3">Bootstrap fields</h1>'
+                    .'</head><body style="background-color: var(--subtle)"><main class="content-frame" style="padding-block: 1rem"><h1 class="h3">Bootstrap fields</h1>'
                     .'<form method="post" action="/bootstrap-fields" data-turbo="false"><input type="hidden" name="_token" value="'.$token.'">'
                     .$layout.'<button class="btn btn-default" type="submit">Save fields</button></form></main></body></html>';
             });
@@ -78,6 +81,34 @@ class BootstrapTest extends TestCase
             return response()->file($root.'/assets/'.$file, [
                 'Content-Type' => $file === 'app.js' ? 'application/javascript' : 'text/css',
             ]);
+        });
+    }
+
+    public function testFieldDividerKeepsItsDashedBorder(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields/divider')
+                ->assertVisible('hr');
+
+            $style = $browser->script(<<<'JS'
+                const style = getComputedStyle(document.querySelector('hr'));
+                return [style.borderBlockEndWidth, style.borderBlockEndStyle, style.blockSize];
+                JS)[0];
+
+            $this->assertSame(['1px', 'dashed', '2px'], $style);
+        });
+    }
+
+    public function testCalendarModeKeepsOnlyEditableInlineInputHidden(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields/calendar')
+                ->waitFor('.flatpickr-calendar.inline')
+                ->assertPresent('input[name="inline"]')
+                ->assertMissing('input[name="inline"]')
+                ->assertVisible('input[name="locked_inline"]')
+                ->click('input[name="popup"]')
+                ->waitFor('.flatpickr-calendar.open');
         });
     }
 

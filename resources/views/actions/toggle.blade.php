@@ -16,6 +16,6 @@
         @endempty
         type="submit"
         data-toggle-target="button"
-        {{ $attributes->merge(['class' => 'd-none'])->except(['type']) }}>
+        {{ $attributes->except(['type']) }} hidden>
     </button>
 </div>

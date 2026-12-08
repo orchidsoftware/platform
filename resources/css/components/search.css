@@ -1,5 +1,13 @@
 .aside .search-trigger {
     --control-focus-shadow: var(--nav-focus-shadow);
+    background-color: var(--inverse);
+    color: #fff;
+    text-align: start;
+
+    > span {
+        opacity: 0.5;
+    }
+
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
 
@@ -10,6 +18,14 @@
 
 /* Search result item hover/focus effect */
 .search-result-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: calc(4 * var(--step));
+    padding: calc(2 * var(--step));
+    overflow: hidden;
+    border-radius: var(--radius);
+
     &:is(:hover, :focus) {
         z-index: 1;
         background-color: color-mix(in srgb, var(--secondary) 10%, transparent);
@@ -26,4 +42,72 @@
 
 .search-result-item-icon {
     visibility: hidden;
+    margin-block: auto;
+    margin-inline: auto calc(2 * var(--step));
+    opacity: 0.5;
+}
+
+.aside-search {
+    padding: calc(4 * var(--step));
+}
+
+.aside-search-control {
+    position: relative;
+}
+
+.aside-search-divider {
+    margin-block: calc(2 * var(--step));
+    border-block-end: 1px solid rgb(233 236 239 / 5%);
+}
+
+.modal-body.search-dialog-body {
+    padding: var(--inset);
+}
+
+.search-dialog-content,
+.search-results {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-dialog-content {
+    position: relative;
+    gap: calc(4 * var(--step));
+}
+
+.search-results {
+    gap: calc(2 * var(--step));
+}
+
+.search-result-content {
+    display: flex;
+    flex-direction: column;
+    text-wrap: balance;
+}
+
+.search-result-label,
+.search-result-description {
+    color: var(--muted);
+    font-size: var(--font-small);
+}
+
+.search-result-image {
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.search-result-link {
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        content: "";
+    }
 }

@@ -215,3 +215,152 @@
 .table-bordered > thead > tr > th {
     border-block-start: 1px solid var(--table-rule);
 }
+
+.listing-heading > div {
+    padding-inline: calc(4 * var(--step));
+}
+
+.listing-title {
+    color: var(--heading);
+    margin-block-start: calc(2 * var(--step));
+    margin-inline: calc(2 * var(--step));
+}
+
+.table-empty {
+    margin-block-end: 0;
+}
+
+.empty-state.table-empty-state {
+    inline-size: 100%;
+    @media (width >= 768px) {
+        padding-block: calc(12 * var(--step));
+    }
+}
+
+.table-column-heading {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    flex-wrap: nowrap;
+    gap: var(--step);
+    white-space: nowrap;
+}
+
+.table-sort-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--step);
+}
+
+.table-sort-link.table-sort-idle:is(:link, :visited, :hover, :focus) {
+    color: var(--muted);
+}
+
+.table-sort-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-filter-value {
+    margin-block-start: calc(2 * var(--step));
+}
+
+.form-check.table-column-option {
+    block-size: auto;
+    inline-size: 100%;
+    display: flex;
+    align-items: center;
+    padding-inline-start: 0;
+}
+
+.table-column-label {
+    display: block;
+    inline-size: 100%;
+    cursor: pointer;
+    margin-inline-start: calc(2 * var(--step));
+    user-select: none;
+}
+
+.pagination-footer {
+    padding-block-end: calc(4 * var(--step));
+    inline-size: 100%;
+    align-items: center;
+    padding-inline: calc(6 * var(--step));
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.pagination-summary {
+    margin-inline-end: auto;
+}
+
+.btn-group.pagination-column-menu {
+    display: inline-block;
+}
+
+.btn.pagination-column-toggle {
+    padding: 0;
+    margin: 0;
+}
+
+.pagination-count {
+    color: var(--muted);
+    display: block;
+}
+
+.pagination-links {
+    overflow: auto;
+    margin-block-start: calc(4 * var(--step));
+    @media (width >= 576px) {
+        margin-block-start: 0;
+    }
+}
+
+.table :is(th, td).table-cell-center {
+    text-align: center;
+}
+
+.table :is(th, td).table-cell-end {
+    text-align: end;
+}
+
+.table td.table-cell {
+    text-wrap: balance;
+}
+
+.table-cell-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cell-boolean {
+    margin-inline-end: var(--step);
+}
+
+.cell-datetime {
+    margin-block-end: 0;
+    text-transform: capitalize;
+}
+
+.cell-datetime-time {
+    color: var(--muted);
+    display: block;
+}
+
+.cell-text {
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cell-text > strong {
+    display: block;
+}
+
+.cell-text {
+    -webkit-line-clamp: var(--cell-lines, none);
+}

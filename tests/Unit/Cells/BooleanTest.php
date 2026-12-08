@@ -13,28 +13,38 @@ class BooleanTest extends TestUnitCase
     {
         $component = new Boolean(true);
 
-        $this->assertEquals("<span class='me-1 text-success'>●</span>", $component->render());
+        $html = $component->render();
+        $this->assertStringContainsString('text-success', $html);
+        $this->assertSame('●', strip_tags($html));
 
         $component = new Boolean(false);
 
-        $this->assertEquals("<span class='me-1 text-danger'>●</span>", $component->render());
+        $html = $component->render();
+        $this->assertStringContainsString('text-danger', $html);
+        $this->assertSame('●', strip_tags($html));
     }
 
     public function testRenderBooleanWithNullComponent(): void
     {
         $component = new Boolean(null);
 
-        $this->assertEquals("<span class='me-1 text-danger'>●</span>", $component->render());
+        $html = $component->render();
+        $this->assertStringContainsString('text-danger', $html);
+        $this->assertSame('●', strip_tags($html));
     }
 
     public function testRenderBooleanWithLabelComponent(): void
     {
         $component = new Boolean(true, true: 'Enabled', false: 'Disabled');
 
-        $this->assertEquals("<span class='me-1 text-success'>●</span>Enabled", $component->render());
+        $html = $component->render();
+        $this->assertStringContainsString('text-success', $html);
+        $this->assertSame('●Enabled', strip_tags($html));
 
         $component = new Boolean(false, true: 'Enabled', false: 'Disabled');
 
-        $this->assertEquals("<span class='me-1 text-danger'>●</span>Disabled", $component->render());
+        $html = $component->render();
+        $this->assertStringContainsString('text-danger', $html);
+        $this->assertSame('●Disabled', strip_tags($html));
     }
 }

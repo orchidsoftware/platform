@@ -18,11 +18,7 @@ export default class extends ApplicationController {
 
         if (image) {
             this.element.querySelector(".picture-preview").src = image;
-            return;
         }
-
-        this.element.querySelector(".picture-preview").classList.add("none");
-        this.element.querySelector(".picture-remove").classList.add("none");
     }
 
     /**
@@ -63,12 +59,6 @@ export default class extends ApplicationController {
                     let targetValue = this.data.get("target");
 
                     element.querySelector(".picture-preview").src = image;
-                    element
-                        .querySelector(".picture-preview")
-                        .classList.remove("none");
-                    element
-                        .querySelector(".picture-remove")
-                        .classList.remove("none");
                     element.querySelector(".picture-path").value =
                         data[targetValue];
 
@@ -91,7 +81,5 @@ export default class extends ApplicationController {
         this.element.querySelector(".picture-path").value = "";
         this.element.querySelector(".picture-input").value = "";
         this.element.querySelector(".picture-preview").src = "";
-        this.element.querySelector(".picture-preview").classList.add("none");
-        this.element.querySelector(".picture-remove").classList.add("none");
     }
 }

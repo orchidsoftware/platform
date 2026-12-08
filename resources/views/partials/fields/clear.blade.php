@@ -1,4 +1,4 @@
-<div class="form-group mb-0">
+<div class="form-group field-without-label">
     {!! $slot !!}
 
     @if($field->has('help'))

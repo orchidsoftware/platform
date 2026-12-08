@@ -1,5 +1,5 @@
 <div data-controller="utm">
-    <div class="input-group mb-3">
+    <div class="input-group utm-input">
         <input {{ $attributes }} data-utm-target="url">
         <div class="input-group-append">
             <button type="button" class="btn btn-default" data-bs-toggle="modal"
@@ -12,53 +12,53 @@
         <div class="modal-dialog modal-fullscreen-md-down modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title text-body-emphasis fw-light"
+                    <h4 class="modal-title"
                         id="exampleModalLabel">{{__('UTM Generator')}}</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                             aria-label="{{ __('Close') }}"></button>
                 </div>
-                <div class="modal-body p-3">
-                    <div class="utm-fields px-2">
+                <div class="modal-body utm-dialog-body">
+                    <div class="utm-fields">
 
                         <div>
-                            <div class="mb-3">
+                            <div>
                                 <label>{{__('Campaign Source')}} - <span class="font-weight-bold">utm_source</span></label>
                                 <input type="text" data-utm-target="source" placeholder="google"
                                        class="form-control">
                                 <small
-                                    class="form-text text-muted w-b-k">{{__('Original referrer: (e.g. google, newsletter)')}}</small>
+                                    class="form-text utm-help">{{__('Original referrer: (e.g. google, newsletter)')}}</small>
                             </div>
 
-                            <div class="mb-3">
+                            <div>
                                 <label>{{__('Campaign medium')}} - <span class="font-weight-bold">utm_medium</span></label>
                                 <input type="text" data-utm-target="medium" placeholder="cpc"
                                        class="form-control">
-                                <small class="form-text text-muted w-b-k">{{__('Marketing medium: (e.g. cpc, ppc, banner, email)')}}</small>
+                                <small class="form-text utm-help">{{__('Marketing medium: (e.g. cpc, ppc, banner, email)')}}</small>
                             </div>
 
-                            <div class="mb-3">
+                            <div>
                                 <label>{{__('Campaign name')}} - <span class="font-weight-bold">utm_campaign</span></label>
                                 <input type="text" data-utm-target="campaign" pattern="[a-zA-Z0-9]+"
                                        placeholder="sleeping_beds"
                                        class="form-control">
-                                <small class="form-text text-muted w-b-k">{{__('Product, promo code, or slogan (e.g. spring_sale)')}}</small>
+                                <small class="form-text utm-help">{{__('Product, promo code, or slogan (e.g. spring_sale)')}}</small>
                             </div>
                         </div>
 
                         <div>
-                            <div class="mb-3">
+                            <div>
                                 <label>{{__('Campaign term')}} - <span class="font-weight-bold">utm_term</span></label>
                                 <input type="text" data-utm-target="term" placeholder="Golf ball"
                                        class="form-control">
-                                <small class="form-text text-muted w-b-k">{{__('Paid keywords: (e.g. running+shoes)')}}</small>
+                                <small class="form-text utm-help">{{__('Paid keywords: (e.g. running+shoes)')}}</small>
                             </div>
 
-                            <div class="mb-3">
+                            <div>
                                 <label>{{__('Campaign content')}} - <span
                                             class="font-weight-bold">utm_content</span></label>
                                 <input type="text" data-utm-target="content" placeholder="cpc"
                                        class="form-control">
-                                <small class="form-text text-muted w-b-k">{{__('Ad-specific content used to differentiate ads')}}
+                                <small class="form-text utm-help">{{__('Ad-specific content used to differentiate ads')}}
                                 </small>
                             </div>
                         </div>

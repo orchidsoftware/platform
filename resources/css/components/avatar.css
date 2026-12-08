@@ -44,26 +44,26 @@
         }
     }
 
-    &.thumb-md i {
+    &.thumbnail-md i {
         width: 12px;
         height: 12px;
         margin: 3px;
     }
-    &.thumb-sm i {
+    &.thumbnail-sm i {
         margin: 1px;
     }
-    &.thumb-xs i {
+    &.thumbnail-xs i {
         margin: 0;
     }
 }
 
-.avatar-group .thumb-xs {
+.avatar-group .thumbnail-xs {
     margin-inline-start: -0.40625rem;
 }
 
-.thumb-md,
-.thumb-sm,
-.thumb-xs {
+.thumbnail-md,
+.thumbnail-sm,
+.thumbnail-xs {
     display: inline-block;
     inline-size: var(--thumbnail-size);
     min-inline-size: var(--thumbnail-size);
@@ -75,21 +75,21 @@
     }
 }
 
-.thumb-xs {
+.thumbnail-xs {
     --thumbnail-size: 34px;
 }
-.thumb-sm {
+.thumbnail-sm {
     --thumbnail-size: 40px;
 }
-.thumb-md {
+.thumbnail-md {
     --thumbnail-size: 3.5rem;
 }
-img.thumb-xs,
-.thumb-xs img,
-img.thumb-sm,
-.thumb-sm img,
-img.thumb-md,
-.thumb-md img {
+img.thumbnail-xs,
+.thumbnail-xs img,
+img.thumbnail-sm,
+.thumbnail-sm img,
+img.thumbnail-md,
+.thumbnail-md img {
     position: relative;
 
     &::before,
@@ -120,4 +120,44 @@ img.thumb-md,
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23868e96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E")
             center / 50% 50% no-repeat;
     }
+}
+
+.persona {
+    display: flex;
+    align-items: center;
+    @media (width >= 768px) {
+        gap: calc(4 * var(--step));
+    }
+}
+
+.persona-image.avatar {
+    display: none;
+    @media (width >= 768px) {
+        display: inline-block;
+    }
+}
+
+.persona-image img {
+    background-color: var(--subtle);
+}
+
+.persona > div {
+    text-wrap: balance;
+}
+
+.persona p {
+    margin-block-end: 0;
+}
+
+.persona small {
+    color: var(--muted);
+}
+
+.avatar-group {
+    display: flex;
+}
+
+.avatar img.avatar-group-image {
+    border-radius: 50%;
+    background-color: var(--subtle);
 }

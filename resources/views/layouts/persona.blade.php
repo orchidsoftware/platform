@@ -1,11 +1,11 @@
-<a href="{{ $url }}" class="d-flex align-items-center gap-md-3">
+<a href="{{ $url }}" class="persona">
     @empty(!$image)
-    <span class="thumb-sm avatar d-none d-md-inline-block">
-      <img src="{{ $image }}" class="bg-light">
+    <span class="thumbnail-sm avatar persona-image">
+      <img src="{{ $image }}">
     </span>
     @endempty
-    <div class="text-balance">
-        <p class="mb-0">{{ $title }}</p>
-        <small class="text-muted">{{ $subTitle }}</small>
+    <div>
+        <p>{{ $title }}</p>
+        <small>{{ $subTitle }}</small>
     </div>
 </a>

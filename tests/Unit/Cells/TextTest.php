@@ -34,7 +34,7 @@ class TextTest extends TestUnitCase
         $this->assertStringContainsString('This is a sample text for testing purposes.', $component->render());
     }
 
-    public function testRenderTextWithClampClass(): void
+    public function testRenderTextWithLineLimit(): void
     {
         $repository = new Repository([
             'content' => 'This is a sample text for testing purposes.',
@@ -42,7 +42,7 @@ class TextTest extends TestUnitCase
 
         $component = new Text($repository, text: 'content', clamp: 3);
 
-        $this->assertStringContainsString('line-clamp-3', $component->render());
+        $this->assertStringContainsString('--cell-lines: 3', $component->render());
     }
 
     public function testRenderTextWordsLimit(): void
@@ -65,8 +65,7 @@ class TextTest extends TestUnitCase
 
         $component = new Text($repository, text: 'content', clamp: null);
 
-        $this->assertStringContainsString('text-balance line-clamp', $component->render());
-        $this->assertStringNotContainsString('line-clamp-', $component->render());
+        $this->assertStringNotContainsString('--cell-lines', $component->render());
     }
 
     public function testRenderTextWithoutTitle(): void

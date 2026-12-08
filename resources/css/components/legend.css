@@ -1,0 +1,27 @@
+.legend-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: span 2 / span 2;
+}
+
+.legend-row dd {
+    grid-column: span 2 / span 2;
+}
+
+.legend-row {
+    padding-block: calc(4 * var(--step));
+}
+
+.legend-row + .legend-row {
+    border-block-start: 1px solid var(--rule);
+}
+
+.legend-row dt {
+    color: var(--muted);
+    font-weight: 400;
+    margin-inline-end: calc(4 * var(--step));
+}
+
+.legend-row dd {
+    color: var(--heading);
+}

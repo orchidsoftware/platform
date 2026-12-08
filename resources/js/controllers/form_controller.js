@@ -109,11 +109,10 @@ export default class extends ApplicationController {
 
         button.disabled = true;
         button.setAttribute("aria-busy", "true");
-        button.classList.add("cursor-wait");
         button.classList.add("btn-loading");
 
         button.innerHTML +=
-            '<span class="spinner-loading position-absolute top-50 start-50 translate-middle"><span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span></span>';
+            '<span class="spinner-loading"><span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span></span>';
     }
 
     /**

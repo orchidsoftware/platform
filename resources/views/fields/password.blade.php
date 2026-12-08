@@ -15,7 +15,7 @@
             <x-orchid-icon path="bs.eye" class="small" width="1.25em" height="1.25em"/>
         </span>
 
-        <span data-password-target="iconLock" class="d-none" aria-hidden="true">
+        <span data-password-target="iconLock" hidden aria-hidden="true">
             <x-orchid-icon path="bs.eye-slash" class="small" width="1.25em" height="1.25em"/>
         </span>
     </button>

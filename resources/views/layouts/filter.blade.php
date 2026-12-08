@@ -8,10 +8,10 @@
         <div class="filter-panel-actions">
             <div class="btn-group" role="group">
                 <button type="button" data-action="filter#clear" class="btn btn-default">
-                    <x-orchid-icon class="me-1" path="bs.arrow-repeat"/> {{ __('Reset') }}
+                    <x-orchid-icon class="filter-action-icon" path="bs.arrow-repeat"/> {{ __('Reset') }}
                 </button>
                 <button type="submit" form="filters" class="btn btn-default">
-                    <x-orchid-icon class="me-1" path="bs.funnel"/> {{ __('Apply') }}
+                    <x-orchid-icon class="filter-action-icon" path="bs.funnel"/> {{ __('Apply') }}
                 </button>
             </div>
         </div>

@@ -1,4 +1,4 @@
-<div class="block-editor-wrapper d-flex flex-column"
+<div class="block-editor-wrapper"
      data-controller="block-editor"
      data-block-editor-readonly-value='@json((bool) ($attributes['readonly'] ?? false))'
      data-block-editor-disabled-value='@json((bool) ($attributes['disabled'] ?? false))'
@@ -12,6 +12,6 @@
 
     <textarea
         data-block-editor-target="textarea"
-        {{ $attributes->merge(['class' => 'd-none']) }}
+        {{ $attributes }} hidden
     >{{ $encodedValue }}</textarea>
 </div>

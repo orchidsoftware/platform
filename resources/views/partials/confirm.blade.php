@@ -6,8 +6,8 @@
 >
     <div class="modal-dialog modal-compact">
         <div class="modal-content">
-            <div class="modal-header align-items-baseline gap-3">
-                <h4 class="modal-title text-body-emphasis fw-light text-balance text-break"
+            <div class="modal-header modal-heading">
+                <h4 class="modal-title modal-wrapped-title"
                     id="confirm-dialog-title">
                     {{ __('Are you sure?') }}
                 </h4>
@@ -19,7 +19,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <div class="p-4" data-confirm-target="message">
+                <div class="confirm-message" data-confirm-target="message">
 
                 </div>
             </div>

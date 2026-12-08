@@ -29,9 +29,9 @@
                   data-controller="form"
                   data-action="form#submit"
             >
-                <div class="p-4 modal-placeholder">
-                    <div class="placeholder-glow mb-3 mt-1 d-flex align-items-center">
-                        <span class="placeholder placeholder-line h5 me-auto rounded-1" style="--placeholder-width: 50%"></span>
+                <div class="modal-placeholder">
+                    <div class="placeholder-glow modal-placeholder-heading">
+                        <span class="placeholder placeholder-line h5" style="--placeholder-width: 50%"></span>
                         <button type="button"
                                 class="btn-close"
                                 title="{{ __('Close') }}"
@@ -43,15 +43,15 @@
                         [58.3333, 33.3333, 33.3333, 50, 66.6667, 58.3333, 33.3333, 33.3333, 50, 66.6667, 25, 58.3333],
                         [25, 58.3333, 58.3333, 33.3333, 33.3333, 50, 66.6667, 33.3333],
                     ] as $widths)
-                        <p @class(['placeholder-glow', 'mb-0' => $loop->last])>
+                        <p class="placeholder-glow">
                             @foreach ($widths as $width)
-                                <span class="placeholder placeholder-line rounded-1" style="--placeholder-width: {{ $width }}%"></span>
+                                <span class="placeholder placeholder-line" style="--placeholder-width: {{ $width }}%"></span>
                             @endforeach
                         </p>
                     @endforeach
                 </div>
-                <div class="modal-header align-items-baseline gap-3">
-                    <h4 class="modal-title text-body-emphasis fw-light text-balance text-break"
+                <div class="modal-header modal-heading">
+                    <h4 class="modal-title modal-wrapped-title"
                         id="screen-modal-title-{{$key}}"
                         data-modal-target="title">{{$title}}</h4>
                     <button type="button"

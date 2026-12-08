@@ -1,3 +1,3 @@
-<div class="d-none">
+<div hidden>
     {!! $slot !!}
 </div>

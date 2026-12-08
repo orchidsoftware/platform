@@ -97,10 +97,10 @@ controller.attachmentValue = [attachment];
 controller.renderPreview(attachment);
 JS);
             $browser->click('[data-repeater-name="uploads"] [data-repeater-clone]')
-                ->waitUntil("document.querySelectorAll('[data-repeater-name=\"uploads\"] .pip').length === 2");
+                ->waitUntil("document.querySelectorAll('[data-repeater-name=\"uploads\"] .attach-tile').length === 2");
             $this->assertSame('42', $this->formValue($browser, 'uploads[0][files][]'));
             $this->assertSame('42', $this->formValue($browser, 'uploads[1][files][]'));
-            $browser->click('[data-repeater-name="uploads"] [data-repeater-row]:nth-child(2) .pip button');
+            $browser->click('[data-repeater-name="uploads"] [data-repeater-row]:nth-child(2) .attach-tile button');
             $this->assertSame('42', $this->formValue($browser, 'uploads[0][files][]'));
             $this->assertNull($this->formValue($browser, 'uploads[1][files][]'));
         });
@@ -146,14 +146,14 @@ const attachments = [
 ];
 controller.attachmentValue = attachments;
 attachments.forEach(attachment => controller.renderPreview(attachment));
-const previews = element.querySelectorAll('.pip');
+const previews = element.querySelectorAll('.attach-tile');
 previews[0].before(previews[1]);
 controller.sortable.option('onEnd')();
 JS);
             $this->assertSame(['72', '71'], $browser->script('return new FormData(document.querySelector("#fixture")).getAll("uploads[0][files][]")')[0]);
             $browser->click('[data-repeater-name="uploads"] [data-repeater-clone]')
-                ->waitUntil('document.querySelectorAll(\'[data-repeater-name="uploads"] .pip\').length === 4');
-            $this->assertSame(['72', '71'], $browser->script('return [...document.querySelectorAll(\'[data-repeater-name="uploads"] [data-repeater-row]:nth-child(2) .pip input\')].map(input => input.value)')[0]);
+                ->waitUntil('document.querySelectorAll(\'[data-repeater-name="uploads"] .attach-tile\').length === 4');
+            $this->assertSame(['72', '71'], $browser->script('return [...document.querySelectorAll(\'[data-repeater-name="uploads"] [data-repeater-row]:nth-child(2) .attach-tile input\')].map(input => input.value)')[0]);
 
             $browser->press('Submit')->waitForText('uploads');
             $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
@@ -196,10 +196,10 @@ files.items.add(new File(['fixture'], 'forbidden.png', {type: 'image/png'}));
 fileInput.files = files.files;
 fileInput.dispatchEvent(new Event('change', {bubbles: true}));
 element.dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: files}));
-element.querySelector('.pip button').dispatchEvent(new MouseEvent('click', {bubbles: true}));
+element.querySelector('.attach-tile button').dispatchEvent(new MouseEvent('click', {bubbles: true}));
 JS);
             $this->assertSame([], $browser->script('return window.fixtureUploadRequests')[0]);
-            $this->assertSame(['51'], $browser->script('return [...document.querySelectorAll(\'[data-repeater-name="locked_uploads"] .pip input\')].map(input => input.value)')[0]);
+            $this->assertSame(['51'], $browser->script('return [...document.querySelectorAll(\'[data-repeater-name="locked_uploads"] .attach-tile input\')].map(input => input.value)')[0]);
             $this->assertSame('51', $this->formValue($browser, 'locked_uploads[0][files][]'));
             $browser->press('Submit')->waitForText('locked_uploads');
             $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);

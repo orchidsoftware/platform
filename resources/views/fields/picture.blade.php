@@ -8,24 +8,24 @@
      data-picture-groups="{{$attributes['groups'] ?? ''}}"
      data-picture-path="{{ $attributes['path'] ?? '' }}"
 >
-    <div class="border-dashed text-end p-3 picture-actions">
+    <div class="image-upload">
 
         <div class="fields-picture-container">
-            <img src="#" class="picture-preview img-fluid img-full mb-2 border" alt="">
+            <img src="#" class="picture-preview image-upload-preview" alt="">
         </div>
 
-        <span class="mt-1 float-start">{{ __('Upload image from your computer:') }}</span>
+        <span class="image-upload-label">{{ __('Upload image from your computer:') }}</span>
 
         <div class="btn-group">
-            <label class="btn btn-default m-0">
-                <x-orchid-icon path="bs.cloud-arrow-up" class="me-2"/>
+            <label class="btn btn-default image-upload-browse">
+                <x-orchid-icon path="bs.cloud-arrow-up" class="image-upload-icon"/>
 
                 {{ __('Browse') }}
                 <input type="file"
                        accept="{{ $acceptedFiles }}"
                        data-picture-target="upload"
                        data-action="change->picture#upload"
-                       class="picture-input d-none">
+                       class="picture-input" hidden>
             </label>
 
             <button type="button" class="btn btn-outline-danger picture-remove"
@@ -34,10 +34,10 @@
 
         <input type="file"
                accept="image/*"
-               class="d-none">
+               hidden>
     </div>
 
-    <input class="picture-path d-none"
+    <input class="picture-path" hidden
            type="text"
            data-picture-target="source"
            {{ $attributes }}

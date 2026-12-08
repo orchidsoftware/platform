@@ -67,3 +67,74 @@
         inline-size: calc(5 * 100% / 12);
     }
 }
+
+.auth-heading {
+    margin-block-end: var(--inset);
+    color: var(--heading);
+    text-wrap: balance;
+}
+
+.auth-description {
+    color: var(--muted);
+    text-wrap: balance;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--step));
+}
+
+.auth-action-icon {
+    margin-inline-end: calc(2 * var(--step));
+    font-size: var(--font-small);
+}
+
+.auth-account {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--step));
+    padding: calc(4 * var(--step));
+    border: var(--stroke) solid var(--rule);
+    border-radius: var(--radius);
+    background-color: var(--tertiary);
+
+    img {
+        background-color: var(--subtle);
+    }
+}
+
+.auth-account-label {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.auth-account-name {
+    font-weight: 600;
+}
+
+.auth-account-description {
+    display: block;
+    font-size: var(--font-small);
+    color: var(--muted);
+}
+
+.auth-account-actions {
+    display: grid;
+    gap: calc(4 * var(--step));
+}
+
+.auth-feedback {
+    display: block;
+}
+
+.auth-account-switch:is(:link, :visited) {
+    text-decoration: none;
+}

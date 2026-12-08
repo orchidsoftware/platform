@@ -2,10 +2,10 @@
      data-map-id="{{$id}}"
      data-map-zoom="{{$zoom}}"
 >
-    <div id="{{$id}}" class="osmap-map border mb-2 w-100" style="min-height: {{ $attributes['height'] }}">
+    <div id="{{$id}}" class="osmap-map" style="min-height: {{ $attributes['height'] }}">
 
     </div>
-    <div class="map-fields mt-3">
+    <div class="map-fields">
         <div>
             <label for="{{$name}}[lat]">{{ __('Latitude') }}</label>
             <input class="form-control"

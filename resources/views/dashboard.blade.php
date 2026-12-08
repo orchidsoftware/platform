@@ -59,8 +59,8 @@
     <div class="command-bar-wrapper">
         <div class="layout command-bar-panel @sectionMissing('navbar') command-bar-panel-empty @endif">
             <header class="command-bar-heading">
-                <h1 class="m-0 fw-light h3 text-body-emphasis">@yield('title')</h1>
-                <small class="text-muted" title="@yield('description')">@yield('description')</small>
+                <h1 class="h3 workspace-title">@yield('title')</h1>
+                <small class="workspace-description" title="@yield('description')">@yield('description')</small>
             </header>
             <nav class="command-bar-navigation">
                 <ul class="nav command-bar command-bar-actions">

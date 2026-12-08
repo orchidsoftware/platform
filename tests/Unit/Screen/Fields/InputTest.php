@@ -25,7 +25,7 @@ class InputTest extends TestFieldsUnitCase
     public function testShowHr(): void
     {
         $input = Input::make('inputFieldName');
-        $hr = '<div class="line line-dashed border-bottom my-3"></div>';
+        $hr = '<hr ';
 
         $this->assertStringNotContainsString($hr, self::renderField($input));
 

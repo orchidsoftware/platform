@@ -1,4 +1,4 @@
-<sup class="text-body-emphasis"
+<sup class="field-hint"
      role="button"
      data-controller="popover"
      data-bs-container="body"

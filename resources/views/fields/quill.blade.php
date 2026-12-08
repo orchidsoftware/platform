@@ -5,8 +5,8 @@
      data-quill-groups="{{$attributes['groups'] ?? ''}}"
      data-theme="{{$theme ?? 'inlite'}}"
 >
-    <div class="quill p-3 position-relative" id="quill-wrapper-{{$id}}"
+    <div class="quill" id="quill-wrapper-{{$id}}"
          style="min-height: {{ $attributes['height'] }}">
     </div>
-    <textarea {{ $attributes->merge(['class' => 'd-none']) }}>{{ $value ?? '' }}</textarea>
+    <textarea {{ $attributes }} hidden>{{ $value ?? '' }}</textarea>
 </div>

@@ -1,6 +1,6 @@
 <div class="form-group form-horizontal">
     @if($field->has('title'))
-        <label for="{{ $field->get('id') }}" class="form-horizontal-label text-wrap form-label text-balance">
+        <label for="{{ $field->get('id') }}" class="form-horizontal-label form-label">
             {{ $field->get('title') }}
 
             <x-orchid-popover :content="$field->get('popover', '')"/>
@@ -24,7 +24,7 @@
         @endphp
 
         @if($errors->has($field->getOldName()))
-            <div class="invalid-feedback d-block text-balance">
+            <div class="invalid-feedback field-feedback">
                 <small>{{ $errors->first($field->getOldName()) }}</small>
             </div>
         @elseif($field->has('help'))
@@ -34,5 +34,5 @@
 </div>
 
 @if($field->get('hr'))
-    <div class="line line-dashed border-bottom my-3"></div>
+    <hr class="field-divider">
 @endif

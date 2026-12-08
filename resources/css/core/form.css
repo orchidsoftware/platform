@@ -11,10 +11,26 @@
         );
         grid-template-rows: 1fr;
     }
+    align-items: baseline;
+
+    &.field-group-center {
+        align-items: center;
+    }
+
+    &.field-group-start {
+        align-items: flex-start;
+    }
+
+    &.field-group-end {
+        align-items: flex-end;
+    }
 }
 
 .field-group-item {
     inline-size: 100%;
+    @media (width >= 768px) {
+        margin-block-end: 0;
+    }
 }
 
 :is(.utm-fields, .map-fields) {
@@ -329,7 +345,7 @@ button.input-icon-addon {
     padding-block-start: 0.1em;
 }
 
-:is(.aside, .bg-dark) {
+.aside {
     --field-context-border: rgb(233 236 239 / 5%);
     --field-context-focus-border: var(--field-context-border);
     --input-icon-ink: #667780;
@@ -363,4 +379,117 @@ button.input-icon-addon {
     .form-horizontal > .form-horizontal-control {
         grid-column: span 8;
     }
+}
+
+.field-group-item-end {
+    margin-inline-start: auto;
+}
+
+.form-label {
+    text-wrap: balance;
+}
+
+.invalid-feedback.field-feedback {
+    display: block;
+    text-wrap: balance;
+}
+
+.field-divider {
+    inline-size: 100%;
+    block-size: 2px;
+    margin-block: calc(4 * var(--step));
+    border: 0;
+    border-block-end: 1px dashed var(--rule);
+    opacity: 1;
+}
+
+.form-group.field-without-label {
+    margin-block-end: 0;
+}
+
+.datetime-clear-icon {
+    margin: 0;
+    padding: 0;
+}
+
+.datetime-inline-input {
+    display: none;
+}
+
+.textarea-fixed {
+    resize: none;
+}
+
+.osmap-map {
+    border: 1px solid var(--rule);
+    margin-block-end: calc(2 * var(--step));
+    inline-size: 100%;
+}
+
+.map-fields {
+    margin-block-start: calc(4 * var(--step));
+}
+
+.utm-input {
+    margin-block-end: calc(4 * var(--step));
+}
+
+.modal-body.utm-dialog-body {
+    padding: calc(4 * var(--step));
+}
+
+.utm-fields {
+    padding-inline: calc(2 * var(--step));
+}
+
+.utm-fields > div > div {
+    margin-block-end: calc(4 * var(--step));
+}
+
+.utm-help {
+    color: var(--muted);
+    word-wrap: break-word;
+    word-break: keep-all;
+}
+
+.field-add-icon {
+    margin-inline-end: calc(2 * var(--step));
+}
+
+.repeater-rows {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-self: stretch;
+    gap: calc(4 * var(--step));
+}
+
+.repeater-add {
+    margin-block-start: calc(4 * var(--step));
+}
+
+.repeater-fields {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--step));
+    padding: calc(4 * var(--step));
+}
+
+.repeater-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: calc(2 * var(--step));
+    border-block-start: 1px solid var(--rule);
+    padding-inline: calc(4 * var(--step));
+    padding-block: calc(2 * var(--step));
+}
+
+.repeater-item {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
+.form-horizontal-label {
+    white-space: normal;
 }

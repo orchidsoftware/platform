@@ -134,3 +134,7 @@
         --menu-item-hover-color: var(--menu-item-color);
     }
 }
+
+.dropdown-menu.action-menu {
+    background-color: var(--surface);
+}

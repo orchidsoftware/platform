@@ -1,6 +1,11 @@
 .profile-container {
     --thumbnail-placeholder-bg: #2b3035;
     background: rgb(19, 20, 21);
+    display: flex;
+    padding: calc(4 * var(--step));
+    overflow: hidden;
+    border-radius: var(--radius);
+    line-height: 1.25;
     position: relative;
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
@@ -13,11 +18,32 @@
 }
 
 .profile-link {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--step));
     flex: 0 0 auto;
     inline-size: calc(100% * 5 / 6);
 }
 
 .profile-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
     flex: 0 0 auto;
     inline-size: 75%;
+}
+
+.profile-name,
+.profile-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-name {
+    color: #fff;
+}
+
+.profile-description {
+    color: var(--muted);
 }

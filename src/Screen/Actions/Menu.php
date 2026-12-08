@@ -48,7 +48,7 @@ class Menu extends Link
      * @var array
      */
     protected $attributes = [
-        'class'          => 'nav-link d-flex align-items-center icon-link gap-3',
+        'class'          => 'nav-link menu-link icon-link',
         'title'          => null,
         'icon'           => null,
         'href'           => null,

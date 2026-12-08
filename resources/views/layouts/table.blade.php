@@ -1,7 +1,7 @@
 @empty(!$title)
-    <fieldset>
-            <div class="px-3">
-                <legend class="text-body-emphasis mt-2 mx-2">
+    <fieldset class="listing-heading">
+            <div>
+                <legend class="listing-title">
                     {{ $title }}
                 </legend>
             </div>
@@ -19,7 +19,7 @@
          data-table-scroll-label-value="{{ ($title ?? null) ?: __('Table') }}">
         <table @class([
                     'table',
-                    'mb-0'           => $rows->isEmpty(),
+                    'table-empty'    => $rows->isEmpty(),
                     'table-compact'  => $compact,
                     'table-striped'  => $striped,
                     'table-bordered' => $bordered,
@@ -60,7 +60,7 @@
 
     @if($rows->isEmpty())
         <x-orchid-empty-state
-            class="table-empty-state w-100 py-md-5"
+            class="table-empty-state"
             :icon="$iconNotFound"
             :title="$textNotFound"
             :description="$subNotFound"

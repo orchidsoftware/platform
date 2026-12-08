@@ -23,6 +23,10 @@ class SideMenuTest extends TestBrowserCase
                 ->mouseover('#side-menu-demo-heading')
                 ->pause(200);
 
+            $this->assertSame('600', $browser->script(
+                'return getComputedStyle(document.querySelector("[data-side-menu] [aria-current=page]")).fontWeight;'
+            )[0]);
+
             $restingBackground = $browser->script(
                 "return getComputedStyle(document.querySelector('$activity')).backgroundColor;"
             )[0];

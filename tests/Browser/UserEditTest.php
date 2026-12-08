@@ -46,6 +46,36 @@ class UserEditTest extends TestBrowserCase
         });
     }
 
+    public function testColumnFilterTracksTableScrollWithoutNativeAnchoring(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->loginAs($this->createAdminUser())
+                ->visitRoute('orchid.users');
+
+            $browser->script('document.querySelector(".table-responsive").style.maxInlineSize = "240px";');
+            $trigger = 'thead th button[aria-haspopup="true"]';
+
+            $browser->click($trigger)->waitFor('.dropdown-menu:popover-open');
+
+            $positions = $browser->driver->executeAsyncScript(<<<'JS'
+                const [selector, done] = arguments;
+                const trigger = document.querySelector(selector);
+                const menu = document.querySelector('.dropdown-menu:popover-open');
+                menu.style.positionAnchor = 'none';
+                const scroller = trigger.closest('.table-responsive');
+                const read = () => [trigger.getBoundingClientRect().x, menu.getBoundingClientRect().x];
+
+                const before = read();
+                scroller.scrollLeft += 16;
+                requestAnimationFrame(() => requestAnimationFrame(() => done([before, read()])));
+                JS, [$trigger]);
+
+            [[$triggerBefore, $menuBefore], [$triggerAfter, $menuAfter]] = $positions;
+            $this->assertGreaterThan(0, $triggerBefore - $triggerAfter);
+            $this->assertEqualsWithDelta($triggerBefore - $triggerAfter, $menuBefore - $menuAfter, 1);
+        });
+    }
+
     public function testListAsync(): void
     {
         $this->browse(function (Browser $browser) {

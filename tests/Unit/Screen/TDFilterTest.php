@@ -21,7 +21,7 @@ class TDFilterTest extends TestUnitCase
         $this->assertIsInt($filterPosition);
         $this->assertLessThan($titlePosition, $filterPosition);
         $this->assertStringContainsString(
-            'd-inline-flex align-items-center align-middle flex-nowrap gap-1 text-nowrap',
+            'table-column-heading',
             $view,
         );
     }

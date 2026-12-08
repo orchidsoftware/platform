@@ -14,8 +14,8 @@ export default class extends ApplicationController {
         const showPassword = this.passwordTarget.type === "password";
 
         this.passwordTarget.type = showPassword ? "text" : "password";
-        this.iconShowTarget.classList.toggle("d-none", showPassword);
-        this.iconLockTarget.classList.toggle("d-none", !showPassword);
+        this.iconShowTarget.hidden = showPassword;
+        this.iconLockTarget.hidden = !showPassword;
         this.toggleTarget.ariaLabel = showPassword
             ? this.toggleTarget.dataset.hideLabel
             : this.toggleTarget.dataset.showLabel;

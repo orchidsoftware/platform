@@ -92,3 +92,7 @@
         color: light-dark(#2563eb, var(--focus));
     }
 }
+
+.markup-editor {
+    border: 1px solid var(--rule);
+}

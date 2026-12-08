@@ -92,6 +92,8 @@ export default class extends ApplicationController {
         }
 
         this.fp = flatpickr(input, config);
+        const trigger = this.fp.altInput ?? input;
+        trigger.classList.toggle("datetime-inline-input", this.fp.config.inline);
         const calendar = this.fp.calendarContainer;
         calendar?.classList.add("orchid-calendar");
         if (floating) calendar?.classList.add("orchid-calendar-overlay");
@@ -99,6 +101,7 @@ export default class extends ApplicationController {
 
     disconnect() {
         this.calendarEvents?.abort();
+        this.fp?.input.classList.remove("datetime-inline-input");
         this.fp?.destroy();
         this.fp = null;
     }

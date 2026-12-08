@@ -52,6 +52,25 @@ function watchTableDropdown(menu, trigger) {
     const scroller = trigger.closest(".table-responsive");
     if (!scroller) return;
 
+    const scroll = new AbortController();
+    const origin = trigger.getBoundingClientRect();
+    const { left, top } = menu.getBoundingClientRect();
+
+    // WebKit can leave the anchor behind during horizontal table scrolling.
+    scroller.addEventListener(
+        "scroll",
+        () => {
+            const anchor = trigger.getBoundingClientRect();
+            anchorPopover(
+                menu,
+                anchor,
+                left + anchor.left - origin.left,
+                top + anchor.top - origin.top
+            );
+        },
+        { passive: true, signal: scroll.signal }
+    );
+
     // An anchor touching the clip edge can intersect with zero visible area.
     const observer = new IntersectionObserver(
         entries => {
@@ -73,9 +92,14 @@ function watchTableDropdown(menu, trigger) {
         { root: scroller, threshold: Number.EPSILON }
     );
 
-    menu.addEventListener("beforetoggle", () => observer.disconnect(), {
-        once: true,
-    });
+    menu.addEventListener(
+        "beforetoggle",
+        () => {
+            scroll.abort();
+            observer.disconnect();
+        },
+        { once: true }
+    );
     observer.observe(trigger);
 }
 

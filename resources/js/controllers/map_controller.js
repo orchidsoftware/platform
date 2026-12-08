@@ -144,7 +144,7 @@ export default class extends ApplicationController {
 
                 if (items.length !== 0) {
                     results.innerHTML =
-                        "<ul class='my-2'>" + items.join("") + "</ul>";
+                        "<ul class='map-search-results'>" + items.join("") + "</ul>";
                     return;
                 }
 

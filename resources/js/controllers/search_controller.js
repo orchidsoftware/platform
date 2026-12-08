@@ -10,8 +10,6 @@ export default class extends ApplicationController {
 
     static targets = ["query", "result", "placeholder"];
 
-    static classes = ["hidden"];
-
     connect() {
         this.requestId = 0;
     }
@@ -23,7 +21,7 @@ export default class extends ApplicationController {
             this.requestId++;
             this.hidePlaceholder();
             this.resultTarget.innerHTML = "";
-            this.resultTarget.classList.add(this.hiddenClass);
+            this.resultTarget.hidden = true;
             return;
         }
 
@@ -35,7 +33,7 @@ export default class extends ApplicationController {
 
         if (this.resultTarget.childElementCount === 0) {
             this.showPlaceholder();
-            this.resultTarget.classList.add(this.hiddenClass);
+            this.resultTarget.hidden = true;
         } else {
             this.hidePlaceholder();
         }
@@ -62,13 +60,13 @@ export default class extends ApplicationController {
 
                 if (query !== this.queryTarget.value.trim()) {
                     this.hidePlaceholder();
-                    this.resultTarget.classList.remove(this.hiddenClass);
+                    this.resultTarget.hidden = false;
                     return;
                 }
 
                 this.hidePlaceholder();
                 this.resultTarget.innerHTML = html;
-                this.resultTarget.classList.remove(this.hiddenClass);
+                this.resultTarget.hidden = false;
                 this.revealResults();
             })
             .catch(() => {
@@ -77,7 +75,7 @@ export default class extends ApplicationController {
                 }
 
                 this.hidePlaceholder();
-                this.resultTarget.classList.remove(this.hiddenClass);
+                this.resultTarget.hidden = false;
                 alert(this.failedMessageValue);
             });
     }
@@ -98,7 +96,7 @@ export default class extends ApplicationController {
             return;
         }
 
-        this.placeholderTarget.classList.remove(this.hiddenClass);
+        this.placeholderTarget.hidden = false;
     }
 
     hidePlaceholder() {
@@ -106,7 +104,7 @@ export default class extends ApplicationController {
             return;
         }
 
-        this.placeholderTarget.classList.add(this.hiddenClass);
+        this.placeholderTarget.hidden = true;
     }
 
     keydown(event) {

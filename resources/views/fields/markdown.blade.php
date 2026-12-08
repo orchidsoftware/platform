@@ -1,9 +1,9 @@
-<div class="markdown-editor-wrapper d-flex flex-column gap-3"
+<div class="markdown-editor-wrapper"
      data-controller="markdown">
 
     @empty(!$toolbarGroups)
         <div
-            class="markdown-editor-toolbar gap-3"
+            class="markdown-editor-toolbar"
             role="toolbar"
             aria-label="{{ __('Formatting toolbar') }}"
         >
@@ -27,12 +27,12 @@
         </div>
     @endempty
 
-    <div class="markdown-editor form-control border" data-markdown-target="editor"></div>
+    <div class="markdown-editor form-control" data-markdown-target="editor"></div>
 
     <textarea
         data-markdown-target="textarea"
-        {{ $attributes->merge(['class' => 'd-none']) }}
+        {{ $attributes }} hidden
     >{{ $value ?? '' }}</textarea>
 
-    <input class="d-none upload" type="file" data-action="markdown#upload" />
+    <input class="upload" hidden type="file" data-action="markdown#upload" />
 </div>

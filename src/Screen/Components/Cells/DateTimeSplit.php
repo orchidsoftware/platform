@@ -30,7 +30,7 @@ class DateTimeSplit extends Component
     {
         $date = Carbon::parse($this->value, $this->tz);
 
-        return sprintf('<time class="mb-0 text-capitalize">%s<span class="text-muted d-block">%s</span></time>',
+        return sprintf('<time class="cell-datetime">%s<span class="cell-datetime-time">%s</span></time>',
             $date->translatedFormat($this->upperFormat),
             $date->translatedFormat($this->lowerFormat),
         );

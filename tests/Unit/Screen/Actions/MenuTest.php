@@ -123,7 +123,7 @@ class MenuTest extends TestFieldsUnitCase
     {
         $view = self::renderField(Menu::make()->divider());
 
-        $this->assertStringContainsString('<li class="divider my-2"></li>', $view);
+        $this->assertStringContainsString('<li class="menu-divider"></li>', $view);
         $this->assertStringNotContainsString('<hr', $view);
     }
 }

@@ -1,7 +1,7 @@
 <tr>
     @foreach($columns as $column)
 
-        <td class="p-0 align-middle">
+        <td class="field-table-cell">
             {!!
                $fields[$column]
                     ->value($row[$column] ?? null)
@@ -12,7 +12,7 @@
         </td>
 
         @if ($loop->last && $removableRows)
-            <td class="text-center align-middle">
+            <td class="matrix-options">
                 <button type="button"
                    data-action="matrix#deleteRow"
                    class="btn btn-link btn-sm text-muted"

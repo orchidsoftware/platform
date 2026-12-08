@@ -34,11 +34,6 @@ export default class extends ApplicationController {
 
         if (image) {
             this.element.querySelector(".cropper-preview").src = image;
-        } else {
-            this.element
-                .querySelector(".cropper-preview")
-                .classList.add("none");
-            this.element.querySelector(".cropper-remove").classList.add("none");
         }
 
         let cropPanel = this.element.querySelector(".upload-panel");
@@ -132,12 +127,6 @@ export default class extends ApplicationController {
                         let targetValue = this.data.get("target");
 
                         element.querySelector(".cropper-preview").src = image;
-                        element
-                            .querySelector(".cropper-preview")
-                            .classList.remove("none");
-                        element
-                            .querySelector(".cropper-remove")
-                            .classList.remove("none");
                         element.querySelector(".cropper-path").value =
                             data[targetValue];
 
@@ -164,8 +153,6 @@ export default class extends ApplicationController {
     clear() {
         this.element.querySelector(".cropper-path").value = "";
         this.element.querySelector(".cropper-preview").src = "";
-        this.element.querySelector(".cropper-preview").classList.add("none");
-        this.element.querySelector(".cropper-remove").classList.add("none");
     }
 
     /**

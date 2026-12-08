@@ -42,7 +42,7 @@ export default class extends ApplicationController {
         }
 
         this.countValue = total;
-        this.badgeTarget.classList.remove("d-none");
+        this.badgeTarget.hidden = false;
         this.badgeTarget.innerHTML = content;
     }
 

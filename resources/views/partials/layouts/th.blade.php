@@ -1,15 +1,15 @@
-<th @empty(!$width) width="{{$width}}" @endempty class="text-{{$align}}" data-column="{{ $slug }}">
-    <div class="d-inline-flex align-items-center align-middle flex-nowrap gap-1 text-nowrap">
+<th @empty(!$width) width="{{$width}}" @endempty class="table-cell table-cell-{{$align}}" data-column="{{ $slug }}">
+    <div class="table-column-heading">
         @includeWhen($filter !== null, "orchid::partials.layouts.filter", ['filter' => $filter])
 
         @if($sort)
             <a href="{{ $sortUrl }}"
-               class="d-inline-flex align-items-center gap-1 @if(!is_sort($column)) text-muted @endif">
+               class="table-sort-link @if(!is_sort($column)) table-sort-idle @endif">
                 {!! $title !!}
 
                 <x-orchid-popover :content="$popover"/>
 
-                <span class="table-sort-indicator d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                <span class="table-sort-indicator" aria-hidden="true">
                     @if(is_sort($column))
                         @php $sortIcon = get_sort($column) === 'desc' ? 'bs.sort-down' : 'bs.sort-up' @endphp
                         <x-orchid-icon :path="$sortIcon"/>
@@ -24,11 +24,11 @@
     </div>
 
     @if($filterString)
-        <div data-controller="filter" class="mt-2">
+        <div data-controller="filter" class="table-filter-value">
             <a href="#"
                data-action="filter#clearFilter"
                data-filter="{{$column}}"
-               class="badge bg-light border d-inline-flex align-items-center link-body-emphasis gap-1">
+               class="badge filter-chip">
                 <span>{{ $filterString }}</span>
                 <x-orchid-icon path="bs.x-lg"/>
             </a>

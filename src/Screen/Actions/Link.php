@@ -36,7 +36,7 @@ class Link extends Action
      * @var array
      */
     protected $attributes = [
-        'class' => 'btn btn-link icon-link gap-2',
+        'class' => 'btn btn-link icon-link',
         'icon'  => null,
         'href'  => '#!',
         'turbo' => true,

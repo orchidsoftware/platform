@@ -4,3 +4,37 @@
     max-height: calc(var(--cropper-height, 600) * 1px);
     object-fit: cover;
 }
+
+.image-upload {
+    border: 1px dashed var(--rule);
+    text-align: end;
+    padding: calc(4 * var(--step));
+}
+
+.image-upload-preview {
+    max-inline-size: 100%;
+    block-size: auto;
+    margin-block-end: calc(2 * var(--step));
+    border: 1px solid var(--rule);
+}
+
+.image-upload-preview {
+    inline-size: 100%;
+}
+
+.image-upload-label {
+    margin-block-start: var(--step);
+    float: inline-start;
+}
+
+.btn.image-upload-browse {
+    margin: 0;
+}
+
+.image-upload-icon {
+    margin-inline-end: calc(2 * var(--step));
+}
+
+.cropper-canvas {
+    position: relative;
+}

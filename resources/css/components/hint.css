@@ -112,3 +112,7 @@
     border-radius: var(--radius-control);
     text-align: center;
 }
+
+.field-hint {
+    color: var(--heading);
+}

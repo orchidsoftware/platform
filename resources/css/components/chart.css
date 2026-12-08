@@ -29,3 +29,61 @@
         border-color: light-dark(rgb(0 0 0 / 8%), var(--control));
     }
 }
+
+.chart-surface {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--layout-shadow, var(--shadow));
+    margin-block-end: calc(4 * var(--step));
+    padding-block-start: calc(4 * var(--step));
+}
+
+.chart-heading {
+    display: flex;
+    padding-inline: calc(4 * var(--step));
+    align-items: center;
+}
+
+.chart-heading > legend {
+    color: var(--heading);
+    padding-inline: calc(2 * var(--step));
+    margin-block-start: calc(2 * var(--step));
+    margin-block-end: 0;
+}
+
+.chart-title {
+    display: flex;
+    align-items: center;
+}
+
+.chart-title > small {
+    display: block;
+}
+
+.chart-export:is(:link, :visited, :hover, :focus) {
+    margin-inline-start: auto;
+    padding-inline: calc(2 * var(--step));
+    color: var(--muted);
+}
+
+.chart-description {
+    color: var(--muted);
+    margin-block-end: 0;
+    max-width: 680px;
+    text-wrap: balance;
+}
+
+.chart-plot {
+    position: relative;
+    inline-size: 100%;
+    padding-inline: calc(6 * var(--step));
+    padding-block-start: calc(4 * var(--step));
+    padding-block-end: calc(6 * var(--step));
+}
+
+.chart-canvas {
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}

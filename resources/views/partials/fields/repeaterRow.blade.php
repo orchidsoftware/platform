@@ -1,8 +1,8 @@
-<div class="repeater-item border rounded bg-white"
+<div class="repeater-item"
      data-repeater-target="row"
      data-repeater-row
 >
-    <div class="d-flex flex-column gap-3 p-3">
+    <div class="repeater-fields">
         @foreach($fields as $source)
             @php
                 $field = clone $source;
@@ -25,7 +25,7 @@
     </div>
 
     @if($reorderableRows || $cloneableRows || $removableRows)
-        <div class="d-flex justify-content-end gap-2 border-top px-3 py-2">
+        <div class="repeater-actions">
             @if($reorderableRows)
                 <button type="button" class="btn btn-link btn-sm text-muted" data-action="repeater#moveUp" title="{{ __('Move up') }}">
                     <x-orchid-icon :id="null" path="bs.arrow-up"/>

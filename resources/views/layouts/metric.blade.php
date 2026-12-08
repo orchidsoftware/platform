@@ -1,15 +1,15 @@
-<div class="mb-3">
+<div class="layout-section metrics-panel">
     @isset($title)
-        <legend class="text-body-emphasis px-4 mb-0">
+        <legend>
             {{ __($title) }}
         </legend>
     @endisset
-    <div class="layout-metrics mb-2">
+    <div class="layout-metrics">
         @foreach($metrics as $key => $metric)
             <div class="layout-metric">
-                <div class="p-4 bg-white rounded shadow-sm h-100 d-flex flex-column">
-                    <small class="text-muted d-block mb-1">{{ __($key) }}</small>
-                    <p class="h3 text-body-emphasis fw-light mt-auto">
+                <div class="metric-card">
+                    <small class="metric-label">{{ __($key) }}</small>
+                    <p class="h3 metric-value">
                         {{ is_array($metric) ? $metric['value'] : $metric }}
 
                         @if(isset($metric['diff']) && (float)$metric['diff'] !== 0.0)

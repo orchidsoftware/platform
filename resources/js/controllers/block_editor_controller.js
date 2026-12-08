@@ -542,7 +542,7 @@ export default class extends ApplicationController {
                     </button>
                     <span class="block-editor-image-name">${this.#escape(block.name || block.src || this.#placeholder("image"))}</span>
                     <span class="small text-muted" data-upload-status role="status" aria-live="polite"></span>
-                    <input type="file" accept="image/*" class="d-none" data-action="change->block-editor#uploadImage" ${this.#disabledAttr()}>
+                    <input type="file" accept="image/*" hidden data-action="change->block-editor#uploadImage" ${this.#disabledAttr()}>
                 </div>
             </div>
         `;

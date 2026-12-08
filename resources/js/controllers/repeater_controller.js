@@ -277,10 +277,7 @@ export default class extends ApplicationController {
     }
 
     detectMaxRows() {
-        this.addRowTarget.classList.toggle(
-            "d-none",
-            this.locked || this.atLimit
-        );
+        this.addRowTarget.hidden = this.locked || this.atLimit;
         this.element
             .querySelectorAll("[data-repeater-clone]")
             .forEach(button => {

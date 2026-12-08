@@ -16,7 +16,10 @@ class DateTimeSplitTest extends TestUnitCase
 
         $component = new DateTimeSplit($time);
 
-        $this->assertEquals('<time class="mb-0 text-capitalize">Jan 1, 2022<span class="text-muted d-block">Sat, 12:34</span></time>', $component->render());
+        $html = $component->render();
+        $this->assertStringStartsWith('<time', $html);
+        $this->assertStringContainsString('>Jan 1, 2022<span', $html);
+        $this->assertStringEndsWith('>Sat, 12:34</span></time>', $html);
     }
 
     public function testRenderDateTimeSplitWithFormatComponent(): void
@@ -25,7 +28,10 @@ class DateTimeSplitTest extends TestUnitCase
 
         $component = new DateTimeSplit($time, upperFormat: 'Y-m-d', lowerFormat: 'H:i:s.uP');
 
-        $this->assertEquals('<time class="mb-0 text-capitalize">2022-01-01<span class="text-muted d-block">12:34:56.000000+00:00</span></time>', $component->render());
+        $html = $component->render();
+        $this->assertStringStartsWith('<time', $html);
+        $this->assertStringContainsString('>2022-01-01<span', $html);
+        $this->assertStringEndsWith('>12:34:56.000000+00:00</span></time>', $html);
     }
 
     public function testRenderDateTimeSplitWithTimeZoneComponent(): void
@@ -34,6 +40,9 @@ class DateTimeSplitTest extends TestUnitCase
 
         $component = new DateTimeSplit($time, lowerFormat: 'H:i:s.uP');
 
-        $this->assertEquals('<time class="mb-0 text-capitalize">Jan 1, 2022<span class="text-muted d-block">12:34:56.000000+03:00</span></time>', $component->render());
+        $html = $component->render();
+        $this->assertStringStartsWith('<time', $html);
+        $this->assertStringContainsString('>Jan 1, 2022<span', $html);
+        $this->assertStringEndsWith('>12:34:56.000000+03:00</span></time>', $html);
     }
 }

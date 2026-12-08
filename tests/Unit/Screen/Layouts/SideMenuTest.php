@@ -29,7 +29,6 @@ class SideMenuTest extends TestUnitCase
         $this->assertSame('Project navigation', $view->getData()['label']);
         $this->assertNotEmpty($view->getData()['domId']);
         $this->assertStringContainsString('Dashboard', $view->getData()['navigations']);
-        $this->assertStringContainsString('class="divider my-2 border-bottom"', $view->getData()['navigations']);
         $this->assertStringContainsString('role="separator"', $view->getData()['navigations']);
     }
 

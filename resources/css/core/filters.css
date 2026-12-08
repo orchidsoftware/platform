@@ -64,3 +64,67 @@
     margin-inline-start: auto;
     text-align: end;
 }
+
+.btn.filter-selection-toggle {
+    padding-inline-start: 0;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.filter-selection-toggle > span {
+    margin-inline-start: var(--step);
+}
+
+.dropdown-menu.filter-popover {
+    padding-block: 0;
+}
+
+.dropdown-menu .btn.filter-apply {
+    inline-size: 100%;
+    border: 1px solid var(--rule);
+}
+
+.filter-apply > span {
+    inline-size: 100%;
+    text-align: center;
+}
+
+.column-filter {
+    display: inline-block;
+}
+
+.btn.column-filter-toggle {
+    padding: 0;
+}
+
+.column-filter-fields {
+    padding: calc(4 * var(--step));
+}
+
+.column-filter-actions {
+    background-color: var(--subtle);
+    padding: calc(4 * var(--step));
+}
+
+.badge.filter-chip {
+    background-color: var(--subtle);
+    border: 1px solid var(--rule);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--step);
+    color: var(--heading);
+    text-shadow: none;
+
+    &:is(:hover, :focus) {
+        color: color-mix(in srgb, var(--heading) 75%, transparent);
+    }
+}
+
+.filter-selection .filter-chip {
+    margin-inline-end: var(--step);
+}
+
+.filter-action-icon {
+    margin-inline-end: var(--step);
+}

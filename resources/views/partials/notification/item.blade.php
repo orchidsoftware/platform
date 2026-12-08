@@ -1,27 +1,27 @@
-<div class="d-flex align-items-baseline position-relative {{ $notification->read() ? 'opacity-50' : '' }}">
+<div @class(['notification-item', 'notification-read' => $notification->read()])>
     <button
         formmethod="POST"
         formaction="{{ route('orchid.notifications.markAsRead', $notification) }}"
         type="submit"
-        class="stretched-link position-absolute top-0 start-0 w-100 h-100 opacity-0">
+        class="notification-mark-read">
     </button>
 
-    <small class="align-self-start me-2 text-{{ $notification->data['type'] }} @if($notification->read()) opacity @endif">
+    <small class="notification-status text-{{ $notification->data['type'] }}">
         <x-orchid-icon path="bs.circle-fill"/>
     </small>
 
-    <span class="ps-3 text-wrap text-break">
-        <span class="w-100">{{ $notification->data['title'] ?? '' }}</span>
-        <small class="text-muted ps-1 d-inline d-md-none">
+    <span class="notification-message">
+        <span>{{ $notification->data['title'] ?? '' }}</span>
+        <small class="notification-time-inline">
             / {{ $notification->created_at->diffForHumans() }}
         </small>
         <br>
-        <small class="text-muted w-100">
+        <small class="notification-details">
             {!! $notification->data['message'] ?? '' !!}
         </small>
     </span>
 
-    <small class="notification-time text-muted ms-auto d-none d-md-block text-end">
+    <small class="notification-time">
         {{ $notification->created_at->diffForHumans() }}
     </small>
 </div>

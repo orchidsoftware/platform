@@ -11,3 +11,22 @@
         }
     }
 }
+
+.accordion-heading.nav-link {
+    padding-block: calc(2 * var(--step));
+    padding-inline: var(--step);
+    display: flex;
+    align-items: center;
+}
+
+.accordion-icon {
+    margin-inline-end: calc(2 * var(--step));
+}
+
+.accordion-icon {
+    font-size: var(--font-small);
+}
+
+.accordion-panel {
+    margin-block-start: calc(2 * var(--step));
+}

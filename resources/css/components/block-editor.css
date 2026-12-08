@@ -448,3 +448,8 @@ h6.block-editor-heading {
         pointer-events: auto;
     }
 }
+
+.block-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+}

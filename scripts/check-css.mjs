@@ -39,6 +39,7 @@ const owners = {
     "core/layout.css": [
         ".layout",
         ".layout-wrapper",
+        ".layout-section",
         ".layout-columns",
         ".layout-split",
         ".layout-panel",
@@ -86,8 +87,8 @@ const owners = {
         ".layout-card",
         ".layout-card-heading",
         ".welcome-heading",
-        ".notification-time",
         ".placeholder-line",
+        ".result-placeholder",
         ".welcome-intro",
         ".welcome-links",
         ".list-group",
@@ -120,7 +121,12 @@ const owners = {
     ],
     "components/attach.css": [".attach", ".attach-grid"],
     "components/block-editor.css": [".block-editor", ".block-editor-wrapper"],
-    "components/avatar.css": [".avatar", ".thumb-xs", ".thumb-sm", ".thumb-md"],
+    "components/avatar.css": [
+        ".avatar",
+        ".thumbnail-xs",
+        ".thumbnail-sm",
+        ".thumbnail-md",
+    ],
     "components/chart.css": [".chart-panel"],
     "components/flatpickr.css": [".orchid-calendar"],
     "components/hint.css": [
@@ -130,7 +136,13 @@ const owners = {
     ],
     "components/image-preview.css": [".picture-preview", ".cropper-preview"],
     "components/quill.css": [".quill-field"],
-    "components/search.css": [".search-result-item"],
+    "components/legend.css": [".legend-row"],
+    "components/notification.css": [
+        ".notification-list",
+        ".notification-item",
+        ".notification-time",
+    ],
+    "components/search.css": [".search-results", ".search-result-item"],
     "components/scroll-to-top.css": [
         ".scroll-to-top-region",
         ".scroll-to-top-position",

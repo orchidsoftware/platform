@@ -96,17 +96,9 @@ class SideMenu extends Layout
                 $navigation
                     ->slug($slug)
                     ->parent($parent)
-                    ->set('class', str_replace('gap-3', 'gap-2', (string) $navigation->get('class')))
-                    ->addClass(['btn', 'btn-block', 'rounded-2', 'px-2', 'text-start', 'justify-content-start'])
-                    ->set('disclosure', true)
-                    ->set('visibleDivider', true)
+                    ->addClass(['btn', 'btn-block', 'side-menu-link'])
+                    ->set('menuVariant', 'side')
                     ->set('list', $children);
-
-                $navigation->addBeforeRender(function () use ($navigation) {
-                    if ((string) active($navigation->get('active')) !== '') {
-                        $navigation->addClass('fw-semibold');
-                    }
-                });
 
                 if ($children->isNotEmpty()) {
                     $this->namespaceNavigations($children, $slug, $slug);

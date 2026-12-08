@@ -2,7 +2,7 @@
     <div data-controller="listener"
          data-listener-watched-value="{{$targets}}"
          data-listener-url-value="{{$asyncRoute}}"
-         data-listener-loading-class="pe-none cursor-wait"
+         data-listener-loading-class="listener-loading"
          id="{{$templateSlug}}"
     >
         @foreach($manyForms as $layouts)

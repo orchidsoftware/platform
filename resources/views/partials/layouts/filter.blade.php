@@ -1,5 +1,5 @@
-<div class="dropdown d-inline-block" data-controller="filter" data-action="click->filter#onMenuClick">
-    <button class="btn btn-sm btn-link dropdown-toggle p-0"
+<div class="dropdown column-filter" data-controller="filter" data-action="click->filter#onMenuClick">
+    <button class="btn btn-sm btn-link dropdown-toggle column-filter-toggle"
             type="button"
             data-bs-toggle="dropdown"
             data-bs-auto-close="outside"
@@ -8,14 +8,14 @@
             aria-expanded="false">
         <x-orchid-icon path="bs.funnel"/>
     </button>
-    <div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow py-0">
-        <div class="p-3">
+    <div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow filter-popover">
+        <div class="column-filter-fields">
             {!! $filter !!}
         </div>
 
-        <div class="bg-light p-3">
-            <button type="submit" form="filters" class="btn btn-link btn-sm dropdown-action-accent w-100 border">
-                <span class="w-100 text-center">{{__('Apply')}}</span>
+        <div class="column-filter-actions">
+            <button type="submit" form="filters" class="btn btn-link btn-sm dropdown-action-accent filter-apply">
+                <span>{{__('Apply')}}</span>
             </button>
         </div>
     </div>

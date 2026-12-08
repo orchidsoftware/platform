@@ -1,6 +1,10 @@
+@php
+    $isSideMenu = ($menuVariant ?? null) === 'side';
+@endphp
+
 @isset($title)
-    <li class="nav-item mt-3 mb-1" role="presentation">
-        <small class="text-muted ms-4 w-100 user-select-none">{{ __($title) }}</small>
+    <li class="nav-item menu-section" role="presentation">
+        <small class="menu-section-label">{{ __($title) }}</small>
     </li>
 @endisset
 
@@ -10,7 +14,7 @@
         $hasChildren = collect($list)->isNotEmpty();
     @endphp
 
-    <li @class(['nav-item', $activeClass, 'flex-wrap' => $hasChildren])>
+    <li @class(['nav-item', $activeClass, 'menu-item-expandable' => $hasChildren])>
         <a data-turbo="{{ var_export($turbo) }}"
             @if (!$hasChildren && $activeClass !== '') aria-current="page" @endif
             {{ $attributes->merge(['class' => $activeClass]) }}
@@ -21,27 +25,27 @@
                                :role="null"
                                aria-hidden="true"
                                focusable="false"
-                               class="overflow-visible flex-shrink-0"/>
+                               class="menu-icon"/>
             @endisset
 
-            <span class="text-break">{{ $name ?? '' }}</span>
+            <span class="menu-label">{{ $name ?? '' }}</span>
 
             @isset($badge)
-                <b class="badge rounded-pill bg-{{$badge['class']}} menu-badge ms-auto">{{$badge['data']()}}</b>
+                <b class="badge menu-badge menu-badge-{{$badge['class']}}">{{$badge['data']()}}</b>
             @endisset
 
-            @if(($disclosure ?? false) && $hasChildren)
+            @if($isSideMenu && $hasChildren)
                 <x-orchid-icon path="bs.chevron-down"
                                :id="null"
                                :role="null"
-                               class="ms-auto flex-shrink-0"
+                               class="menu-disclosure"
                                aria-hidden="true"
                                focusable="false"/>
             @endif
         </a>
 
         @if($hasChildren)
-            <div class="gap-3 collapse sub-menu flex-shrink-0 {{ active($active, 'show') }}"
+            <div class="collapse sub-menu {{ active($active, 'show') }}"
                  id="menu-{{$slug}}"
                  @isset($parent)
                     data-bs-parent="#menu-{{$parent}}"
@@ -49,8 +53,8 @@
                     data-bs-parent="#headerMenuCollapse"
                  @endisset
             >
-                <div class="vr ms-3 my-2" aria-hidden="true"></div>
-                <ul class="nav nav-pills gap-1 d-flex flex-column flex-nowrap flex-grow-1 ps-0">
+                <div class="sub-menu-rule" aria-hidden="true"></div>
+                <ul class="nav nav-pills sub-menu-list">
                     @foreach($list as $item)
                         {!! $item->build($source) !!}
                     @endforeach
@@ -61,9 +65,9 @@
 @endif
 
 @if($divider)
-    @if($visibleDivider ?? false)
-        <li class="divider my-2 border-bottom" role="separator"></li>
+    @if($isSideMenu)
+        <li class="menu-divider menu-divider-visible" role="separator"></li>
     @else
-        <li class="divider my-2"></li>
+        <li class="menu-divider"></li>
     @endif
 @endif

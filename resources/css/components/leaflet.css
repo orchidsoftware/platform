@@ -46,3 +46,7 @@
         );
     }
 }
+
+.map-search-results {
+    margin-block: calc(2 * var(--step));
+}

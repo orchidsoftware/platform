@@ -1,4 +1,4 @@
-<td class="text-{{$align}} text-balance @if(!$width) text-truncate @endif {{ $class }}"
+<td class="table-cell table-cell-{{$align}} @if(!$width) table-cell-truncate @endif {{ $class }}"
     data-column="{{ $slug }}" colspan="{{ $colspan }}"
         @style([
         "min-width:$width;" => $width,

@@ -1,5 +1,5 @@
 <tr data-key-value-target="row" data-key-value-row>
-    <td class="p-0 align-middle">
+    <td class="field-table-cell">
         <input type="text"
                @if($form ?? null) form="{{ $form }}" @endif
                name="{{ $name }}[{{ $index }}][key]"
@@ -13,7 +13,7 @@
         >
     </td>
 
-    <td class="p-0 align-middle">
+    <td class="field-table-cell">
         <input type="text"
                @if($form ?? null) form="{{ $form }}" @endif
                name="{{ $name }}[{{ $index }}][value]"
@@ -28,8 +28,8 @@
     </td>
 
     @if(! $locked && ($reorderableRows || $removableRows))
-        <td class="text-end text-nowrap align-middle">
-            <div class="d-inline-flex gap-1">
+        <td class="key-value-options">
+            <div class="key-value-row-actions">
                 @if($reorderableRows)
                     <button type="button" class="btn btn-link btn-sm text-muted" data-action="key-value#moveUp" aria-label="{{ __('Move up') }}">
                         <x-orchid-icon :id="null" path="bs.arrow-up"/>

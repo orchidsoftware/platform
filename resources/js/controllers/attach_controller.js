@@ -68,7 +68,7 @@ export default class extends ApplicationController {
         this.sortable = new Sortable(dropzone, {
             disabled: this.locked,
             filter: ".attach-file-uploader",
-            draggable: ".pip",
+            draggable: ".attach-tile",
             animation: 150,
             onEnd: () => {
                 this.reorderElements();
@@ -103,7 +103,7 @@ export default class extends ApplicationController {
                 attachment,
             ])
         );
-        return Array.from(this.element.querySelectorAll(".pip input"), input =>
+        return Array.from(this.element.querySelectorAll(".attach-tile input"), input =>
             attachments.get(String(input.value))
         ).filter(Boolean);
     }
@@ -184,7 +184,7 @@ export default class extends ApplicationController {
         if (this.locked) return;
         const i = event.currentTarget.getAttribute("data-index");
 
-        event.currentTarget.closest(".pip").remove();
+        event.currentTarget.closest(".attach-tile").remove();
 
         this.attachmentValue = this.attachmentValue.filter(
             file => String(file.id) !== String(i)
@@ -201,7 +201,7 @@ export default class extends ApplicationController {
             this.attachmentValue.length >= this.countValue &&
             this.countValue !== 0;
 
-        this.containerTarget.classList.toggle("d-none", toggle);
+        this.containerTarget.hidden = toggle;
         this.filesTarget.disabled =
             toggle || this.filesTarget.hasAttribute("readonly");
 
@@ -259,7 +259,7 @@ export default class extends ApplicationController {
         if (this.locked) return;
         this.attachmentValue = this.orderedAttachments();
         const items = {};
-        let elements = this.element.querySelectorAll(`:scope .pip`);
+        let elements = this.element.querySelectorAll(`:scope .attach-tile`);
 
         elements.forEach((preview, index) => {
             const id = preview.querySelector("input").value;

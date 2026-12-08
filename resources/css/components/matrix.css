@@ -21,3 +21,41 @@
         margin-inline-start: 1em;
     }
 }
+
+.key-value-table {
+    margin-block-end: 0;
+}
+
+.key-value-actions {
+    margin-block-start: calc(2 * var(--step));
+}
+
+.matrix .matrix-add-cell {
+    text-align: center;
+    padding: 0;
+}
+
+.table tbody tr td.field-table-cell {
+    padding: 0;
+    vertical-align: middle;
+}
+
+.key-value-row-actions {
+    display: inline-flex;
+    gap: var(--step);
+}
+
+.matrix th[scope="col"] {
+    text-transform: capitalize;
+}
+
+.key-value-table .key-value-options {
+    text-align: end;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table td.matrix-options {
+    text-align: center;
+    vertical-align: middle;
+}

@@ -15,16 +15,16 @@
     @unless($disabled)
     <input type="hidden" name="{{ $name }}" value="" data-repeater-target="empty" @if($form ?? null) form="{{ $form }}" @endif>
     @endunless
-    <fieldset class="border-0 p-0 m-0" @disabled($disabled || $readonly) @if($readonly && !$disabled) data-repeater-readonly-fieldset @endif>
-    <div class="vstack gap-3" data-repeater-target="rows">
+    <fieldset @disabled($disabled || $readonly) @if($readonly && !$disabled) data-repeater-readonly-fieldset @endif>
+    <div class="repeater-rows" data-repeater-target="rows">
         @foreach($value as $key => $row)
             @include('orchid::partials.fields.repeaterRow', ['row' => $row, 'key' => $key])
         @endforeach
     </div>
 
-    <div class="mt-3" data-repeater-target="addRow">
+    <div class="repeater-add" data-repeater-target="addRow">
         <button type="button" class="btn btn-outline-secondary" data-action="repeater#addRow">
-            <x-orchid-icon :id="null" path="bs.plus" class="me-2"/>
+            <x-orchid-icon :id="null" path="bs.plus" class="field-add-icon"/>
             {{ __($addRowLabel) }}
         </button>
     </div>

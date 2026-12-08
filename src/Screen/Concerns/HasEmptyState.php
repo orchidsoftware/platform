@@ -83,7 +83,7 @@ trait HasEmptyState
         return Link::make('Clear filters')
             ->icon('bs.arrow-counterclockwise')
             ->href(request()->fullUrlWithoutQuery(['filter', 'page', 'cursor']))
-            ->class('btn btn-link d-inline-flex gap-2 text-decoration-none');
+            ->class('btn btn-link empty-state-reset');
     }
 
     protected function hasActiveFilters(): bool

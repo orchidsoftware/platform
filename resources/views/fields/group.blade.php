@@ -5,7 +5,7 @@
     ])>
     @foreach($group as $field)
         <div class="{{ $class }}
-                    {{ $loop->first && $itemToEnd ? 'ms-auto': '' }}
+                    {{ $loop->first && $itemToEnd ? 'field-group-item-end' : '' }}
             ">
             {!! $field !!}
         </div>

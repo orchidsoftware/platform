@@ -21,8 +21,8 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     protected $attributes = [
         'group'               => [],
-        'class'               => 'field-group-item form-group mb-md-0',
-        'align'               => 'align-items-baseline',
+        'class'               => 'field-group-item form-group',
+        'align'               => '',
         'itemToEnd'           => false,
         'widthColumns'        => null,
     ];
@@ -194,7 +194,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function alignBaseLine(): static
     {
-        return $this->set('align', 'align-items-baseline');
+        return $this->set('align', '');
     }
 
     /**
@@ -207,7 +207,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function alignCenter(): static
     {
-        return $this->set('align', 'align-items-center');
+        return $this->set('align', 'field-group-center');
     }
 
     /**
@@ -220,7 +220,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function alignEnd(): static
     {
-        return $this->set('align', 'align-items-end');
+        return $this->set('align', 'field-group-end');
     }
 
     /**
@@ -233,7 +233,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     public function alignStart(): static
     {
-        return $this->set('align', 'align-items-start');
+        return $this->set('align', 'field-group-start');
     }
 
     /**

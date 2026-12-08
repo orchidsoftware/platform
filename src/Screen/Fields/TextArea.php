@@ -40,7 +40,7 @@ class TextArea extends Field
      * @var array
      */
     protected $attributes = [
-        'class' => 'form-control no-resize',
+        'class' => 'form-control textarea-fixed',
         'value' => null,
     ];
 

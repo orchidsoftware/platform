@@ -1,0 +1,134 @@
+.btn.notification-trigger {
+    display: flex;
+    align-items: center;
+    position: relative;
+    block-size: 100%;
+    margin: auto;
+    padding: 0 var(--step);
+    color: var(--heading);
+
+    &:is(:hover, :focus) {
+        color: color-mix(in srgb, var(--heading) 75%, transparent);
+    }
+}
+
+.badge.notification-count {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+    translate: -50% -50%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--danger);
+    line-height: 1;
+
+    &:dir(rtl) {
+        translate: 50% -50%;
+    }
+}
+
+.modal-header.notification-header,
+.modal-body.notification-body {
+    padding: var(--inset);
+}
+
+.notification-header {
+    align-items: baseline;
+    gap: calc(4 * var(--step));
+}
+
+.notification-title {
+    color: var(--heading);
+    font-weight: 300;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--inset);
+    position: relative;
+}
+
+.notification-item {
+    display: flex;
+    align-items: baseline;
+    position: relative;
+}
+
+.notification-read {
+    opacity: 0.5;
+
+    .notification-status {
+        opacity: 0.5;
+    }
+}
+
+.notification-status {
+    align-self: flex-start;
+    margin-inline-end: calc(2 * var(--step));
+}
+
+.notification-mark-read {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        content: "";
+    }
+}
+
+.notification-message {
+    padding-inline-start: calc(4 * var(--step));
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.notification-details,
+.notification-time-inline,
+.notification-time {
+    color: var(--muted);
+}
+
+.notification-time-inline {
+    padding-inline-start: var(--step);
+    @media (width >= 768px) {
+        display: none;
+    }
+}
+
+.notification-time {
+    display: none;
+    margin-inline-start: auto;
+    text-align: end;
+    @media (width >= 768px) {
+        display: block;
+    }
+}
+
+.notification-actions {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--step));
+}
+
+.btn.notification-mark-all {
+    text-decoration: none;
+}
+
+.notification-loading {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    opacity: 0.5;
+}

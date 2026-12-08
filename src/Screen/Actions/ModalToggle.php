@@ -29,7 +29,7 @@ class ModalToggle extends Button
      * @var array
      */
     protected $attributes = [
-        'class'      => 'btn btn-link icon-link gap-2',
+        'class'      => 'btn btn-link icon-link',
         'modal'      => null,
         'method'     => null,
         'modalTitle' => null,

@@ -86,7 +86,7 @@ class TableTest extends TestUnitCase
         $this->assertStringContainsString('No items yet', $html);
         $this->assertStringContainsString('New items will appear here.', $html);
         $this->assertStringContainsString('class="empty-state ', $html);
-        $this->assertMatchesRegularExpression('/<table class="[^"]*\bmb-0\b[^"]*">/', $html);
+        $this->assertMatchesRegularExpression('/<table class="[^"]*\btable-empty\b[^"]*">/', $html);
         $this->assertStringNotContainsString('bs.arrow-counterclockwise', $html);
         $this->assertNotEmpty($html);
     }
@@ -204,6 +204,6 @@ class TableTest extends TestUnitCase
             $this->assertStringContainsString('index:'.$key, $html);
         });
 
-        $this->assertDoesNotMatchRegularExpression('/<table class="[^"]*\bmb-0\b[^"]*">/', $html);
+        $this->assertDoesNotMatchRegularExpression('/<table class="[^"]*\btable-empty\b[^"]*">/', $html);
     }
 }

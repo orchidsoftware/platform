@@ -281,14 +281,11 @@ class DateTimer extends Field
     }
 
     /**
-     * Disable native mobile pickers in favor of calendar
+     * Display the calendar inline.
      */
     public function inline(bool $inline = true): static
     {
-        $this->set('class', 'd-none');
-        $this->set('data-datetime-inline', var_export($inline, true));
-
-        return $this;
+        return $this->set('data-datetime-inline', var_export($inline, true));
     }
 
     public function static(bool $static = true): static

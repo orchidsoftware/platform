@@ -382,3 +382,45 @@ html.modal-scrollbar-space:has(dialog:modal) {
 .fill-in-modal .modal {
     --modal-backdrop: transparent;
 }
+
+.modal-header.modal-heading {
+    align-items: baseline;
+    gap: calc(4 * var(--step));
+}
+
+.modal-title {
+    color: var(--heading);
+    font-weight: 300;
+}
+
+.modal-wrapped-title {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+.confirm-message {
+    padding: calc(6 * var(--step));
+}
+
+.modal .modal-placeholder {
+    padding: calc(6 * var(--step));
+}
+
+.modal-placeholder-heading {
+    margin-block-end: calc(4 * var(--step));
+    margin-block-start: var(--step);
+    display: flex;
+    align-items: center;
+}
+
+.modal-placeholder .placeholder-line {
+    border-radius: 0.25rem;
+}
+
+.modal-placeholder-heading .placeholder-line {
+    margin-inline-end: auto;
+}
+
+.modal-placeholder p:last-child {
+    margin-block-end: 0;
+}

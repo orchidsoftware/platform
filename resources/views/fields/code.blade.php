@@ -9,13 +9,13 @@
     data-code-line-numbers-value="{{ $lineNumbers ? 'true' : 'false' }}"
 >
     <div
-        class="markup-editor border"
+        class="markup-editor"
         data-code-target="editor"
         style="min-height: {{ $attributes['height'] }}"
     ></div>
 
     <textarea
         data-code-target="textarea"
-        {{ $inputAttributes->merge(['class' => 'd-none']) }}
+        {{ $inputAttributes }} hidden
     >{{ $value ?? '' }}</textarea>
 </div>

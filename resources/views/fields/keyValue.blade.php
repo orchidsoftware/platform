@@ -11,13 +11,13 @@
          data-controller="table-scroll"
          data-action="keydown.left->table-scroll#scroll keydown.right->table-scroll#scroll"
          data-table-scroll-label-value="{{ ($title ?? null) ?: __('Table') }}">
-        <table class="table table-bordered mb-0">
+        <table class="table table-bordered key-value-table">
             <thead>
             <tr>
                 <th scope="col">{{ __($keyLabel) }}</th>
                 <th scope="col">{{ __($valueLabel) }}</th>
                 @if(! $locked && ($reorderableRows || $removableRows))
-                    <th scope="col" class="text-end text-nowrap"></th>
+                    <th scope="col" class="key-value-options"></th>
                 @endif
             </tr>
             </thead>
@@ -30,9 +30,9 @@
     </div>
 
     @if($addableRows && ! $locked)
-        <div class="mt-2">
+        <div class="key-value-actions">
             <button type="button" data-action="key-value#addRow" class="btn btn-link btn-sm text-muted">
-                <x-orchid-icon :id="null" path="bs.plus-circle" class="me-2"/>
+                <x-orchid-icon :id="null" path="bs.plus-circle" class="field-add-icon"/>
                 <span>{{ __($addRowLabel) }}</span>
             </button>
         </div>

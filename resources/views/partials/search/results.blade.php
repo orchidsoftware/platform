@@ -1,7 +1,7 @@
 @forelse ($results as $group)
 
     @empty(!$group['label'])
-        <div class="hidden-folded text-muted small">
+        <div class="search-result-label">
             {{ $group['label'] }}
         </div>
     @endempty
@@ -11,27 +11,27 @@
             tabindex="0"
             data-search-item
             data-action="keydown->search#keydown"
-            class="p-2 search-result-item d-flex gap-3 align-items-start position-relative rounded overflow-hidden">
+            class="search-result-item">
 
             @empty(!$item->image())
-                <div class="thumb-sm rounded overflow-hidden">
+                <div class="thumbnail-sm search-result-image">
                     <img src="{{ $item->image() }}" alt="{{ $item->title() }}">
                 </div>
             @endempty
 
-            <div class="d-flex flex-column">
-                <div class="text-balance">
+            <div class="search-result-content">
+                <div>
                     <a href="{{ $item->url() }}"
-                       class="stretched-link link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+                       class="search-result-link">
                         {{ $item->title() }}
                     </a>
                 </div>
-                <div class="text-muted small text-balance">
+                <div class="search-result-description">
                     {{ $item->subTitle() }}
                 </div>
             </div>
 
-            <div class="search-result-item-icon ms-auto my-auto me-2 opacity-50">
+            <div class="search-result-item-icon">
                 <x-orchid-icon path="bs.arrow-return-left" width="1.25rem" height="1.25rem"/>
             </div>
         </div>

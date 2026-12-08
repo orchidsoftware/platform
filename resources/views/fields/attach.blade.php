@@ -25,7 +25,7 @@
 >
     <div data-attach-target="preview" class="attach-grid">
         <div class="attach-file-uploader" data-attach-target="container">
-            <label for="{{$id}}" class="border rounded bg-light attach-image-placeholder pointer-event h-100">
+            <label for="{{$id}}" class="attach-image-placeholder">
                 <input class="visually-hidden"
                        type="file"
                        data-attach-target="files"
@@ -34,10 +34,10 @@
                     {{ $attributes }}
                 >
 
-                <span class="d-block text-center fw-normal small text-muted p-3 mx-auto">
-                <span class="choose d-flex flex-column gap-2 align-items-center text-balance text-wrap">
+                <span class="attach-prompt">
+                <span class="attach-prompt-content">
                         <x-orchid-icon path="bs.cloud-arrow-up" class="h3"/>
-                        <small class="text-muted d-block">{{ __($placeholder) }}</small>
+                        <small>{{ __($placeholder) }}</small>
                 </span>
 
                 <span class="spinner-border" role="status">
@@ -51,18 +51,13 @@
 
 
     <template data-attach-target="template">
-        <div class="pip position-relative">
+        <div class="attach-tile">
             <input type="hidden" name="{name}" value="{id}" @if($form ?? null) form="{{ $form }}" @endif>
 
 
-            <img class="attach-image rounded border user-select-none overflow-hidden" src="{url}" title="{original_name}"/>
+            <img class="attach-image" src="{url}" title="{original_name}"/>
 
-            {{--
-                <object class="attach-image rounded border user-select-none" border="0" data="{url}" type="{mime}" load="lazy" controls allowfullscreen autoplay="false">
-                </object>
-            --}}
-
-            <button class="btn-close rounded-circle bg-white border shadow position-absolute end-0 top-0"
+            <button class="btn-close attach-remove"
                     type="button" data-action="click->attach#remove" data-index="{id}"></button>
         </div>
     </template>

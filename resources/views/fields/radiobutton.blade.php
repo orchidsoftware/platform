@@ -1,4 +1,4 @@
-<div class="btn-group p-0">
+<div class="btn-group">
     @foreach($options as $key => $option)
         <input {{ $attributes->except('id') }}
                @checked($active($key, $value))

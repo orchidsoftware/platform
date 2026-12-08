@@ -1,9 +1,13 @@
 .markdown-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--step));
+
     .markdown-editor-toolbar {
         display: flex;
         flex-wrap: wrap;
         align-self: flex-start;
-        gap: 0.5rem;
+        gap: calc(4 * var(--step));
         max-width: 100%;
 
         .btn {
@@ -111,4 +115,8 @@
     .cm-md-token-markup {
         color: var(--control-placeholder);
     }
+}
+
+.markdown-editor.form-control {
+    border: 1px solid var(--rule);
 }

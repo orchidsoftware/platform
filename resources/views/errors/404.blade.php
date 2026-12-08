@@ -5,8 +5,8 @@
 
 @section('content')
 
-    <div class="content-frame error-content py-md-4">
-            <h1 class="h2 mb-3">
+    <div class="content-frame error-content">
+            <h1 class="h2 error-title">
                 {{ __("Sorry, we don't have anything to show you on this page") }}
             </h1>
 
@@ -18,7 +18,7 @@
                 <li>{{ __("You clicked a broken link") }}</li>
             </ul>
 
-            <p class="mb-0">{{ __("If you think you should have access to this page, ask the person who manages the project (or the account) to add you to it.") }}</p>
+            <p class="error-description">{{ __("If you think you should have access to this page, ask the person who manages the project (or the account) to add you to it.") }}</p>
     </div>
 
 @endsection

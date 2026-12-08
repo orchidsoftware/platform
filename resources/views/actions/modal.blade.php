@@ -13,7 +13,7 @@
 >
 
     @isset($icon)
-        <x-orchid-icon :path="$icon" class="overflow-visible"/>
+        <x-orchid-icon :path="$icon" class="action-icon"/>
     @endisset
 
     {{ $name ?? '' }}

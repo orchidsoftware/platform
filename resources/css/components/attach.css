@@ -7,7 +7,10 @@
         object-fit: cover;
         aspect-ratio: 1/1;
         inline-size: 100%;
-        border: 1px solid #000;
+        border: var(--stroke) solid var(--rule);
+        border-radius: var(--radius);
+        overflow: hidden;
+        user-select: none;
         position: relative;
 
         &::before,
@@ -37,6 +40,9 @@
     }
 
     .attach-image-placeholder {
+        border: var(--stroke) solid var(--rule);
+        border-radius: var(--radius);
+        background-color: var(--subtle);
         aspect-ratio: 1/1;
         position: relative;
         inline-size: 100%;
@@ -62,8 +68,8 @@
             display: inline-block;
         }
 
-        .choose {
-            display: none !important;
+        .attach-prompt-content {
+            display: none;
         }
     }
 }
@@ -90,4 +96,45 @@
     .attach-image-placeholder:has(input:invalid) {
         border: 1px solid var(--danger) !important;
     }
+}
+
+.attach-prompt {
+    display: block;
+    text-align: center;
+    font-weight: 400;
+    color: var(--muted);
+    padding: calc(4 * var(--step));
+    margin-inline: auto;
+}
+
+.attach-prompt {
+    font-size: var(--font-small);
+}
+
+.attach-prompt-content {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--step));
+    align-items: center;
+    text-wrap: balance;
+    white-space: normal;
+}
+
+.attach-prompt-content > small {
+    color: var(--muted);
+    display: block;
+}
+
+.attach-tile {
+    position: relative;
+}
+
+.btn-close.attach-remove {
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: 0 0.5rem 1rem rgb(21 20 26 / 15%);
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 0;
 }

@@ -3,14 +3,14 @@
 
             @empty(!$image)
                 <div class="layout-card-image">
-                    <div class="h-100" style="display: contents">
-                        <img src="{{ $image }}" class="img-fluid img-card">
+                    <div class="layout-card-media">
+                        <img src="{{ $image }}">
                     </div>
                 </div>
             @endempty
 
             <div class="layout-card-content">
-                <div class="card-body h-full p-4">
+                <div class="card-body layout-card-body">
                     <div class="layout-card-heading">
                         <div>
                             <h5 class="card-title">
@@ -20,15 +20,15 @@
                         </div>
 
                         @if(count($commandBar) > 0)
-                            <div class="ms-auto text-end">
+                            <div class="layout-card-actions">
                                 <div class="btn-group command-bar">
-                                    <button class="btn btn-link btn-sm dropdown-toggle dropdown-item p-2" type="button"
+                                    <button class="btn btn-link btn-sm dropdown-toggle dropdown-item layout-card-toggle" type="button"
                                             data-bs-toggle="dropdown"
                                             aria-haspopup="true" aria-expanded="false">
                                         <x-orchid-icon path="options-vertical"/>
 
                                     </button>
-                                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow bg-white"
+                                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow layout-card-menu"
                                          data-dropdown-actions>
                                         @foreach ($commandBar as $command)
                                             {!! $command !!}

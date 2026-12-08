@@ -141,3 +141,8 @@
         }
     }
 }
+
+.quill-field .quill {
+    padding: calc(4 * var(--step));
+    position: relative;
+}

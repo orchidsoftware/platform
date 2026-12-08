@@ -4,7 +4,7 @@
 @endphp
 
 <div
-    class="mb-3"
+    class="layout-section"
     data-controller="tabs"
     data-action="keydown->tabs#navigate"
     data-tabs-slug="{{$templateSlug}}"

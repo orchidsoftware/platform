@@ -1,34 +1,25 @@
-<div {{ $attributes->class([
-    'empty-state',
-    'd-flex',
-    'flex-column',
-    'align-items-center',
-    'justify-content-center',
-    'p-4',
-    'text-center',
-    'text-balance',
-]) }}>
+<div {{ $attributes->class('empty-state') }}>
     @if(filled($icon))
         <x-orchid-icon :path="$icon"
                        width="1.75rem"
                        height="1.75rem"
-                       class="text-secondary opacity-75 mb-2"/>
+                       class="empty-state-icon"/>
     @endif
 
     @if(filled($title))
-        <h3 class="h5 fw-normal text-body-emphasis mb-1">
+        <h3 class="h5 empty-state-title">
             {{ $title }}
         </h3>
     @endif
 
     @if(filled($description))
-        <p class="text-muted mb-0">
+        <p class="empty-state-description">
             {{ $description }}
         </p>
     @endif
 
     @if($slot->hasActualContent())
-        <div class="mt-3">
+        <div class="empty-state-actions">
             {{ $slot }}
         </div>
     @endif

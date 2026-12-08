@@ -32,9 +32,9 @@ class GroupTest extends TestFieldsUnitCase
 
     public function testItCanSetCustomAttributes()
     {
-        $group = Group::make()->set('align', 'align-items-center');
+        $group = Group::make()->set('align', 'field-group-center');
 
-        $this->assertSame('align-items-center', $group->get('align'));
+        $this->assertSame('field-group-center', $group->get('align'));
     }
 
     public function testItCanUseAutoWidth()
@@ -69,19 +69,19 @@ class GroupTest extends TestFieldsUnitCase
     {
         $group = Group::make();
 
-        $this->assertSame('align-items-baseline', $group->get('align'));
+        $this->assertSame('', $group->get('align'));
 
         $group->alignCenter();
-        $this->assertSame('align-items-center', $group->get('align'));
+        $this->assertSame('field-group-center', $group->get('align'));
 
         $group->alignEnd();
-        $this->assertSame('align-items-end', $group->get('align'));
+        $this->assertSame('field-group-end', $group->get('align'));
 
         $group->alignStart();
-        $this->assertSame('align-items-start', $group->get('align'));
+        $this->assertSame('field-group-start', $group->get('align'));
 
         $group->alignBaseLine();
-        $this->assertSame('align-items-baseline', $group->get('align'));
+        $this->assertSame('', $group->get('align'));
     }
 
     public function testItCanSetItemToEnd()

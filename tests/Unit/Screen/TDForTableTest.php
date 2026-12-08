@@ -13,7 +13,7 @@ class TDForTableTest extends TestUnitCase
         $view = (string) TD::make('name')->sort()->buildTh();
 
         $this->assertStringContainsString(
-            'table-sort-indicator d-inline-flex align-items-center justify-content-center',
+            'table-sort-indicator',
             $view,
         );
     }
@@ -113,15 +113,15 @@ class TDForTableTest extends TestUnitCase
         $this->assertStringContainsString('style="min-width:'.$stringWithNotOnlyNumeric, $view);
     }
 
-    public function testTdAlight(): void
+    public function testTdAlignment(): void
     {
         $view = TD::make('name')->alignLeft()->buildTd(new Repository(['name' => 'value']));
-        $this->assertStringContainsString('class="text-'.TD::ALIGN_LEFT, $view);
+        $this->assertStringContainsString('class="table-cell table-cell-'.TD::ALIGN_LEFT, $view);
 
         $view = TD::make('name')->alignRight()->buildTd(new Repository(['name' => 'value']));
-        $this->assertStringContainsString('class="text-'.TD::ALIGN_RIGHT, $view);
+        $this->assertStringContainsString('class="table-cell table-cell-'.TD::ALIGN_RIGHT, $view);
 
         $view = TD::make('name')->alignCenter()->buildTd(new Repository(['name' => 'value']));
-        $this->assertStringContainsString('class="text-'.TD::ALIGN_CENTER, $view);
+        $this->assertStringContainsString('class="table-cell table-cell-'.TD::ALIGN_CENTER, $view);
     }
 }

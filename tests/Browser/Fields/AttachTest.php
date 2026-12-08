@@ -61,13 +61,13 @@ class AttachTest extends TestCase
     {
         $this->browse(function (Browser $browser) {
             $this->visitFixture($browser);
-            $browser->waitUntil('document.querySelectorAll(".pip img")[0].complete');
+            $browser->waitUntil('document.querySelectorAll(".attach-tile img")[0].complete');
             $this->assertFalse($browser->script('return window.attachExecuted')[0]);
-            $this->assertSame(AttachBrowserFixture::FILENAME, $browser->attribute('.pip img', 'title'));
-            $this->assertSame(0, $browser->script('return document.querySelectorAll(".pip [onload], .pip [onerror], .pip [data-injected]").length')[0]);
+            $this->assertSame(AttachBrowserFixture::FILENAME, $browser->attribute('.attach-tile img', 'title'));
+            $this->assertSame(0, $browser->script('return document.querySelectorAll(".attach-tile [onload], .attach-tile [onerror], .attach-tile [data-injected]").length')[0]);
             $this->assertSame(['literal" $& {url}[]', 'id" $& {url}', '/attach/image?literal="&replacement=$&', 'literal " <img src=x onerror=window.attachExecuted=true> & $& {url}', 'https://example.com/image.png?token=$&'], $browser->script(<<<'JS'
-const images = [...document.querySelectorAll('.pip img')];
-const input = images[1].closest('.pip').querySelector('input');
+const images = [...document.querySelectorAll('.attach-tile img')];
+const input = images[1].closest('.attach-tile').querySelector('input');
 return [input.name, input.value, images[1].getAttribute('src'), images[1].title, images[2].getAttribute('src')];
 JS)[0]);
         });
@@ -86,9 +86,9 @@ const input = element.querySelector('[data-attach-target="files"]');
 input.files = files.files;
 input.dispatchEvent(new Event('change', {bubbles: true}));
 JS);
-            $browser->waitUntil('document.querySelectorAll(".pip").length === 5 && [...document.querySelectorAll(".pip img")].filter(image => image.src.startsWith("data:")).every(image => image.complete)');
+            $browser->waitUntil('document.querySelectorAll(".attach-tile").length === 5 && [...document.querySelectorAll(".attach-tile img")].filter(image => image.src.startsWith("data:")).every(image => image.complete)');
             $this->assertFalse($browser->script('return window.attachExecuted')[0]);
-            $this->assertSame(AttachBrowserFixture::FILENAME, $browser->script('return document.querySelector(\'.pip input[value="99"]\').closest(".pip").querySelector("img").title')[0]);
+            $this->assertSame(AttachBrowserFixture::FILENAME, $browser->script('return document.querySelector(\'.attach-tile input[value="99"]\').closest(".attach-tile").querySelector("img").title')[0]);
             $browser->press('Submit')->waitForText('uploaded');
             $payload = $this->submitted($browser);
             $this->assertSame(['11'], $payload['stored']);
@@ -101,9 +101,9 @@ JS);
         $this->browse(function (Browser $browser) {
             $this->visitFixture($browser);
             $browser->click('[data-repeater-name="rows"] [data-repeater-clone]')
-                ->waitUntil('document.querySelectorAll(\'[data-repeater-name="rows"] .pip\').length === 2');
-            $this->assertSame(['42', '42'], $browser->script('return [...document.querySelectorAll(\'[data-repeater-name="rows"] .pip input\')].map(input => input.value)')[0]);
-            $browser->click('[data-repeater-name="rows"] [data-repeater-row]:nth-child(2) .pip button');
+                ->waitUntil('document.querySelectorAll(\'[data-repeater-name="rows"] .attach-tile\').length === 2');
+            $this->assertSame(['42', '42'], $browser->script('return [...document.querySelectorAll(\'[data-repeater-name="rows"] .attach-tile input\')].map(input => input.value)')[0]);
+            $browser->click('[data-repeater-name="rows"] [data-repeater-row]:nth-child(2) .attach-tile button');
             $browser->press('Submit')->waitForText('rows');
             $this->assertSame([['files' => ['42']]], $this->submitted($browser)['rows']);
         });
@@ -112,7 +112,7 @@ JS);
     private function visitFixture(Browser $browser): void
     {
         $browser->visit('/attach')->waitUntil(<<<'JS'
-window.application && [...document.querySelectorAll('[data-controller="attach"]')].every(element => window.application.getControllerForElementAndIdentifier(element, 'attach')) && document.querySelectorAll('.pip').length === 4
+window.application && [...document.querySelectorAll('[data-controller="attach"]')].every(element => window.application.getControllerForElementAndIdentifier(element, 'attach')) && document.querySelectorAll('.attach-tile').length === 4
 JS);
     }
 

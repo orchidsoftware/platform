@@ -1,9 +1,9 @@
-<footer class="pb-3 w-100 align-items-center px-4 d-flex flex-wrap">
-        <div class="pagination-summary me-auto">
+<footer class="pagination-footer">
+        <div class="pagination-summary">
             @if(isset($columns) && \Orchid\Screen\TD::isShowVisibleColumns($columns))
-                <div class="btn-group dropup d-inline-block">
+                <div class="btn-group dropup pagination-column-menu">
                     <button type="button"
-                            class="btn btn-sm btn-link dropdown-toggle p-0 m-0"
+                            class="btn btn-sm btn-link dropdown-toggle pagination-column-toggle"
                             data-bs-toggle="dropdown"
                             data-bs-auto-close="outside"
                             aria-haspopup="true"
@@ -21,7 +21,7 @@
             @endif
 
             @if($paginator instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator)
-                <small class="text-muted d-block">
+                <small class="pagination-count">
                     {{ __('Displayed records: :from-:to of :total',[
                         'from' => ($paginator->currentPage() -1 ) * $paginator->perPage() + 1,
                         'to' => ($paginator->currentPage() -1 ) * $paginator->perPage() + count($paginator->items()),
@@ -31,7 +31,7 @@
             @endif
 
         </div>
-        <div class="overflow-auto mt-3 mt-sm-0">
+        <div class="pagination-links">
             @if($paginator instanceof \Illuminate\Contracts\Pagination\CursorPaginator)
                 {!!
                     $paginator->appends(request()

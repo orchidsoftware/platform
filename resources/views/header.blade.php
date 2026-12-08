@@ -13,12 +13,12 @@
     <meta name="theme-color" content="#21252a">
 @endpush
 
-<div class="h2 d-flex align-items-center">
+<div class="h2 brand-title">
     @auth
-        <x-orchid-icon path="bs.house" class="d-inline d-lg-none"/>
+        <x-orchid-icon path="bs.house" class="brand-home-icon"/>
     @endauth
 
-    <p class="my-0 {{ auth()->check() ? 'd-none d-lg-block' : '' }}">
+    <p class="brand-name {{ auth()->check() ? 'brand-name-wide' : '' }}">
         {{ config('app.name') }}
     </p>
 </div>

@@ -25,7 +25,7 @@ class NotificationTest extends TestBrowserCase
             $browser
                 ->loginAs($user)
                 ->visitRoute(config('orchid.index'))
-                ->waitFor("{$badge}:not(.d-none)")
+                ->waitFor("{$badge}:not([hidden])")
                 ->assertSeeIn($badge, '9')
                 ->assertMissing("{$badge} svg");
 

@@ -4,9 +4,9 @@
 .toast {
     max-inline-size: 100%;
     pointer-events: auto;
-}
-
-.toast {
+    margin-block-end: calc(4 * var(--step));
+    background-color: var(--surface);
+    box-shadow: var(--layout-shadow, var(--shadow));
     border-radius: var(--radius);
     border: none;
 }
@@ -30,7 +30,25 @@
         .toast {
             backdrop-filter: blur(1em);
             max-width: 100vw;
-            margin: 0 auto;
+            margin-inline: auto;
         }
     }
+}
+
+.toast-body {
+    padding: calc(4 * var(--step));
+    display: flex;
+    gap: var(--step);
+}
+
+.toast-body p {
+    margin-block-end: 0;
+}
+
+.toast-icon {
+    margin-inline-end: calc(2 * var(--step));
+}
+
+.toast-body .btn-close {
+    margin-inline-start: auto;
 }

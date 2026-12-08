@@ -5,13 +5,13 @@
     aria-expanded="false"
 >
     @isset($icon)
-        <x-orchid-icon :path="$icon" class="overflow-visible"/>
+        <x-orchid-icon :path="$icon" class="action-icon"/>
     @endisset
 
     {{ $name ?? '' }}
 </button>
 
-<div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow bg-white"
+<div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow action-menu"
      data-dropdown-actions
 >
     @foreach($list as $item)

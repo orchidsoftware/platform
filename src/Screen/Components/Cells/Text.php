@@ -27,10 +27,10 @@ class Text extends Component
      */
     public function render()
     {
-        return Blade::render('<div class="text-balance line-clamp {{ $class }}">
-                              @empty(!$title)<strong class="d-block">{{ $title }}</strong>@endempty
+        return Blade::render('<div class="cell-text" @if($clamp) style="--cell-lines: {{ $clamp }}" @endif>
+                              @empty(!$title)<strong>{{ $title }}</strong>@endempty
                               <span class="text-muted">{{ $text }}</span></div>', [
-            'class' => $this->clamp ? 'line-clamp-'.$this->clamp : '',
+            'clamp' => $this->clamp >= 1 && $this->clamp <= 5 ? $this->clamp : null,
             'title' => $this->title ? Str::of($this->value->getContent($this->title))->words($this->words) : '',
             'text'  => Str::of($this->value->getContent($this->text))->words($this->words),
         ]);

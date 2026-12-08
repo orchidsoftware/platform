@@ -11,7 +11,7 @@
             <thead>
             <tr>
                 @foreach($columns as $key => $column)
-                    <th scope="col" class="text-capitalize">
+                    <th scope="col">
                         {{ is_int($key) ? $column : $key }}
                     </th>
                 @endforeach
@@ -25,9 +25,9 @@
                 @include('orchid::partials.fields.matrixRow', ['row' => $row, 'key' => $key])
             @endforeach
             <tr class="add-row">
-                <th colspan="{{ count($columns) + ($removableRows ? 1 : 0) }}" class="text-center p-0">
+                <th colspan="{{ count($columns) + ($removableRows ? 1 : 0) }}" class="matrix-add-cell">
                     <button type="button" data-action="matrix#addRow" class="btn btn-link btn-sm text-muted">
-                        <x-orchid-icon path="bs.plus-circle" class="me-2"/>
+                        <x-orchid-icon path="bs.plus-circle" class="field-add-icon"/>
                         <span>{{ __($addRowLabel) }}</span>
                     </button>
                 </th>

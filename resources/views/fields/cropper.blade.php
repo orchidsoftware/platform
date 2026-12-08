@@ -19,24 +19,24 @@
      data-cropper-image-smoothing-quality="{{ $imageSmoothingQuality }}"
      data-cropper-fill-color="{{ $fillColor }}"
 >
-    <div class="border-dashed text-end p-3 cropper-actions">
+    <div class="image-upload">
 
         <div class="fields-cropper-container">
-            <img src="#" class="cropper-preview img-fluid img-full mb-2 border" alt="" style="--cropper-width: {{ $width }}; --cropper-height: {{ $height }};">
+            <img src="#" class="cropper-preview image-upload-preview" alt="" style="--cropper-width: {{ $width }}; --cropper-height: {{ $height }};">
         </div>
 
-        <span class="mt-1 float-start">{{ __('Upload image from your computer:') }}</span>
+        <span class="image-upload-label">{{ __('Upload image from your computer:') }}</span>
 
         <div class="btn-group">
-            <label class="btn btn-default m-0">
-                <x-orchid-icon path="bs.cloud-arrow-up" class="me-2"/>
+            <label class="btn btn-default image-upload-browse">
+                <x-orchid-icon path="bs.cloud-arrow-up" class="image-upload-icon"/>
 
                 {{ __('Browse') }}
                 <input type="file"
                        accept="{{ $acceptedFiles }}"
                        data-cropper-target="upload"
                        data-action="change->cropper#upload click->cropper#openModal"
-                       class="d-none">
+                       hidden>
             </label>
 
             <button type="button" class="btn btn-outline-danger cropper-remove"
@@ -45,10 +45,10 @@
 
         <input type="file"
                accept="{{ $acceptedFiles }}"
-               class="d-none">
+               hidden>
     </div>
 
-    <input class="cropper-path d-none"
+    <input class="cropper-path" hidden
            type="text"
            data-cropper-target="source"
         {{ $attributes }}
@@ -58,7 +58,7 @@
         <div class="modal-dialog modal-fullscreen-md-down modal-lg">
             <div class="modal-content-wrapper">
                 <div class="modal-content">
-                    <div class="position-relative">
+                    <div class="cropper-canvas">
                         <img class="upload-panel">
                     </div>
 

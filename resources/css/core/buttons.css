@@ -212,7 +212,7 @@
 .icon-link {
     display: inline-flex;
     align-items: center;
-    gap: calc(1.5 * var(--step));
+    gap: calc(2 * var(--step));
     text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent);
     text-underline-offset: 0.25em;
     backface-visibility: hidden;
@@ -288,8 +288,13 @@
 
 .btn-loading {
     position: relative;
+    cursor: wait;
 
     .spinner-loading {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+        translate: -50% -50%;
         background: inherit;
         inline-size: 100%;
         block-size: 100%;
@@ -332,4 +337,12 @@
 
 .dropdown-menu .btn:is(:hover, :focus):not(:active) {
     color: var(--menu-item-hover-color);
+}
+
+.btn-loading .spinner-loading:dir(rtl) {
+    translate: 50% -50%;
+}
+
+.action-icon {
+    overflow: visible;
 }

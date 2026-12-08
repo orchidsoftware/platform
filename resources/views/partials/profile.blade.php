@@ -1,13 +1,13 @@
-<div class="profile-container d-flex align-items-stretch p-3 rounded lh-sm position-relative overflow-hidden">
+<div class="profile-container">
 
-    <a href="{{ route(config('orchid.profile', 'orchid.profile')) }}" class="profile-link d-flex align-items-center gap-3">
+    <a href="{{ route(config('orchid.profile', 'orchid.profile')) }}" class="profile-link">
         @if($image = Auth::user()->presenter()->image())
-            <img src="{{$image}}"  alt="{{ Auth::user()->presenter()->title()}}" class="thumb-sm avatar b" type="image/*">
+            <img src="{{$image}}"  alt="{{ Auth::user()->presenter()->title()}}" class="thumbnail-sm avatar b" type="image/*">
         @endif
 
-        <small class="profile-label d-flex flex-column lh-1">
-            <span class="text-truncate text-white">{{Auth::user()->presenter()->title()}}</span>
-            <span class="text-truncate text-muted">{{Auth::user()->presenter()->subTitle()}}</span>
+        <small class="profile-label">
+            <span class="profile-name">{{Auth::user()->presenter()->title()}}</span>
+            <span class="profile-description">{{Auth::user()->presenter()->subTitle()}}</span>
         </small>
     </a>
 

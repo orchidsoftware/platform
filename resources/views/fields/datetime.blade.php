@@ -15,7 +15,7 @@
                 title="{{ __('Clear') }}" aria-label="{{ __('Clear') }}"
                 data-action="datetime#clear"
                 @disabled(($attributes['disabled'] ?? false) || ($attributes['readonly'] ?? false))>
-            <x-orchid-icon path="bs.x-lg" class="m-0 p-0"/>
+            <x-orchid-icon path="bs.x-lg" class="datetime-clear-icon"/>
         </button>
     @endif
 

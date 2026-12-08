@@ -33,7 +33,7 @@
             <x-orchid-icon path="bs.box-arrow-in-right"
                            width="1.25em"
                            height="1.25em"
-                           class="small me-2"/>
+                           class="auth-action-icon"/>
             {{ __('Login') }}
         </button>
     </div>

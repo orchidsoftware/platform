@@ -199,3 +199,72 @@
         }
     }
 }
+
+.brand-title {
+    display: flex;
+    align-items: center;
+}
+
+.brand-home-icon {
+    display: inline;
+    @media (width >= 992px) {
+        display: none;
+    }
+}
+
+.brand-name {
+    margin-block: 0;
+}
+
+.brand-name-wide {
+    display: none;
+    @media (width >= 992px) {
+        display: block;
+    }
+}
+
+.guest-footer-credit {
+    margin: calc(6 * var(--step));
+    text-align: center;
+    color: var(--muted);
+}
+
+.footer-license {
+    text-align: center;
+    margin-block-end: var(--step);
+    padding-inline: calc(12 * var(--step));
+}
+
+.nav.footer-links {
+    justify-content: center;
+    margin-block-end: calc(12 * var(--step));
+}
+
+.footer-links .nav-link {
+    padding-inline: calc(2 * var(--step));
+    color: var(--muted);
+}
+
+.workspace-footer {
+    text-align: center;
+    user-select: none;
+    margin-block: calc(6 * var(--step));
+    display: none;
+    @media (width >= 992px) {
+        display: block;
+    }
+}
+
+.workspace-footer p {
+    margin-block-end: 0;
+}
+
+.workspace-title {
+    margin: 0;
+    font-weight: 300;
+    color: var(--heading);
+}
+
+.workspace-description {
+    color: var(--muted);
+}

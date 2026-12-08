@@ -17,22 +17,22 @@
          @endif
      @endforeach
 >
-    <div class="bg-white rounded shadow-sm mb-3 pt-3">
+    <div class="chart-surface">
 
-        <div class="d-flex px-3 align-items-center">
-            <legend class="text-body-emphasis px-2 mt-2 mb-0">
-                <div class="d-flex align-items-center">
-                    <small class="d-block">{{ __($title ?? '') }}</small>
+        <div class="chart-heading">
+            <legend>
+                <div class="chart-title">
+                    <small>{{ __($title ?? '') }}</small>
 
                     @if($export)
-                        <a href="#" class="ms-auto px-2 text-muted" data-action="chart#export:prevent" title="{{ __('Export') }}">
+                        <a href="#" class="chart-export" data-action="chart#export:prevent" title="{{ __('Export') }}">
                             <x-orchid-icon path="bs.cloud-arrow-down"/>
                         </a>
                     @endif
                 </div>
 
                 @empty(!$description)
-                    <p class="small text-muted mb-0 content-read text-balance">
+                    <p class="small chart-description">
                         {!! __($description  ?? '') !!}
                     </p>
                 @endempty
@@ -40,8 +40,8 @@
 
         </div>
 
-        <div class="position-relative w-100 px-4 pt-3 pb-4">
-            <figure data-chart-target="canvas" class="w-100 h-full m-0 p-0 d-flex"
+        <div class="chart-plot">
+            <figure data-chart-target="canvas" class="chart-canvas"
                     style="min-height: {{ $height }}px"></figure>
         </div>
     </div>

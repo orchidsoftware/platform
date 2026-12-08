@@ -8,3 +8,44 @@
 .reorder-drag {
     opacity: 0;
 }
+
+.sortable-list {
+    border-radius: var(--radius);
+    box-shadow: var(--layout-shadow, var(--shadow));
+    overflow: hidden;
+}
+
+.list-group-item.sortable-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: calc(6 * var(--step));
+    padding-block: calc(4 * var(--step));
+}
+
+.btn.reorder-handle {
+    padding: calc(2 * var(--step));
+    margin-inline-end: calc(4 * var(--step));
+    flex-shrink: 0;
+    cursor: move;
+}
+
+.reorder-handle + .sortable-column {
+    margin-inline-end: auto;
+}
+
+.sortable-column + .sortable-column {
+    margin-inline-start: calc(4 * var(--step));
+}
+
+.sortable-column-label {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.empty-state.sortable-empty-state {
+    inline-size: 100%;
+    @media (width >= 768px) {
+        padding-block: calc(12 * var(--step));
+    }
+}

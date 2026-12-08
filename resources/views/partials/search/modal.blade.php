@@ -7,11 +7,10 @@
     <div class="modal-dialog modal-fullscreen-md-down" role="document">
         <div class="modal-content">
 
-            <div class="modal-body p-4 py-4">
-                <div class="position-relative d-flex flex-column gap-3"
+            <div class="modal-body search-dialog-body">
+                <div class="search-dialog-content"
                      data-controller="search"
                      data-search-failed-message-value="{{ __('Search is temporarily unavailable.') }}"
-                     data-search-hidden-class="d-none"
                 >
                     <div class="input-icon">
                         <div class="input-icon-addon">
@@ -42,7 +41,7 @@
 
                     <div id="search-result"
                          data-search-target="result"
-                         class="d-flex flex-column gap-2 list-group d-none">
+                         class="search-results list-group" hidden>
                     </div>
 
                 </div>

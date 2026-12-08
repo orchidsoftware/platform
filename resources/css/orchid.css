@@ -22,8 +22,9 @@
 @import "./components/hint.css";
 @import "./core/overlay-position.css";
 @import "./components/search.css";
+@import "./components/notification.css";
 @import "./components/matrix.css";
-@import "./components/d2-grid.css";
+@import "./components/legend.css";
 @import "./components/scroll-to-top.css";
 @import "./components/profile.css";
 @import "./components/load-opacity.css";

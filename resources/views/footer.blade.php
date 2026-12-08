@@ -1,5 +1,5 @@
 @guest
-    <div class="m-4 text-center text-muted">
+    <div class="guest-footer-credit">
         <p>Crafted with
 
             <span title="Love from Lipetsk">
@@ -12,21 +12,21 @@
         </p>
     </div>
 
-    <p class="small text-center mb-1 px-5">
+    <p class="small footer-license">
         {{ __('The application code is published under the MIT license.') }}
     </p>
 
-    <ul class="nav justify-content-center mb-5">
-        <li class="nav-item"><a href="https://orchid.software" class="nav-link px-2 text-muted">Documentation</a></li>
-        <li class="nav-item"><a href="https://github.com/orchidsoftware/platform/discussions" target="_blank" class="nav-link px-2 text-muted">Discussions</a></li>
-        <li class="nav-item"><a href="https://opencollective.com/orchid" target="_blank" class="nav-link px-2 text-muted">Donation</a></li>
-        <li class="nav-item"><a href="https://orchid.software/en/hig/" target="_blank" class="nav-link px-2 text-muted">Design</a></li>
-        <li class="nav-item"><a href="https://github.com/orchidsoftware" target="_blank" class="nav-link px-2 text-muted">GitHub</a></li>
+    <ul class="nav footer-links">
+        <li class="nav-item"><a href="https://orchid.software" class="nav-link">Documentation</a></li>
+        <li class="nav-item"><a href="https://github.com/orchidsoftware/platform/discussions" target="_blank" class="nav-link">Discussions</a></li>
+        <li class="nav-item"><a href="https://opencollective.com/orchid" target="_blank" class="nav-link">Donation</a></li>
+        <li class="nav-item"><a href="https://orchid.software/en/hig/" target="_blank" class="nav-link">Design</a></li>
+        <li class="nav-item"><a href="https://github.com/orchidsoftware" target="_blank" class="nav-link">GitHub</a></li>
     </ul>
 @else
 
-    <div class="text-center user-select-none my-4 d-none d-lg-block">
-        <p class="small mb-0">
+    <div class="workspace-footer">
+        <p class="small">
             {{ __('The application code is published under the MIT license.') }} 2016 - {{date('Y')}}<br>
             <a href="http://orchid.software" target="_blank" rel="noopener">
                 {{ __('Version') }}: {{ Orchid::version() }}
