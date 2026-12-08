@@ -10,10 +10,10 @@
     "integrity": "sha384-kOiE0lUtZjR9q5xRerC8xCR8WGJlEhvuy+l6lkueQjexXHPqOdjSRTzmEmmc7HM2"
   },
   "resources/js/app.js": {
-    "file": "assets/app.js?v=90496f94",
+    "file": "assets/app.js?v=f7ca756d",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
-    "integrity": "sha384-eNBf3ZF+KuE/XRuID6PtZYSSGHfuFV11EAa1W42uriC3tHIqPjbdmKX6YQUAjokL"
+    "integrity": "sha384-JFLkTej/xBxVTx0XspiUWQdiZbKP8mgXmIgeuSHpwU7qvwDO5FmUgOPhjzg2NSX0"
   }
 }

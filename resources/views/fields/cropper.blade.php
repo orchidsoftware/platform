@@ -54,7 +54,9 @@
         {{ $attributes }}
     >
 
-    <dialog class="modal" role="dialog" {{$staticBackdrop ? "data-bs-backdrop=static" : ''}}>
+    <dialog class="modal" id="cropper-dialog-{{$id}}"
+            closedby="{{ $staticBackdrop ? 'closerequest' : 'any' }}"
+            aria-label="{{ __('Crop') }}">
         <div class="modal-dialog modal-fullscreen-md-down modal-lg">
             <div class="modal-content-wrapper">
                 <div class="modal-content">
@@ -66,7 +68,7 @@
 
                         <button type="button"
                                 class="btn btn-link"
-                                data-bs-dismiss="modal">
+                                commandfor="cropper-dialog-{{$id}}" command="close">
                             {{ __('Close') }}
                         </button>
 

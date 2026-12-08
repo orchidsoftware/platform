@@ -1,10 +1,11 @@
 <dialog class="modal fade center-scale"
      data-controller="modal"
-     role="dialog"
+     data-action="beforetoggle->modal#opening close->modal#closed"
+     closedby="any"
      id="notification-modal"
      aria-labelledby="notification-modal-title"
 >
-    <div class="modal-dialog modal-fullscreen-md-down modal-dialog-scrollable" role="document">
+    <div class="modal-dialog modal-fullscreen-md-down modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header notification-header">
                 <h4 class="modal-title notification-title"
@@ -15,7 +16,7 @@
                 <button type="button"
                         class="btn-close"
                         title="{{ __('Close') }}"
-                        data-bs-dismiss="modal"
+                        commandfor="notification-modal" command="close"
                         aria-label="{{ __('Close') }}">
                 </button>
             </div>

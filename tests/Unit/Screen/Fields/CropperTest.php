@@ -161,11 +161,9 @@ class CropperTest extends TestFieldsUnitCase
 
     public function testStaticBackdrop(): void
     {
-        $picture = Cropper::make('picture')
-            ->staticBackdrop(true);
-
+        $picture = Cropper::make('picture')->staticBackdrop(true);
         $view = self::renderField($picture);
 
-        $this->assertStringContainsString('data-bs-backdrop=static', $view);
+        $this->assertStringContainsString('closedby="closerequest"', $view);
     }
 }

@@ -1,16 +1,16 @@
 @push('modals-container')
     <dialog class="modal fade center-scale {{$type}}"
          id="screen-modal-{{$key}}"
-         role="dialog"
+         closedby="{{ $staticBackdrop ? 'closerequest' : 'any' }}"
          aria-labelledby="screen-modal-title-{{$key}}"
          data-controller="modal"
+         data-action="beforetoggle->modal#opening close->modal#closed"
          data-modal-slug-value="{{ $templateSlug }}"
          data-modal-url-value="{{ $deferredRoute }}"
          @if(!empty($deferrerParams))
             data-modal-parameters-value='@json($deferrerParams)'
          @endif
          data-modal-open-value="{{ var_export($open) }}"
-        {{$staticBackdrop ? "data-bs-backdrop=static" : ''}}
     >
         <div @class([
                  'modal-dialog',
@@ -18,7 +18,6 @@
                  'modal-dialog-scrollable' => $scrollable,
                  $size,
              ])
-             role="document"
              id="screen-modal-type-{{$key}}"
         >
             <form class="modal-content"
@@ -35,7 +34,7 @@
                         <button type="button"
                                 class="btn-close"
                                 title="{{ __('Close') }}"
-                                data-bs-dismiss="modal"
+                                commandfor="screen-modal-{{$key}}" command="close"
                                 aria-label="{{ __('Close') }}"></button>
                     </div>
 
@@ -57,7 +56,7 @@
                     <button type="button"
                             class="btn-close"
                             title="{{ __('Close') }}"
-                            data-bs-dismiss="modal"
+                            commandfor="screen-modal-{{$key}}" command="close"
                             aria-label="{{ __('Close') }}">
                     </button>
                 </div>
@@ -77,7 +76,7 @@
                 </div>
                 <div class="modal-footer">
                     @if(!$withoutCloseButton)
-                        <button type="button" class="btn btn-link" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-link" commandfor="screen-modal-{{$key}}" command="close">
                             {{ $close }}
                         </button>
                     @endif

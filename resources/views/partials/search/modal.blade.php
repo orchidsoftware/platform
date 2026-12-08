@@ -1,10 +1,11 @@
 <dialog class="modal fade center-scale modal-animated"
      data-controller="modal"
-     role="dialog"
+     data-action="beforetoggle->modal#opening close->modal#closed"
+     closedby="any"
      id="search-modal"
      aria-label="{{ __('Search') }}"
 >
-    <div class="modal-dialog modal-fullscreen-md-down" role="document">
+    <div class="modal-dialog modal-fullscreen-md-down">
         <div class="modal-content">
 
             <div class="modal-body search-dialog-body">
@@ -31,7 +32,7 @@
                             <button type="button"
                                     class="btn-close"
                                     title="{{ __('Close') }}"
-                                    data-bs-dismiss="modal"
+                                    commandfor="search-modal" command="close"
                                     aria-label="{{ __('Close') }}">
                             </button>
                         </div>

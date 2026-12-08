@@ -28,50 +28,20 @@ export default class extends ApplicationController {
     // Define a constant for the session storage key
     static SESSION_KEY_FOR_LAST_OPEN_MODAL = "last-open-modal";
 
-    initialize() {
-        // Bind 'this' context to class methods for event handling
-        this.show = this.show.bind(this);
-        this.hidden = this.hidden.bind(this);
-    }
-
-    /**
-     * Setup event listeners and initial modal state when the controller connects.
-     */
     connect() {
-        // Add event listeners for modal show and hide events
-        this.element.addEventListener("close", this.hidden);
-
-        // Show the modal if the 'open' value is true
-        if (this.openValue) {
-            this.showModal();
-        }
-
-        // Open the last opened modal if validation errors are present
+        if (this.openValue) this.element.showModal();
         this.openLastModal();
     }
 
-    disconnect() {
-        // Remove event listeners when the controller disconnects
-        this.element.removeEventListener("close", this.hidden);
+    opening(event) {
+        if (event.newState === "open") {
+            this.updateTurboCacheControl("no-cache");
+        }
     }
 
-    /**
-     * Handle the modal show event.
-     */
-    show() {
-        this.updateTurboCacheControl("no-cache");
-
-        // Focus on the element with 'autofocus' attribute, if available
-        this.element.querySelector("[autofocus]")?.focus();
-    }
-
-    /**
-     * Handle the modal hide event.
-     */
-    hidden() {
+    closed() {
+        if (this.element.open) return;
         this.updateTurboCacheControl("cache");
-
-        // Clear the stored last open modal from session storage
         this.clearLastOpenModal();
     }
 
@@ -106,14 +76,7 @@ export default class extends ApplicationController {
         // Store the last open modal options
         this.storeLastOpenModal(options);
 
-        this.showModal();
-    }
-
-    showModal() {
-        if (this.element.open) return;
-
         this.element.showModal();
-        this.show();
     }
 
     /**
@@ -129,7 +92,7 @@ export default class extends ApplicationController {
 
         // Reopen the last modal if it matches the current slug
         if (lastOpenModal && lastOpenModal.slug === this.slugValue) {
-            this.element.classList.remove("fade", "in");
+            this.element.classList.remove("fade");
             this.open(lastOpenModal);
         }
     }

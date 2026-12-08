@@ -33,25 +33,7 @@ export default class extends ApplicationController {
     open(options) {
         this.setButton(options.button).setMessage(options.message);
 
-        this.element.addEventListener(
-            "close",
-            () => {
-                if (options.trigger?.isConnected) {
-                    options.trigger.focus();
-                }
-            },
-            { once: true }
-        );
-
-        /**
-         * Added focus button for Mac OS firefox/safari
-         */
-        document.querySelectorAll("button[type=submit]").forEach(button => {
-            button.addEventListener("click", event => {
-                event.target.focus();
-            });
-        });
-
+        options.trigger?.focus({ preventScroll: true });
         this.element.showModal();
     }
 }

@@ -3,8 +3,8 @@
         <div class="aside-search-control">
             <div class="input-icon">
                 <button type="button"
-                        data-bs-toggle="modal"
-                        data-bs-target="#search-modal"
+                        commandfor="search-modal"
+                        command="show-modal"
                         aria-label="{{ __('Search') }}"
                         class="search-trigger form-control">
                     <span>{{ __('What to search...') }}</span>

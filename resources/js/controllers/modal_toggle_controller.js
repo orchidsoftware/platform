@@ -30,7 +30,7 @@ export default class extends ApplicationController {
                 return;
             }
 
-            this.modal.classList.remove("fade", "in");
+            this.modal.classList.remove("fade");
             this.targetModal();
         });
     }
@@ -40,6 +40,8 @@ export default class extends ApplicationController {
      * @returns {*}
      */
     targetModal(event) {
+        if (event) this.element.focus({ preventScroll: true });
+
         this.application
             .getControllerForElementAndIdentifier(this.modal, "modal")
             .open({

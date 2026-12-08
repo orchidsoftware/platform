@@ -2,19 +2,17 @@
     <div class="input-group utm-input">
         <input {{ $attributes }} data-utm-target="url">
         <div class="input-group-append">
-            <button type="button" class="btn btn-default" data-bs-toggle="modal"
-                    data-bs-target="#utm-{{$id}}">{{__('Generate UTM')}}</button>
+            <button type="button" class="btn btn-default" commandfor="utm-{{$id}}" command="show-modal">{{__('Generate UTM')}}</button>
         </div>
     </div>
 
-    <!-- Modal -->
-    <dialog class="modal fade" id="utm-{{$id}}" role="dialog">
-        <div class="modal-dialog modal-fullscreen-md-down modal-lg" role="document">
+    <dialog class="modal fade" id="utm-{{$id}}" closedby="any" aria-labelledby="utm-title-{{$id}}">
+        <div class="modal-dialog modal-fullscreen-md-down modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title"
-                        id="exampleModalLabel">{{__('UTM Generator')}}</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        id="utm-title-{{$id}}">{{__('UTM Generator')}}</h4>
+                    <button type="button" class="btn-close" commandfor="utm-{{$id}}" command="close"
                             aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body utm-dialog-body">
@@ -66,8 +64,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-link" data-bs-dismiss="modal">{{__('Close')}}</button>
-                    <button type="button" data-action="utm#generate" data-bs-dismiss="modal"
+                    <button type="button" class="btn btn-link" commandfor="utm-{{$id}}" command="close">{{__('Close')}}</button>
+                    <button type="button" data-action="utm#generate" commandfor="utm-{{$id}}" command="close"
                             class="btn btn-default">{{__('Generate URL')}}</button>
                 </div>
             </div>

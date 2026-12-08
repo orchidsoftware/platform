@@ -1,7 +1,7 @@
 <dialog class="modal fade center-scale"
      id="confirm-dialog"
      data-controller="confirm"
-     role="dialog"
+     closedby="any"
      aria-labelledby="confirm-dialog-title"
 >
     <div class="modal-dialog modal-compact">
@@ -14,7 +14,7 @@
                 <button type="button"
                         class="btn-close"
                         title="{{ __('Close') }}"
-                        data-bs-dismiss="modal"
+                        commandfor="confirm-dialog" command="close"
                         aria-label="{{ __('Close') }}">
                 </button>
             </div>
@@ -24,7 +24,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-link" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-link" commandfor="confirm-dialog" command="close">
                     {{ __('Cancel') }}
                 </button>
 

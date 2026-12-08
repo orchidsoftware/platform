@@ -201,24 +201,9 @@ document.addEventListener(
         if (trigger.dataset.bsToggle === "dropdown") {
             event.preventDefault();
             openDropdown(trigger);
-        } else if (trigger.dataset.bsToggle === "modal") {
-            event.preventDefault();
-            const dialog = targetFor(trigger);
-            if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
-
-            // Let the dialog restore focus to the control that opened it.
-            trigger.focus({ preventScroll: true });
-            const controller = application.getControllerForElementAndIdentifier(
-                dialog,
-                "modal"
-            );
-            if (controller) controller.showModal();
-            else dialog.showModal();
         } else if (trigger.dataset.bsToggle === "collapse") {
             event.preventDefault();
             toggleDisclosure(trigger);
-        } else if (trigger.dataset.bsDismiss === "modal") {
-            trigger.closest("dialog")?.close();
         } else if (trigger.dataset.bsDismiss === "toast") {
             trigger.closest(".toast")?.remove();
         } else if (trigger.dataset.bsDismiss === "alert") {
@@ -227,6 +212,28 @@ document.addEventListener(
     },
     { capture: true }
 );
+
+const hasDialogCommands = "commandForElement" in HTMLButtonElement.prototype;
+
+document.addEventListener("click", event => {
+    if (event.defaultPrevented) return;
+
+    const button = event.target.closest(
+        'button[commandfor]:is([command="show-modal"], [command="close"])'
+    );
+    if (!button) return;
+
+    const dialog = document.getElementById(button.getAttribute("commandfor"));
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    if (button.getAttribute("command") === "show-modal") {
+        // Pointer activation does not focus buttons in every browser.
+        button.focus({ preventScroll: true });
+        if (!hasDialogCommands && !dialog.open) dialog.showModal();
+    } else if (!hasDialogCommands) {
+        dialog.close();
+    }
+});
 
 const dropdownToggle = '[data-bs-toggle="dropdown"]';
 const openDropdownMenu = ".dropdown-menu:popover-open";
@@ -353,7 +360,7 @@ document.addEventListener(
     { capture: true }
 );
 
-// A click on a dialog's backdrop is retargeted to the dialog itself.
+// The full-viewport dialog leaves the backdrop clickable outside its panel.
 let pressTarget;
 document.addEventListener("pointerdown", event => {
     pressTarget = event.target;
@@ -371,11 +378,11 @@ document.addEventListener("click", event => {
     }
 
     if (
-        target instanceof HTMLDialogElement &&
         target === pressTarget &&
-        target.dataset.bsBackdrop !== "static"
+        target.matches('dialog.modal:modal[closedby="any"]')
     ) {
-        target.close();
+        if (target.requestClose) target.requestClose();
+        else target.close();
     }
 });
 
