@@ -1,6 +1,6 @@
-<div class="row g-3">
-    @foreach($manyForms as $key => $column)
-        <div class="col-md">
+<div class="layout-columns">
+    @foreach($manyForms as $column)
+        <div>
             @foreach($column as $item)
                 {!! $item ?? '' !!}
             @endforeach

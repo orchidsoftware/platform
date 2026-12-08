@@ -82,6 +82,32 @@ body {
     margin-block-end: 1rem;
 }
 
+.layout-columns {
+    --layout-columns-gap: calc(4 * var(--step));
+    container: layout-columns / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: calc(-0.5 * var(--layout-columns-gap));
+    margin-block-start: calc(-1 * var(--layout-columns-gap));
+
+    > * {
+        flex: 0 0 auto;
+        inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        padding-inline: calc(var(--layout-columns-gap) / 2);
+        margin-block-start: var(--layout-columns-gap);
+    }
+}
+
+@media (width >= 768px) {
+    @container layout-columns (inline-size >= 43rem) {
+        .layout-columns > * {
+            flex: 1 0 0%;
+        }
+    }
+}
+
 .layout-wrapper-no-padder {
     > .p-4 {
         padding: 0 !important;

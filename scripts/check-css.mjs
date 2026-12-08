@@ -31,7 +31,7 @@ const owners = {
         ".form-switch",
     ],
     "core/form-range.css": [".form-range"],
-    "core/layout.css": [".layout", ".layout-wrapper"],
+    "core/layout.css": [".layout", ".layout-wrapper", ".layout-columns"],
     "core/modals.css": [
         ".modal",
         ".modal-dialog",
