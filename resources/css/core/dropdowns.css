@@ -36,6 +36,12 @@
     &:popover-open {
         display: block;
     }
+
+    &.dropdown-menu-scrollable {
+        max-block-size: var(--dropdown-available-block-size);
+        overflow: auto;
+        overscroll-behavior-block: contain;
+    }
 }
 .dropdown-item,
 .dropdown-item-text {

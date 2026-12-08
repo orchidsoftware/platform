@@ -37,7 +37,10 @@ function openDropdown(trigger) {
     }
 
     // Measure the menu without the previous placement affecting its intrinsic width.
-    menu.classList.remove("orchid-anchored-popover");
+    menu.classList.remove(
+        "orchid-anchored-popover",
+        "dropdown-menu-scrollable"
+    );
     menu.showPopover({ source: trigger });
     trigger.ariaExpanded = "true";
     positionDropdown(menu, trigger);
@@ -46,14 +49,33 @@ function openDropdown(trigger) {
 
 function positionDropdown(menu, trigger) {
     const anchor = trigger.getBoundingClientRect();
-    const { width, height } = menu.getBoundingClientRect();
+    let { width, height } = menu.getBoundingClientRect();
     const rtl = getComputedStyle(menu).direction === "rtl";
     const alignedRight = menu.classList.contains("dropdown-menu-end") !== rtl;
     const gap = 2;
-    const above =
-        (trigger.closest(".dropup") ||
-            anchor.bottom + height + gap > innerHeight) &&
-        anchor.top >= height + gap;
+    const viewportInset = 4;
+    const roomAbove = anchor.top - gap;
+    const roomBelow = innerHeight - anchor.bottom - gap;
+    const scrollable = height > Math.max(roomAbove, roomBelow) - viewportInset;
+    const above = scrollable
+        ? roomAbove > roomBelow
+        : (trigger.closest(".dropup") || height > roomBelow) &&
+          height <= roomAbove;
+
+    if (scrollable) {
+        const available = Math.max(
+            0,
+            (above ? roomAbove : roomBelow) - viewportInset
+        );
+        menu.style.setProperty(
+            "--dropdown-available-block-size",
+            `${available}px`
+        );
+        menu.classList.add("dropdown-menu-scrollable");
+        ({ width, height } = menu.getBoundingClientRect());
+        menu.scrollTop = 0;
+    }
+
     const origin = trigger
         .closest(".btn-group:not(.dropup)")
         ?.getBoundingClientRect();
@@ -71,8 +93,11 @@ function positionDropdown(menu, trigger) {
     anchorPopover(
         menu,
         anchor,
-        Math.max(4, Math.min(left, innerWidth - width - 4)),
-        Math.max(4, top)
+        Math.max(
+            viewportInset,
+            Math.min(left, innerWidth - width - viewportInset)
+        ),
+        Math.max(viewportInset, top)
     );
 }
 
