@@ -15,7 +15,7 @@ export default class extends ApplicationController {
 
         const options = {
             placeholder: textarea.placeholder,
-            readOnly: textarea.readOnly || textarea.disabled,
+            readOnly: textarea.readOnly || textarea.matches(":disabled"),
             theme: "snow",
             modules: {
                 toolbar: {
@@ -36,12 +36,29 @@ export default class extends ApplicationController {
 
         this.editor = new quill(`#${selector}`, options);
 
-        // quill editor add image handler
-        let isBase64Format = JSON.parse(this.data.get("base64"));
-        if (!isBase64Format) {
-            this.editor.getModule("toolbar").addHandler("image", () => {
-                this.selectLocalImage();
-            });
+        const toolbar = this.editor.getModule("toolbar");
+        if (toolbar) {
+            toolbar.container.inert = !this.editor.isEnabled();
+
+            if (!JSON.parse(this.data.get("base64"))) {
+                toolbar.addHandler("image", () => {
+                    if (this.editor.isEnabled()) this.selectLocalImage();
+                });
+            }
+
+            const applyColor = (format, value) => {
+                if (!this.editor.isEnabled()) return;
+
+                this.editor.format(
+                    format,
+                    this.customColor(value),
+                    Quill.sources.USER
+                );
+            };
+            toolbar.addHandler("color", value => applyColor("color", value));
+            toolbar.addHandler("background", value =>
+                applyColor("background", value)
+            );
         }
 
         let value = textarea.value;
@@ -55,14 +72,6 @@ export default class extends ApplicationController {
             textarea.value =
                 this.element.querySelector(".ql-editor").innerHTML || "";
             textarea.dispatchEvent(new Event("change"));
-        });
-
-        this.editor.getModule("toolbar").addHandler("color", value => {
-            this.editor.format("color", this.customColor(value));
-        });
-
-        this.editor.getModule("toolbar").addHandler("background", value => {
-            this.editor.format("background", this.customColor(value));
         });
     }
 

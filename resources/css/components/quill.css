@@ -46,6 +46,19 @@
     .ql-toolbar.ql-snow + .ql-container.ql-snow {
         border-block-start: 0;
     }
+
+    .ql-toolbar[inert] {
+        opacity: 0.65;
+    }
+
+    &:has(> textarea[readonly]:enabled) .ql-container {
+        background-color: var(--control-readonly-bg);
+    }
+
+    &:has(> textarea:disabled) .ql-container {
+        color: var(--control-disabled-ink);
+        background-color: var(--control-disabled-bg);
+    }
 }
 
 @scope (.quill-field) {
