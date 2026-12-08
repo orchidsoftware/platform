@@ -1,0 +1,50 @@
+:is(.markup-editor-wrapper, .markdown-editor-wrapper) {
+    max-inline-size: var(--field-max-width);
+
+    .cm-editor,
+    .cm-scroller {
+        min-block-size: inherit;
+    }
+
+    .cm-editor,
+    .cm-editor.cm-focused {
+        outline: none;
+    }
+
+    .cm-scroller {
+        font-family: var(--type-mono);
+        font-size: var(--font-small);
+        line-height: 1.6;
+    }
+
+    .cm-placeholder {
+        color: var(--control-placeholder);
+    }
+
+    .cm-editor .cm-activeLine {
+        background-color: transparent;
+    }
+
+    .cm-editor.cm-focused .cm-activeLine {
+        background-color: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%));
+    }
+
+    :is(.markup-editor, .markdown-editor):has(.cm-content:focus-visible) {
+        outline: var(--focus-outline);
+        outline-offset: var(--stroke);
+    }
+
+    &:has(> textarea[readonly]:enabled) :is(.markup-editor, .markdown-editor) {
+        background-color: var(--control-readonly-bg);
+    }
+
+    &:has(> textarea:disabled) :is(.markup-editor, .markdown-editor) {
+        color: var(--control-disabled-ink);
+        background-color: var(--control-disabled-bg);
+    }
+}
+
+.markup-editor-wrapper .markup-editor {
+    background: var(--surface);
+    border-radius: var(--text-control-radius);
+}

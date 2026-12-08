@@ -1,19 +1,19 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app.css?v=1e94e627",
+    "file": "assets/app.css?v=2afcd486",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
     "isEntry": true,
-    "integrity": "sha384-dUZQ7rNbf/3+G/piBMAxTi48ee0GvalEUfVjDrEOa7y28Jq54EKXKmPRx/FUP57w"
+    "integrity": "sha384-wagOqj8Hwz8x0YTPP7Lw7QtrldfdXt1/LOx1sRqGqnZsICBjseZbdAe8m7UUhnh6"
   },
   "resources/js/app.js": {
-    "file": "assets/app.js?v=5297e0b9",
+    "file": "assets/app.js?v=2698876c",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
-    "integrity": "sha384-JQ1PtuJhwqyRjNFmDAqq7Na+pHZgmNyceheEyXiIWeLD50tafxdd+PvIFAljhl70"
+    "integrity": "sha384-KgseDw/Gh+Dt447zuL2NCDf7cIDQ0aK6TIxu4ev+EQ84rxz21CPdhfSFGVWZ6ZNz"
   }
 }

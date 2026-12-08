@@ -24,6 +24,7 @@ import {
 } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import ApplicationController from "./application_controller";
+import { editorAccess } from "../helpers/code-mirror";
 
 const markupHighlightStyle = HighlightStyle.define([
     { tag: tags.keyword, color: "#7c3aed", fontWeight: "600" },
@@ -38,15 +39,6 @@ const markupHighlightStyle = HighlightStyle.define([
     { tag: tags.operator, color: "#6c757d" },
     { tag: tags.punctuation, color: "#6c757d" },
 ]);
-
-const activeLineTheme = EditorView.theme({
-    ".cm-activeLine": {
-        backgroundColor: "transparent",
-    },
-    "&.cm-focused .cm-activeLine": {
-        backgroundColor: "rgba(0, 0, 0, 0.04)",
-    },
-});
 
 export default class extends ApplicationController {
     static targets = ["editor", "textarea"];
@@ -75,7 +67,6 @@ export default class extends ApplicationController {
                     syntaxHighlighting(markupHighlightStyle),
                     this.#languageExtension(),
                     this.#lineNumberExtension(),
-                    activeLineTheme,
                     placeholder(this.#placeholder()),
                     keymap.of([
                         indentWithTab,
@@ -83,10 +74,7 @@ export default class extends ApplicationController {
                         ...defaultKeymap,
                     ]),
                     EditorView.lineWrapping,
-                    EditorView.editable.of(
-                        !this.textareaTarget.readOnly &&
-                            !this.textareaTarget.disabled
-                    ),
+                    editorAccess(this.textareaTarget),
                     EditorView.updateListener.of(update => {
                         if (update.docChanged) {
                             this.textareaTarget.value =

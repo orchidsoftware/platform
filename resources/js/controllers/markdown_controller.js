@@ -22,6 +22,7 @@ import {
     placeholder,
 } from "@codemirror/view";
 import ApplicationController from "./application_controller";
+import { editorAccess } from "../helpers/code-mirror";
 import { uploadFile } from "../helpers/upload";
 
 const markdownHighlightStyle = HighlightStyle.define([
@@ -40,15 +41,6 @@ const markdownHighlightStyle = HighlightStyle.define([
     { tag: tags.contentSeparator, class: "cm-md-token-separator" },
     { tag: tags.processingInstruction, class: "cm-md-token-markup" },
 ]);
-
-const activeLineTheme = EditorView.theme({
-    ".cm-activeLine": {
-        backgroundColor: "transparent",
-    },
-    "&.cm-focused .cm-activeLine": {
-        backgroundColor: "rgba(0, 0, 0, 0.04)",
-    },
-});
 
 const headingLineDecorations = StateField.define({
     create(state) {
@@ -175,7 +167,6 @@ export default class extends ApplicationController {
                     bracketMatching(),
                     syntaxHighlighting(markdownHighlightStyle),
                     markdown(),
-                    activeLineTheme,
                     headingLineDecorations,
                     markdownMarkerDecorations,
                     placeholder(this.#placeholder()),
@@ -188,10 +179,7 @@ export default class extends ApplicationController {
                         paste: event => this.#paste(event),
                     }),
                     EditorView.lineWrapping,
-                    EditorView.editable.of(
-                        !this.textareaTarget.readOnly &&
-                            !this.textareaTarget.disabled
-                    ),
+                    editorAccess(this.textareaTarget),
                     EditorView.updateListener.of(update => {
                         if (update.docChanged) {
                             this.textareaTarget.value =
@@ -298,6 +286,8 @@ export default class extends ApplicationController {
      * Opens the hidden file input used by the upload button.
      */
     showDialogUpload() {
+        if (this.view.state.readOnly) return;
+
         this.element.querySelector(".upload").click();
     }
 
@@ -307,6 +297,8 @@ export default class extends ApplicationController {
      * @param {Event} event
      */
     upload(event) {
+        if (this.view.state.readOnly) return;
+
         const file = event.target.files[0];
 
         if (file === undefined || file === null) {
@@ -340,6 +332,8 @@ export default class extends ApplicationController {
      * @returns {boolean}
      */
     #paste(event) {
+        if (this.view.state.readOnly) return false;
+
         const clipboard = this.#readClipboard(event);
         const text = this.#getClipboardText(clipboard);
 
@@ -504,12 +498,10 @@ export default class extends ApplicationController {
                   })
                 : selection.from + text.length;
 
-        this.view.dispatch({
-            changes: { from: selection.from, to: selection.to, insert: text },
-            selection: { anchor: cursor },
-            scrollIntoView: true,
-        });
-        this.view.focus();
+        this.#applyEdit(
+            { from: selection.from, to: selection.to, insert: text },
+            cursor
+        );
     }
 
     /**
@@ -545,14 +537,10 @@ export default class extends ApplicationController {
             position = line.to + 1;
         }
 
-        this.view.dispatch({
+        this.#applyEdit(
             changes,
-            selection: {
-                anchor: Math.max(selection.from, selection.to + offset),
-            },
-            scrollIntoView: true,
-        });
-        this.view.focus();
+            Math.max(selection.from, selection.to + offset)
+        );
     }
 
     /**
@@ -563,9 +551,18 @@ export default class extends ApplicationController {
     #insertText(text) {
         const selection = this.view.state.selection.main;
 
+        this.#applyEdit(
+            { from: selection.from, to: selection.to, insert: text },
+            selection.from + text.length
+        );
+    }
+
+    #applyEdit(changes, anchor) {
+        if (this.view.state.readOnly) return;
+
         this.view.dispatch({
-            changes: { from: selection.from, to: selection.to, insert: text },
-            selection: { anchor: selection.from + text.length },
+            changes,
+            selection: { anchor },
             scrollIntoView: true,
         });
         this.view.focus();

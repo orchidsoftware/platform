@@ -79,7 +79,7 @@ const ownerFor = new Map(
 // CodeMirror appends its own unlayered styles at runtime.
 const unlayeredImports = new Set([
     '"./components/markdown.css"',
-    '"./components/markup-editor.css"',
+    '"./components/code-mirror.css"',
 ]);
 
 const problems = [];

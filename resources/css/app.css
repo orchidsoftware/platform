@@ -14,4 +14,4 @@
 
 /* CodeMirror injects its base styles outside cascade layers. */
 @import "./components/markdown.css";
-@import "./components/markup-editor.css";
+@import "./components/code-mirror.css";

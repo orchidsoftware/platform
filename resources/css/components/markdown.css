@@ -1,6 +1,4 @@
 .markdown-editor-wrapper {
-    max-width: 600px;
-
     .markdown-editor-toolbar {
         display: flex;
         flex-wrap: wrap;
@@ -20,32 +18,12 @@
         min-height: 16rem;
     }
 
-    .cm-editor {
-        min-height: 16rem;
-        outline: none;
-    }
-
     .cm-content {
         padding: 0.5rem 0.35rem;
     }
 
     .cm-line {
         padding: 0 0.4rem;
-    }
-
-    .cm-focused {
-        outline: none;
-    }
-
-    .cm-scroller {
-        min-height: 16rem;
-        font-family: var(--type-mono);
-        font-size: 0.875rem;
-        line-height: 1.6;
-    }
-
-    .cm-placeholder {
-        color: var(--control-placeholder);
     }
 
     .cm-md-heading-1 {
