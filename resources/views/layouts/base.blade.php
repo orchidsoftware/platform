@@ -24,7 +24,7 @@
           data-controller="form"
           data-form-need-prevents-form-abandonment-value="{{ var_export($needPreventsAbandonment) }}"
           data-form-failed-validation-message-value="{{ $formValidateMessage }}"
-          data-action="keypress->form#disableKey
+          data-action="keydown->form#preventImplicitSubmit
                       turbo:before-fetch-request@document->form#confirmCancel
                       beforeunload@window->form#confirmCancel
                       change->form#changed

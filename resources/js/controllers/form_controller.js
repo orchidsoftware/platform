@@ -1,5 +1,20 @@
 import ApplicationController from "./application_controller";
 
+const implicitSubmissionInputTypes = new Set([
+    "text",
+    "search",
+    "tel",
+    "url",
+    "email",
+    "password",
+    "date",
+    "month",
+    "week",
+    "time",
+    "datetime-local",
+    "number",
+]);
+
 export default class extends ApplicationController {
     static values = {
         needPreventsFormAbandonment: { type: Boolean, default: true },
@@ -167,26 +182,17 @@ export default class extends ApplicationController {
         return activeElementAction || formAction || submitterAction;
     }
 
-    /**
-     *
-     * @param event
-     * @returns {boolean}
-     */
-    disableKey(event) {
-        if (/textarea/i.test(event.target.tagName)) {
-            return true;
+    preventImplicitSubmit(event) {
+        const input = event.target;
+        if (
+            event.key === "Enter" &&
+            !event.isComposing &&
+            input instanceof HTMLInputElement &&
+            input.form === this.element &&
+            implicitSubmissionInputTypes.has(input.type)
+        ) {
+            event.preventDefault();
         }
-
-        if (event.target.isContentEditable) {
-            return true;
-        }
-
-        if ((event.keyCode || event.which || event.charCode) !== 13) {
-            return true;
-        }
-
-        event.preventDefault();
-        return false;
     }
 
     /**
