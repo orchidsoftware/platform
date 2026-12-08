@@ -1,4 +1,5 @@
-<div data-controller="quill"
+<div class="quill-field"
+     data-controller="quill"
      data-quill-toolbar='@json($toolbar)'
      data-quill-base64='@json($base64)'
      data-quill-groups="{{$attributes['groups'] ?? ''}}"

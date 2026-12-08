@@ -65,6 +65,7 @@ const owners = {
         ".orchid-hint-tooltip",
     ],
     "components/image-preview.css": [".picture-preview", ".cropper-preview"],
+    "components/quill.css": [".quill-field"],
     "components/search.css": [".search-result-item"],
     "components/toast.css": [".toast"],
 };

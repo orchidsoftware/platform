@@ -1,47 +1,130 @@
-.ql-editor {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    height: 100%;
-    inset-block-end: 0;
-    width: 100%;
-    padding: 15px;
-    .ql-video {
+.quill-field {
+    .ql-editor {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        height: 100%;
+        inset-block-end: 0;
         width: 100%;
-    }
-}
-
-.ql-picker-label {
-    svg {
-        vertical-align: baseline;
-    }
-}
-
-.ql-color,
-.ql-background {
-    .ql-picker-options [data-value="custom-color"] {
-        background: none !important;
-        width: 100% !important;
-        height: 20px !important;
-        text-align: center;
-
-        &:before {
-            content: "Custom Color";
-        }
-
-        &:hover {
-            border-color: transparent !important;
+        padding: 15px;
+        .ql-video {
+            width: 100%;
         }
     }
+
+    .ql-picker-label {
+        svg {
+            vertical-align: baseline;
+        }
+    }
+
+    .ql-color,
+    .ql-background {
+        .ql-picker-options [data-value="custom-color"] {
+            background: none !important;
+            width: 100% !important;
+            height: 20px !important;
+            text-align: center;
+
+            &:before {
+                content: "Custom Color";
+            }
+
+            &:hover {
+                border-color: transparent !important;
+            }
+        }
+    }
+
+    .ql-toolbar.ql-snow,
+    .ql-container.ql-snow {
+        border: 1px solid var(--control);
+        font-size: 1rem;
+        font-family: var(--type);
+    }
+
+    .ql-toolbar.ql-snow + .ql-container.ql-snow {
+        border-block-start: 0;
+    }
 }
 
-.ql-toolbar.ql-snow,
-.ql-container.ql-snow {
-    border: 1px solid var(--control);
-    font-size: 1rem;
-    font-family: var(--type);
-}
+@scope (.quill-field) {
+    :scope {
+        --quill-ink: light-dark(#444, var(--text));
+        --quill-accent: light-dark(#06c, var(--focus));
+        --quill-border: light-dark(#ccc, var(--rule));
+    }
 
-.ql-toolbar.ql-snow + .ql-container.ql-snow {
-    border-block-start: 0;
+    .ql-toolbar {
+        --quill-control-ink: var(--quill-ink);
+
+        button:is(:hover, :focus, .ql-active),
+        .ql-picker-label:is(:hover, .ql-active),
+        .ql-picker-item:is(:hover, .ql-selected) {
+            --quill-control-ink: var(--quill-accent);
+            color: var(--quill-control-ink);
+        }
+
+        @media (pointer: coarse) {
+            button:hover:not(.ql-active) {
+                --quill-control-ink: var(--quill-ink);
+                color: var(--quill-control-ink);
+            }
+        }
+
+        :is(.ql-stroke, .ql-stroke-miter) {
+            stroke: var(--quill-control-ink);
+        }
+
+        .ql-fill {
+            fill: var(--quill-control-ink);
+        }
+
+        .ql-picker {
+            color: var(--quill-ink);
+        }
+
+        .ql-picker-options {
+            background-color: var(--surface);
+        }
+
+        .ql-picker.ql-expanded :is(.ql-picker-label, .ql-picker-options) {
+            border-color: var(--quill-border);
+        }
+
+        .ql-color-picker .ql-picker-item:is(:hover, .ql-selected) {
+            border-color: light-dark(#000, var(--heading));
+        }
+
+        :is(button, .ql-picker-label, .ql-picker-item):focus-visible {
+            outline: var(--focus-outline);
+            outline-offset: var(--stroke);
+        }
+    }
+
+    .ql-container:has(.ql-editor:focus-visible) {
+        outline: var(--focus-outline);
+        outline-offset: calc(-1 * var(--focus-outline-width));
+    }
+
+    .ql-snow a {
+        color: var(--quill-accent);
+    }
+
+    .ql-tooltip {
+        color: var(--quill-ink);
+        background-color: var(--surface);
+        border-color: var(--quill-border);
+        box-shadow: 0 0 5px light-dark(#ddd, rgb(0 0 0 / 45%));
+
+        input[type="text"] {
+            color: light-dark(#000, var(--heading));
+            background-color: light-dark(#fff, var(--subtle));
+            border-color: var(--quill-border);
+        }
+
+        a.ql-action::after {
+            border-color: var(--quill-border);
+        }
+    }
 }
