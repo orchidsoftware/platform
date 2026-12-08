@@ -31,7 +31,23 @@ const owners = {
         ".form-switch",
     ],
     "core/form-range.css": [".form-range"],
-    "core/layout.css": [".layout", ".layout-wrapper", ".layout-columns"],
+    "core/layout.css": [
+        ".layout",
+        ".layout-wrapper",
+        ".layout-columns",
+        ".layout-split",
+    ],
+    "core/shell.css": [
+        ".app-shell",
+        ".app-shell-layout",
+        ".app-shell-content",
+        ".workspace-frame",
+        ".workspace",
+        ".workspace-limit",
+        ".aside-header",
+        ".aside-collapse",
+        ".aside-footer",
+    ],
     "core/modals.css": [
         ".modal",
         ".modal-dialog",
@@ -44,6 +60,7 @@ const owners = {
         ".nav",
         ".nav-link",
         ".nav-pills",
+        ".nav-scroll-bar",
         ".breadcrumb",
     ],
     "core/surfaces.css": [
@@ -54,11 +71,19 @@ const owners = {
         ".progress",
     ],
     "core/tables.css": [".table", ".table-responsive", ".pagination"],
-    "core/toolbar.css": [".command-bar", ".command-bar-panel"],
+    "core/toolbar.css": [
+        ".command-bar",
+        ".command-bar-wrapper",
+        ".command-bar-panel",
+        ".command-bar-heading",
+        ".command-bar-navigation",
+        ".command-bar-actions",
+    ],
     "components/attach.css": [".attach", ".attach-grid"],
     "components/block-editor.css": [".block-editor", ".block-editor-wrapper"],
     "components/avatar.css": [".avatar", ".thumb-xs", ".thumb-sm", ".thumb-md"],
     "components/chart.css": [".chart-panel"],
+    "components/flatpickr.css": [".orchid-calendar"],
     "components/hint.css": [
         ".orchid-hint",
         ".orchid-hint-bridge",
@@ -68,6 +93,7 @@ const owners = {
     "components/quill.css": [".quill-field"],
     "components/search.css": [".search-result-item"],
     "components/toast.css": [".toast"],
+    "components/tom-select.css": [".ts-wrapper"],
 };
 
 const ownerFor = new Map(
@@ -107,13 +133,29 @@ for (const entry of entries) {
             report(rule, "Put style rules in an imported stylesheet.");
         }
 
-        let scope = rule.parent;
-        while (scope.type === "atrule") scope = scope.parent;
+        let parent = rule.parent;
+        let scopeParams;
+        while (parent.type === "atrule") {
+            if (parent.name.toLowerCase() === "scope") {
+                scopeParams ??= parent.params;
+            }
+            parent = parent.parent;
+        }
+
+        const scopeRoots = scopeParams?.match(/^\(([^()]*)\)/)?.[1];
 
         for (const selector of rule.selectors) {
-            const owner = ownerFor.get(selector);
-            if (scope.type === "root" && owner && owner !== file) {
-                report(rule, `Define ${selector} in ${owner}.`);
+            if (parent.type === "root") {
+                const roots =
+                    scopeRoots && (selector === ":scope" || selector === "&")
+                        ? postcss.list.comma(scopeRoots)
+                        : [selector];
+                for (const root of roots) {
+                    const owner = ownerFor.get(root);
+                    if (owner && owner !== file) {
+                        report(rule, `Define ${root} in ${owner}.`);
+                    }
+                }
             }
 
             if (
