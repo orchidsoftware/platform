@@ -21,7 +21,7 @@ class ItemAddChildScreenFlowTest extends TestBrowserCase
                 ->waitForText('Items List')
                 ->press('Add Item');
 
-            $browser->whenAvailable('.modal.show', function (Browser $modal) {
+            $browser->whenAvailable('dialog.modal:modal', function (Browser $modal) {
                 $modal->waitForText('Create Item')
                     ->assertSee('Create Item')
                     ->type('item[name]', 'name 7')
@@ -44,7 +44,7 @@ class ItemAddChildScreenFlowTest extends TestBrowserCase
                 // check that the first screen is still working
                 ->press('Add Item');
 
-            $browser->whenAvailable('.modal.show', function (Browser $modal) {
+            $browser->whenAvailable('dialog.modal:modal', function (Browser $modal) {
                 $modal->waitForText('Create Item')
                     ->assertSee('Create Item')
                     ->type('item[name]', 'name 7')
