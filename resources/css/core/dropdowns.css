@@ -18,7 +18,7 @@
     font-size: 1rem;
     line-height: var(--leading);
     box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
-    border: 1px solid var(--rule);
+    border: var(--stroke) solid var(--rule);
     border-radius: var(--radius-small);
     text-align: start;
     list-style: none;
@@ -71,34 +71,46 @@
 }
 
 .dropdown-menu-arrow {
-    &:before {
+    --dropdown-arrow-size: 5px;
+    --dropdown-arrow-inline: 12px;
+    --dropdown-arrow-offset: calc(-1 * var(--dropdown-arrow-size));
+
+    &::before,
+    &::after {
         position: absolute;
-        inset-block-start: -6px;
-        inset-inline-start: 12px;
-        display: inline-block;
-        border-inline-end: 5px solid transparent;
-        border-block-end: 5px solid var(--rule);
-        border-inline-start: 5px solid transparent;
-        border-block-end-color: rgba(0, 0, 0, 0.2);
+        inset-block-start: var(--dropdown-arrow-offset);
+        inset-inline-start: var(--dropdown-arrow-inline);
+        border-inline: var(--dropdown-arrow-size) solid transparent;
+        border-block-end: var(--dropdown-arrow-size) solid
+            var(--dropdown-arrow-ink);
         content: "";
     }
 
-    &:after {
-        position: absolute;
-        inset-block-start: -5px;
-        inset-inline-start: 12px;
-        display: inline-block;
-        border-inline-end: 5px solid transparent;
-        border-block-end: 5px solid var(--surface);
-        border-inline-start: 5px solid transparent;
-        content: "";
+    &::before {
+        --dropdown-arrow-ink: rgb(0 0 0 / 20%);
+        --dropdown-arrow-offset: calc(
+            -1 * (var(--dropdown-arrow-size) + var(--stroke))
+        );
+    }
+
+    &::after {
+        --dropdown-arrow-ink: var(--surface);
     }
 
     &.dropdown-menu-end {
-        &:before,
-        &:after {
+        &::before,
+        &::after {
             inset-inline-start: auto;
-            inset-inline-end: 12px;
+            inset-inline-end: var(--dropdown-arrow-inline);
+        }
+    }
+
+    &[data-placement="top"] {
+        &::before,
+        &::after {
+            inset-block-start: auto;
+            inset-block-end: var(--dropdown-arrow-offset);
+            scale: 1 -1;
         }
     }
 }

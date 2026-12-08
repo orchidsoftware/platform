@@ -13,7 +13,6 @@
 
 <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow bg-white"
      data-dropdown-actions
-     x-placement="bottom-end"
 >
     @foreach($list as $item)
         {!!  $item->build($source) !!}

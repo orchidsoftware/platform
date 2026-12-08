@@ -47,9 +47,8 @@ function openDropdown(trigger) {
 function positionDropdown(menu, trigger) {
     const anchor = trigger.getBoundingClientRect();
     const { width, height } = menu.getBoundingClientRect();
-    const alignedRight =
-        menu.classList.contains("dropdown-menu-end") !==
-        (document.dir === "rtl");
+    const rtl = getComputedStyle(menu).direction === "rtl";
+    const alignedRight = menu.classList.contains("dropdown-menu-end") !== rtl;
     const gap = 2;
     const above =
         (trigger.closest(".dropup") ||
@@ -68,6 +67,7 @@ function positionDropdown(menu, trigger) {
         ? snap(anchor.top - gap, origin?.top) - height
         : snap(anchor.bottom + gap, origin?.top);
 
+    menu.dataset.placement = above ? "top" : "bottom";
     anchorPopover(
         menu,
         anchor,

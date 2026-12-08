@@ -8,7 +8,7 @@
             aria-expanded="false">
         <x-orchid-icon path="bs.funnel"/>
     </button>
-    <div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow py-0" x-placement="bottom-end">
+    <div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow py-0">
         <div class="p-3">
             {!! $filter !!}
         </div>
