@@ -262,6 +262,39 @@ document.addEventListener(
     { capture: true }
 );
 
+document.addEventListener(
+    "beforetoggle",
+    event => {
+        const dialog = event.target;
+        if (
+            !(dialog instanceof HTMLDialogElement) ||
+            event.newState !== "open" ||
+            document.querySelector("dialog:modal")
+        )
+            return;
+
+        const root = document.documentElement;
+        root.classList.remove("modal-scrollbar-space");
+        if (root.clientWidth === innerWidth) return;
+
+        const before = root.getBoundingClientRect();
+        queueMicrotask(() => {
+            if (!dialog.matches(":modal")) return;
+
+            const after = root.getBoundingClientRect();
+            const left = Math.max(0, before.left - after.left);
+            const right = Math.max(0, after.right - before.right);
+            root.style.setProperty("--modal-scrollbar-left", `${left}px`);
+            root.style.setProperty("--modal-scrollbar-right", `${right}px`);
+            root.classList.toggle(
+                "modal-scrollbar-space",
+                left > 0 || right > 0
+            );
+        });
+    },
+    { capture: true }
+);
+
 // A click on a dialog's backdrop is retargeted to the dialog itself.
 let pressTarget;
 document.addEventListener("pointerdown", event => {
