@@ -147,52 +147,92 @@ document.addEventListener(
     { capture: true }
 );
 
-// Handle Escape before a control inside the menu can consume it.
+const dropdownToggle = '[data-bs-toggle="dropdown"]';
+const openDropdownMenu = ".dropdown-menu:popover-open";
+
+function dropdownActions(menu) {
+    const selector = menu.hasAttribute("data-dropdown-actions")
+        ? "a[href], button"
+        : ":scope > :is(a[href], button), .dropdown-item:is(a[href], button)";
+    return Array.from(menu.querySelectorAll(selector)).filter(
+        item =>
+            item.closest(".dropdown-menu") === menu &&
+            item.tabIndex >= 0 &&
+            !item.matches(':disabled, .disabled, [aria-disabled="true"]') &&
+            !item.closest("[inert]") &&
+            item.getClientRects().length &&
+            getComputedStyle(item).visibility === "visible"
+    );
+}
+
 document.addEventListener(
     "keydown",
     event => {
         const { key, target } = event;
         if (
+            !(target instanceof Element) ||
             event.defaultPrevented ||
-            !["Escape", "ArrowUp", "ArrowDown"].includes(key)
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            !["Escape", "ArrowUp", "ArrowDown", "Home", "End"].includes(key)
         )
             return;
 
-        const menu = target.closest(".dropdown-menu:popover-open");
-        const toggle = '[data-bs-toggle="dropdown"]';
-        const trigger = target.closest(toggle) ?? menu?.previousElementSibling;
-        const dropdown = trigger?.nextElementSibling;
-        if (!trigger?.matches(toggle) || !dropdown?.matches(".dropdown-menu"))
-            return;
+        const containingMenu = target.closest(openDropdownMenu);
+        const trigger = target.closest(dropdownToggle);
+        const adjacent = trigger?.nextElementSibling;
+        const triggeredMenu = adjacent?.matches(".dropdown-menu")
+            ? adjacent
+            : null;
 
         if (key === "Escape") {
-            if (!dropdown.matches(":popover-open")) return;
+            const menu = triggeredMenu?.matches(openDropdownMenu)
+                ? triggeredMenu
+                : containingMenu;
+            if (!menu) return;
 
             event.preventDefault();
             event.stopPropagation();
-            dropdown.hidePopover();
-            trigger.focus();
+            menu.hidePopover();
+            menu.previousElementSibling?.focus();
             return;
         }
-        if (target.matches("input, textarea")) return;
 
-        event.preventDefault();
-        if (!dropdown.matches(":popover-open")) openDropdown(trigger);
+        if (
+            target.matches("input, textarea, select") ||
+            target.isContentEditable ||
+            target.closest('[role="combobox"], [role="listbox"]')
+        )
+            return;
 
-        const items = Array.from(
-            dropdown.querySelectorAll(
-                ".dropdown-item:is(a, button):not(.disabled, :disabled)"
-            )
-        ).filter(item => item.getClientRects().length);
+        const boundary = key === "Home" || key === "End";
+        const menu = boundary
+            ? containingMenu
+            : (triggeredMenu ?? containingMenu);
+        if (!menu) return;
+
+        if (!menu.matches(openDropdownMenu)) openDropdown(trigger);
+
+        const items = dropdownActions(menu);
         if (!items.length) return;
 
-        const index = items.indexOf(target);
-        if (key === "ArrowDown")
-            items[Math.min(index + 1, items.length - 1)].focus();
-        else
-            items[
-                index < 0 ? items.length - 1 : Math.max(0, index - 1)
-            ].focus();
+        event.preventDefault();
+        if (key === "Home") {
+            items[0].focus();
+        } else if (key === "End") {
+            items.at(-1).focus();
+        } else {
+            const index = items.indexOf(target);
+            if (key === "ArrowDown") {
+                items[Math.min(index + 1, items.length - 1)].focus();
+            } else {
+                items[
+                    index < 0 ? items.length - 1 : Math.max(0, index - 1)
+                ].focus();
+            }
+        }
     },
     { capture: true }
 );
