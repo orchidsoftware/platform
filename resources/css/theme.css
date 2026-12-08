@@ -47,6 +47,8 @@
     --focus-outline-width: calc(2 * var(--stroke));
     --focus-outline-color: var(--focus);
     --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color);
+    --focus-outline-strong: var(--focus-outline-width) solid
+        light-dark(var(--primary), var(--focus-outline-color));
     --control-disabled-bg: var(--rule);
     --control-disabled-ink: var(--muted);
     --control-readonly-bg: var(--canvas);
@@ -83,6 +85,7 @@
 @media (forced-colors: active) {
     :root {
         --focus-outline-color: Highlight;
+        --focus-outline-strong: var(--focus-outline);
     }
 }
 

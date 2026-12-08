@@ -108,6 +108,12 @@
         position: initial;
         vertical-align: middle;
 
+        .nav-link:focus-visible {
+            box-shadow: none;
+            outline: var(--focus-outline-strong);
+            outline-offset: calc(-1 * var(--focus-outline-width));
+        }
+
         .nav-item {
             display: inline-block;
 

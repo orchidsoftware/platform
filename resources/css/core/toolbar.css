@@ -82,5 +82,10 @@
         > li {
             display: inline-block;
         }
+
+        .btn:focus-visible {
+            outline: var(--focus-outline-strong);
+            outline-offset: calc(-1 * var(--focus-outline-width));
+        }
     }
 }
