@@ -1,3 +1,17 @@
+.header-toggler {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: var(--focus-outline);
+        outline-offset: var(--focus-outline-width);
+    }
+}
+
 .nav {
     display: flex;
     flex-wrap: wrap;

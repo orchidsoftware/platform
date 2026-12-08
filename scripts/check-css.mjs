@@ -39,7 +39,13 @@ const owners = {
         ".modal-animated",
     ],
     "core/overlay-position.css": [".orchid-anchored-popover"],
-    "core/navigation.css": [".nav", ".nav-link", ".nav-pills", ".breadcrumb"],
+    "core/navigation.css": [
+        ".header-toggler",
+        ".nav",
+        ".nav-link",
+        ".nav-pills",
+        ".breadcrumb",
+    ],
     "core/surfaces.css": [
         ".badge",
         ".alert",

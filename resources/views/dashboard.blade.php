@@ -1,14 +1,21 @@
 @extends(config('orchid.workspace', 'orchid::workspace.compact'))
 
 @section('aside')
-    <div class="aside col-xs-12 col-lg-3 col-xl-2 bg-dark d-flex flex-column" data-controller="menu">
+    <div class="aside col-xs-12 col-lg-3 col-xl-2 bg-dark d-flex flex-column"
+         data-controller="menu"
+         data-action="keydown.esc->menu#close">
         <header class="p-3 mt-lg-4 w-100 d-flex align-items-center">
-            <a href="#" class="header-toggler d-lg-none me-auto order-first d-flex align-items-center lh-1 link-body-emphasis"
-               data-action="click->menu#toggle">
-                <x-orchid-icon path="bs.three-dots-vertical" class="icon-menu"/>
+            <button type="button"
+                    class="header-toggler d-lg-none me-auto order-first d-flex align-items-center lh-1 link-body-emphasis"
+                    data-menu-target="toggle"
+                    data-action="menu#toggle"
+                    aria-controls="headerMenuCollapse"
+                    aria-expanded="false">
+                <x-orchid-icon path="bs.three-dots-vertical" class="icon-menu" aria-hidden="true"/>
 
                 <span class="ms-2">@yield('title')</span>
-            </a>
+                <span class="visually-hidden">{{ __('Navigation') }}</span>
+            </button>
 
             <a class="header-brand order-last link-body-emphasis" href="{{ route(config('orchid.index')) }}">
                 @includeFirst([config('orchid.template.header'), 'orchid::header'])
