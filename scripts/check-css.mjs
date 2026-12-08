@@ -136,14 +136,37 @@ for (const entry of entries) {
     });
 
     if (file === "app.css") {
-        stylesheet.walkAtRules("import", rule => {
-            if (
-                !/\blayer\([\w-]+\)/.test(rule.params) &&
-                !unlayeredImports.has(rule.params)
-            ) {
+        const declaredLayers = new Set();
+        stylesheet.walkAtRules(/^(import|layer)$/i, rule => {
+            if (rule.name.toLowerCase() === "layer") {
+                if (rule.parent === stylesheet && !rule.nodes) {
+                    for (const layer of postcss.list.comma(rule.params)) {
+                        declaredLayers.add(layer);
+                    }
+                }
+                return;
+            }
+
+            if (rule.parent !== stylesheet) {
+                report(
+                    rule,
+                    "Move @import to the top level of the stylesheet."
+                );
+                return;
+            }
+            if (unlayeredImports.has(rule.params)) return;
+
+            const [, modifier] = postcss.list.space(rule.params);
+            const layer = /^layer\(\s*([\w.-]+)\s*\)$/i.exec(modifier)?.[1];
+            if (!layer) {
                 report(
                     rule,
                     `Assign a cascade layer to @import ${rule.params}.`
+                );
+            } else if (!declaredLayers.has(layer)) {
+                report(
+                    rule,
+                    `Declare cascade layer ${layer} before importing into it.`
                 );
             }
         });
