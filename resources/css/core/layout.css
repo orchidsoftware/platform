@@ -80,6 +80,35 @@ body {
     }
 }
 
+.layout-group {
+    margin-block-end: calc(4 * var(--step));
+
+    > legend {
+        padding-inline: calc(4 * var(--step));
+        color: var(--heading);
+    }
+}
+
+.layout-group-list > legend {
+    inline-size: calc(100% - 4 * var(--step));
+    margin-inline-start: calc(2 * var(--step));
+    padding-block-start: calc(2 * var(--step));
+    padding-inline-end: 0;
+}
+
+.layout-group-body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--inset);
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--layout-shadow, var(--shadow));
+}
+
+.layout-group-fields {
+    gap: calc(4 * var(--step));
+}
+
 .layout-wrapper-no-padder {
     > .p-4 {
         padding: 0 !important;
@@ -87,11 +116,9 @@ body {
 }
 
 .layout-wrapper {
-    .shadow-sm {
-        box-shadow: none !important;
-    }
+    --layout-shadow: none;
 
-    > .mb-3:last-child {
+    > :is(.mb-3, .layout-group):last-child {
         margin-block-end: 0 !important;
     }
 }

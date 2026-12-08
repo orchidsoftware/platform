@@ -1,14 +1,10 @@
-<fieldset class="mb-3">
+<fieldset class="layout-group layout-group-list">
 
     @empty(!$title)
-        <div class="col p-0 px-3">
-            <legend class="text-body-emphasis mt-2 mx-2">
-                {{ $title }}
-            </legend>
-        </div>
+        <legend>{{ $title }}</legend>
     @endempty
 
-    <dl class="bg-white rounded shadow-sm p-4 py-4 d-flex flex-column">
+    <dl class="layout-group-body">
         @foreach($columns as $column)
             <div class="d2-grid py-3 {{ $loop->first ? '' : 'border-top' }}">
                 <dt class="text-muted fw-normal me-3">

@@ -441,7 +441,7 @@
     border-radius: 50% !important;
 }
 .shadow-sm {
-    box-shadow: var(--shadow) !important;
+    box-shadow: var(--layout-shadow, var(--shadow)) !important;
 }
 .shadow {
     box-shadow: 0 0.5rem 1rem rgb(21 20 26 / 15%) !important;

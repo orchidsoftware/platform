@@ -1,14 +1,10 @@
-<fieldset class="mb-3">
+<fieldset class="layout-group">
 
     @empty(!$title)
-        <div class="col p-0 px-3">
-            <legend class="text-body-emphasis">
-                {{ $title }}
-            </legend>
-        </div>
+        <legend>{{ $title }}</legend>
     @endempty
 
-    <div class="bg-white rounded shadow-sm p-4 py-4 d-flex flex-column gap-3">
+    <div class="layout-group-body layout-group-fields">
         {!! $form ?? '' !!}
     </div>
 </fieldset>
