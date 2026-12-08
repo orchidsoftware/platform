@@ -65,6 +65,8 @@
 .thumb-sm,
 .thumb-xs {
     display: inline-block;
+    inline-size: var(--thumbnail-size);
+    min-inline-size: var(--thumbnail-size);
 
     img {
         height: auto;
@@ -99,7 +101,7 @@ img.thumb-md,
     }
     &::before {
         content: "";
-        background-color: var(--tertiary);
+        background-color: var(--thumbnail-placeholder-bg, var(--tertiary));
     }
     &::after {
         content: "";
