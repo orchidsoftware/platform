@@ -93,3 +93,22 @@ test("component styles can customize controls in their own context", t => {
 
     assert.equal(result.status, 0, result.stderr);
 });
+
+test("an explicit class on a scope root keeps its component owner", t => {
+    const rule = ":scope.btn:hover { color: red; }";
+    const result = checkStyles(t, {
+        "core/buttons.css": `@scope (.btn, .toast) { ${rule} }`,
+        "components/example.css": `
+            @scope (.btn) {
+                ${rule}
+                :scope.btn.notification-trigger:hover { color: red; }
+            }
+        `,
+    });
+
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(
+        result.stderr.trim(),
+        /^resources\/css\/components\/example\.css:\d+ Define :scope\.btn:hover in core\/buttons\.css\.$/
+    );
+});

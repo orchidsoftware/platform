@@ -170,9 +170,7 @@ function componentRoots(selector, scopeRoots) {
     );
 
     // A second class is a local component variant.
-    if (classes.size) {
-        return !scopeRoots && classes.size === 1 ? [...classes] : [];
-    }
+    if (classes.size > 1) return [];
 
     if (
         scopeRoots &&
@@ -183,8 +181,12 @@ function componentRoots(selector, scopeRoots) {
                     node.value.toLowerCase() === ":scope")
         )
     ) {
-        return scopeRoots;
+        return classes.size
+            ? scopeRoots.filter(root => classes.has(root))
+            : scopeRoots;
     }
+
+    if (classes.size) return scopeRoots ? [] : [...classes];
 
     const groups = selector.nodes
         .filter(
