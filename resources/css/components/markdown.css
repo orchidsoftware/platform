@@ -80,13 +80,16 @@
     }
 
     .cm-md-token-link {
-        color: var(--primary);
+        color: light-dark(var(--primary), var(--focus));
         text-decoration: underline;
         text-underline-offset: 0.16em;
     }
 
     .cm-md-token-url {
-        color: var(--info);
+        color: light-dark(
+            oklch(from var(--info) calc(l * 0.82) c h),
+            var(--info)
+        );
     }
 
     .cm-md-token-quote {
@@ -95,7 +98,10 @@
     }
 
     .cm-md-token-code {
-        color: var(--pink);
+        color: light-dark(
+            oklch(from var(--pink) calc(l * 0.92) c h),
+            var(--pink)
+        );
         background: color-mix(in srgb, var(--pink) 8%, transparent);
         border-radius: 0.125rem;
         padding: 0 0.125rem;

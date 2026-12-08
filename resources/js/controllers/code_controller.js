@@ -10,7 +10,6 @@ import {
 import {
     HighlightStyle,
     bracketMatching,
-    defaultHighlightStyle,
     syntaxHighlighting,
 } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
@@ -27,17 +26,15 @@ import ApplicationController from "./application_controller";
 import { editorAccess } from "../helpers/code-mirror";
 
 const markupHighlightStyle = HighlightStyle.define([
-    { tag: tags.keyword, color: "#7c3aed", fontWeight: "600" },
-    { tag: tags.string, color: "#15803d" },
-    { tag: tags.number, color: "#0369a1" },
-    { tag: tags.comment, color: "#6c757d", fontStyle: "italic" },
-    { tag: tags.tagName, color: "#0f766e", fontWeight: "600" },
-    { tag: tags.attributeName, color: "#b45309" },
-    { tag: tags.attributeValue, color: "#15803d" },
-    { tag: tags.variableName, color: "#1f2937" },
-    { tag: tags.propertyName, color: "#2563eb" },
-    { tag: tags.operator, color: "#6c757d" },
-    { tag: tags.punctuation, color: "#6c757d" },
+    { tag: tags.keyword, class: "cm-syntax-keyword" },
+    { tag: [tags.string, tags.attributeValue], class: "cm-syntax-string" },
+    { tag: tags.number, class: "cm-syntax-number" },
+    { tag: tags.comment, class: "cm-syntax-comment" },
+    { tag: tags.tagName, class: "cm-syntax-tag" },
+    { tag: tags.attributeName, class: "cm-syntax-attribute" },
+    { tag: tags.variableName, class: "cm-syntax-variable" },
+    { tag: tags.propertyName, class: "cm-syntax-property" },
+    { tag: [tags.operator, tags.punctuation], class: "cm-syntax-operator" },
 ]);
 
 export default class extends ApplicationController {
@@ -61,9 +58,6 @@ export default class extends ApplicationController {
                     drawSelection(),
                     highlightActiveLine(),
                     bracketMatching(),
-                    syntaxHighlighting(defaultHighlightStyle, {
-                        fallback: true,
-                    }),
                     syntaxHighlighting(markupHighlightStyle),
                     this.#languageExtension(),
                     this.#lineNumberExtension(),

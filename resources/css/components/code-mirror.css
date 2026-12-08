@@ -44,7 +44,51 @@
     }
 }
 
-.markup-editor-wrapper .markup-editor {
-    background: var(--surface);
-    border-radius: var(--text-control-radius);
+.markup-editor-wrapper {
+    .markup-editor {
+        background: var(--surface);
+        border-radius: var(--text-control-radius);
+    }
+
+    .cm-syntax-keyword {
+        color: light-dark(#7c3aed, var(--purple));
+        font-weight: 600;
+    }
+
+    .cm-syntax-string {
+        color: light-dark(#15803d, var(--success));
+    }
+
+    .cm-syntax-number {
+        color: light-dark(#0369a1, var(--info));
+    }
+
+    .cm-syntax-comment,
+    .cm-syntax-operator {
+        color: light-dark(#6c757d, var(--muted));
+    }
+
+    .cm-syntax-comment {
+        font-style: italic;
+    }
+
+    .cm-syntax-tag {
+        color: light-dark(
+            #0f766e,
+            color-mix(in oklch, var(--success), var(--info))
+        );
+        font-weight: 600;
+    }
+
+    .cm-syntax-attribute {
+        color: light-dark(#b45309, var(--warning));
+    }
+
+    .cm-syntax-variable {
+        color: light-dark(#1f2937, var(--text));
+    }
+
+    .cm-syntax-property {
+        color: light-dark(#2563eb, var(--focus));
+    }
 }
