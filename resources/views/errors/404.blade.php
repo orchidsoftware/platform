@@ -5,7 +5,7 @@
 
 @section('content')
 
-    <div class="container py-md-4">
+    <div class="content-frame error-content py-md-4">
             <h1 class="h2 mb-3">
                 {{ __("Sorry, we don't have anything to show you on this page") }}
             </h1>

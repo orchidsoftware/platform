@@ -1,3 +1,53 @@
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--inset);
+
+    @media (width >= 768px) {
+        display: grid;
+        grid-template-columns: repeat(
+            var(--field-group-columns),
+            minmax(0, 1fr)
+        );
+        grid-template-rows: 1fr;
+    }
+}
+
+.field-group-item {
+    inline-size: 100%;
+}
+
+:is(.utm-fields, .map-fields) {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: calc(-1 * var(--inset) / 2);
+
+    > * {
+        flex: 0 0 auto;
+        inline-size: 100%;
+        padding-inline: calc(var(--inset) / 2);
+    }
+}
+
+@media (width >= 768px) {
+    .utm-fields > * {
+        inline-size: 50%;
+    }
+
+    .map-fields > * {
+        flex: 1 0 0%;
+    }
+}
+
+.field-range {
+    display: grid;
+    gap: calc(2 * var(--step));
+
+    @media (width >= 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .form-control,
 .form-select {
     --field-bg: var(--surface);
@@ -296,10 +346,12 @@ button.input-icon-addon {
     container: horizontal-field / inline-size;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin-inline: calc(-1 * var(--inset) / 2);
 
     > :is(.form-horizontal-label, .form-horizontal-control) {
         grid-column: 1 / -1;
         min-inline-size: 0;
+        padding-inline: calc(var(--inset) / 2);
     }
 }
 

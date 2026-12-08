@@ -21,6 +21,10 @@
     }
 }
 
+.menu-badge {
+    flex: 0 0 auto;
+}
+
 .nav {
     display: flex;
     flex-wrap: wrap;
@@ -93,6 +97,27 @@
             width: 100%;
         }
     }
+}
+
+.tab-strip {
+    display: flex;
+    justify-content: center;
+    margin-block-end: calc(4 * var(--step));
+    white-space: nowrap;
+
+    .nav-scroll-bar {
+        display: inline-flex;
+        gap: calc(2 * var(--step));
+        margin-inline: auto;
+        padding-block: calc(2 * var(--step));
+        padding-inline: calc(4 * var(--step));
+    }
+}
+
+.tab-strip-surface {
+    overflow: hidden;
+    background-color: var(--tertiary);
+    border-radius: var(--radius);
 }
 
 @media (width < 768px) {

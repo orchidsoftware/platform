@@ -11,3 +11,13 @@
         line-height: normal;
     }
 }
+
+.profile-link {
+    flex: 0 0 auto;
+    inline-size: calc(100% * 5 / 6);
+}
+
+.profile-label {
+    flex: 0 0 auto;
+    inline-size: 75%;
+}

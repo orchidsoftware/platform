@@ -1,6 +1,6 @@
-<fieldset class="row g-0 mb-3">
+<fieldset class="layout-block mb-3">
     @if(!empty($title) || !empty($description))
-    <div class="col p-0 px-3">
+    <div class="layout-block-heading px-3">
         <legend class="text-body-emphasis px-2 mt-2">
             {{ __($title ?? '') }}
 
@@ -12,7 +12,7 @@
         </legend>
     </div>
     @endif
-    <div class="col-12 {{!$vertical ? 'col-md-7' : ''}} shadow-sm h-100">
+    <div @class(['layout-block-side' => !$vertical, 'shadow-sm', 'h-100'])>
 
         <div class="bg-white d-flex flex-column layout-wrapper {{ empty($commandBar) ? 'rounded' : 'rounded-top' }}">
             @foreach($manyForms as $key => $layouts)

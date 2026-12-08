@@ -56,18 +56,6 @@
 .flex-wrap-reverse {
     flex-wrap: wrap-reverse !important;
 }
-.g-0 {
-    --layout-gutter: 0 !important;
-    --layout-row-gap: 0 !important;
-}
-.g-2 {
-    --layout-gutter: calc(2 * var(--step)) !important;
-    --layout-row-gap: calc(2 * var(--step)) !important;
-}
-.g-3 {
-    --layout-gutter: calc(4 * var(--step)) !important;
-    --layout-row-gap: calc(4 * var(--step)) !important;
-}
 .gap-1 {
     gap: var(--step) !important;
 }
@@ -79,9 +67,6 @@
 }
 .gap-4 {
     gap: calc(6 * var(--step)) !important;
-}
-.gy-3 {
-    --layout-row-gap: calc(4 * var(--step)) !important;
 }
 .justify-content-between {
     justify-content: space-between !important;
@@ -620,10 +605,6 @@
     }
     .d-md-none {
         display: none !important;
-    }
-    .g-md-5 {
-        --layout-gutter: calc(12 * var(--step)) !important;
-        --layout-row-gap: calc(12 * var(--step)) !important;
     }
     .gap-md-3 {
         gap: calc(4 * var(--step)) !important;

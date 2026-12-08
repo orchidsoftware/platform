@@ -8,8 +8,8 @@
             </div>
 
             <div class="d-flex flex-column flex-grow-1 gap-2">
-                <span class="placeholder col-8 rounded"></span>
-                <small class="placeholder col-5 rounded text-muted"></small>
+                <span class="placeholder placeholder-line rounded" style="--placeholder-width: 66.6667%"></span>
+                <small class="placeholder placeholder-line rounded text-muted" style="--placeholder-width: 41.6667%"></small>
             </div>
 
         </div>

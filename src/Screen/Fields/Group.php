@@ -21,7 +21,7 @@ class Group implements \Stringable, Fieldable, Groupable
      */
     protected $attributes = [
         'group'               => [],
-        'class'               => 'col-12 col-md form-group mb-md-0',
+        'class'               => 'field-group-item form-group mb-md-0',
         'align'               => 'align-items-baseline',
         'itemToEnd'           => false,
         'widthColumns'        => null,

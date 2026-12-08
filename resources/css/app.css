@@ -1,4 +1,4 @@
-@layer vendor, theme, base, grid, orchid, utilities;
+@layer vendor, theme, base, orchid, utilities;
 @import "dropzone/dist/basic.css" layer(vendor);
 @import "cropperjs/dist/cropper.css" layer(vendor);
 @import "flatpickr/dist/flatpickr.min.css" layer(vendor);
@@ -8,7 +8,6 @@
 @import "tom-select/dist/css/tom-select.css" layer(vendor);
 @import "./theme.css" layer(theme);
 @import "./foundation.css" layer(base);
-@import "./columns.css" layer(grid);
 @import "./orchid.css" layer(orchid);
 @import "./utilities.css" layer(utilities);
 

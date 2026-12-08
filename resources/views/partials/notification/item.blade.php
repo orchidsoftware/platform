@@ -21,7 +21,7 @@
         </small>
     </span>
 
-    <small class="text-muted col-3 ms-auto d-none d-md-block text-end">
+    <small class="notification-time text-muted ms-auto d-none d-md-block text-end">
         {{ $notification->created_at->diffForHumans() }}
     </small>
 </div>

@@ -37,8 +37,8 @@
     visibility: hidden;
     opacity: 0;
 
-    &.show {
-        visibility: visible;
+    &.scroll-to-top-visible {
+        visibility: inherit;
         opacity: 1;
     }
 

@@ -4,9 +4,9 @@
             {{ __($title) }}
         </legend>
     @endisset
-    <div class="row mb-2 g-3 g-mb-4">
+    <div class="layout-metrics mb-2">
         @foreach($metrics as $key => $metric)
-            <div class="col">
+            <div class="layout-metric">
                 <div class="p-4 bg-white rounded shadow-sm h-100 d-flex flex-column">
                     <small class="text-muted d-block mb-1">{{ __($key) }}</small>
                     <p class="h3 text-body-emphasis fw-light mt-auto">

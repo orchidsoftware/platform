@@ -27,7 +27,7 @@
             <span class="text-break">{{ $name ?? '' }}</span>
 
             @isset($badge)
-                <b class="badge rounded-pill bg-{{$badge['class']}} col-auto ms-auto">{{$badge['data']()}}</b>
+                <b class="badge rounded-pill bg-{{$badge['class']}} menu-badge ms-auto">{{$badge['data']()}}</b>
             @endisset
 
             @if(($disclosure ?? false) && $hasChildren)

@@ -59,8 +59,8 @@ abstract class Layout implements JsonSerializable
 
         $build = collect($this->layouts)
             ->map(fn ($layouts) => Arr::wrap($layouts))
-            ->map(fn (iterable $layouts, string $key) => $this->buildChild($layouts, $key, $repository))
-            ->collapse()
+            ->map(fn (iterable $layouts, string|int $key) => $this->buildChild($layouts, $key, $repository))
+            ->collapseWithKeys()
             ->all();
 
         $variables = array_merge($this->variables, [

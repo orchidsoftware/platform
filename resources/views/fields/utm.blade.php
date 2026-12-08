@@ -18,9 +18,9 @@
                             aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body p-3">
-                    <div class="row px-2">
+                    <div class="utm-fields px-2">
 
-                        <div class="col-md-6">
+                        <div>
                             <div class="mb-3">
                                 <label>{{__('Campaign Source')}} - <span class="font-weight-bold">utm_source</span></label>
                                 <input type="text" data-utm-target="source" placeholder="google"
@@ -45,7 +45,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6">
+                        <div>
                             <div class="mb-3">
                                 <label>{{__('Campaign term')}} - <span class="font-weight-bold">utm_term</span></label>
                                 <input type="text" data-utm-target="term" placeholder="Golf ball"

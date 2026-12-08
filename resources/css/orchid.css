@@ -9,6 +9,7 @@
 @import "./core/modals.css";
 @import "./components/avatar.css";
 @import "./core/tables.css";
+@import "./core/filters.css";
 @import "./core/form.css";
 @import "./core/form-choices.css";
 @import "./core/form-range.css";

@@ -19,8 +19,8 @@
         ->requiredWithoutAsterisk()
 !!}
 
-<div class="row g-3">
-    <div class="col-12">
+<div class="auth-actions">
+    <div>
         {!!
              \Orchid\Screen\Fields\CheckBox::make('remember')
                 ->placeholder(__('Stay signed in on this device'))
@@ -28,7 +28,7 @@
                 ->value(old('remember', true))
         !!}
     </div>
-    <div class="col-12">
+    <div>
         <button id="button-login" type="submit" class="btn btn-dark btn-block">
             <x-orchid-icon path="bs.box-arrow-in-right"
                            width="1.25em"

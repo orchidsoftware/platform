@@ -43,7 +43,6 @@ class Split extends Layout
      */
     protected $variables = [
         'columnSpans'    => self::COLUMN_SPANS['50/50'],
-        'columnClass'    => ['col-md-6', 'col-md-6'],
         'reverseOnPhone' => false,
     ];
 
@@ -91,8 +90,6 @@ class Split extends Layout
         }
 
         $this->variables['columnSpans'] = $spans;
-        // Published overrides of the Split view can still read the grid classes.
-        $this->variables['columnClass'] = array_map(fn (int $span) => "col-md-{$span}", $spans);
 
         return $this;
     }

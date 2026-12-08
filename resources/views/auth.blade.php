@@ -1,7 +1,7 @@
 @extends('orchid::app')
 
 @section('body')
-    <div class="container-md form-signin">
+    <div class="content-frame form-signin">
         <a class="auth-brand" href="{{ Orchid::prefix() }}">
             @includeFirst([config('orchid.template.header'), 'orchid::header'])
         </a>

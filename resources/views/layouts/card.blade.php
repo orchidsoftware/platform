@@ -1,18 +1,18 @@
-<div class="d-block bg-white rounded shadow-sm mb-3">
-    <div class="row g-0">
+<div class="layout-panel">
+    <div class="layout-card">
 
             @empty(!$image)
-                <div class="col-md-4">
+                <div class="layout-card-image">
                     <div class="h-100" style="display: contents">
                         <img src="{{ $image }}" class="img-fluid img-card">
                     </div>
                 </div>
             @endempty
 
-            <div class="col">
+            <div class="layout-card-content">
                 <div class="card-body h-full p-4">
-                    <div class="row d-flex align-items-center">
-                        <div class="col-auto">
+                    <div class="layout-card-heading">
+                        <div>
                             <h5 class="card-title">
                                 @empty(!$color)<i class="text-{{ $color }}">●</i>@endempty
                                 {{ $title ?? '' }}
@@ -20,7 +20,7 @@
                         </div>
 
                         @if(count($commandBar) > 0)
-                            <div class="col-auto ms-auto text-end">
+                            <div class="ms-auto text-end">
                                 <div class="btn-group command-bar">
                                     <button class="btn btn-link btn-sm dropdown-toggle dropdown-item p-2" type="button"
                                             data-bs-toggle="dropdown"
@@ -38,7 +38,7 @@
                             </div>
                         @endif
                     </div>
-                    <div class="card-text layout-wrapper layout-wrapper-no-padder">
+                    <div class="card-text layout-wrapper layout-card-description">
                         {!! $description ?? '' !!}
                     </div>
                 </div>

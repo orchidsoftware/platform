@@ -1,6 +1,6 @@
-<div class="d-flex flex-column grid d-md-grid form-group {{ $align }}"
+<div class="field-group form-group {{ $align }}"
     @style([
-        '--columns: '.count($group),
+        '--field-group-columns: '.count($group),
         'grid-template-columns: '. $widthColumns => $widthColumns !== null,
     ])>
     @foreach($group as $field)

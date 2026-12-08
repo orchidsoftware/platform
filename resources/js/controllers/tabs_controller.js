@@ -34,6 +34,12 @@ export default class extends ApplicationController {
         const index = tabs.indexOf(event.target);
         if (index < 0) return;
 
+        if (event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) this.select(tabs[index]);
+            return;
+        }
+
         let next;
         if (event.key === "Home") next = 0;
         else if (event.key === "End") next = tabs.length - 1;

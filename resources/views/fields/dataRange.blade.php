@@ -1,8 +1,8 @@
-<div class="row g-2" data-controller="datetime"
+<div class="field-range" data-controller="datetime"
      data-datetime-allow-input="true"
      data-datetime-range="#end_{{ $attributes['id'] }}"
      {{ $dataAttributes }}>
-    <div class="col-md-6">
+    <div>
         <label class="form-label small" for="start_{{ $attributes['id'] }}">{{ __($fromLabel ?? 'From') }}</label>
         <input type="text"
                @isset($attributes['form']) form="{{ $attributes['form'] ?? null }}" @endisset
@@ -13,7 +13,7 @@
                class="form-control">
     </div>
 
-    <div class="col-md-6">
+    <div>
         <label class="form-label small" for="end_{{ $attributes['id'] }}">{{ __($toLabel ?? 'To') }}</label>
         <input type="text"
                @isset($attributes['form']) form="{{ $attributes['form'] ?? null }}" @endisset

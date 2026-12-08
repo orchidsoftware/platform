@@ -37,7 +37,7 @@
                     <button type="button"
                             class="scroll-to-top"
                             data-controller="viewport-entrance-toggle"
-                            data-viewport-entrance-toggle-class="show">
+                            data-viewport-entrance-toggle-class="scroll-to-top-visible">
                         <x-orchid-icon path="bs.chevron-up"/>
                         {{ __('Scroll to top') }}
                     </button>

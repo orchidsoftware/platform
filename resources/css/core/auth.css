@@ -25,6 +25,12 @@
     padding-inline: calc(var(--inset) / 2);
 }
 
+.auth-actions {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--step));
+}
+
 .auth-panel {
     padding: var(--inset);
     background-color: var(--surface);

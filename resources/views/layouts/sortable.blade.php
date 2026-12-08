@@ -1,6 +1,6 @@
 @empty(!$title)
     <fieldset>
-        <div class="col p-0 px-3">
+        <div class="px-3">
             <legend class="text-body-emphasis mt-2 mx-2">
                 {{ $title }}
             </legend>

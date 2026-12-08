@@ -1,4 +1,4 @@
-<div class="form-group row form-horizontal">
+<div class="form-group form-horizontal">
     @if($field->has('title'))
         <label for="{{ $field->get('id') }}" class="form-horizontal-label text-wrap form-label text-balance">
             {{ $field->get('title') }}

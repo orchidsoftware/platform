@@ -5,8 +5,8 @@
     <div id="{{$id}}" class="osmap-map border mb-2 w-100" style="min-height: {{ $attributes['height'] }}">
 
     </div>
-    <div class="row mt-3">
-        <div class="col-md">
+    <div class="map-fields mt-3">
+        <div>
             <label for="{{$name}}[lat]">{{ __('Latitude') }}</label>
             <input class="form-control"
                    id="marker__latitude"
@@ -15,7 +15,7 @@
                    name="{{$name}}[lat]"
                    value="{{ $value['lat'] ?? '' }}"/>
         </div>
-        <div class="col-md">
+        <div>
             <label for="{{$name}}[lng]">{{ __('Longitude') }}</label>
             <input class="form-control"
                    id="marker__longitude"
@@ -25,7 +25,7 @@
                    name="{{$name}}[lng]"
                    value="{{ $value['lng'] ?? '' }}"/>
         </div>
-        <div class="col-md">
+        <div>
             <label>{{ __('Object search') }}</label>
             <input class="form-control" type="text"
                    value="{{$valuename ?? ''}}"

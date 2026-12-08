@@ -1,0 +1,66 @@
+.filter-selection {
+    flex: 0 0 auto;
+    inline-size: 100%;
+}
+
+.filter-selection-control {
+    padding-inline-start: var(--inset);
+}
+
+.filter-selection-fields,
+.filter-selection-actions {
+    min-inline-size: 240px;
+    padding: calc(4 * var(--step));
+}
+
+.filter-selection-fields {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--step));
+}
+
+.filter-selection-actions {
+    background-color: var(--subtle);
+}
+
+.filter-panel {
+    margin-block-end: calc(4 * var(--step));
+    background-color: var(--surface);
+    border-radius: var(--radius);
+}
+
+.filter-panel-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-inline: calc(-1 * var(--inset) / 2);
+    padding: var(--inset);
+
+    > * {
+        flex: 0 0 auto;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        padding-inline: calc(var(--inset) / 2);
+    }
+
+    @media (width >= 576px) {
+        > * {
+            inline-size: auto;
+        }
+    }
+}
+
+.filter-panel-field {
+    align-self: flex-start;
+    min-inline-size: 200px;
+    margin-block-end: calc(4 * var(--step));
+
+    @media (width >= 768px) {
+        flex: 1 0 0%;
+    }
+}
+
+.filter-panel-actions {
+    margin-inline-start: auto;
+    text-align: end;
+}

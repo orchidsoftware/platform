@@ -31,7 +31,7 @@
             >
                 <div class="p-4 modal-placeholder">
                     <div class="placeholder-glow mb-3 mt-1 d-flex align-items-center">
-                        <span class="placeholder col-6 h5 me-auto rounded-1"></span>
+                        <span class="placeholder placeholder-line h5 me-auto rounded-1" style="--placeholder-width: 50%"></span>
                         <button type="button"
                                 class="btn-close"
                                 title="{{ __('Close') }}"
@@ -39,31 +39,16 @@
                                 aria-label="{{ __('Close') }}"></button>
                     </div>
 
-                    <p class="placeholder-glow">
-                        <span class="placeholder col-7 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                        <span class="placeholder col-6 rounded-1"></span>
-                        <span class="placeholder col-8 rounded-1"></span>
-                        <span class="placeholder col-7 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                        <span class="placeholder col-6 rounded-1"></span>
-                        <span class="placeholder col-8 rounded-1"></span>
-                        <span class="placeholder col-3 rounded-1"></span>
-                        <span class="placeholder col-7 rounded-1"></span>
-                    </p>
-
-                    <p class="placeholder-glow mb-0">
-                        <span class="placeholder col-3 rounded-1"></span>
-                        <span class="placeholder col-7 rounded-1"></span>
-                        <span class="placeholder col-7 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                        <span class="placeholder col-6 rounded-1"></span>
-                        <span class="placeholder col-8 rounded-1"></span>
-                        <span class="placeholder col-4 rounded-1"></span>
-                    </p>
+                    @foreach ([
+                        [58.3333, 33.3333, 33.3333, 50, 66.6667, 58.3333, 33.3333, 33.3333, 50, 66.6667, 25, 58.3333],
+                        [25, 58.3333, 58.3333, 33.3333, 33.3333, 50, 66.6667, 33.3333],
+                    ] as $widths)
+                        <p @class(['placeholder-glow', 'mb-0' => $loop->last])>
+                            @foreach ($widths as $width)
+                                <span class="placeholder placeholder-line rounded-1" style="--placeholder-width: {{ $width }}%"></span>
+                            @endforeach
+                        </p>
+                    @endforeach
                 </div>
                 <div class="modal-header align-items-baseline gap-3">
                     <h4 class="modal-title text-body-emphasis fw-light text-balance text-break"

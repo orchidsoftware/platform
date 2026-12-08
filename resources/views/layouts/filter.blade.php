@@ -1,11 +1,11 @@
-<div class="g-0 bg-white rounded mb-3">
-    <div class="row align-items-center p-4" data-controller="filter">
+<div class="filter-panel">
+    <div class="filter-panel-row" data-controller="filter">
         @foreach ($filters as $filter)
-            <div class="col-sm-auto col-md mb-3 align-self-start" style="min-width: 200px;">
+            <div class="filter-panel-field">
                 {!! $filter->render() !!}
             </div>
         @endforeach
-        <div class="col-sm-auto ms-auto text-end">
+        <div class="filter-panel-actions">
             <div class="btn-group" role="group">
                 <button type="button" data-action="filter#clear" class="btn btn-default">
                     <x-orchid-icon class="me-1" path="bs.arrow-repeat"/> {{ __('Reset') }}

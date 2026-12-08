@@ -1,5 +1,5 @@
 <footer class="pb-3 w-100 align-items-center px-4 d-flex flex-wrap">
-        <div class="col-auto me-auto">
+        <div class="pagination-summary me-auto">
             @if(isset($columns) && \Orchid\Screen\TD::isShowVisibleColumns($columns))
                 <div class="btn-group dropup d-inline-block">
                     <button type="button"
@@ -31,7 +31,7 @@
             @endif
 
         </div>
-        <div class="col-auto overflow-auto flex-shrink-1 mt-3 mt-sm-0">
+        <div class="overflow-auto mt-3 mt-sm-0">
             @if($paginator instanceof \Illuminate\Contracts\Pagination\CursorPaginator)
                 {!!
                     $paginator->appends(request()

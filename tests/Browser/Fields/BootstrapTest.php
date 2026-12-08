@@ -46,7 +46,7 @@ class BootstrapTest extends TestCase
     protected function defineRoutes($router): void
     {
         Route::middleware('web')->group(function () {
-            Route::get('/bootstrap-fields', function () {
+            Route::get('/bootstrap-fields/{scenario?}', function () {
                 $layout = Tabs::make([
                     'Fields' => Rows::make([
                         DateRange::make('period')->format('Y-m-d')->disableMobile()
@@ -64,7 +64,7 @@ class BootstrapTest extends TestCase
 
                 return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                     .'<link rel="stylesheet" href="/bootstrap-assets/app.css"><script type="module" src="/bootstrap-assets/app.js"></script>'
-                    .'</head><body class="bg-light"><main class="container py-3"><h1 class="h3">Bootstrap fields</h1>'
+                    .'</head><body class="bg-light"><main class="content-frame py-3"><h1 class="h3">Bootstrap fields</h1>'
                     .'<form method="post" action="/bootstrap-fields" data-turbo="false"><input type="hidden" name="_token" value="'.$token.'">'
                     .$layout.'<button class="btn btn-default" type="submit">Save fields</button></form></main></body></html>';
             });
@@ -78,6 +78,27 @@ class BootstrapTest extends TestCase
             return response()->file($root.'/assets/'.$file, [
                 'Content-Type' => $file === 'app.js' ? 'application/javascript' : 'text/css',
             ]);
+        });
+    }
+
+    public function testSpaceActivatesTabWithoutScrollingThePage(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/bootstrap-fields/keyboard')
+                ->waitFor('input[name="appointment"]');
+
+            $browser->script('document.querySelector("main").style.minHeight = "200vh";');
+            $scrollBefore = $browser->script('return window.scrollY;')[0];
+
+            $browser->keys('[role="tablist"] li:last-child a', '{space}')
+                ->assertVisible('input[name="details"]');
+
+            $scrollAfter = $browser->driver->executeAsyncScript(<<<'JS'
+                const done = arguments[0];
+                requestAnimationFrame(() => requestAnimationFrame(() => done(window.scrollY)));
+                JS);
+
+            $this->assertSame($scrollBefore, $scrollAfter);
         });
     }
 
@@ -105,7 +126,7 @@ class BootstrapTest extends TestCase
                     ->assertVisible('[data-action="matrix#addRow"]')
                     ->click('[name="appointment"] + button')
                     ->assertInputValue('appointment', '')
-                    ->click('[role="tablist"] li:last-child a')
+                    ->keys('[role="tablist"] li:last-child a', '{space}')
                     ->assertVisible('input[name="details"]')
                     ->click('[role="tablist"] li:first-child a');
                 $this->assertSame('true', $browser->attribute('[role="tab"].active', 'aria-selected'));

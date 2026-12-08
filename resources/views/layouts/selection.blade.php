@@ -1,5 +1,5 @@
-<div class="col-md-12" data-controller="filter">
-    <div class="btn-group ps-4" role="group">
+<div class="filter-selection" data-controller="filter">
+    <div class="btn-group filter-selection-control" role="group">
         <button class="btn btn-link dropdown-toggle ps-0 d-flex align-items-center text-decoration-none"
                 data-bs-toggle="dropdown"
                 aria-haspopup="true"
@@ -15,13 +15,13 @@
         >
             <div class="dropdown-toggle" data-action="click->filter#onMenuClick"
                  data-filter-target="filterItem">
-                <div class="p-3 w-md d-flex flex-column gap-3">
+                <div class="filter-selection-fields">
                     @foreach($filters as $filter)
                         {!! $filter->render() !!}
                     @endforeach
                 </div>
 
-                <div class="bg-light p-3 w-md">
+                <div class="filter-selection-actions">
                     <button type="submit"
                             form="filters"
                             class="btn btn-link btn-sm w-100 border"
