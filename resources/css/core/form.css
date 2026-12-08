@@ -61,6 +61,15 @@
         background-position: left var(--gutter) center;
     }
 }
+@media (forced-colors: active) {
+    select.form-select {
+        appearance: auto;
+
+        &:not([multiple]) {
+            background-image: none;
+        }
+    }
+}
 .form-text {
     margin-block-start: var(--step);
     font-size: var(--font-small);
@@ -75,6 +84,7 @@
 }
 .form-control {
     --field-radius: var(--text-control-radius);
+    --field-placeholder: var(--control-placeholder);
     appearance: none;
     line-height: normal;
     vertical-align: middle;
@@ -91,25 +101,19 @@
     }
 
     &::placeholder {
-        color: var(--control-placeholder);
+        color: var(--field-placeholder);
         opacity: 1;
     }
 
     &:focus {
         --field-bg: var(--control-focus-bg);
-
-        &::placeholder {
-            color: var(--inverse);
-        }
+        --field-placeholder: var(--control-focus-placeholder);
     }
 
     &:is([readonly]:enabled, [data-field-readonly]) {
         --field-bg: var(--control-readonly-bg);
         --field-ink: var(--control-readonly-ink);
-
-        &::placeholder {
-            color: var(--control-placeholder);
-        }
+        --field-placeholder: var(--control-readonly-placeholder);
     }
 
     &::-webkit-datetime-edit {

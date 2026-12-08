@@ -51,8 +51,20 @@
     --control-disabled-ink: var(--muted);
     --control-readonly-bg: var(--canvas);
     --control-readonly-ink: light-dark(#212529, var(--text));
+    --control-readonly-placeholder: light-dark(
+        color-mix(
+            in srgb,
+            var(--control-placeholder),
+            var(--control-readonly-ink) 15%
+        ),
+        var(--control-placeholder)
+    );
     --control-focus-border: light-dark(#80bcea, var(--focus));
     --control-focus-bg: light-dark(#edeeee, var(--subtle));
+    --control-focus-placeholder: light-dark(
+        var(--inverse),
+        var(--control-placeholder)
+    );
     --control-focus-shadow: 0 0 0 var(--focus-width) var(--focus-ring);
     --primary: #0078d4;
     --secondary: light-dark(#6c757d, #aaa7b5);
