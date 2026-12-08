@@ -151,7 +151,7 @@
         block-size: calc(1.325rem + 0.9vw + 2em);
     }
 
-    body.menu-open {
+    .app-shell-layout:has(> .aside .header-toggler[aria-expanded="true"]) {
         .aside-collapse {
             min-block-size: calc(100vh - 4rem);
             display: flex !important;
@@ -169,11 +169,9 @@
         }
     }
 
-    body:not(.menu-open) {
-        .aside-collapse {
-            .sub-menu {
-                visibility: hidden !important;
-            }
+    .aside:not(:has(.header-toggler[aria-expanded="true"])) {
+        .aside-collapse .sub-menu {
+            visibility: hidden !important;
         }
     }
 }

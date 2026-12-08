@@ -4,7 +4,8 @@ export default class extends ApplicationController {
     static targets = ["toggle"];
 
     toggle() {
-        this.setOpen(!document.body.classList.contains("menu-open"));
+        const toggle = this.toggleTarget;
+        toggle.ariaExpanded = String(toggle.ariaExpanded !== "true");
     }
 
     close(event) {
@@ -14,12 +15,7 @@ export default class extends ApplicationController {
         )
             return;
 
-        this.setOpen(false);
+        this.toggleTarget.ariaExpanded = "false";
         this.toggleTarget.focus();
-    }
-
-    setOpen(open) {
-        document.body.classList.toggle("menu-open", open);
-        this.toggleTarget.ariaExpanded = String(open);
     }
 }
