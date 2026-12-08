@@ -2,8 +2,10 @@ import { readdir, readFile } from "node:fs/promises";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import postcss from "postcss";
+import selectorParser from "postcss-selector-parser";
 
 const cssRoot = fileURLToPath(new URL("../resources/css/", import.meta.url));
+const selectors = selectorParser();
 
 const owners = {
     "core/buttons.css": [
@@ -158,6 +160,55 @@ const ownerFor = new Map(
     )
 );
 
+function componentRoots(selector, scopeRoots) {
+    if (selector.some(node => node.type === "combinator")) return [];
+
+    const classes = new Set(
+        selector.nodes
+            .filter(node => node.type === "class")
+            .map(node => `.${node.value}`)
+    );
+
+    // A second class is a local component variant.
+    if (classes.size) {
+        return !scopeRoots && classes.size === 1 ? [...classes] : [];
+    }
+
+    if (
+        scopeRoots &&
+        selector.some(
+            node =>
+                node.type === "nesting" ||
+                (node.type === "pseudo" &&
+                    node.value.toLowerCase() === ":scope")
+        )
+    ) {
+        return scopeRoots;
+    }
+
+    const groups = selector.nodes
+        .filter(
+            node =>
+                node.type === "pseudo" &&
+                [":is", ":where"].includes(node.value.toLowerCase())
+        )
+        .map(node =>
+            node.nodes.flatMap(branch => componentRoots(branch, scopeRoots))
+        )
+        .filter(roots => roots.length);
+
+    return groups.length === 1 ? groups[0] : [];
+}
+
+function scopeComponentRoots(params) {
+    const [start] = postcss.list.space(params ?? "");
+    if (start?.startsWith("(") && start.endsWith(")")) {
+        return selectors
+            .astSync(start.slice(1, -1))
+            .nodes.flatMap(selector => componentRoots(selector));
+    }
+}
+
 // CodeMirror appends its own unlayered styles at runtime.
 const unlayeredImports = new Set([
     '"./components/markdown.css"',
@@ -198,18 +249,19 @@ for (const entry of entries) {
             parent = parent.parent;
         }
 
-        const scopeRoots = scopeParams?.match(/^\(([^()]*)\)/)?.[1];
+        const scopeRoots = scopeComponentRoots(scopeParams);
 
         for (const selector of rule.selectors) {
             if (parent.type === "root") {
-                const roots =
-                    scopeRoots && (selector === ":scope" || selector === "&")
-                        ? postcss.list.comma(scopeRoots)
-                        : [selector];
-                for (const root of roots) {
-                    const owner = ownerFor.get(root);
+                const roots = componentRoots(
+                    selectors.astSync(selector).first,
+                    scopeRoots
+                );
+                for (const owner of new Set(
+                    roots.map(root => ownerFor.get(root))
+                )) {
                     if (owner && owner !== file) {
-                        report(rule, `Define ${root} in ${owner}.`);
+                        report(rule, `Define ${selector} in ${owner}.`);
                     }
                 }
             }

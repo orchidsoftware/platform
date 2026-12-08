@@ -2,7 +2,8 @@
     "private": true,
     "scripts": {
         "build": "vite build",
-        "check:css": "node scripts/check-css.mjs"
+        "check:css": "node scripts/check-css.mjs",
+        "test:css": "node --test scripts/check-css.test.mjs"
     },
     "dependencies": {
         "@babel/plugin-proposal-class-properties": "^7.13.0",
@@ -38,5 +39,8 @@
         "tom-select": "^2.3.1",
         "vite": "^8.0.0",
         "vite-plugin-manifest-sri": "^0.2.0"
+    },
+    "devDependencies": {
+        "postcss-selector-parser": "^7.2.1"
     }
 }

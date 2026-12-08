@@ -54,7 +54,9 @@ jobs:
         run: npm install --no-package-lock
 
       - name: Check CSS architecture
-        run: npm run check:css
+        run: |
+          npm run test:css
+          npm run check:css
 
       - name: Run Prettier
         run: npx prettier . --write
