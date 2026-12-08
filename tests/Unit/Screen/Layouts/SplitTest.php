@@ -19,8 +19,8 @@ class SplitTest extends TestUnitCase
 
         $html = $layout->build(new Repository);
 
-        $this->assertStringContainsString('col-md-6 order-md-first', $html);
-        $this->assertStringContainsString('col-md-6 order-md-last', $html);
+        $this->assertStringContainsString('class="layout-split"', $html);
+        $this->assertStringContainsString('--split-first: 6; --split-second: 6;', $html);
     }
 
     public function testRatio(): void
@@ -32,8 +32,8 @@ class SplitTest extends TestUnitCase
 
         $html = $layout->build(new Repository);
 
-        $this->assertStringContainsString('col-md-2 order-md-first', $html);
-        $this->assertStringContainsString('col-md-10 order-md-last', $html);
+        $this->assertStringContainsString('class="layout-split"', $html);
+        $this->assertStringContainsString('--split-first: 2; --split-second: 10;', $html);
     }
 
     public function testRatioInvalid(): void
@@ -57,8 +57,8 @@ class SplitTest extends TestUnitCase
 
         $html = $layout->build(new Repository);
 
-        $this->assertStringContainsString('col-md-2 order-md-first', $html);
-        $this->assertStringContainsString('col-md col-md-10 order-md-last order-first', $html);
+        $this->assertStringContainsString('class="layout-split layout-split-reverse"', $html);
+        $this->assertStringContainsString('--split-first: 2; --split-second: 10;', $html);
     }
 
     /**

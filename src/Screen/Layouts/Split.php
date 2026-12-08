@@ -14,6 +14,16 @@ use Orchid\Screen\Repository;
  */
 class Split extends Layout
 {
+    private const COLUMN_SPANS = [
+        '20/80' => [2, 10],
+        '30/70' => [3, 9],
+        '40/60' => [4, 8],
+        '50/50' => [6, 6],
+        '60/40' => [8, 4],
+        '70/30' => [9, 3],
+        '80/20' => [10, 2],
+    ];
+
     public static function make(array $layouts = []): static
     {
         return new static($layouts);
@@ -32,6 +42,7 @@ class Split extends Layout
      * @var array<string, mixed>
      */
     protected $variables = [
+        'columnSpans'    => self::COLUMN_SPANS['50/50'],
         'columnClass'    => ['col-md-6', 'col-md-6'],
         'reverseOnPhone' => false,
     ];
@@ -69,23 +80,19 @@ class Split extends Layout
      */
     public function ratio(string $ratio): self
     {
-        $allowedRatios = collect([
-            '20/80' => ['col-md-2', 'col-md-10'],
-            '30/70' => ['col-md-3', 'col-md-9'],
-            '40/60' => ['col-md-4', 'col-md-8'],
-            '50/50' => ['col-md-6', 'col-md-6'],
-            '60/40' => ['col-md-8', 'col-md-4'],
-            '70/30' => ['col-md-9', 'col-md-3'],
-            '80/20' => ['col-md-10', 'col-md-2'],
-        ]);
+        $spans = self::COLUMN_SPANS[$ratio] ?? null;
 
-        throw_unless($allowedRatios->offsetExists($ratio), \InvalidArgumentException::class, sprintf(
-            'Invalid ratio "%s". Allowed ratios: %s',
-            $ratio,
-            $allowedRatios->keys()->implode(', ')
-        ));
+        if ($spans === null) {
+            throw new \InvalidArgumentException(sprintf(
+                'Invalid ratio "%s". Allowed ratios: %s',
+                $ratio,
+                implode(', ', array_keys(self::COLUMN_SPANS))
+            ));
+        }
 
-        $this->variables['columnClass'] = $allowedRatios->get($ratio);
+        $this->variables['columnSpans'] = $spans;
+        // Published overrides of the Split view can still read the grid classes.
+        $this->variables['columnClass'] = array_map(fn (int $span) => "col-md-{$span}", $spans);
 
         return $this;
     }

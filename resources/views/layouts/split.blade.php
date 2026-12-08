@@ -1,11 +1,7 @@
-<div class="row g-3">
-    @foreach($manyForms as $key => $column)
-        <div @class([
-            'col-md',
-            $columnClass[0] .' order-md-first' => $loop->index % 2 == 0,
-            $columnClass[1] . ' order-md-last' => $loop->index % 2 != 0,
-            'order-first' => $reverseOnPhone && $loop->index % 2 != 0
-        ])>
+<div @class(['layout-split', 'layout-split-reverse' => $reverseOnPhone])
+     style="--split-first: {{ $columnSpans[0] }}; --split-second: {{ $columnSpans[1] }};">
+    @foreach($manyForms as $column)
+        <div>
             @foreach($column as $item)
                 {!! $item ?? '' !!}
             @endforeach

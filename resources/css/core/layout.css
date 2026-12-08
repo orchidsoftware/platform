@@ -29,21 +29,27 @@ body {
     margin-block-end: 1rem;
 }
 
-.layout-columns {
-    --layout-columns-gap: calc(4 * var(--step));
-    container: layout-columns / inline-size;
+:is(.layout-columns, .layout-split) {
+    --layout-column-gap: calc(4 * var(--step));
     display: flex;
     flex-wrap: wrap;
-    margin-inline: calc(-0.5 * var(--layout-columns-gap));
-    margin-block-start: calc(-1 * var(--layout-columns-gap));
+    margin-inline: calc(-0.5 * var(--layout-column-gap));
+    margin-block-start: calc(-1 * var(--layout-column-gap));
 
     > * {
         flex: 0 0 auto;
         inline-size: 100%;
-        min-inline-size: 0;
         max-inline-size: 100%;
-        padding-inline: calc(var(--layout-columns-gap) / 2);
-        margin-block-start: var(--layout-columns-gap);
+        padding-inline: calc(var(--layout-column-gap) / 2);
+        margin-block-start: var(--layout-column-gap);
+    }
+}
+
+.layout-columns {
+    container: layout-columns / inline-size;
+
+    > * {
+        min-inline-size: 0;
     }
 }
 
@@ -52,6 +58,25 @@ body {
         .layout-columns > * {
             flex: 1 0 0%;
         }
+    }
+
+    .layout-split {
+        > * {
+            --split-span: var(--split-first);
+            /* Match the four decimal places of the compiled grid column widths. */
+            inline-size: calc(round(var(--split-span) * 100 / 12, 0.0001) * 1%);
+        }
+
+        > :nth-child(even) {
+            --split-span: var(--split-second);
+            order: 1;
+        }
+    }
+}
+
+@media (width < 768px) {
+    .layout-split-reverse > :nth-child(even) {
+        order: -1;
     }
 }
 
