@@ -5,6 +5,34 @@
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
     z-index: 5;
+    order: 6;
+
+    @media (width >= 768px) {
+        order: 0;
+    }
+}
+
+.command-bar-heading {
+    display: none;
+    margin-inline-end: calc(4 * var(--step));
+}
+
+@media (width >= 768px) {
+    .command-bar-panel {
+        display: flex;
+        align-items: center;
+    }
+
+    .command-bar-heading {
+        display: block;
+        flex: 1 0 0%;
+    }
+
+    .command-bar-navigation {
+        flex: 0 0 auto;
+        inline-size: auto;
+        margin-inline-start: auto;
+    }
 }
 
 .command-bar {
@@ -32,6 +60,10 @@
         --layout-padding: 1.5em 0;
         margin-block-start: 0.3em;
         border-block-start: var(--stroke) solid var(--rule);
+
+        &.command-bar-panel-empty {
+            display: none;
+        }
     }
 
     .command-bar {
@@ -40,6 +72,7 @@
         margin: 0;
         padding: 0;
         overflow-x: auto;
+        overflow-inline: auto;
         white-space: nowrap;
         inline-size: 100%;
         position: static;

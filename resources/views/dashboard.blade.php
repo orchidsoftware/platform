@@ -55,13 +55,13 @@
 @section('workspace')
     <x-orchid-breadcrumbs/>
 
-    <div class="order-last order-md-0 command-bar-wrapper">
-        <div class="@hasSection('navbar') @else d-none d-md-block @endif layout command-bar-panel d-md-flex align-items-center">
-            <header class="d-none d-md-block col-xs-12 col-md p-0 me-3">
+    <div class="command-bar-wrapper">
+        <div class="layout command-bar-panel @sectionMissing('navbar') command-bar-panel-empty @endif">
+            <header class="command-bar-heading">
                 <h1 class="m-0 fw-light h3 text-body-emphasis">@yield('title')</h1>
                 <small class="text-muted" title="@yield('description')">@yield('description')</small>
             </header>
-            <nav class="col-xs-12 col-md-auto ms-md-auto p-0">
+            <nav class="command-bar-navigation">
                 <ul class="nav command-bar command-bar-actions">
                     @yield('navbar')
                 </ul>
