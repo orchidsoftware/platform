@@ -2,6 +2,13 @@
     width: 100%;
 }
 
+.flatpickr-calendar.orchid-calendar-overlay {
+    position: fixed;
+    pointer-events: auto;
+    translate: calc(-1 * var(--calendar-page-x, 0px))
+        calc(-1 * var(--calendar-page-y, 0px));
+}
+
 /* Flatpickr sets readonly on its input when dates must be picked from the calendar. */
 .datetime-control:not([data-field-readonly]) {
     --control-readonly-bg: var(--surface);

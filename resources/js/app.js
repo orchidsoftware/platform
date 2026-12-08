@@ -228,7 +228,9 @@ document.addEventListener(
         if (
             target.matches("input, textarea, select") ||
             target.isContentEditable ||
-            target.closest('[role="combobox"], [role="listbox"]')
+            target.closest(
+                '[role="combobox"], [role="listbox"], .flatpickr-calendar'
+            )
         )
             return;
 

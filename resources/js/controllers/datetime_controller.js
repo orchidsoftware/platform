@@ -71,12 +71,81 @@ export default class extends ApplicationController {
             config.inline = false;
         }
 
+        const overlay = this.element.closest(
+            "dialog, [popover], .dropdown-menu"
+        );
+        const floating = overlay && !config.inline && !config.static;
+        if (overlay) {
+            config.appendTo = config.inline ? undefined : overlay;
+        }
+
+        if (floating) {
+            config.onPreCalendarPosition = (_, __, picker) => {
+                const style = picker.calendarContainer.style;
+                style.setProperty("--calendar-page-x", `${window.scrollX}px`);
+                style.setProperty("--calendar-page-y", `${window.scrollY}px`);
+            };
+            config.onOpen = (_, __, picker) =>
+                this.watchOverlay(overlay, picker);
+            config.onClose = () => this.calendarEvents?.abort();
+        }
+
         this.fp = flatpickr(input, config);
+        if (floating)
+            this.fp.calendarContainer?.classList.add("orchid-calendar-overlay");
     }
 
     disconnect() {
+        this.calendarEvents?.abort();
         this.fp?.destroy();
         this.fp = null;
+    }
+
+    watchOverlay(overlay, picker) {
+        if (!picker.calendarContainer) return;
+
+        this.calendarEvents?.abort();
+        this.calendarEvents = new AbortController();
+        const { signal } = this.calendarEvents;
+        const focused = document.activeElement;
+        const input = picker.config.ignoredFocusElements.includes(focused)
+            ? focused
+            : (picker.altInput ?? picker.input);
+        overlay.addEventListener(
+            "beforetoggle",
+            event => {
+                if (event.newState === "closed") picker.close();
+            },
+            { signal }
+        );
+        document.addEventListener(
+            "scroll",
+            event => {
+                if (event.target.contains?.(input)) picker._positionCalendar();
+            },
+            { capture: true, passive: true, signal }
+        );
+        window.addEventListener(
+            "keydown",
+            event => {
+                if (event.key !== "Escape") return;
+
+                const target = event.target;
+                if (
+                    !(target instanceof Node) ||
+                    (target !== input &&
+                        !this.element.contains(target) &&
+                        !picker.calendarContainer.contains(target))
+                )
+                    return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                input.focus({ preventScroll: true });
+                picker.close();
+            },
+            { capture: true, signal }
+        );
     }
 
     /**
