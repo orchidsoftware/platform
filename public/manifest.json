@@ -1,13 +1,13 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app.css?v=4c7f4217",
+    "file": "assets/app.css?v=eb7cdeb9",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
     "isEntry": true,
-    "integrity": "sha384-Qbw5bywtkS0mrCEMKCQ/7sCX24efz0Y0OyJnO44u/1KGzVwMQlMPBR+E9AHvgpep"
+    "integrity": "sha384-om4Wjl4bglvLPMPmx7crrDqKLfC3VCScCUFPRqIycc1CwcuyZY6ccWI2F6IwTnOj"
   },
   "resources/js/app.js": {
     "file": "assets/app.js?v=441041f9",

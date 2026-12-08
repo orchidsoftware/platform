@@ -1,20 +1,31 @@
-.chart-panel {
-    --orchid-charts-label-color: light-dark(#212529, var(--text));
-    --orchid-charts-secondary-label-color: var(--control-placeholder);
-    --orchid-charts-axis-line-color: var(--rule);
-    --orchid-charts-tooltip-bg: var(--surface);
-    --orchid-charts-tooltip-value: var(--orchid-charts-label-color);
-    --orchid-charts-mark-separator: var(--canvas);
-    --orchid-charts-point-fill: var(--canvas);
-    --orchid-charts-hover-fill: color-mix(
-        in srgb,
-        var(--canvas) 50%,
-        transparent
-    );
-    --orchid-charts-hover-blend-mode: multiply;
+@scope (.chart-panel) {
+    :scope {
+        --orchid-charts-label-color: light-dark(#212529, var(--text));
+        --orchid-charts-secondary-label-color: var(--control-placeholder);
+        --orchid-charts-axis-line-color: var(--rule);
+        --orchid-charts-tooltip-bg: light-dark(var(--surface), var(--subtle));
+        --orchid-charts-tooltip-value: var(--orchid-charts-label-color);
+        --orchid-charts-focus-ring: light-dark(#007aff, var(--focus));
+        --orchid-charts-mark-separator: var(--canvas);
+        --orchid-charts-point-fill: var(--canvas);
+        --orchid-charts-hover-fill: color-mix(
+            in srgb,
+            var(--canvas) 50%,
+            transparent
+        );
+        --orchid-charts-hover-blend-mode: multiply;
+
+        @media (prefers-contrast: more) {
+            --orchid-charts-axis-line-color: var(--control-placeholder);
+        }
+    }
 
     .orchid-charts-label,
     .orchid-charts-legend {
         font-size: var(--font-small);
+    }
+
+    .orchid-charts-tooltip {
+        border-color: light-dark(rgb(0 0 0 / 8%), var(--control));
     }
 }
