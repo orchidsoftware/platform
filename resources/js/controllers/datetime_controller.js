@@ -28,6 +28,7 @@ export default class extends ApplicationController {
             position: "position",
             shorthandCurrentMonth: "shorthand-current-month",
             showMonths: "show-months",
+            weekNumbers: "week-numbers",
             allowEmpty: "allowEmpty",
             placeholder: "placeholder",
             enable: "enable",
@@ -91,8 +92,9 @@ export default class extends ApplicationController {
         }
 
         this.fp = flatpickr(input, config);
-        if (floating)
-            this.fp.calendarContainer?.classList.add("orchid-calendar-overlay");
+        const calendar = this.fp.calendarContainer;
+        calendar?.classList.add("orchid-calendar");
+        if (floating) calendar?.classList.add("orchid-calendar-overlay");
     }
 
     disconnect() {

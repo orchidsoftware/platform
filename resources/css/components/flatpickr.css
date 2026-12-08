@@ -18,3 +18,176 @@
 .datetime-control[data-field-readonly] input[readonly]:enabled {
     cursor: text;
 }
+
+@scope (.orchid-calendar) {
+    :scope {
+        --calendar-border: light-dark(#e6e6e6, var(--rule));
+        --calendar-header: light-dark(rgb(0 0 0 / 90%), var(--heading));
+        --calendar-ink: light-dark(#393939, var(--text));
+        --calendar-hover: light-dark(#e6e6e6, var(--subtle));
+        --calendar-today: light-dark(#959ea9, var(--focus));
+        --calendar-selection: light-dark(#569ff7, var(--focus));
+        background-color: var(--surface);
+        box-shadow:
+            var(--stroke) 0 0 var(--calendar-border),
+            calc(-1 * var(--stroke)) 0 0 var(--calendar-border),
+            0 var(--stroke) 0 var(--calendar-border),
+            0 calc(-1 * var(--stroke)) 0 var(--calendar-border),
+            0 3px 13px rgb(0 0 0 / 8%);
+    }
+
+    :scope.arrowTop::before {
+        border-bottom-color: var(--calendar-border);
+    }
+
+    :scope.arrowTop::after {
+        border-bottom-color: var(--surface);
+    }
+
+    :scope.arrowBottom::before {
+        border-top-color: var(--calendar-border);
+    }
+
+    :scope.arrowBottom::after {
+        border-top-color: var(--surface);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :scope.animate.open {
+            animation: none;
+        }
+    }
+
+    .flatpickr-months {
+        :is(.flatpickr-month, .flatpickr-prev-month, .flatpickr-next-month) {
+            color: var(--calendar-header);
+            fill: var(--calendar-header);
+        }
+
+        :is(.flatpickr-prev-month, .flatpickr-next-month):hover {
+            color: light-dark(#959ea9, var(--focus));
+
+            svg {
+                fill: light-dark(#f64747, var(--focus));
+            }
+        }
+    }
+
+    .flatpickr-current-month {
+        --calendar-arrow-ink: var(--calendar-header);
+
+        :is(.flatpickr-monthDropdown-months, .numInputWrapper):hover {
+            background-color: light-dark(rgb(0 0 0 / 5%), var(--subtle));
+        }
+    }
+
+    .flatpickr-weekday {
+        color: light-dark(rgb(0 0 0 / 54%), var(--muted));
+    }
+
+    .flatpickr-weekwrapper {
+        .flatpickr-weeks {
+            box-shadow: var(--stroke) 0 0 var(--calendar-border);
+        }
+
+        .flatpickr-day {
+            color: light-dark(rgb(57 57 57 / 30%), var(--muted));
+        }
+    }
+
+    .dayContainer .flatpickr-day {
+        color: var(--calendar-ink);
+
+        &:is(.prevMonthDay, .nextMonthDay) {
+            color: light-dark(rgb(57 57 57 / 30%), var(--muted));
+        }
+
+        &:is(.inRange, :hover, :focus) {
+            background-color: var(--calendar-hover);
+            border-color: var(--calendar-hover);
+        }
+
+        &.today:not(.inRange) {
+            border-color: var(--calendar-today);
+        }
+
+        &.today:is(:hover, :focus) {
+            color: var(--inverse);
+            background-color: var(--calendar-today);
+            border-color: var(--calendar-today);
+        }
+
+        &.inRange:not(.selected, .startRange, .endRange) {
+            box-shadow:
+                -5px 0 0 var(--calendar-hover),
+                5px 0 0 var(--calendar-hover);
+        }
+
+        &:is(.selected, .startRange, .endRange) {
+            color: var(--inverse);
+            background-color: var(--calendar-selection);
+            border-color: var(--calendar-selection);
+        }
+
+        &.startRange + .flatpickr-day.endRange:not(:nth-child(7n + 1)) {
+            box-shadow: -10px 0 0 var(--calendar-selection);
+        }
+
+        &.week.selected {
+            box-shadow:
+                -5px 0 0 var(--calendar-selection),
+                5px 0 0 var(--calendar-selection);
+        }
+
+        &:is(.flatpickr-disabled, .notAllowed) {
+            color: light-dark(rgb(57 57 57 / 10%), var(--control-disabled-ink));
+            background-color: transparent;
+            border-color: transparent;
+        }
+    }
+
+    :scope.multiMonth
+        .dayContainer:nth-child(n + 2)
+        .flatpickr-day.inRange:nth-child(7n + 1) {
+        box-shadow:
+            -2px 0 0 var(--calendar-hover),
+            5px 0 0 var(--calendar-hover);
+    }
+
+    .flatpickr-time {
+        --calendar-arrow-ink: var(--calendar-ink);
+        border-block-start-color: var(--calendar-border);
+
+        :is(input, .flatpickr-time-separator, .flatpickr-am-pm) {
+            color: var(--calendar-ink);
+        }
+
+        :is(input, .flatpickr-am-pm):is(:hover, :focus) {
+            background-color: light-dark(#eee, var(--subtle));
+        }
+    }
+
+    .numInputWrapper {
+        .arrowUp::after {
+            border-bottom-color: var(--calendar-arrow-ink);
+        }
+
+        .arrowDown::after {
+            border-top-color: var(--calendar-arrow-ink);
+        }
+    }
+
+    :is(
+        .flatpickr-day,
+        .flatpickr-time input,
+        .flatpickr-am-pm,
+        .flatpickr-monthDropdown-months
+    ):focus-visible {
+        outline: var(--focus-outline);
+        outline-offset: calc(-1 * var(--focus-outline-width));
+
+        &:is(.today, .selected, .startRange, .endRange) {
+            outline-color: currentColor;
+        }
+    }
+}
