@@ -103,8 +103,9 @@ export default class extends ApplicationController {
                 attachment,
             ])
         );
-        return Array.from(this.element.querySelectorAll(".attach-tile input"), input =>
-            attachments.get(String(input.value))
+        return Array.from(
+            this.element.querySelectorAll(".attach-tile input"),
+            input => attachments.get(String(input.value))
         ).filter(Boolean);
     }
 

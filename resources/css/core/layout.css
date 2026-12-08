@@ -130,7 +130,6 @@ body {
 }
 
 .layout-group {
-
     > legend {
         padding-inline: calc(4 * var(--step));
         color: var(--heading);
