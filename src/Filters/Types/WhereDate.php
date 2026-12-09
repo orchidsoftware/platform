@@ -14,6 +14,9 @@ class WhereDate extends BaseHttpEloquentFilter
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->whereDate($this->column, $this->getHttpValue());
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->whereDate($column, $this->getHttpValue()),
+        );
     }
 }

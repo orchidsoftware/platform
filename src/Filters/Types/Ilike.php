@@ -14,10 +14,11 @@ class Ilike extends BaseHttpEloquentFilter
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->where(
-            $this->column,
-            'ILIKE',
-            '%'.$this->getHttpValue().'%'
+        $value = '%'.$this->getHttpValue().'%';
+
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->where($column, 'ILIKE', $value),
         );
     }
 }

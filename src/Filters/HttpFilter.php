@@ -7,6 +7,9 @@ namespace Orchid\Filters;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -140,7 +143,9 @@ class HttpFilter
     /**
      * Applies the sorts to the Eloquent query builder.
      *
-     * @param Builder<covariant Model> $builder The Eloquent query builder to apply sorts to.
+     * @template TModel of Model
+     *
+     * @param Builder<TModel> $builder The Eloquent query builder to apply sorts to.
      *
      * @return HttpFilter This HttpFilter instance.
      */
@@ -156,14 +161,9 @@ class HttpFilter
             static fn (string $sort, int|string $key): bool => is_string($key),
         );
 
-        // Native Laravel selectors may contain literal dots in JSON keys.
-        $columns = $columns->map(
-            static fn (string $column): string => str_contains($column, '.') && ! str_contains($column, '->')
-                ? self::normalizeSortSelector($column)
-                : $column,
-        );
+        $jsonColumns = $columns->map(ColumnSelector::json(...));
 
-        $this->sorts->each(function (string $sort) use ($builder, $columns, $customSorts) {
+        $this->sorts->each(function (string $sort) use ($builder, $columns, $jsonColumns, $customSorts) {
             $property = ltrim($sort, '-');
             $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
             $customSort = $customSorts->get($property);
@@ -174,10 +174,19 @@ class HttpFilter
                 return;
             }
 
-            $column = $columns->containsStrict($property)
-                ? $property
-                : self::normalizeSortSelector($property);
-            $declared = $columns->containsStrict($column);
+            $declared = $columns->containsStrict($property);
+            $relation = $declared ? ColumnSelector::relation($property) : null;
+
+            if ($relation !== null) {
+                [$name, $column] = $relation;
+                $this->applyRelationSort($builder, $name, $column, $direction);
+
+                return;
+            }
+
+            // Older URLs used dots for JSON paths.
+            $column = ColumnSelector::json($declared ? $property : str_replace('.', '->', $property));
+            $declared = $declared || $jsonColumns->containsStrict($column);
 
             if (! $declared && ! $columns->containsStrict(Str::before($column, '->'))) {
                 return;
@@ -194,13 +203,31 @@ class HttpFilter
         return $this;
     }
 
-    private static function normalizeSortSelector(string $property): string
+    /**
+     * @template TModel of Model
+     *
+     * @param Builder<TModel> $query
+     * @param 'asc'|'desc'    $direction
+     */
+    private function applyRelationSort(Builder $query, string $name, string $column, string $direction): void
     {
-        return Str::of($property)
-            ->replaceMatches('/\.(0|[1-9][0-9]*)(?=\.|->|\z)/', '[$1]')
-            ->replaceMatches('/\A([A-Za-z0-9_-]+)\[/', '$1->[')
-            ->replace('.', '->')
-            ->toString();
+        $relation = $query->getModel()->isRelation($name) ? $query->getRelation($name) : null;
+        $sortable = $relation instanceof HasOne
+            || ($relation instanceof BelongsTo && ! $relation instanceof MorphTo);
+
+        if (! $sortable) {
+            throw new LogicException(sprintf(
+                'Sort [%s.%s] requires a HasOne or BelongsTo relationship or a custom Sort.',
+                $name,
+                $column,
+            ));
+        }
+
+        $related = $relation->getRelationExistenceQuery($relation->getRelated()->newQuery(), $query)
+            ->mergeConstraintsFrom($relation->getQuery());
+        $column = $related->qualifyColumn(ColumnSelector::json($column));
+
+        $query->orderBy($related->select($column)->limit(1), $direction);
     }
 
     /**

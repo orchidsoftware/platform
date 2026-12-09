@@ -14,6 +14,9 @@ class WhereBetween extends BaseHttpEloquentFilter
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->whereBetween($this->column, $this->getHttpValue());
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->whereBetween($column, $this->getHttpValue()),
+        );
     }
 }

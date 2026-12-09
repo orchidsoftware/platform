@@ -19,6 +19,9 @@ class WhereIn extends BaseHttpEloquentFilter
 
         $value = is_array($query) ? $query : Str::of($query)->explode(',');
 
-        return $builder->whereIn($this->column, $value);
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->whereIn($column, $value),
+        );
     }
 }

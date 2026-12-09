@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace Orchid\Filters;
 
+use Closure;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+
 abstract class BaseHttpEloquentFilter extends Filter
 {
     /**
@@ -35,6 +41,43 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     public function getHttpValue(): mixed
     {
-        return $this->request->input('filter.'.$this->column);
+        return Arr::get($this->request->collect('filter'), $this->column);
+    }
+
+    public function isApply(): bool
+    {
+        return ($this->request->collect('filter')->has($this->column)
+            && in_array('filter.'.$this->column, $this->parameters() ?? [], true))
+            || parent::isApply();
+    }
+
+    /**
+     * @template TModel of Model
+     *
+     * @param Builder<TModel>                                  $builder
+     * @param Closure(Builder<covariant Model>, string): mixed $filter
+     *
+     * @return Builder<TModel>
+     */
+    protected function applyToColumn(Builder $builder, Closure $filter): Builder
+    {
+        $selector = ColumnSelector::relation($this->column);
+
+        if ($selector !== null) {
+            [$relation, $column] = $selector;
+
+            if ($builder->getModel()->isRelation(Str::before($relation, '.'))) {
+                $column = ColumnSelector::json($column);
+
+                return $builder->whereHas(
+                    $relation,
+                    fn (Builder $related) => $filter($related, $related->qualifyColumn($column)),
+                );
+            }
+        }
+
+        $filter($builder, ColumnSelector::json($this->column));
+
+        return $builder;
     }
 }

@@ -194,9 +194,13 @@ abstract class Cell
      */
     protected function getContent(object $source): mixed
     {
-        return method_exists($source, 'getContent')
-            ? $source->getContent($this->name)
-            : data_get($source, $this->name);
+        $segments = explode('->', $this->name);
+        $attribute = array_shift($segments);
+        $value = method_exists($source, 'getContent')
+            ? $source->getContent($attribute)
+            : data_get($source, $attribute);
+
+        return data_get($value, $segments);
     }
 
     /**

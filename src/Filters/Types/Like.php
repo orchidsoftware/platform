@@ -16,6 +16,9 @@ class Like extends BaseHttpEloquentFilter
     {
         $value = '%'.$this->getHttpValue().'%';
 
-        return $builder->whereLike($this->column, $value);
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->whereLike($column, $value),
+        );
     }
 }

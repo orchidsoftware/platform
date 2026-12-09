@@ -1,0 +1,162 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Orchid\Tests\Unit;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
+use Orchid\Filters\Types\Where;
+use Orchid\Filters\Types\WhereMaxMin;
+use Orchid\Screen\AsSource;
+use Orchid\Screen\TD;
+use Orchid\Tests\TestUnitCase;
+
+class HttpFilterSelectorTest extends TestUnitCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Schema::create('selector_test_users', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name');
+            $table->json('metadata');
+        });
+
+        Schema::create('selector_test_profiles', function (Blueprint $table): void {
+            $table->id();
+            $table->unsignedBigInteger('user_id');
+            $table->string('city');
+            $table->boolean('published');
+            $table->integer('score');
+        });
+
+        DB::table('selector_test_users')->insert([
+            ['id' => 1, 'name' => 'Zoe', 'metadata' => '{"languages":["fr"],"rank":10}'],
+            ['id' => 2, 'name' => 'Amy', 'metadata' => '{"languages":["en"],"rank":2}'],
+            ['id' => 3, 'name' => 'Max', 'metadata' => '{"languages":["en"],"rank":1}'],
+        ]);
+
+        DB::table('selector_test_profiles')->insert([
+            ['id' => 1, 'user_id' => 1, 'city' => 'Paris', 'published' => true, 'score' => 1],
+            ['id' => 2, 'user_id' => 1, 'city' => 'Berlin', 'published' => false, 'score' => 9],
+            ['id' => 3, 'user_id' => 2, 'city' => 'Lyon', 'published' => true, 'score' => 5],
+        ]);
+    }
+
+    public function testRelatedFilterUsesTheFormKeyAndRespectsTheRelationConstraint(): void
+    {
+        request()->replace(Request::create('/?filter[profile.city]=Lyon&filter[profile][city]=Paris')->query());
+
+        $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+
+        request()->replace(Request::create('/?filter[profile][city]=Paris')->query());
+
+        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
+
+        request()->replace(Request::create('/?filter[profile.city]=Berlin')->query());
+
+        $this->assertSame([], SelectorTestUser::filters()->pluck('name')->all());
+    }
+
+    public function testRelatedRangeRequiresBothBoundsOnTheSameRecord(): void
+    {
+        request()->replace(Request::create('/?filter[profiles.score][min]=3&filter[profiles.score][max]=7')->query());
+
+        $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+    }
+
+    public function testHasOneSortRespectsTheRelationAndPreservesSortPriority(): void
+    {
+        request()->replace(['sort' => ['profile.city', '-id', '-profile.city']]);
+
+        $page = SelectorTestUser::filters()->select('name')->paginate(10);
+
+        $this->assertSame(['Zoe', 'Amy', 'Max'], $page->pluck('name')->all());
+        $this->assertSame(3, $page->total());
+    }
+
+    public function testBelongsToSortUsesTheRelatedColumn(): void
+    {
+        request()->replace(['sort' => 'user.name']);
+
+        $this->assertSame([3, 1, 2], SelectorTestProfile::filters()->defaultSort('id')->pluck('id')->all());
+    }
+
+    public function testDeclaringARelatedSelectorDoesNotAllowSiblingColumns(): void
+    {
+        request()->replace(['filter' => ['profile.score' => 5], 'sort' => '-profile.score']);
+
+        $this->assertSame(['Zoe', 'Amy', 'Max'], SelectorTestUser::filters()->orderBy('id')->pluck('name')->all());
+    }
+
+    public function testJsonColumnUsesTheSameKeyInTheTableAndInTheRequest(): void
+    {
+        $filter = TD::make('metadata->languages->0')->filter();
+        $rank = TD::make('metadata->rank')->sort();
+        $heading = $this->xpath($filter->buildTh()->render());
+        $input = $this->firstElement($heading, '//input[@form="filters"]');
+        $this->assertSame('filter[metadata->languages->0]', $input->getAttribute('name'));
+
+        request()->replace(Request::create($rank->buildSortUrl().'&'.http_build_query([
+            'filter' => ['metadata->languages->0' => 'en'],
+        ]))->query());
+
+        $users = SelectorTestUser::filters()->get();
+
+        $this->assertSame(['Max', 'Amy'], $users->pluck('name')->all());
+        $this->assertStringContainsString('>en<', preg_replace('/\s+/', '', $filter->buildTd($users->firstOrFail())->render()));
+    }
+}
+
+#[FilterableBy([
+    'profile.city'           => Where::class,
+    'profiles.score'         => WhereMaxMin::class,
+    'metadata->languages->0' => Where::class,
+])]
+#[SortableBy(['profile.city', 'metadata->rank'])]
+class SelectorTestUser extends Model
+{
+    use AsSource;
+    use Filterable;
+
+    protected $table = 'selector_test_users';
+
+    protected $casts = ['metadata' => 'array'];
+
+    /** @return HasOne<SelectorTestProfile, $this> */
+    public function profile(): HasOne
+    {
+        return $this->hasOne(SelectorTestProfile::class, 'user_id')->where('published', true);
+    }
+
+    /** @return HasMany<SelectorTestProfile, $this> */
+    public function profiles(): HasMany
+    {
+        return $this->hasMany(SelectorTestProfile::class, 'user_id');
+    }
+}
+
+#[SortableBy(['user.name'])]
+class SelectorTestProfile extends Model
+{
+    use Filterable;
+
+    protected $table = 'selector_test_profiles';
+
+    /** @return BelongsTo<SelectorTestUser, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(SelectorTestUser::class);
+    }
+}

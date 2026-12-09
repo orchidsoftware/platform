@@ -43,18 +43,18 @@ class SortableByTest extends TestUnitCase
         ]);
     }
 
-    public function testDeclaredDottedJsonPathSortsTheRowsInBothDirections(): void
+    public function testDeclaredJsonPathSortsTheRowsInBothDirections(): void
     {
-        request()->merge(['sort' => 'metadata.rank']);
+        request()->merge(['sort' => 'metadata->rank']);
         $this->assertSame(['Alpha', 'Beta'], SortableTestRow::filters()->pluck('name')->all());
 
-        request()->merge(['sort' => '-metadata.rank']);
+        request()->merge(['sort' => '-metadata->rank']);
         $this->assertSame(['Beta', 'Alpha'], SortableTestRow::filters()->pluck('name')->all());
     }
 
-    public function testDeclaredDottedJsonArrayPathAcceptsDotsAndBrackets(): void
+    public function testDeclaredJsonArrayPathAcceptsArrowIndexesAndLegacyUrls(): void
     {
-        foreach (['metadata.scores.0', 'metadata.scores[0]', 'metadata->scores[0]'] as $selector) {
+        foreach (['metadata->scores->0', 'metadata.scores.0', 'metadata.scores[0]', 'metadata->scores[0]'] as $selector) {
             request()->merge(['sort' => $selector]);
 
             $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
@@ -63,9 +63,9 @@ class SortableByTest extends TestUnitCase
         }
     }
 
-    public function testDeclaredDottedJsonPathDoesNotAllowSiblingPaths(): void
+    public function testDeclaredJsonPathDoesNotAllowSiblingPaths(): void
     {
-        request()->merge(['sort' => 'metadata.priority']);
+        request()->merge(['sort' => 'metadata->priority']);
 
         $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
 
@@ -214,10 +214,10 @@ class SortableByTest extends TestUnitCase
 #[SortableBy([
     'id',
     'name',
-    'metadata.rank',
-    'metadata.scores.0',
+    'metadata->rank',
+    'metadata->scores->0',
     'metadata->section.name',
-    'metadata.section.name',
+    'metadata->section->name',
     'accounts.name' => DeclaredColumnSort::class,
 ])]
 class SortableTestRow extends Model

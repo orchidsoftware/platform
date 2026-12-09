@@ -14,6 +14,9 @@ class Where extends BaseHttpEloquentFilter
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->where($this->column, $this->getHttpValue());
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->where($column, $this->getHttpValue()),
+        );
     }
 }
