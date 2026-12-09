@@ -106,13 +106,25 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Alpha', 'Beta'], $names);
     }
 
-    public function testExplicitPlainSortStillUsesTheInjectedHttpFilter(): void
+    public function testDeclaredJsonColumnAcceptsLegacyMixedPath(): void
     {
-        request()->merge(['sort' => 'name']);
+        request()->merge(['sort' => 'metadata->section.name']);
 
-        $names = SortableTestRow::filters(httpFilter: new OrderingNameHttpFilter)->pluck('name')->all();
+        $names = JsonColumnSortableTestRow::filters()->defaultSort('id', 'desc')->pluck('name')->all();
 
         $this->assertSame(['Beta', 'Alpha'], $names);
+    }
+
+    public function testExplicitPlainSortStillUsesTheInjectedHttpFilter(): void
+    {
+        request()->merge(['sort' => '-name']);
+
+        $names = SortableTestRow::filters(httpFilter: new OrderingNameHttpFilter)
+            ->defaultSort('id')
+            ->pluck('name')
+            ->all();
+
+        $this->assertSame(['Alpha', 'Beta'], $names);
     }
 
     public function testCustomSorterReceivesTheConfiguredPropertyAndDirection(): void
@@ -148,6 +160,9 @@ class SortableTestRow extends Model
 
 #[SortableBy(['accounts.name'])]
 class QualifiedSortableTestRow extends SortableTestRow {}
+
+#[SortableBy(['metadata'])]
+class JsonColumnSortableTestRow extends SortableTestRow {}
 
 final class OrderingNameHttpFilter extends HttpFilter
 {

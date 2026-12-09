@@ -154,7 +154,7 @@ class HttpFilter
                 return;
             }
 
-            $column = $columns->containsStrict($property) || str_contains($property, '->')
+            $column = $columns->containsStrict($property)
                 ? $property
                 : str_replace('.', '->', $property);
             $declared = $columns->containsStrict($column);
