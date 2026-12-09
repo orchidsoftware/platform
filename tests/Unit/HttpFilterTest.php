@@ -7,10 +7,10 @@ namespace Orchid\Tests\Unit;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
 use Orchid\Filters\HttpFilter;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Ilike;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
@@ -271,7 +271,7 @@ class HttpFilterTest extends TestUnitCase
     }
 }
 
-#[AllowedFilters([
+#[FilterableBy([
     'WhereIn'           => WhereIn::class,
     'Like'              => Like::class,
     'Ilike'             => Ilike::class,
@@ -281,7 +281,7 @@ class HttpFilterTest extends TestUnitCase
     'WhereDate'         => WhereDate::class,
     'WhereDateStartEnd' => WhereDateStartEnd::class,
 ])]
-#[AllowedSorts(['foobar'])]
+#[SortableBy(['foobar'])]
 class HttpFilterTestModel extends Model
 {
     use Filterable;

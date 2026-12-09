@@ -7,13 +7,13 @@ namespace Orchid\Filters;
 use Attribute;
 
 /**
- * Declare the columns and filter types accepted from the URL.
+ * Declare the columns accepted by URL sorting.
  */
 #[Attribute(Attribute::TARGET_CLASS)]
-final readonly class AllowedFilters
+final readonly class SortableBy
 {
     /**
-     * @param array<string, class-string<Filter>> $columns
+     * @param list<string> $columns
      */
     public function __construct(public array $columns) {}
 }

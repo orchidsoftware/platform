@@ -11,9 +11,9 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Orchid\Access\Permissions;
 use Orchid\Access\UserAccess;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereDateStartEnd;
@@ -39,14 +39,14 @@ use Orchid\Support\Facades\Orchid;
  * unintended changes in the behavior of the entire system.
  */
 #[UsePresenter(UserPresenter::class)]
-#[AllowedFilters([
+#[FilterableBy([
     'id'         => Where::class,
     'name'       => Like::class,
     'email'      => Like::class,
     'updated_at' => WhereDateStartEnd::class,
     'created_at' => WhereDateStartEnd::class,
 ])]
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'name',
     'email',

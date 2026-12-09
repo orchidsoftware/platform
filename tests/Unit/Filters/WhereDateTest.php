@@ -6,8 +6,8 @@ namespace Orchid\Tests\Unit\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Filters\AllowedFilters;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
 use Orchid\Filters\Types\WhereDate;
 use Orchid\Tests\TestUnitCase;
 
@@ -56,7 +56,7 @@ class WhereDateTest extends TestUnitCase
     }
 }
 
-#[AllowedFilters(['WhereDate' => WhereDate::class])]
+#[FilterableBy(['WhereDate' => WhereDate::class])]
 class DateFilteredTestModel extends Model
 {
     use Filterable;

@@ -97,15 +97,15 @@ trait Filterable
     public function getOptionsFilter(): Collection
     {
         return collect([
-            'allowedFilters' => collect($this->allowedFilterColumns(AllowedFilters::class)),
-            'allowedSorts'   => collect($this->allowedFilterColumns(AllowedSorts::class)),
+            'allowedFilters' => collect($this->allowedFilterColumns(FilterableBy::class)),
+            'allowedSorts'   => collect($this->allowedFilterColumns(SortableBy::class)),
         ]);
     }
 
     /**
      * Use the nearest declaration, including an explicitly empty list.
      *
-     * @param class-string<AllowedFilters|AllowedSorts> $attribute
+     * @param class-string<FilterableBy|SortableBy> $attribute
      *
      * @return array<array-key, string>
      */

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Orchid\Tests\Unit;
 
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Tests\TestUnitCase;
@@ -102,26 +102,26 @@ class UnconfiguredFilterModel extends Model
     protected $table = 'users';
 }
 
-#[AllowedFilters(['id' => Where::class, 'name' => Like::class])]
-#[AllowedSorts(['id', 'name'])]
+#[FilterableBy(['id' => Where::class, 'name' => Like::class])]
+#[SortableBy(['id', 'name'])]
 class AttributedFilterModel extends UnconfiguredFilterModel {}
 
 class ChildFilterModel extends AttributedFilterModel {}
 
 class InheritedFilterModel extends ChildFilterModel {}
 
-#[AllowedFilters(['email' => Where::class])]
+#[FilterableBy(['email' => Where::class])]
 class ReplacedFiltersModel extends AttributedFilterModel {}
 
-#[AllowedSorts(['email'])]
+#[SortableBy(['email'])]
 class ReplacedSortsModel extends AttributedFilterModel {}
 
-#[AllowedFilters([])]
+#[FilterableBy([])]
 class EmptyFiltersModel extends AttributedFilterModel {}
 
-#[AllowedSorts([])]
+#[SortableBy([])]
 class EmptySortsModel extends AttributedFilterModel {}
 
-#[AllowedFilters([])]
-#[AllowedSorts([])]
+#[FilterableBy([])]
+#[SortableBy([])]
 class EmptyFilterOptionsModel extends AttributedFilterModel {}
