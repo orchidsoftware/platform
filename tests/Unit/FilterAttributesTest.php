@@ -88,11 +88,20 @@ class FilterAttributesTest extends TestUnitCase
 
     public function testExplicitSortsCanUseAHandlerForASingleProperty(): void
     {
-        request()->merge(['sort' => ['name.path', 'name', '-id']]);
+        request()->merge(['sort' => ['name', '-id']]);
 
         $query = (new CustomSortModel)->filters();
 
         $this->assertSame('select * from "users" order by "name" desc, "id" desc', $query->toSql());
+    }
+
+    public function testCustomSortRequiresAnExactPropertyMatch(): void
+    {
+        request()->merge(['sort' => 'name.path']);
+
+        $query = (new CustomSortModel)->filters();
+
+        $this->assertSame('select * from "users"', $query->toSql());
     }
 
     public function testUndeclaredColumnsCannotBeFilteredOrSorted(): void
