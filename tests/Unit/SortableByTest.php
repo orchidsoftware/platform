@@ -43,7 +43,7 @@ class SortableByTest extends TestUnitCase
         ]);
     }
 
-    public function testExplicitLaravelJsonSelectorSortsTheRowsInBothDirections(): void
+    public function testDeclaredDottedJsonPathSortsTheRowsInBothDirections(): void
     {
         request()->merge(['sort' => 'metadata.rank']);
         $this->assertSame(['Alpha', 'Beta'], SortableTestRow::filters()->pluck('name')->all());
@@ -52,9 +52,9 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Beta', 'Alpha'], SortableTestRow::filters()->pluck('name')->all());
     }
 
-    public function testExplicitJsonArraySelectorUsesLaravelSyntax(): void
+    public function testDeclaredDottedJsonArrayPathAcceptsDotsAndBrackets(): void
     {
-        foreach (['metadata.scores[0]', 'metadata.scores.0'] as $selector) {
+        foreach (['metadata.scores.0', 'metadata.scores[0]', 'metadata->scores[0]'] as $selector) {
             request()->merge(['sort' => $selector]);
 
             $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
@@ -63,7 +63,7 @@ class SortableByTest extends TestUnitCase
         }
     }
 
-    public function testExplicitJsonSelectorDoesNotAllowSiblingPaths(): void
+    public function testDeclaredDottedJsonPathDoesNotAllowSiblingPaths(): void
     {
         request()->merge(['sort' => 'metadata.priority']);
 
@@ -86,20 +86,6 @@ class SortableByTest extends TestUnitCase
         $this->assertSame([2, 1], $ids);
     }
 
-    public function testExplicitQualifiedColumnUsesLaravelOrdering(): void
-    {
-        request()->merge(['sort' => 'accounts.name']);
-
-        $names = QualifiedSortableTestRow::query()
-            ->from((new QualifiedSortableTestRow)->getTable(), 'accounts')
-            ->filters()
-            ->defaultSort('accounts.id')
-            ->pluck('name')
-            ->all();
-
-        $this->assertSame(['Alpha', 'Beta'], $names);
-    }
-
     public function testExplicitJsonSelectorPreservesALiteralDotInTheKey(): void
     {
         request()->merge(['sort' => 'metadata->section.name']);
@@ -107,6 +93,12 @@ class SortableByTest extends TestUnitCase
         $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
 
         $this->assertSame(['Alpha', 'Beta'], $names);
+
+        request()->merge(['sort' => 'metadata.section.name']);
+
+        $names = SortableTestRow::filters()->defaultSort('id', 'desc')->pluck('name')->all();
+
+        $this->assertSame(['Beta', 'Alpha'], $names);
     }
 
     public function testDeclaredJsonColumnAcceptsLegacyMixedPath(): void
@@ -209,7 +201,7 @@ class SortableByTest extends TestUnitCase
             ['row_id' => 2, 'city' => 'Riga'],
         ]);
 
-        request()->merge(['sort' => ['profile.city', 'sortable_test_rows.id', '-profile.city']]);
+        request()->merge(['sort' => ['profile.city', 'id', '-profile.city']]);
         $filter = new HttpFilter;
 
         $names = ProfileSortableTestRow::filters(httpFilter: $filter)->pluck('sortable_test_rows.name')->all();
@@ -222,10 +214,10 @@ class SortableByTest extends TestUnitCase
 #[SortableBy([
     'id',
     'name',
-    'metadata->rank',
-    'metadata->scores[0]',
+    'metadata.rank',
+    'metadata.scores.0',
     'metadata->section.name',
-    'metadata->section->name',
+    'metadata.section.name',
     'accounts.name' => DeclaredColumnSort::class,
 ])]
 class SortableTestRow extends Model
@@ -235,13 +227,10 @@ class SortableTestRow extends Model
     protected $table = 'sortable_test_rows';
 }
 
-#[SortableBy(['accounts.name'])]
-class QualifiedSortableTestRow extends SortableTestRow {}
-
 #[SortableBy(['metadata'])]
 class JsonColumnSortableTestRow extends SortableTestRow {}
 
-#[SortableBy(['sortable_test_rows.id', 'profile.city' => ProfileCitySort::class])]
+#[SortableBy(['id', 'profile.city' => ProfileCitySort::class])]
 class ProfileSortableTestRow extends SortableTestRow {}
 
 final class OrderingNameHttpFilter extends HttpFilter

@@ -156,6 +156,13 @@ class HttpFilter
             static fn (string $sort, int|string $key): bool => is_string($key),
         );
 
+        // Native Laravel selectors may contain literal dots in JSON keys.
+        $columns = $columns->map(
+            static fn (string $column): string => str_contains($column, '.') && ! str_contains($column, '->')
+                ? self::normalizeSortSelector($column)
+                : $column,
+        );
+
         $this->sorts->each(function (string $sort) use ($builder, $columns, $customSorts) {
             $property = ltrim($sort, '-');
             $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';

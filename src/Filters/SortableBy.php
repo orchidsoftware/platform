@@ -13,7 +13,7 @@ use Attribute;
 final readonly class SortableBy
 {
     /**
-     * List columns and Laravel JSON selectors, or map fields to custom sort classes.
+     * List columns and dotted JSON paths, or map sort keys to custom sort classes.
      *
      * @param array<int|string, string> $columns
      */
