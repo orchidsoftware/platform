@@ -76,7 +76,7 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Alpha', 'Beta'], $names);
     }
 
-    public function testPostgresWildcardSkipsJsonAndStillRunsCustomSorters(): void
+    public function testPostgresJsonSortingRespectsTheModelDeclaration(): void
     {
         $sqlite = DB::connection();
         $sqlite->getSchemaBuilder()->create('sort_test_rows', function (Blueprint $table): void {
@@ -121,6 +121,13 @@ class SortableByTest extends TestUnitCase
         request()->merge(['sort' => ['metadata', 'name']]);
         $this->assertSame(['Alpha', 'Beta'], WildcardSortableRecord::filters()->pluck('name')->all());
 
+        request()->merge(['sort' => ['metadata.rank', 'name']]);
+        $this->assertSame(['Alpha', 'Beta'], WildcardSortableRecord::filters()->pluck('name')->all());
+        $this->assertSame(['Beta', 'Alpha'], ExplicitJsonSortableRecord::filters()->pluck('name')->all());
+
+        request()->merge(['sort' => '-metadata.rank']);
+        $this->assertSame(['Alpha', 'Beta'], ExplicitJsonSortableRecord::filters()->pluck('name')->all());
+
         request()->merge(['sort' => 'metadata']);
         $this->assertSame(['Alpha', 'Beta'], CustomSortableRecord::filters()->pluck('name')->all());
     }
@@ -152,6 +159,9 @@ class WildcardSortableRecord extends Model
 
     protected $table = 'sort_test_rows';
 }
+
+#[SortableBy(['metadata', 'name'])]
+class ExplicitJsonSortableRecord extends WildcardSortableRecord {}
 
 #[SortableBy(['*', 'metadata' => MetadataNameSort::class])]
 class CustomSortableRecord extends WildcardSortableRecord {}
