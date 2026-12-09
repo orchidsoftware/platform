@@ -92,34 +92,24 @@ trait Filterable
     /**
      * Return the model's allowed filters and sort columns.
      *
-     * @return Collection<string, covariant Collection<covariant array-key, covariant string>>
+     * @return Collection<string, Collection<array-key, string>>
      */
     public function getOptionsFilter(): Collection
     {
-        $sort = $this->filterAttribute(SortableBy::class);
-
-        $options = collect([
-            'allowedFilters' => collect($this->filterAttribute(FilterableBy::class)->columns ?? []),
-            'allowedSorts'   => collect((array) ($sort->columns ?? [])),
+        return collect([
+            'allowedFilters' => collect($this->allowedFilterColumns(FilterableBy::class)),
+            'allowedSorts'   => collect($this->allowedFilterColumns(SortableBy::class)),
         ]);
-
-        if ($sort !== null && $sort->except !== []) {
-            $options->put('excludedSorts', collect($sort->except));
-        }
-
-        return $options;
     }
 
     /**
      * Use the nearest declaration, including an explicitly empty list.
      *
-     * @template TAttribute of FilterableBy|SortableBy
+     * @param class-string<FilterableBy|SortableBy> $attribute
      *
-     * @param class-string<TAttribute> $attribute
-     *
-     * @return TAttribute|null
+     * @return array<array-key, string>
      */
-    private function filterAttribute(string $attribute): FilterableBy|SortableBy|null
+    private function allowedFilterColumns(string $attribute): array
     {
         $class = new ReflectionClass($this);
 
@@ -127,12 +117,12 @@ trait Filterable
             $attributes = $class->getAttributes($attribute);
 
             if ($attributes !== []) {
-                return $attributes[0]->newInstance();
+                return $attributes[0]->newInstance()->columns;
             }
 
             $class = $class->getParentClass();
         }
 
-        return null;
+        return [];
     }
 }

@@ -86,30 +86,6 @@ class FilterAttributesTest extends TestUnitCase
         $this->assertSame([], $query->getBindings());
     }
 
-    public function testWildcardSortsVisibleTableColumnsExceptExplicitExclusions(): void
-    {
-        request()->merge(['sort' => ['-name', 'id', 'email', 'updated_at', 'missing', 'name.path']]);
-
-        $query = (new WildcardSortModel)->newQuery()
-            ->join('roles', 'roles.id', '=', 'users.id')
-            ->filters();
-
-        $this->assertSame(
-            'select * from "users" inner join "roles" on "roles"."id" = "users"."id"'
-            .' order by "users"."name" desc, "users"."id" asc',
-            $query->toSql(),
-        );
-    }
-
-    public function testWildcardUsesCustomSortsOnlyForVisibleAndAllowedColumns(): void
-    {
-        request()->merge(['sort' => ['-name', 'id', 'created_at', 'password', 'email', 'updated_at']]);
-
-        $query = (new WildcardCustomSortModel)->filters();
-
-        $this->assertSame('select * from "users" order by "name" asc, "users"."id" asc', $query->toSql());
-    }
-
     public function testExplicitSortsCanUseAHandlerForASingleProperty(): void
     {
         request()->merge(['sort' => ['name.path', 'name', '-id']]);
@@ -160,26 +136,6 @@ class EmptySortsModel extends AttributedFilterModel {}
 #[FilterableBy([])]
 #[SortableBy([])]
 class EmptyFilterOptionsModel extends AttributedFilterModel {}
-
-#[SortableBy('*', except: ['updated_at'])]
-class WildcardSortModel extends UnconfiguredFilterModel
-{
-    protected $hidden = ['email'];
-}
-
-#[SortableBy([
-    '*',
-    'name'       => ReverseSort::class,
-    'password'   => ReverseSort::class,
-    'email'      => ReverseSort::class,
-    'updated_at' => ReverseSort::class,
-], except: ['email'])]
-class WildcardCustomSortModel extends UnconfiguredFilterModel
-{
-    protected $hidden = ['password'];
-
-    protected $visible = ['name', 'id', 'password', 'email'];
-}
 
 #[SortableBy(['id', 'name' => ReverseSort::class])]
 class CustomSortModel extends UnconfiguredFilterModel {}
