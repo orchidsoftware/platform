@@ -140,6 +140,27 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Alpha', 'Beta'], $ascending);
         $this->assertSame(['Beta', 'Alpha'], $descending);
     }
+
+    public function testRepeatedCustomSortKeepsTheLastDirectionAndItsOriginalPosition(): void
+    {
+        Schema::create('sortable_test_profiles', function (Blueprint $table): void {
+            $table->unsignedBigInteger('row_id');
+            $table->string('city');
+        });
+
+        DB::table('sortable_test_profiles')->insert([
+            ['row_id' => 1, 'city' => 'Oslo'],
+            ['row_id' => 2, 'city' => 'Riga'],
+        ]);
+
+        request()->merge(['sort' => ['profile.city', 'sortable_test_rows.id', '-profile.city']]);
+        $filter = new HttpFilter;
+
+        $names = ProfileSortableTestRow::filters(httpFilter: $filter)->pluck('sortable_test_rows.name')->all();
+
+        $this->assertSame(['Alpha', 'Beta'], $names);
+        $this->assertSame('desc', $filter->getSort('profile.city'));
+    }
 }
 
 #[SortableBy([
@@ -164,6 +185,9 @@ class QualifiedSortableTestRow extends SortableTestRow {}
 #[SortableBy(['metadata'])]
 class JsonColumnSortableTestRow extends SortableTestRow {}
 
+#[SortableBy(['sortable_test_rows.id', 'profile.city' => ProfileCitySort::class])]
+class ProfileSortableTestRow extends SortableTestRow {}
+
 final class OrderingNameHttpFilter extends HttpFilter
 {
     public static function sanitize(string $column): string
@@ -181,5 +205,18 @@ final class DeclaredColumnSort implements Sort
     public function __invoke(Builder $query, string $property, string $direction): void
     {
         $query->orderBy($property, $direction);
+    }
+}
+
+final class ProfileCitySort implements Sort
+{
+    /**
+     * @param Builder<covariant Model> $query
+     * @param 'asc'|'desc'             $direction
+     */
+    public function __invoke(Builder $query, string $property, string $direction): void
+    {
+        $query->join('sortable_test_profiles', 'sortable_test_profiles.row_id', '=', 'sortable_test_rows.id')
+            ->orderBy('sortable_test_profiles.city', $direction);
     }
 }

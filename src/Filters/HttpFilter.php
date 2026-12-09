@@ -60,8 +60,11 @@ class HttpFilter
         // Extract filters from the request
         $this->filters = $this->request->collect('filter')->filter(fn ($item) => $item !== null);
 
-        // Extract sorts from the request
-        $this->sorts = collect($this->request->collect('sort'));
+        // Replacing a field's direction keeps its first position.
+        $this->sorts = $this->request->collect('sort')
+            ->filter(static fn (mixed $sort): bool => is_string($sort))
+            ->mapWithKeys(static fn (string $sort): array => [ltrim($sort, '-') => $sort])
+            ->values();
     }
 
     /**
