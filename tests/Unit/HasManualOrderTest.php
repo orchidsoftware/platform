@@ -6,16 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Orchid\Attachment\File;
 use Orchid\Attachment\Models\Attachment;
-use Orchid\Platform\Concerns\Sortable;
+use Orchid\Platform\Concerns\HasManualOrder;
 use Orchid\Tests\TestUnitCase;
 
-class SortableTest extends TestUnitCase
+class HasManualOrderTest extends TestUnitCase
 {
     public function testNewModel(): void
     {
         $model = new class extends Model
         {
-            use Sortable;
+            use HasManualOrder;
             protected $fillable = [
                 'name',
                 'order',
