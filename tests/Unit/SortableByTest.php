@@ -10,6 +10,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\HttpFilter;
 use Orchid\Filters\Sort;
 use Orchid\Filters\SortableBy;
 use Orchid\Tests\TestUnitCase;
@@ -23,12 +24,21 @@ class SortableByTest extends TestUnitCase
         Schema::create('sortable_test_rows', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
+            $table->string('ordering_name');
             $table->json('metadata');
         });
 
         DB::table('sortable_test_rows')->insert([
-            ['name' => 'Beta', 'metadata' => '{"rank":2,"priority":2,"scores":[9]}'],
-            ['name' => 'Alpha', 'metadata' => '{"rank":1,"priority":1,"scores":[2]}'],
+            [
+                'name'          => 'Beta',
+                'ordering_name' => 'Alpha',
+                'metadata'      => '{"rank":2,"priority":2,"scores":[9],"section.name":2,"section":{"name":1}}',
+            ],
+            [
+                'name'          => 'Alpha',
+                'ordering_name' => 'Beta',
+                'metadata'      => '{"rank":1,"priority":1,"scores":[2],"section.name":1,"section":{"name":2}}',
+            ],
         ]);
     }
 
@@ -73,6 +83,38 @@ class SortableByTest extends TestUnitCase
         $this->assertSame([2, 1], $ids);
     }
 
+    public function testExplicitQualifiedColumnUsesLaravelOrdering(): void
+    {
+        request()->merge(['sort' => 'accounts.name']);
+
+        $names = QualifiedSortableTestRow::query()
+            ->from((new QualifiedSortableTestRow)->getTable(), 'accounts')
+            ->filters()
+            ->defaultSort('accounts.id')
+            ->pluck('name')
+            ->all();
+
+        $this->assertSame(['Alpha', 'Beta'], $names);
+    }
+
+    public function testExplicitJsonSelectorPreservesALiteralDotInTheKey(): void
+    {
+        request()->merge(['sort' => 'metadata->section.name']);
+
+        $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
+
+        $this->assertSame(['Alpha', 'Beta'], $names);
+    }
+
+    public function testExplicitPlainSortStillUsesTheInjectedHttpFilter(): void
+    {
+        request()->merge(['sort' => 'name']);
+
+        $names = SortableTestRow::filters(httpFilter: new OrderingNameHttpFilter)->pluck('name')->all();
+
+        $this->assertSame(['Beta', 'Alpha'], $names);
+    }
+
     public function testCustomSorterReceivesTheConfiguredPropertyAndDirection(): void
     {
         $table = (new SortableTestRow)->getTable();
@@ -90,8 +132,11 @@ class SortableByTest extends TestUnitCase
 
 #[SortableBy([
     'id',
+    'name',
     'metadata->rank',
     'metadata->scores[0]',
+    'metadata->section.name',
+    'metadata->section->name',
     'accounts.name' => DeclaredColumnSort::class,
 ])]
 class SortableTestRow extends Model
@@ -99,6 +144,17 @@ class SortableTestRow extends Model
     use Filterable;
 
     protected $table = 'sortable_test_rows';
+}
+
+#[SortableBy(['accounts.name'])]
+class QualifiedSortableTestRow extends SortableTestRow {}
+
+final class OrderingNameHttpFilter extends HttpFilter
+{
+    public static function sanitize(string $column): string
+    {
+        return $column === 'name' ? 'ordering_name' : parent::sanitize($column);
+    }
 }
 
 final class DeclaredColumnSort implements Sort

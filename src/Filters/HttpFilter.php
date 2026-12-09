@@ -154,17 +154,21 @@ class HttpFilter
                 return;
             }
 
-            $column = str_replace('.', '->', $property);
+            $column = $columns->containsStrict($property) || str_contains($property, '->')
+                ? $property
+                : str_replace('.', '->', $property);
+            $declared = $columns->containsStrict($column);
 
-            if ($columns->containsStrict($column)) {
-                $builder->orderBy($column, $direction);
-
+            if (! $declared && ! $columns->containsStrict(Str::before($column, '->'))) {
                 return;
             }
 
-            if ($columns->containsStrict(Str::before($column, '->'))) {
-                $builder->orderBy(static::sanitize($column), $direction);
-            }
+            // Laravel handles extended syntax for explicitly declared selectors.
+            $column = $declared && preg_match(self::VALID_COLUMN_NAME_REGEX, $column) !== 1
+                ? $column
+                : static::sanitize($column);
+
+            $builder->orderBy($column, $direction);
         });
 
         return $this;
