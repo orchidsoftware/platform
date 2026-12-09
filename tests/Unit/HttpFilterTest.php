@@ -228,11 +228,10 @@ class HttpFilterTest extends TestUnitCase
         $this->assertStringNotContainsString('"Where"', $sql);
     }
 
-    public function testAnExactNullFilterKeyTakesPrecedenceOverTheNestedValue(): void
+    public function testNestedFilterKeysAreIgnoredWhenReadingValues(): void
     {
         request()->replace(['filter' => [
-            'profile.city' => null,
-            'profile'      => ['city' => 'Paris'],
+            'profile' => ['city' => 'Paris'],
         ]]);
 
         $this->assertNull((new HttpFilter)->getFilter('profile.city'));
@@ -241,7 +240,7 @@ class HttpFilterTest extends TestUnitCase
 
     public function testHttpFilterKeepsTheValuesFromTheOriginalRequest(): void
     {
-        $request = new Request(['filter' => ['profile' => ['city' => 'Paris']]]);
+        $request = new Request(['filter' => ['profile.city' => 'Paris']]);
         $filter = new HttpFilter($request);
 
         $request->replace(['filter' => ['profile.city' => 'Lyon']]);

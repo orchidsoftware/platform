@@ -40,15 +40,12 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     public function getHttpValue(): mixed
     {
-        return $this->request->collect('filter')
-            ->get($this->column, fn () => $this->request->input('filter.'.$this->column));
+        return $this->request->collect('filter')->get($this->column);
     }
 
     public function isApply(): bool
     {
-        return ($this->request->collect('filter')->has($this->column)
-            && in_array('filter.'.$this->column, $this->parameters() ?? [], true))
-            || parent::isApply();
+        return $this->request->collect('filter')->has($this->column);
     }
 
     /**
