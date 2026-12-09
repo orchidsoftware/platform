@@ -13,6 +13,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
+use LogicException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class HttpFilter
@@ -133,24 +134,81 @@ class HttpFilter
      */
     protected function addSortsToQuery(Builder $builder)
     {
+        if ($this->sorts->isEmpty()) {
+            return $this;
+        }
+
         $allowedSorts = $this->options->get('allowedSorts');
+        $excludedSorts = $this->options->get('excludedSorts', collect());
+        $wildcard = $allowedSorts->containsStrict('*');
+        $customSorts = $allowedSorts->filter(
+            static fn (string $sort, int|string $key): bool => is_string($key),
+        );
+        $columns = $wildcard
+            ? $this->visibleSortColumns($builder->getModel())
+            : $allowedSorts->diffKeys($customSorts);
 
         $this->sorts
             ->map(fn (string $sort) => Str::of($sort))
-            ->each(function (Stringable $sort) use ($builder, $allowedSorts) {
-                $descending = $sort->startsWith('-') ? 'desc' : 'asc';
+            ->each(function (Stringable $sort) use (
+                $builder,
+                $columns,
+                $customSorts,
+                $excludedSorts,
+                $wildcard,
+            ) {
+                $descending = $sort->startsWith('-');
+                $property = $sort->ltrim('-')->toString();
+                $column = str_replace('.', '->', $property);
+                $key = Str::before($column, '->');
+                $customSort = $customSorts->get($property);
 
-                $column = $sort->ltrim('-')->replace('.', '->');
-                $key = $column->before('->');
+                $allowed = $wildcard
+                    ? $columns->containsStrict($column)
+                    : $columns->containsStrict($key) || $customSort !== null;
 
-                if ($allowedSorts->containsStrict($key->toString())) {
-                    $safe = static::sanitize($column->toString());
+                $excluded = $excludedSorts->containsStrict($property) || $excludedSorts->containsStrict($key);
 
-                    $builder->orderBy($safe, $descending);
+                if (! $allowed || $excluded) {
+                    return;
                 }
+
+                $column = static::sanitize($column);
+
+                if ($customSort === null) {
+                    $column = $wildcard ? $builder->qualifyColumn($column) : $column;
+                    $builder->orderBy($column, $descending ? 'desc' : 'asc');
+
+                    return;
+                }
+
+                $sorter = app()->make($customSort);
+
+                if (! $sorter instanceof Sort) {
+                    throw new LogicException(sprintf(
+                        'Sort handler [%s] must implement [%s].',
+                        $customSort,
+                        Sort::class,
+                    ));
+                }
+
+                $sorter($builder, $descending, $column);
             });
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, string>
+     */
+    private function visibleSortColumns(Model $model): Collection
+    {
+        $columns = collect($model->getConnection()->getSchemaBuilder()->getColumnListing($model->getTable()))
+            ->diff($model->getHidden());
+
+        $visible = $model->getVisible();
+
+        return $visible === [] ? $columns : $columns->intersect($visible);
     }
 
     /**
