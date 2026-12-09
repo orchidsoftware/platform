@@ -48,8 +48,8 @@ class HttpFilterSelectorTest extends TestUnitCase
         ]);
 
         DB::table('selector_test_profiles')->insert([
-            ['id' => 1, 'user_id' => 1, 'city' => 'Paris', 'published' => true, 'score' => 1],
-            ['id' => 2, 'user_id' => 1, 'city' => 'Berlin', 'published' => false, 'score' => 9],
+            ['id' => 1, 'user_id' => 1, 'city' => 'Berlin', 'published' => false, 'score' => 9],
+            ['id' => 2, 'user_id' => 1, 'city' => 'Paris', 'published' => true, 'score' => 1],
             ['id' => 3, 'user_id' => 2, 'city' => 'Lyon', 'published' => true, 'score' => 5],
         ]);
     }
