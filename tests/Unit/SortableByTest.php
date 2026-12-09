@@ -14,6 +14,7 @@ use Orchid\Filters\HttpFilter;
 use Orchid\Filters\Sort;
 use Orchid\Filters\SortableBy;
 use Orchid\Tests\TestUnitCase;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class SortableByTest extends TestUnitCase
 {
@@ -53,11 +54,13 @@ class SortableByTest extends TestUnitCase
 
     public function testExplicitJsonArraySelectorUsesLaravelSyntax(): void
     {
-        request()->merge(['sort' => 'metadata.scores[0]']);
+        foreach (['metadata.scores[0]', 'metadata.scores.0'] as $selector) {
+            request()->merge(['sort' => $selector]);
 
-        $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
+            $names = SortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
 
-        $this->assertSame(['Alpha', 'Beta'], $names);
+            $this->assertSame(['Alpha', 'Beta'], $names);
+        }
     }
 
     public function testExplicitJsonSelectorDoesNotAllowSiblingPaths(): void
@@ -111,6 +114,59 @@ class SortableByTest extends TestUnitCase
         request()->merge(['sort' => 'metadata->section.name']);
 
         $names = JsonColumnSortableTestRow::filters()->defaultSort('id', 'desc')->pluck('name')->all();
+
+        $this->assertSame(['Beta', 'Alpha'], $names);
+    }
+
+    public function testDeclaredJsonColumnSortsByDottedArrayIndex(): void
+    {
+        request()->merge(['sort' => 'metadata.scores.0']);
+        $ascending = JsonColumnSortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
+
+        request()->merge(['sort' => '-metadata.scores.0']);
+        $descending = JsonColumnSortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
+
+        $this->assertSame(['Alpha', 'Beta'], $ascending);
+        $this->assertSame(['Beta', 'Alpha'], $descending);
+    }
+
+    public function testDeclaredJsonColumnSortsByArrayIndexAtTheStartOfAPath(): void
+    {
+        DB::table('sortable_test_rows')->where('id', 1)->update(['metadata' => '[{"scores":[9]}]']);
+        DB::table('sortable_test_rows')->where('id', 2)->update(['metadata' => '[{"scores":[2]}]']);
+
+        request()->merge(['sort' => 'metadata.0.scores.0']);
+
+        $names = JsonColumnSortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
+
+        $this->assertSame(['Alpha', 'Beta'], $names);
+    }
+
+    public function testDeclaredJsonColumnAcceptsBracketedArrayIndexes(): void
+    {
+        foreach (['metadata.scores[0]', 'metadata->scores[0]'] as $selector) {
+            request()->merge(['sort' => $selector]);
+
+            $names = JsonColumnSortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
+
+            $this->assertSame(['Alpha', 'Beta'], $names);
+        }
+    }
+
+    public function testDeclaredJsonColumnRejectsNonNumericArrayIndexes(): void
+    {
+        request()->merge(['sort' => 'metadata.scores[first]']);
+
+        $this->expectException(HttpException::class);
+
+        JsonColumnSortableTestRow::filters();
+    }
+
+    public function testDottedArrayIndexDoesNotAllowAnUndeclaredColumn(): void
+    {
+        request()->merge(['sort' => 'unlisted.scores.0']);
+
+        $names = JsonColumnSortableTestRow::filters()->defaultSort('id')->pluck('name')->all();
 
         $this->assertSame(['Beta', 'Alpha'], $names);
     }

@@ -22,6 +22,13 @@ class HttpFilter
      * alphanumeric characters and underscores (`_`), but can't start with a number.
      */
     private const string VALID_COLUMN_NAME_REGEX = '/^(?![\d])[A-Za-z0-9_>-]*$/';
+
+    /**
+     * Allow JSON path segments and numeric array indexes in URL sorts.
+     */
+    private const string VALID_JSON_SELECTOR_REGEX =
+        '/\A[A-Za-z_-][A-Za-z0-9_-]*(?:->(?:[A-Za-z0-9_-]+|\[[0-9]+\])(?:\[[0-9]+\])*)+\z/';
+
     /**
      * @var Request
      */
@@ -101,8 +108,11 @@ class HttpFilter
      */
     public static function sanitize(string $column): string
     {
-        // @phpstan-ignore argument.type (abort_unless() accepts the result of preg_match().)
-        abort_unless(preg_match(self::VALID_COLUMN_NAME_REGEX, $column), Response::HTTP_BAD_REQUEST);
+        abort_unless(
+            preg_match(self::VALID_COLUMN_NAME_REGEX, $column) === 1
+                || preg_match(self::VALID_JSON_SELECTOR_REGEX, $column) === 1,
+            Response::HTTP_BAD_REQUEST,
+        );
 
         return $column;
     }
@@ -159,7 +169,7 @@ class HttpFilter
 
             $column = $columns->containsStrict($property)
                 ? $property
-                : str_replace('.', '->', $property);
+                : self::normalizeSortSelector($property);
             $declared = $columns->containsStrict($column);
 
             if (! $declared && ! $columns->containsStrict(Str::before($column, '->'))) {
@@ -175,6 +185,15 @@ class HttpFilter
         });
 
         return $this;
+    }
+
+    private static function normalizeSortSelector(string $property): string
+    {
+        return Str::of($property)
+            ->replaceMatches('/\.(0|[1-9][0-9]*)(?=\.|->|\z)/', '[$1]')
+            ->replaceMatches('/\A([A-Za-z0-9_-]+)\[/', '$1->[')
+            ->replace('.', '->')
+            ->toString();
     }
 
     /**
