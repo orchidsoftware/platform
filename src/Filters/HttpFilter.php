@@ -68,7 +68,7 @@ class HttpFilter
         $this->request = $request ?? request();
 
         // Extract filters from the request
-        $this->filters = $this->request->collect('filter')->filter(fn ($item) => $item !== null);
+        $this->filters = $this->request->collect('filter');
 
         // Replacing a field's direction keeps its first position.
         $this->sorts = $this->request->collect('sort')

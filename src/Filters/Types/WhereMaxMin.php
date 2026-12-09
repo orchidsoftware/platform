@@ -19,12 +19,12 @@ class WhereMaxMin extends BaseHttpEloquentFilter
         $min = $value['min'] ?? null;
         $max = $value['max'] ?? null;
 
-        if (! $min && ! $max) {
+        if (blank($min) && blank($max)) {
             return $builder;
         }
 
         return $this->applyToColumn($builder, fn (Builder $query, string $column) => $query
-            ->when($min, fn (Builder $query) => $query->where($column, '>=', $min))
-            ->when($max, fn (Builder $query) => $query->where($column, '<=', $max)));
+            ->when(filled($min), fn (Builder $query) => $query->where($column, '>=', $min))
+            ->when(filled($max), fn (Builder $query) => $query->where($column, '<=', $max)));
     }
 }

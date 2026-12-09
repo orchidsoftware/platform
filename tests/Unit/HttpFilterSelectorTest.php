@@ -76,6 +76,17 @@ class HttpFilterSelectorTest extends TestUnitCase
         $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
     }
 
+    public function testRelatedRangeAcceptsZeroAsABound(): void
+    {
+        DB::table('selector_test_profiles')->where('id', 3)->update(['score' => 0]);
+
+        request()->replace(Request::create('/?filter[profiles.score][max]=0')->query());
+        $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+
+        request()->replace(Request::create('/?filter[profiles.score][min]=0')->query());
+        $this->assertSame(['Amy', 'Zoe'], SelectorTestUser::filters()->orderBy('name')->pluck('name')->all());
+    }
+
     public function testHasOneSortRespectsTheRelationAndPreservesSortPriority(): void
     {
         request()->replace(['sort' => ['profile.city', '-id', '-profile.city']]);
@@ -84,6 +95,48 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         $this->assertSame(['Zoe', 'Amy', 'Max'], $page->pluck('name')->all());
         $this->assertSame(3, $page->total());
+    }
+
+    public function testFilterSortAndEagerLoadingUseTheSameLatestProfile(): void
+    {
+        request()->replace(['sort' => '-latestProfile.city']);
+
+        $users = SelectorTestUser::filters()->with('latestProfile')->has('latestProfile')->get();
+
+        $this->assertSame(['Paris', 'Lyon'], $users->pluck('latestProfile.city')->all());
+
+        request()->replace(['filter' => ['latestProfile.city' => 'Berlin']]);
+
+        $this->assertSame([], SelectorTestUser::filters()->pluck('name')->all());
+
+        request()->replace(['filter' => ['latestProfile.city' => 'Paris']]);
+
+        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
+    }
+
+    public function testDeclaredLiteralJsonKeyIsSharedByTheFilterSortAndCell(): void
+    {
+        DB::table('selector_test_users')->where('id', 1)->update([
+            'metadata' => '{"section.name":"Zulu","section":{"name":"Alpha"}}',
+        ]);
+        DB::table('selector_test_users')->where('id', 2)->update([
+            'metadata' => '{"section.name":"Alpha","section":{"name":"Zulu"}}',
+        ]);
+
+        $key = 'metadata->section.name';
+        request()->replace(['sort' => $key]);
+
+        $users = SelectorTestUser::filters()->whereIn('id', [1, 2])->get();
+        $cell = TD::make($key);
+
+        $this->assertSame(['Amy', 'Zoe'], $users->pluck('name')->all());
+        $this->assertSame(['Alpha', 'Zulu'], $users->map(
+            fn (SelectorTestUser $user) => $cell->buildTd($user)->getData()['value'],
+        )->all());
+
+        request()->replace(['filter' => [$key => 'Zulu']]);
+
+        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
     }
 
     public function testBelongsToSortUsesTheRelatedColumn(): void
@@ -121,10 +174,12 @@ class HttpFilterSelectorTest extends TestUnitCase
 
 #[FilterableBy([
     'profile.city'           => Where::class,
+    'latestProfile.city'     => Where::class,
+    'metadata->section.name' => Where::class,
     'profiles.score'         => WhereMaxMin::class,
     'metadata->languages->0' => Where::class,
 ])]
-#[SortableBy(['profile.city', 'metadata->rank'])]
+#[SortableBy(['profile.city', 'latestProfile.city', 'metadata', 'metadata->section.name'])]
 class SelectorTestUser extends Model
 {
     use AsSource;
@@ -136,6 +191,12 @@ class SelectorTestUser extends Model
     public function profile(): HasOne
     {
         return $this->hasOne(SelectorTestProfile::class, 'user_id')->where('published', true);
+    }
+
+    /** @return HasOne<SelectorTestProfile, $this> */
+    public function latestProfile(): HasOne
+    {
+        return $this->hasOne(SelectorTestProfile::class, 'user_id')->latestOfMany();
     }
 
     /** @return HasMany<SelectorTestProfile, $this> */

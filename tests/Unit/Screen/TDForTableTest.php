@@ -2,6 +2,8 @@
 
 namespace Orchid\Tests\Unit\Screen;
 
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Platform\Models\User;
 use Orchid\Screen\Repository;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
@@ -16,6 +18,57 @@ class TDForTableTest extends TestUnitCase
             'table-sort-indicator d-inline-flex align-items-center justify-content-center',
             $view,
         );
+    }
+
+    public function testLiteralRepositoryKeyTakesPrecedenceOverJson(): void
+    {
+        $cell = TD::make('metadata->locale');
+        $row = new Repository(['metadata' => ['locale' => 'nested'], 'metadata->locale' => 'literal']);
+
+        $this->assertSame('literal', $cell->buildTd($row)->getData()['value']);
+
+        $row->set(['metadata->locale' => null]);
+
+        $this->assertNull($cell->buildTd($row)->getData()['value']);
+    }
+
+    public function testJsonCellReadsNestedValuesAndProjectedAttributesOnStrictModels(): void
+    {
+        $strict = Model::preventsAccessingMissingAttributes();
+        Model::preventAccessingMissingAttributes();
+
+        try {
+            $row = (new User)->newFromBuilder(['metadata' => '{"locale":"nested"}']);
+            $row->mergeCasts(['metadata' => 'array']);
+            $cell = TD::make('metadata->locale');
+
+            $this->assertSame('nested', $cell->buildTd($row)->getData()['value']);
+
+            $row->setRawAttributes(['metadata' => '{"locale":"nested"}', 'metadata->locale' => null]);
+
+            $this->assertNull($cell->buildTd($row)->getData()['value']);
+        } finally {
+            Model::preventAccessingMissingAttributes($strict);
+        }
+    }
+
+    public function testCustomSourceCanResolveAFullJsonSelector(): void
+    {
+        $row = new class extends Repository
+        {
+            public function getContent(string $key, $default = null): mixed
+            {
+                return parent::getContent('fields.'.$key, $default);
+            }
+        };
+
+        $row->set('fields', [
+            'metadata->locale' => 'literal',
+            'metadata'         => ['locale' => 'nested', 'language' => 'French'],
+        ]);
+
+        $this->assertSame('literal', TD::make('metadata->locale')->buildTd($row)->getData()['value']);
+        $this->assertSame('French', TD::make('metadata->language')->buildTd($row)->getData()['value']);
     }
 
     public function testShowPopover(): void

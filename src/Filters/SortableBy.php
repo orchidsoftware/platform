@@ -13,7 +13,7 @@ use Attribute;
 final readonly class SortableBy
 {
     /**
-     * List columns and dotted JSON paths, or map sort keys to custom sort classes.
+     * List sortable columns, relationship paths, and JSON selectors, or map keys to custom sorts.
      *
      * @param array<int|string, string> $columns
      */

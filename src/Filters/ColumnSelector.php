@@ -16,15 +16,16 @@ final class ColumnSelector
      */
     public static function relation(string $selector): ?array
     {
-        $column = Str::before($selector, '->');
+        $path = Str::of($selector);
+        $column = $path->before('->');
 
-        if (! str_contains($column, '.')) {
+        if (! $column->contains('.')) {
             return null;
         }
 
-        $relation = Str::beforeLast($column, '.');
+        $relation = $column->beforeLast('.')->toString();
 
-        return [$relation, Str::after($selector, $relation.'.')];
+        return [$relation, $path->after($relation.'.')->toString()];
     }
 
     public static function json(string $selector): string
