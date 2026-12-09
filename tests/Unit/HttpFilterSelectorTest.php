@@ -132,8 +132,6 @@ class SelectorTestUser extends Model
 
     protected $table = 'selector_test_users';
 
-    protected $casts = ['metadata' => 'array'];
-
     /** @return HasOne<SelectorTestProfile, $this> */
     public function profile(): HasOne
     {
@@ -144,6 +142,11 @@ class SelectorTestUser extends Model
     public function profiles(): HasMany
     {
         return $this->hasMany(SelectorTestProfile::class, 'user_id');
+    }
+
+    protected function casts(): array
+    {
+        return ['metadata' => 'array'];
     }
 }
 
