@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use LogicException;
@@ -21,16 +20,9 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 class HttpFilter
 {
     /**
-     * Regular expression to validate column names. Column names can contain
-     * alphanumeric characters and underscores (`_`), but can't start with a number.
+     * Characters accepted in URL column names before Laravel wraps the identifier.
      */
-    private const string VALID_COLUMN_NAME_REGEX = '/^(?![\d])[A-Za-z0-9_>-]*$/';
-
-    /**
-     * Allow JSON path segments and numeric array indexes in URL sorts.
-     */
-    private const string VALID_JSON_SELECTOR_REGEX =
-        '/\A[A-Za-z_-][A-Za-z0-9_-]*(?:->(?:[A-Za-z0-9_-]+|\[[0-9]+\])(?:\[[0-9]+\])*)+\z/';
+    private const string VALID_COLUMN_NAME_REGEX = '/\A[a-z_>-][a-z0-9_>-]*\z/i';
 
     /**
      * @var Request
@@ -111,11 +103,12 @@ class HttpFilter
      */
     public static function sanitize(string $column): string
     {
-        abort_unless(
-            preg_match(self::VALID_COLUMN_NAME_REGEX, $column) === 1
-                || preg_match(self::VALID_JSON_SELECTOR_REGEX, $column) === 1,
-            Response::HTTP_BAD_REQUEST,
-        );
+        // Laravel accepts numeric array indexes at the end of a JSON path segment.
+        $name = str_contains($column, '->')
+            ? preg_replace('/(?:\[\d+\])+(?=->|\z)/', '', $column)
+            : $column;
+
+        abort_unless(Str::isMatch(self::VALID_COLUMN_NAME_REGEX, $name), Response::HTTP_BAD_REQUEST);
 
         return $column;
     }
@@ -161,46 +154,64 @@ class HttpFilter
             static fn (string $sort, int|string $key): bool => is_string($key),
         );
 
-        $jsonColumns = $columns->map(ColumnSelector::json(...));
+        $columns = $columns->mapWithKeys(
+            static fn (string $property): array => [$property => ColumnSelector::json($property)],
+        );
 
-        $this->sorts->each(function (string $sort) use ($builder, $columns, $jsonColumns, $customSorts) {
+        foreach ($this->sorts as $sort) {
             $property = ltrim($sort, '-');
             $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
+
             $customSort = $customSorts->get($property);
 
             if ($customSort !== null) {
                 $this->applyCustomSort($builder, $customSort, $property, $direction);
 
-                return;
+                continue;
             }
 
-            $declared = $columns->containsStrict($property);
-            $relation = $declared ? ColumnSelector::relation($property) : null;
-
-            if ($relation !== null) {
-                [$name, $column] = $relation;
-                $this->applyRelationSort($builder, $name, $column, $direction);
-
-                return;
-            }
-
-            // Older URLs used dots for JSON paths.
-            $column = ColumnSelector::json($declared ? $property : str_replace('.', '->', $property));
-            $declared = $declared || $jsonColumns->containsStrict($column);
-
-            if (! $declared && ! $columns->containsStrict(Str::before($column, '->'))) {
-                return;
-            }
-
-            // Laravel handles extended syntax for explicitly declared selectors.
-            $column = $declared && preg_match(self::VALID_COLUMN_NAME_REGEX, $column) !== 1
-                ? $column
-                : static::sanitize($column);
-
-            $builder->orderBy($column, $direction);
-        });
+            $this->applyColumnSort($builder, $columns, $property, $direction);
+        }
 
         return $this;
+    }
+
+    /**
+     * @template TModel of Model
+     *
+     * @param Builder<TModel>               $query
+     * @param Collection<array-key, string> $columns
+     * @param 'asc'|'desc'                  $direction
+     */
+    private function applyColumnSort(
+        Builder $query,
+        Collection $columns,
+        string $property,
+        string $direction,
+    ): void {
+        $relation = $columns->has($property) ? ColumnSelector::relation($property) : null;
+
+        if ($relation !== null) {
+            [$name, $column] = $relation;
+            $this->applyRelationSort($query, $name, $column, $direction);
+
+            return;
+        }
+
+        // Match the declared spelling first. Older URLs used dots for JSON paths.
+        $column = $columns->get($property, fn () => ColumnSelector::json(str_replace('.', '->', $property)));
+        $declared = $columns->containsStrict($column);
+
+        if (! $declared && ! $columns->has(Str::before($column, '->'))) {
+            return;
+        }
+
+        // Explicit declarations may use quoted identifiers and literal JSON keys.
+        if (! $declared || Str::isMatch(self::VALID_COLUMN_NAME_REGEX, $column)) {
+            $column = static::sanitize($column);
+        }
+
+        $query->orderBy($column, $direction);
     }
 
     /**
@@ -236,7 +247,7 @@ class HttpFilter
      */
     private function applyCustomSort(Builder $query, string $sort, string $property, string $direction): void
     {
-        $handler = app()->make($sort);
+        $handler = resolve($sort);
 
         if (! $handler instanceof Sort) {
             throw new LogicException(sprintf('Sort handler [%s] must implement [%s].', $sort, Sort::class));
@@ -285,6 +296,6 @@ class HttpFilter
      */
     public function getFilter(string $property)
     {
-        return Arr::get($this->filters, $property);
+        return $this->filters->get($property, fn () => data_get($this->filters, $property));
     }
 }

@@ -7,7 +7,6 @@ namespace Orchid\Filters;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 abstract class BaseHttpEloquentFilter extends Filter
@@ -41,14 +40,46 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     public function getHttpValue(): mixed
     {
-        return Arr::get($this->request->array('filter'), $this->column);
+        return $this->request->collect('filter')
+            ->get($this->column, fn () => $this->request->input('filter.'.$this->column));
     }
 
     public function isApply(): bool
     {
-        return (in_array('filter.'.$this->column, $this->parameters() ?? [], true)
-            && Arr::has($this->request->array('filter'), $this->column))
+        return ($this->request->collect('filter')->has($this->column)
+            && in_array('filter.'.$this->column, $this->parameters() ?? [], true))
             || parent::isApply();
+    }
+
+    /**
+     * @template TModel of Model
+     *
+     * @param Builder<TModel>     $builder
+     * @param 'where'|'whereDate' $method
+     *
+     * @return Builder<TModel>
+     */
+    protected function applyRange(Builder $builder, string $from, string $to, string $method): Builder
+    {
+        $value = $this->getHttpValue();
+        $bounds = array_filter([
+            '>=' => $value[$from] ?? null,
+            '<=' => $value[$to] ?? null,
+        ], filled(...));
+
+        // An empty whereHas would exclude models without a related row.
+        if ($bounds === []) {
+            return $builder;
+        }
+
+        return $this->applyToColumn(
+            $builder,
+            static function (Builder $query, string $column) use ($bounds, $method): void {
+                foreach ($bounds as $operator => $bound) {
+                    $query->{$method}($column, $operator, $bound);
+                }
+            },
+        );
     }
 
     /**

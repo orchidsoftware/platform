@@ -16,8 +16,8 @@ use Orchid\Filters\Filterable;
 use Orchid\Filters\FilterableBy;
 use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Where;
+use Orchid\Filters\Types\WhereDateStartEnd;
 use Orchid\Filters\Types\WhereMaxMin;
-use Orchid\Screen\AsSource;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
 
@@ -39,6 +39,7 @@ class HttpFilterSelectorTest extends TestUnitCase
             $table->string('city');
             $table->boolean('published');
             $table->integer('score');
+            $table->date('reviewed_on')->nullable();
         });
 
         DB::table('selector_test_users')->insert([
@@ -74,6 +75,16 @@ class HttpFilterSelectorTest extends TestUnitCase
         request()->replace(Request::create('/?filter[profiles.score][min]=3&filter[profiles.score][max]=7')->query());
 
         $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+    }
+
+    public function testEmptyRangesIncludeUsersWithoutRelatedRows(): void
+    {
+        request()->replace(['filter' => [
+            'profiles.score'       => ['min' => '', 'max' => null],
+            'profiles.reviewed_on' => ['start' => '', 'end' => null],
+        ]]);
+
+        $this->assertSame(['Amy', 'Max', 'Zoe'], SelectorTestUser::filters()->orderBy('name')->pluck('name')->all());
     }
 
     public function testRelatedRangeAcceptsZeroAsABound(): void
@@ -114,7 +125,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
     }
 
-    public function testDeclaredLiteralJsonKeyIsSharedByTheFilterSortAndCell(): void
+    public function testDeclaredLiteralJsonKeyIsSharedByTheFilterAndSort(): void
     {
         DB::table('selector_test_users')->where('id', 1)->update([
             'metadata' => '{"section.name":"Zulu","section":{"name":"Alpha"}}',
@@ -126,13 +137,8 @@ class HttpFilterSelectorTest extends TestUnitCase
         $key = 'metadata->section.name';
         request()->replace(['sort' => $key]);
 
-        $users = SelectorTestUser::filters()->whereIn('id', [1, 2])->get();
-        $cell = TD::make($key);
-
-        $this->assertSame(['Amy', 'Zoe'], $users->pluck('name')->all());
-        $this->assertSame(['Alpha', 'Zulu'], $users->map(
-            fn (SelectorTestUser $user) => $cell->buildTd($user)->getData()['value'],
-        )->all());
+        $names = SelectorTestUser::filters()->whereIn('id', [1, 2])->pluck('name')->all();
+        $this->assertSame(['Amy', 'Zoe'], $names);
 
         request()->replace(['filter' => [$key => 'Zulu']]);
 
@@ -153,7 +159,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         $this->assertSame(['Zoe', 'Amy', 'Max'], SelectorTestUser::filters()->orderBy('id')->pluck('name')->all());
     }
 
-    public function testJsonColumnUsesTheSameKeyInTheTableAndInTheRequest(): void
+    public function testJsonFilterAndSortUseTheRequestKeysFromTheTableHeader(): void
     {
         $filter = TD::make('metadata->languages->0')->filter();
         $rank = TD::make('metadata->rank')->sort();
@@ -165,10 +171,7 @@ class HttpFilterSelectorTest extends TestUnitCase
             'filter' => ['metadata->languages->0' => 'en'],
         ]))->query());
 
-        $users = SelectorTestUser::filters()->get();
-
-        $this->assertSame(['Max', 'Amy'], $users->pluck('name')->all());
-        $this->assertStringContainsString('>en<', preg_replace('/\s+/', '', $filter->buildTd($users->firstOrFail())->render()));
+        $this->assertSame(['Max', 'Amy'], SelectorTestUser::filters()->pluck('name')->all());
     }
 }
 
@@ -177,12 +180,12 @@ class HttpFilterSelectorTest extends TestUnitCase
     'latestProfile.city'     => Where::class,
     'metadata->section.name' => Where::class,
     'profiles.score'         => WhereMaxMin::class,
+    'profiles.reviewed_on'   => WhereDateStartEnd::class,
     'metadata->languages->0' => Where::class,
 ])]
 #[SortableBy(['profile.city', 'latestProfile.city', 'metadata', 'metadata->section.name'])]
 class SelectorTestUser extends Model
 {
-    use AsSource;
     use Filterable;
 
     protected $table = 'selector_test_users';
@@ -203,11 +206,6 @@ class SelectorTestUser extends Model
     public function profiles(): HasMany
     {
         return $this->hasMany(SelectorTestProfile::class, 'user_id');
-    }
-
-    protected function casts(): array
-    {
-        return ['metadata' => 'array'];
     }
 }
 

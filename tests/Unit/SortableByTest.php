@@ -154,6 +154,15 @@ class SortableByTest extends TestUnitCase
         JsonColumnSortableTestRow::filters();
     }
 
+    public function testJsonArrayIndexMustEndItsPathSegment(): void
+    {
+        request()->merge(['sort' => 'metadata->scores[0]extra']);
+
+        $this->expectException(HttpException::class);
+
+        JsonColumnSortableTestRow::filters();
+    }
+
     public function testDottedArrayIndexDoesNotAllowAnUndeclaredColumn(): void
     {
         request()->merge(['sort' => 'unlisted.scores.0']);
@@ -173,6 +182,24 @@ class SortableByTest extends TestUnitCase
             ->all();
 
         $this->assertSame(['Alpha', 'Beta'], $names);
+    }
+
+    public function testDeclaredJsonSortUsesTheInjectedHttpFilter(): void
+    {
+        DB::table('sortable_test_rows')->insert([
+            'name'          => 'Gamma',
+            'ordering_name' => 'Aaron',
+            'metadata'      => '{"rank":3}',
+        ]);
+
+        request()->merge(['sort' => 'metadata->rank']);
+
+        $names = SortableTestRow::filters(httpFilter: new OrderingNameHttpFilter)
+            ->defaultSort('id', 'desc')
+            ->pluck('name')
+            ->all();
+
+        $this->assertSame(['Gamma', 'Beta', 'Alpha'], $names);
     }
 
     public function testCustomSorterReceivesTheConfiguredPropertyAndDirection(): void
@@ -237,7 +264,11 @@ final class OrderingNameHttpFilter extends HttpFilter
 {
     public static function sanitize(string $column): string
     {
-        return $column === 'name' ? 'ordering_name' : parent::sanitize($column);
+        return match ($column) {
+            'name'           => 'ordering_name',
+            'metadata->rank' => 'ordering_name',
+            default          => parent::sanitize($column),
+        };
     }
 }
 
