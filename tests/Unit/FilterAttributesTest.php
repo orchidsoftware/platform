@@ -186,9 +186,12 @@ class CustomSortModel extends UnconfiguredFilterModel {}
 
 final class ReverseSort implements Sort
 {
-    /** @param Builder<covariant Model> $query */
-    public function __invoke(Builder $query, bool $descending, string $property): void
+    /**
+     * @param Builder<covariant Model> $query
+     * @param 'asc'|'desc'             $direction
+     */
+    public function __invoke(Builder $query, string $property, string $direction): void
     {
-        $query->orderBy($property, $descending ? 'asc' : 'desc');
+        $query->orderBy($property, $direction === 'desc' ? 'asc' : 'desc');
     }
 }

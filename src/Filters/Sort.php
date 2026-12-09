@@ -13,6 +13,7 @@ interface Sort
      * Apply ordering for the requested property.
      *
      * @param Builder<covariant Model> $query
+     * @param 'asc'|'desc'             $direction
      */
-    public function __invoke(Builder $query, bool $descending, string $property): void;
+    public function __invoke(Builder $query, string $property, string $direction): void;
 }
