@@ -18,7 +18,7 @@ use Orchid\Filters\AllowedFilters;
 use Orchid\Filters\AllowedSorts;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
-use Orchid\Platform\Concerns\Sortable;
+use Orchid\Platform\Concerns\HasManualOrder;
 use Orchid\Platform\Database\Factories\AttachmentFactory;
 use Orchid\Platform\Models\User;
 use Orchid\Screen\AsSource;
@@ -50,7 +50,7 @@ class Attachment extends Model
     /**
      * @use HasFactory<AttachmentFactory>
      */
-    use AsSource, Filterable, HasFactory, HasUuids, Sortable;
+    use AsSource, Filterable, HasFactory, HasManualOrder, HasUuids;
 
     protected $fillable = [
         'name',

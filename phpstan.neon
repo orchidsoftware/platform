@@ -52,7 +52,7 @@ parameters:
             paths:
                 - tests/Unit/AttachmentTest.php
                 - tests/Unit/PermissionTest.php
-                - tests/Unit/SortableTest.php
+                - tests/Unit/HasManualOrderTest.php
         # make() deliberately forwards arbitrary arguments to subclass constructors.
         -
             identifier: new.static

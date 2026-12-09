@@ -7,7 +7,7 @@ namespace Orchid\Platform\Concerns;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 
-trait Sortable
+trait HasManualOrder
 {
     /**
      * Get the column name for sorting.
