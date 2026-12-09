@@ -194,25 +194,9 @@ abstract class Cell
      */
     protected function getContent(object $source): mixed
     {
-        $segments = explode('->', $this->name);
-        $attribute = array_shift($segments);
-        $read = static fn (string $key) => method_exists($source, 'getContent')
-            ? $source->getContent($key)
-            : data_get($source, $key);
-
-        if ($segments === []) {
-            return $read($attribute);
-        }
-
-        $nested = static fn () => data_get($read($attribute), $segments);
-
-        return match (true) {
-            $source instanceof Repository => $source->getContent($this->name, $nested),
-            $source instanceof Model      => $source->hasAttribute($this->name)
-                ? $read($this->name)
-                : $nested(),
-            default => $read($this->name) ?? $nested(),
-        };
+        return method_exists($source, 'getContent')
+            ? $source->getContent($this->name)
+            : data_get($source, $this->name);
     }
 
     /**
