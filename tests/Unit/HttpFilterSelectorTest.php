@@ -57,20 +57,17 @@ class HttpFilterSelectorTest extends TestUnitCase
 
     public function testRelatedFilterUsesTheFormKeyAndRespectsTheRelationConstraint(): void
     {
-        request()->replace(Request::create('/?filter[profile.city]=Lyon')->query());
+        request()->replace(Request::create('/?filter[profile.city]=Lyon&filter[profile][city]=Paris')->query());
 
         $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+
+        request()->replace(Request::create('/?filter[profile][city]=Paris')->query());
+
+        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
 
         request()->replace(Request::create('/?filter[profile.city]=Berlin')->query());
 
         $this->assertSame([], SelectorTestUser::filters()->pluck('name')->all());
-    }
-
-    public function testNestedKeysDoNotActivateARelatedFilter(): void
-    {
-        request()->replace(Request::create('/?filter[profile][city]=Paris')->query());
-
-        $this->assertSame(3, SelectorTestUser::filters()->count());
     }
 
     public function testRelatedRangeRequiresBothBoundsOnTheSameRecord(): void

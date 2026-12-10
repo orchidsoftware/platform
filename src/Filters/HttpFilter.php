@@ -290,12 +290,12 @@ class HttpFilter
     }
 
     /**
-     * Read a filter value by its exact key.
+     * Read a filter value by key, with dot notation for nested values.
      *
      * @return mixed
      */
     public function getFilter(string $property)
     {
-        return $this->filters->get($property);
+        return $this->filters->get($property, fn () => data_get($this->filters, $property));
     }
 }
