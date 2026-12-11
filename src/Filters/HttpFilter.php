@@ -186,7 +186,9 @@ class HttpFilter
         );
 
         $columns = $columns->mapWithKeys(
-            static fn (string $property): array => [$property => ColumnSelector::json($property)],
+            static fn (string $property): array => [
+                $property => ColumnPath::normalizeJsonPath($property),
+            ],
         );
 
         foreach ($sorts as $property => $direction) {
@@ -223,7 +225,7 @@ class HttpFilter
 
         if ($column === null) {
             // Older URLs used dots for JSON paths. Never interpret them as undeclared relations.
-            $column = ColumnSelector::json(str_replace('.', '->', $property));
+            $column = ColumnPath::normalizeJsonPath(str_replace('.', '->', $property));
 
             if (! $columns->containsStrict($column) && ! $columns->has(Str::before($column, '->'))) {
                 return;
@@ -234,10 +236,10 @@ class HttpFilter
             return;
         }
 
-        $selector = ColumnSelector::related($property);
+        $path = ColumnPath::parseRelation($property);
 
-        if ($selector !== null) {
-            $this->applyRelationSort($query, $selector, $direction);
+        if ($path !== null) {
+            $this->applyRelationSort($query, $path, $direction);
 
             return;
         }
@@ -256,9 +258,9 @@ class HttpFilter
      * @param Builder<TModel> $query
      * @param 'asc'|'desc'    $direction
      */
-    private function applyRelationSort(Builder $query, ColumnSelector $selector, string $direction): void
+    private function applyRelationSort(Builder $query, ColumnPath $path, string $direction): void
     {
-        $name = $selector->relation;
+        $name = $path->relation;
         $relation = $query->getModel()->isRelation($name) ? $query->getRelation($name) : null;
         $sortable = $relation instanceof HasOne
             || ($relation instanceof BelongsTo && ! $relation instanceof MorphTo);
@@ -267,7 +269,7 @@ class HttpFilter
             throw new LogicException(sprintf(
                 'Sort [%s.%s] requires a HasOne or BelongsTo relationship or a custom sorter.',
                 $name,
-                $selector->column,
+                $path->column,
             ));
         }
 
@@ -275,7 +277,7 @@ class HttpFilter
             ->mergeConstraintsFrom($relation->getQuery());
 
         $this->copyRelationOrder($related, $relation->getBaseQuery());
-        $column = $related->qualifyColumn($selector->column);
+        $column = $related->qualifyColumn($path->column);
 
         $query->orderBy($related->select($column)->limit(1), $direction);
     }

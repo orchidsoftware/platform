@@ -11,13 +11,13 @@ use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\HttpFilter;
-use Orchid\Filters\Types\Ilike;
+use Orchid\Filters\Types\ILike;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereBetween;
-use Orchid\Filters\Types\WhereDateStartEnd;
+use Orchid\Filters\Types\WhereDateBetween;
 use Orchid\Filters\Types\WhereIn;
-use Orchid\Filters\Types\WhereMaxMin;
+use Orchid\Filters\Types\WhereMinMax;
 use Orchid\Screen\Layouts\Selection;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -113,7 +113,7 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame(['%Laravel%'], $query->getBindings());
     }
 
-    public function testIlikeMatchesPartOfTheSummaryIgnoringCase(): void
+    public function testILikeMatchesPartOfTheSummaryIgnoringCase(): void
     {
         request()->replace(['filter' => ['summary' => 'orchid']]);
 
@@ -490,11 +490,11 @@ class HttpFilterTest extends TestUnitCase
 #[FilterableBy([
     'author_id'    => Where::class,
     'title'        => Like::class,
-    'summary'      => Ilike::class,
+    'summary'      => ILike::class,
     'status'       => WhereIn::class,
     'views'        => WhereBetween::class,
-    'score'        => WhereMaxMin::class,
-    'published_at' => WhereDateStartEnd::class,
+    'score'        => WhereMinMax::class,
+    'published_at' => WhereDateBetween::class,
 ])]
 #[SortableBy(['title', 'metadata'])]
 class FilteredPost extends Model

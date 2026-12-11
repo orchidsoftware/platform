@@ -16,7 +16,7 @@ use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
-use Orchid\Filters\Types\WhereDateStartEnd;
+use Orchid\Filters\Types\WhereDateBetween;
 use Orchid\Metrics\Chartable;
 use Orchid\Platform\Database\Factories\UserFactory;
 use Orchid\Presenter\Presentable;
@@ -43,8 +43,8 @@ use Orchid\Support\Facades\Orchid;
     'id'         => Where::class,
     'name'       => Like::class,
     'email'      => Like::class,
-    'updated_at' => WhereDateStartEnd::class,
-    'created_at' => WhereDateStartEnd::class,
+    'updated_at' => WhereDateBetween::class,
+    'created_at' => WhereDateBetween::class,
 ])]
 #[SortableBy([
     'id',

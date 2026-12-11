@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class WhereMaxMin extends BaseHttpEloquentFilter
+class WhereMinMax extends ColumnFilter
 {
     /**
      * Apply the submitted minimum and maximum bounds when present.

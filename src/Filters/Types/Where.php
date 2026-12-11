@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class Where extends BaseHttpEloquentFilter
+class Where extends ColumnFilter
 {
     /**
      * Apply an equality condition using the submitted filter value.

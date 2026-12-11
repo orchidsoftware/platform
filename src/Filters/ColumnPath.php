@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 /**
  * @internal
  */
-final readonly class ColumnSelector
+final readonly class ColumnPath
 {
     private function __construct(
         public string $relation,
@@ -19,7 +19,7 @@ final readonly class ColumnSelector
     /**
      * Only dots before the first JSON selector separate relationships.
      */
-    public static function related(string $selector): ?self
+    public static function parseRelation(string $selector): ?self
     {
         $column = Str::before($selector, '->');
 
@@ -29,13 +29,13 @@ final readonly class ColumnSelector
 
         $relation = Str::beforeLast($column, '.');
 
-        return new self($relation, self::json(Str::after($selector, $relation.'.')));
+        return new self($relation, self::normalizeJsonPath(Str::after($selector, $relation.'.')));
     }
 
     /**
      * Convert numeric path segments to Laravel array indexes, e.g. scores->items->0 to scores->items[0].
      */
-    public static function json(string $selector): string
+    public static function normalizeJsonPath(string $selector): string
     {
         if (! str_contains($selector, '->')) {
             return $selector;

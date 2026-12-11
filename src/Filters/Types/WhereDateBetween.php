@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class WhereDateStartEnd extends BaseHttpEloquentFilter
+class WhereDateBetween extends ColumnFilter
 {
     public function run(Builder $builder): Builder
     {

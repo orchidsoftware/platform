@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
-abstract class BaseHttpEloquentFilter extends Filter
+abstract class ColumnFilter extends Filter
 {
     /**
      * Constructor that initializes the filter with the specified column.
@@ -94,18 +94,18 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     protected function applyToColumn(Builder $builder, Closure $filter): Builder
     {
-        $selector = ColumnSelector::related($this->column);
+        $path = ColumnPath::parseRelation($this->column);
 
         // A qualified SQL column may also contain a dot.
-        if ($selector === null || ! $builder->getModel()->isRelation(Str::before($selector->relation, '.'))) {
-            $filter($builder, ColumnSelector::json($this->column));
+        if ($path === null || ! $builder->getModel()->isRelation(Str::before($path->relation, '.'))) {
+            $filter($builder, ColumnPath::normalizeJsonPath($this->column));
 
             return $builder;
         }
 
         return $builder->whereHas(
-            $selector->relation,
-            fn (Builder $related) => $filter($related, $related->qualifyColumn($selector->column)),
+            $path->relation,
+            fn (Builder $related) => $filter($related, $related->qualifyColumn($path->column)),
         );
     }
 }

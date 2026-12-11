@@ -16,8 +16,8 @@ use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Where;
-use Orchid\Filters\Types\WhereDateStartEnd;
-use Orchid\Filters\Types\WhereMaxMin;
+use Orchid\Filters\Types\WhereDateBetween;
+use Orchid\Filters\Types\WhereMinMax;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -326,8 +326,8 @@ class HttpFilterSelectorTest extends TestUnitCase
     'profile.city'           => Where::class,
     'latestProfile.city'     => Where::class,
     'metadata->section.name' => Where::class,
-    'profiles.score'         => WhereMaxMin::class,
-    'profiles.reviewed_on'   => WhereDateStartEnd::class,
+    'profiles.score'         => WhereMinMax::class,
+    'profiles.reviewed_on'   => WhereDateBetween::class,
     'metadata->languages->0' => Where::class,
 ])]
 #[SortableBy([

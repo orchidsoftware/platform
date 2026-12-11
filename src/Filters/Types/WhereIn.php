@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class WhereIn extends BaseHttpEloquentFilter
+class WhereIn extends ColumnFilter
 {
     /**
      * Constrain the column to an array or comma-separated list of values.
