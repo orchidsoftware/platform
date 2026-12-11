@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Orchid\Filters;
+namespace Orchid\Filters\Attributes;
 
 use Attribute;
 

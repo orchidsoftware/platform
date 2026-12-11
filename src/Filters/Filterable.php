@@ -7,6 +7,8 @@ namespace Orchid\Filters;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Screen\Layouts\Selection;
 use ReflectionClass;
 

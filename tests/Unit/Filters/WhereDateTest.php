@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Orchid\Tests\Unit\Filters;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Filterable;
-use Orchid\Filters\FilterableBy;
 use Orchid\Filters\Types\WhereDate;
 use Orchid\Tests\TestUnitCase;
 
