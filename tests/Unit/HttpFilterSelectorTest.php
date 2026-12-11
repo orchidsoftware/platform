@@ -149,9 +149,24 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['sort' => 'orderedProfile.city']);
 
-        $users = SelectorTestUser::with('orderedProfile')->has('orderedProfile')->filters()->get();
+        $query = SelectorTestUser::with('orderedProfile')->has('orderedProfile')->filters();
 
-        $this->assertSame(['Lyon', 'Paris'], $users->pluck('orderedProfile.city')->all());
+        $this->assertSame(['Paris'], $query->getBindings());
+        $this->assertSame(['Lyon', 'Paris'], $query->get()->pluck('orderedProfile.city')->all());
+    }
+
+    public function testSelfRelationSortAppliesQualifiedConditionsToTheRelatedRow(): void
+    {
+        DB::table('selector_test_profiles')->insert([
+            ['user_id' => 1, 'city' => 'Athens', 'published' => true, 'score' => 4],
+            ['user_id' => 1, 'city' => 'Vienna', 'published' => false, 'score' => 6],
+        ]);
+
+        request()->replace(['sort' => 'publishedSibling.city']);
+
+        $profiles = SelectorTestProfile::with('publishedSibling')->filters()->get();
+
+        $this->assertSame(['Athens', 'Athens', 'Athens', 'Athens', 'Lyon'], $profiles->pluck('publishedSibling.city')->all());
     }
 
     public function testBelongsToSortUsesTheRelatedColumn(): void
@@ -202,7 +217,9 @@ class SelectorTestUser extends Model
     /** @return HasOne<SelectorTestProfile, $this> */
     public function orderedProfile(): HasOne
     {
-        return $this->hasOne(SelectorTestProfile::class, 'user_id')->latest('id');
+        return $this->hasOne(SelectorTestProfile::class, 'user_id')
+            ->orderByRaw('city = ? desc', ['Paris'])
+            ->latest('id');
     }
 
     /** @return HasOne<SelectorTestProfile, $this> */
@@ -224,12 +241,20 @@ class SelectorTestUser extends Model
     }
 }
 
-#[SortableBy(['user.name'])]
+#[SortableBy(['user.name', 'publishedSibling.city'])]
 class SelectorTestProfile extends Model
 {
     use Filterable;
 
     protected $table = 'selector_test_profiles';
+
+    /** @return HasOne<SelectorTestProfile, $this> */
+    public function publishedSibling(): HasOne
+    {
+        return $this->hasOne(self::class, 'user_id', 'user_id')
+            ->where('selector_test_profiles.published', true)
+            ->latest('selector_test_profiles.id');
+    }
 
     /** @return BelongsTo<SelectorTestUser, $this> */
     public function user(): BelongsTo

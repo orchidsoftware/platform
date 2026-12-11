@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -222,10 +223,34 @@ class HttpFilter
             ));
         }
 
-        $related = $relation->getRelationExistenceQuery($relation->getQuery(), $query);
+        $related = $relation->getRelationExistenceQuery($relation->getRelated()->newQuery(), $query)
+            ->mergeConstraintsFrom($relation->getQuery());
+
+        $this->copyRelationOrder($related, $relation->getBaseQuery());
         $column = $related->qualifyColumn(ColumnSelector::json($column));
 
         $query->orderBy($related->select($column)->limit(1), $direction);
+    }
+
+    /**
+     * Like mergeConstraintsFrom, qualify columns against the alias Laravel assigns to self-relations.
+     *
+     * @param Builder<covariant Model> $related
+     */
+    private function copyRelationOrder(Builder $related, QueryBuilder $source): void
+    {
+        $from = $source->from;
+        $to = $related->getModel()->getTable();
+
+        foreach ($source->orders ?? [] as $order) {
+            if (is_string($from) && $from !== $to && is_string($order['column'] ?? null)) {
+                $order['column'] = Str::replaceStart($from.'.', $to.'.', $order['column']);
+            }
+
+            $related->getQuery()->orders[] = $order;
+        }
+
+        $related->getQuery()->addBinding($source->getRawBindings()['order'], 'order');
     }
 
     /**
