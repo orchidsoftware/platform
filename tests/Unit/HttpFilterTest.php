@@ -18,6 +18,7 @@ use Orchid\Filters\Types\WhereBetween;
 use Orchid\Filters\Types\WhereDateStartEnd;
 use Orchid\Filters\Types\WhereIn;
 use Orchid\Filters\Types\WhereMaxMin;
+use Orchid\Screen\Layouts\Selection;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -308,21 +309,96 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame([2], $query->getBindings());
     }
 
-    public function testJsonRequestKeepsTheOriginalFilterWhenBuildingTheQuery(): void
+    public function testFiltersAndSortsUseTheCurrentJsonInput(): void
     {
         $request = Request::create(
             '/',
             'POST',
             server: ['CONTENT_TYPE' => 'application/json'],
-            content: '{"filter":{"author_id":0}}',
+            content: '{"filter":{"author_id":0},"sort":"-title"}',
         );
+
         $filter = new HttpFilter($request);
 
-        $request->replace(['filter' => ['author_id' => 42]]);
+        $this->assertSame(0, $filter->getFilter('author_id'));
+        $this->assertSame('desc', $filter->getSort('title'));
+
+        $request->replace([
+            'filter' => ['author_id' => 42],
+            'sort'   => 'title',
+        ]);
+
         $query = FilteredPost::filters(httpFilter: $filter);
 
-        $this->assertSame(0, $filter->getFilter('author_id'));
-        $this->assertSame([0], $query->getBindings());
+        $this->assertSame(
+            'select * from "posts" where "author_id" = ? order by "title" asc',
+            $query->toSql(),
+        );
+
+        $this->assertSame([42], $query->getBindings());
+        $this->assertSame(42, $filter->getFilter('author_id'));
+        $this->assertSame('asc', $filter->getSort('title'));
+        $this->assertSame('-title', $filter->revertSort('title'));
+    }
+
+    public function testReusingTheFilterAfterRemovingTheSortRestoresTheDefaultOrder(): void
+    {
+        request()->replace(['sort' => '-title']);
+        $filter = new HttpFilter;
+
+        $first = FilteredPost::filters(httpFilter: $filter)->defaultSort('id');
+
+        request()->replace([]);
+
+        $second = FilteredPost::filters(httpFilter: $filter)->defaultSort('id');
+
+        $this->assertFalse($filter->isSort('title'));
+        $this->assertSame('select * from "posts" order by "title" desc', $first->toSql());
+        $this->assertSame('select * from "posts" order by "id" asc', $second->toSql());
+    }
+
+    public function testColumnAndCustomFiltersReadTheSameRequest(): void
+    {
+        $request = new Request(['filter' => ['author_id' => 42]]);
+        $filter = new HttpFilter($request);
+
+        $request->headers->set('X-Locale', 'fr');
+
+        $query = FilteredPost::filters([PostLocaleFilter::class], $filter);
+
+        $this->assertSame([42, 'fr'], $query->getBindings());
+    }
+
+    public function testAnInjectedRequestDoesNotLeakIntoTheNextUseOfAFilter(): void
+    {
+        $locale = new PostLocaleFilter;
+        $locale->request = Request::create('/', server: ['HTTP_X_LOCALE' => 'de']);
+
+        $request = Request::create('/', server: ['HTTP_X_LOCALE' => 'fr']);
+
+        $first = FilteredPost::filters([$locale], new HttpFilter($request));
+        $second = FilteredPost::filtersApply([$locale]);
+
+        $this->assertSame(['fr'], $first->getBindings());
+        $this->assertSame(['de'], $second->getBindings());
+    }
+
+    public function testSelectionFiltersReadTheInjectedRequest(): void
+    {
+        $request = new Request;
+        $request->headers->set('X-Locale', 'fr');
+
+        $selection = new class extends Selection
+        {
+            public function filters(): iterable
+            {
+                return [new PostLocaleFilter];
+            }
+        };
+
+        $query = FilteredPost::filters($selection, new HttpFilter($request));
+
+        $this->assertSame(['fr'], $query->getBindings());
     }
 
     public function testNullFiltersAreIgnored(): void
@@ -348,14 +424,14 @@ class HttpFilterTest extends TestUnitCase
         $this->assertNull($city->getHttpValue());
     }
 
-    public function testHttpFilterKeepsTheValuesFromTheOriginalRequest(): void
+    public function testFilterReadsTheUpdatedDottedKey(): void
     {
         $request = new Request(['filter' => ['profile' => ['city' => 'Paris']]]);
         $filter = new HttpFilter($request);
 
         $request->replace(['filter' => ['profile.city' => 'Lyon']]);
 
-        $this->assertSame('Paris', $filter->getFilter('profile.city'));
+        $this->assertSame('Lyon', $filter->getFilter('profile.city'));
     }
 
     #[TestWith(['title', 'asc'])]
@@ -438,5 +514,18 @@ class FilteredUser extends Model
     public function posts(): HasMany
     {
         return $this->hasMany(FilteredPost::class, 'author_id');
+    }
+}
+
+class PostLocaleFilter extends Where
+{
+    public function __construct()
+    {
+        parent::__construct('locale');
+    }
+
+    public function getHttpValue(): mixed
+    {
+        return $this->request->header('X-Locale');
     }
 }

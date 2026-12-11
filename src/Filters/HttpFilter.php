@@ -32,13 +32,6 @@ class HttpFilter
     protected Request $request;
 
     /**
-     * Sort directions in the order requested by the client.
-     *
-     * @var Collection<array-key, 'asc'|'desc'>
-     */
-    protected Collection $sorts;
-
-    /**
      * Filters and sorts allowed by the model.
      *
      * @var Collection<string, Collection<array-key, string>>
@@ -48,19 +41,24 @@ class HttpFilter
     /** @var Collection<string, Collection<int|string, string>>|null */
     private ?Collection $overrides = null;
 
-    /**
-     * Capture the current request unless the caller supplies one.
-     */
     public function __construct(?Request $request = null)
     {
-        $this->request = ($request ?? request())->duplicate();
+        $this->request = $request ?? request();
+    }
 
-        // Symfony duplicates the query and form bags, but Laravel keeps its JSON input separately.
-        if ($this->request->isJson()) {
-            $this->request->setJson(clone $this->request->json());
-        }
+    public function request(): Request
+    {
+        return $this->request;
+    }
 
-        $this->sorts = collect();
+    /**
+     * Read the requested order when applying the query or rendering a table header.
+     *
+     * @return Collection<array-key, 'asc'|'desc'>
+     */
+    private function requestedSorts(): Collection
+    {
+        $sorts = collect();
 
         // Reassigning a key preserves its first position and uses its last direction.
         foreach ($this->request->collect('sort') as $sort) {
@@ -68,8 +66,10 @@ class HttpFilter
                 continue;
             }
 
-            $this->sorts->put(ltrim($sort, '-'), str_starts_with($sort, '-') ? 'desc' : 'asc');
+            $sorts->put(ltrim($sort, '-'), str_starts_with($sort, '-') ? 'desc' : 'asc');
         }
+
+        return $sorts;
     }
 
     /**
@@ -153,15 +153,12 @@ class HttpFilter
             return $this;
         }
 
-        $filters = $allowedFilters->map(function ($filter, string $column) {
-            $instance = app()->make($filter, ['column' => $column]);
-            $instance->request = $this->request;
-
-            return $instance;
-        });
+        $filters = $allowedFilters->map(
+            static fn ($filter, string $column) => app()->make($filter, ['column' => $column]),
+        );
 
         // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
-        $builder->filtersApply($filters);
+        $builder->filtersApply($filters, $this->request);
 
         return $this;
     }
@@ -178,8 +175,9 @@ class HttpFilter
     protected function addSortsToQuery(Builder $builder)
     {
         $allowedSorts = $this->options->get('allowedSorts');
+        $sorts = $this->requestedSorts();
 
-        if ($this->sorts->isEmpty() || $allowedSorts->isEmpty()) {
+        if ($sorts->isEmpty() || $allowedSorts->isEmpty()) {
             return $this;
         }
 
@@ -191,7 +189,7 @@ class HttpFilter
             static fn (string $property): array => [$property => ColumnSelector::json($property)],
         );
 
-        foreach ($this->sorts as $property => $direction) {
+        foreach ($sorts as $property => $direction) {
             $property = (string) $property;
             $customSort = $customSorts->get($property);
 
@@ -312,7 +310,9 @@ class HttpFilter
      */
     public function isSort(?string $property = null): bool
     {
-        return $property === null ? $this->sorts->isEmpty() : $this->sorts->has($property);
+        $sorts = $this->requestedSorts();
+
+        return $property === null ? $sorts->isEmpty() : $sorts->has($property);
     }
 
     /**
@@ -330,7 +330,7 @@ class HttpFilter
      */
     public function getSort(string $property): string
     {
-        return $this->sorts->get($property, 'desc');
+        return $this->requestedSorts()->get($property, 'desc');
     }
 
     /**

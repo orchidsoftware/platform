@@ -6,6 +6,7 @@ namespace Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
@@ -23,11 +24,23 @@ trait Filterable
      * @return Builder<static>
      */
     #[Scope]
-    protected function filtersApply(Builder $query, iterable $filters = []): Builder
-    {
+    protected function filtersApply(
+        Builder $query,
+        iterable $filters = [],
+        ?Request $request = null,
+    ): Builder {
         foreach ($filters as $filter) {
             $filter = is_string($filter) ? resolve($filter) : $filter;
-            $query = $filter->filter($query);
+
+            // A caller may reuse the same filter instance with a different request.
+            $original = $filter->request;
+            $filter->request = $request ?? $original;
+
+            try {
+                $query = $filter->filter($query);
+            } finally {
+                $filter->request = $original;
+            }
         }
 
         return $query;
@@ -42,12 +55,15 @@ trait Filterable
      * @return Builder<static>
      */
     #[Scope]
-    protected function filtersApplySelection(Builder $query, $class): Builder
-    {
+    protected function filtersApplySelection(
+        Builder $query,
+        $class,
+        ?Request $request = null,
+    ): Builder {
         /** @var Selection $selection */
         $selection = is_object($class) ? $class : resolve($class);
 
-        return $this->filtersApply($query, $selection->filters());
+        return $this->filtersApply($query, $selection->filters(), $request);
     }
 
     /**
@@ -66,17 +82,16 @@ trait Filterable
         ?array $filterableBy = null,
         ?array $sortableBy = null,
     ): Builder {
-        ($httpFilter ?? new HttpFilter)
-            ->withOptions($filterableBy, $sortableBy)
-            ->build($builder);
+        $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy);
+        $httpFilter->build($builder);
 
         if ($kit === null) {
             return $builder;
         }
 
         return is_iterable($kit)
-            ? $this->filtersApply($builder, $kit)
-            : $this->filtersApplySelection($builder, $kit);
+            ? $this->filtersApply($builder, $kit, $httpFilter->request())
+            : $this->filtersApplySelection($builder, $kit, $httpFilter->request());
     }
 
     /**
