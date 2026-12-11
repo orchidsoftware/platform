@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\FilterableBy;
-use Orchid\Filters\Sort;
 use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
@@ -185,7 +184,7 @@ class EmptyFilterOptionsModel extends AttributedFilterModel {}
 #[SortableBy(['id', 'name' => ReverseSort::class])]
 class CustomSortModel extends UnconfiguredFilterModel {}
 
-final class ReverseSort implements Sort
+final class ReverseSort
 {
     /**
      * @param Builder<covariant Model> $query

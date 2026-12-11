@@ -13,7 +13,9 @@ use Attribute;
 final readonly class SortableBy
 {
     /**
-     * List sortable columns, relationship paths, and JSON selectors, or map keys to custom sorts.
+     * List sortable columns, relationship paths and JSON selectors.
+     * Map a key to an invokable class to customize its order.
+     * The handler receives the Eloquent builder, the key and the direction (asc or desc).
      *
      * @param array<int|string, string> $columns
      */

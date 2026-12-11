@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\HttpFilter;
-use Orchid\Filters\Sort;
 use Orchid\Filters\SortableBy;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -300,7 +299,7 @@ final class OrderingNameHttpFilter extends HttpFilter
     }
 }
 
-final class DeclaredColumnSort implements Sort
+final class DeclaredColumnSort
 {
     /**
      * @param Builder<covariant Model> $query
@@ -312,7 +311,7 @@ final class DeclaredColumnSort implements Sort
     }
 }
 
-final class ProfileCitySort implements Sort
+final class ProfileCitySort
 {
     /**
      * @param Builder<covariant Model> $query
