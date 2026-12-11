@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchid\Tests\Unit;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
@@ -23,6 +24,84 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class HttpFilterTest extends TestUnitCase
 {
+    public function testComputedColumnCanBeSortedLocally(): void
+    {
+        request()->replace([
+            'sort' => '-posts_count',
+        ]);
+
+        $query = FilteredUser::query()
+            ->withCount('posts')
+            ->filters(
+                sortableBy: ['posts_count'],
+            );
+
+        $this->assertStringContainsString(
+            'order by "posts_count" desc',
+            $query->toSql(),
+        );
+    }
+
+    public function testLocalFiltersReplaceModelFiltersButKeepModelSorts(): void
+    {
+        request()->replace([
+            'filter' => ['title' => 'Orchid', 'author_id' => 42],
+            'sort'   => '-title',
+        ]);
+
+        $query = FilteredPost::filters(
+            filterableBy: ['title' => Where::class],
+        );
+
+        $this->assertSame(
+            'select * from "posts" where "title" = ? order by "title" desc',
+            $query->toSql(),
+        );
+
+        $this->assertSame(['Orchid'], $query->getBindings());
+    }
+
+    public function testLocalSortsAreLimitedToOneQuery(): void
+    {
+        $filter = new HttpFilter(new Request([
+            'filter' => ['author_id' => 42],
+            'sort'   => ['title', '-views'],
+        ]));
+
+        $local = FilteredPost::filters(
+            httpFilter: $filter,
+            sortableBy: ['views'],
+        );
+
+        $ordinary = FilteredPost::filters(httpFilter: $filter);
+
+        $this->assertSame(
+            'select * from "posts" where "author_id" = ? order by "views" desc',
+            $local->toSql(),
+        );
+
+        $this->assertSame(
+            'select * from "posts" where "author_id" = ? order by "title" asc',
+            $ordinary->toSql(),
+        );
+    }
+
+    public function testEmptyListsDisableModelFiltersAndSorts(): void
+    {
+        request()->replace([
+            'filter' => ['title' => 'Orchid'],
+            'sort'   => '-title',
+        ]);
+
+        $query = FilteredPost::filters(
+            filterableBy: [],
+            sortableBy: [],
+        );
+
+        $this->assertSame('select * from "posts"', $query->toSql());
+        $this->assertSame([], $query->getBindings());
+    }
+
     public function testLikeMatchesPartOfTheTitle(): void
     {
         request()->replace(['filter' => ['title' => 'Laravel']]);
@@ -347,4 +426,17 @@ class FilteredPost extends Model
     use Filterable;
 
     protected $table = 'posts';
+}
+
+class FilteredUser extends Model
+{
+    use Filterable;
+
+    protected $table = 'users';
+
+    /** @return HasMany<FilteredPost, $this> */
+    public function posts(): HasMany
+    {
+        return $this->hasMany(FilteredPost::class, 'author_id');
+    }
 }

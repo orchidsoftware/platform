@@ -45,6 +45,9 @@ class HttpFilter
      */
     protected $options;
 
+    /** @var Collection<string, Collection<int|string, string>>|null */
+    private ?Collection $overrides = null;
+
     /**
      * Capture the current request unless the caller supplies one.
      */
@@ -70,6 +73,27 @@ class HttpFilter
     }
 
     /**
+     * Override only the lists supplied for this query, including empty lists.
+     *
+     * @param array<string, class-string<Filter>>|null $filterableBy
+     * @param array<int|string, string>|null           $sortableBy
+     */
+    public function withOptions(?array $filterableBy = null, ?array $sortableBy = null): static
+    {
+        if ($filterableBy === null && $sortableBy === null) {
+            return $this;
+        }
+
+        $filter = clone $this;
+        $filter->overrides = collect([
+            'allowedFilters' => $filterableBy,
+            'allowedSorts'   => $sortableBy,
+        ])->whereNotNull()->map(collect(...));
+
+        return $filter;
+    }
+
+    /**
      * Builds the query based on the filters and sorts extracted from the request.
      *
      * @template TModel of Model
@@ -84,6 +108,10 @@ class HttpFilter
     {
         // @phpstan-ignore method.notFound (The model uses Filterable.)
         $this->options = $builder->getModel()->getOptionsFilter();
+
+        if ($this->overrides !== null) {
+            $this->options = $this->options->replace($this->overrides);
+        }
 
         $this
             ->addFiltersToQuery($builder)

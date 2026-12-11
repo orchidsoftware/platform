@@ -53,6 +53,8 @@ trait Filterable
     /**
      * @param Builder<static>                                             $builder
      * @param iterable<Filter|class-string<Filter>>|string|Selection|null $kit
+     * @param array<string, class-string<Filter>>|null                    $filterableBy
+     * @param array<int|string, string>|null                              $sortableBy
      *
      * @return Builder<static>
      */
@@ -60,9 +62,13 @@ trait Filterable
     protected function filters(
         Builder $builder,
         mixed $kit = null,
-        ?HttpFilter $httpFilter = null
+        ?HttpFilter $httpFilter = null,
+        ?array $filterableBy = null,
+        ?array $sortableBy = null,
     ): Builder {
-        ($httpFilter ?? new HttpFilter)->build($builder);
+        ($httpFilter ?? new HttpFilter)
+            ->withOptions($filterableBy, $sortableBy)
+            ->build($builder);
 
         if ($kit === null) {
             return $builder;
