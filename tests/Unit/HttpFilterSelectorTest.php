@@ -145,6 +145,15 @@ class HttpFilterSelectorTest extends TestUnitCase
         $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
     }
 
+    public function testHasOneSortUsesTheSameProfileAsEagerLoading(): void
+    {
+        request()->replace(['sort' => 'orderedProfile.city']);
+
+        $users = SelectorTestUser::with('orderedProfile')->has('orderedProfile')->filters()->get();
+
+        $this->assertSame(['Lyon', 'Paris'], $users->pluck('orderedProfile.city')->all());
+    }
+
     public function testBelongsToSortUsesTheRelatedColumn(): void
     {
         request()->replace(['sort' => 'user.name']);
@@ -183,12 +192,18 @@ class HttpFilterSelectorTest extends TestUnitCase
     'profiles.reviewed_on'   => WhereDateStartEnd::class,
     'metadata->languages->0' => Where::class,
 ])]
-#[SortableBy(['profile.city', 'latestProfile.city', 'metadata', 'metadata->section.name'])]
+#[SortableBy(['profile.city', 'orderedProfile.city', 'latestProfile.city', 'metadata', 'metadata->section.name'])]
 class SelectorTestUser extends Model
 {
     use Filterable;
 
     protected $table = 'selector_test_users';
+
+    /** @return HasOne<SelectorTestProfile, $this> */
+    public function orderedProfile(): HasOne
+    {
+        return $this->hasOne(SelectorTestProfile::class, 'user_id')->latest('id');
+    }
 
     /** @return HasOne<SelectorTestProfile, $this> */
     public function profile(): HasOne

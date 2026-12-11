@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Str;
 use Orchid\Filters\BaseHttpEloquentFilter;
 
 class WhereIn extends BaseHttpEloquentFilter
@@ -15,13 +14,12 @@ class WhereIn extends BaseHttpEloquentFilter
      */
     public function run(Builder $builder): Builder
     {
-        $query = $this->getHttpValue();
-
-        $value = is_array($query) ? $query : Str::of($query)->explode(',');
+        $value = $this->getHttpValue();
+        $values = is_array($value) ? $value : explode(',', (string) $value);
 
         return $this->applyToColumn(
             $builder,
-            fn (Builder $query, string $column) => $query->whereIn($column, $value),
+            fn (Builder $query, string $column) => $query->whereIn($column, $values),
         );
     }
 }

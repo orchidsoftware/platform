@@ -7,6 +7,7 @@ namespace Orchid\Filters;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 abstract class BaseHttpEloquentFilter extends Filter
@@ -40,15 +41,16 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     public function getHttpValue(): mixed
     {
-        return $this->request->collect('filter')
-            ->get($this->column, fn () => $this->request->input('filter.'.$this->column));
+        return Arr::get($this->request->input('filter', []), $this->column);
     }
 
     public function isApply(): bool
     {
-        return ($this->request->collect('filter')->has($this->column)
-            && in_array('filter.'.$this->column, $this->parameters() ?? [], true))
-            || parent::isApply();
+        if ($this->parameters() === ['filter.'.$this->column]) {
+            return $this->getHttpValue() !== null;
+        }
+
+        return parent::isApply();
     }
 
     /**

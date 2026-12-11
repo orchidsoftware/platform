@@ -23,11 +23,12 @@ trait Filterable
     #[Scope]
     protected function filtersApply(Builder $query, iterable $filters = []): Builder
     {
-        // @phpstan-ignore return.type (Filters preserve the query's model type.)
-        return collect($filters)
-            ->map(fn ($filter) => is_object($filter) ? $filter : resolve($filter))
-            // @phpstan-ignore argument.type (The accumulator keeps the model type.)
-            ->reduce(fn (Builder $query, Filter $filter) => $filter->filter($query), $query);
+        foreach ($filters as $filter) {
+            $filter = is_string($filter) ? resolve($filter) : $filter;
+            $query = $filter->filter($query);
+        }
+
+        return $query;
     }
 
     /**
@@ -44,9 +45,7 @@ trait Filterable
         /** @var Selection $selection */
         $selection = is_object($class) ? $class : resolve($class);
 
-        $filters = $selection->filters();
-
-        return $this->filtersApply($query, $filters);
+        return $this->filtersApply($query, $selection->filters());
     }
 
     /**
@@ -61,8 +60,7 @@ trait Filterable
         mixed $kit = null,
         ?HttpFilter $httpFilter = null
     ): Builder {
-        $filter = $httpFilter ?? new HttpFilter;
-        $filter->build($builder);
+        ($httpFilter ?? new HttpFilter)->build($builder);
 
         if ($kit === null) {
             return $builder;

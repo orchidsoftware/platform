@@ -198,34 +198,43 @@ class HttpFilterTest extends TestUnitCase
         $this->assertEquals('desc', $filter->getSort('foobar'));
     }
 
-    /*
-    public function testHttpJSONFilter(): void
+    public function testInjectedRequestSuppliesBothFiltersAndSorts(): void
     {
-        request()->merge([
-            'filter' => [
-                'content.ru.name' => 'not allow',
-            ],
-        ]);
+        request()->replace(['filter' => ['Where' => 'global']]);
+        $filter = new HttpFilter(new Request(['filter' => ['Where' => 'local'], 'sort' => '-foobar']));
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = $this->getModelBuilder($filter);
 
-        $this->assertStringContainsString("json_extract(\"content\", '$.\"ru\".\"name\"') like ?", $sql);
+        $this->assertSame(
+            'select * from "http_filter_test_models" where "Where" = ? order by "foobar" desc',
+            $query->toSql(),
+        );
+        $this->assertSame(['local'], $query->getBindings());
     }
-    */
 
-    public function testNullable(): void
+    public function testJsonRequestKeepsTheOriginalFilterWhenBuildingTheQuery(): void
     {
-        $filter = new HttpFilter(new Request([
-            'filter' => [
-                'Where'  => null,
-            ],
-        ]));
+        $request = Request::create('/', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"filter":{"Where":0}}');
+        $filter = new HttpFilter($request);
 
-        $this->assertNull($filter->getFilter('Where'));
+        $request->replace(['filter' => ['Where' => 42]]);
 
-        $sql = $this->getModelBuilder($filter)->toSql();
+        $this->assertSame(0, $filter->getFilter('Where'));
+        $this->assertSame([0], $this->getModelBuilder($filter)->getBindings());
+    }
 
-        $this->assertStringNotContainsString('"Where"', $sql);
+    public function testNullFiltersAreIgnored(): void
+    {
+        request()->replace(['filter' => ['Where' => null]]);
+
+        $this->assertSame('select * from "http_filter_test_models"', $this->getModelBuilder()->toSql());
+    }
+
+    public function testInvalidSortValuesDoNotPreventSortingByAllowedColumns(): void
+    {
+        request()->replace(['sort' => [['unexpected'], '42', '-foobar']]);
+
+        $this->assertSame('select * from "http_filter_test_models" order by "foobar" desc', $this->getModelBuilder()->toSql());
     }
 
     public function testAnExactNullFilterKeyTakesPrecedenceOverTheNestedValue(): void
