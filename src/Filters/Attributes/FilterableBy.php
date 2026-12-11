@@ -2,15 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Orchid\Filters;
+namespace Orchid\Filters\Attributes;
 
 use Attribute;
+use Orchid\Filters\Filter;
 
 /**
  * Declare the columns and filter types accepted from the URL.
  */
 #[Attribute(Attribute::TARGET_CLASS)]
-final readonly class AllowedFilters
+final readonly class FilterableBy
 {
     /**
      * @param array<string, class-string<Filter>> $columns

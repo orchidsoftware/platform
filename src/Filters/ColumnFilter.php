@@ -1,0 +1,111 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Orchid\Filters;
+
+use Closure;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+
+abstract class ColumnFilter extends Filter
+{
+    /**
+     * Constructor that initializes the filter with the specified column.
+     *
+     * @param string $column The database column that the filter will apply to.
+     */
+    public function __construct(protected string $column)
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Returns an array containing the matched filter parameters.
+     *
+     * This is used to map the column to its corresponding filter in the request.
+     *
+     * @return list<string> The array containing the filter parameter name.
+     */
+    public function parameters(): ?array
+    {
+        return ['filter.'.$this->column];
+    }
+
+    /**
+     * Retrieves the value of the filter from the HTTP request.
+     *
+     * @return mixed The value of the filter input from the request, or null if not present.
+     */
+    public function getHttpValue(): mixed
+    {
+        return Arr::get($this->request->input('filter', []), $this->column);
+    }
+
+    public function isApply(): bool
+    {
+        if ($this->parameters() === ['filter.'.$this->column]) {
+            return $this->getHttpValue() !== null;
+        }
+
+        return parent::isApply();
+    }
+
+    /**
+     * @template TModel of Model
+     *
+     * @param Builder<TModel>     $builder
+     * @param 'where'|'whereDate' $method
+     *
+     * @return Builder<TModel>
+     */
+    protected function applyRange(Builder $builder, string $from, string $to, string $method): Builder
+    {
+        $value = collect($this->getHttpValue());
+        $bounds = collect([
+            '>=' => $value->get($from),
+            '<=' => $value->get($to),
+        ])->filter(filled(...));
+
+        // An empty whereHas would exclude models without a related row.
+        if ($bounds->isEmpty()) {
+            return $builder;
+        }
+
+        return $this->applyToColumn(
+            $builder,
+            static function (Builder $query, string $column) use ($bounds, $method): void {
+                foreach ($bounds as $operator => $bound) {
+                    $query->{$method}($column, $operator, $bound);
+                }
+            },
+        );
+    }
+
+    /**
+     * @template TModel of Model
+     *
+     * @param Builder<TModel>                                  $builder
+     * @param Closure(Builder<covariant Model>, string): mixed $filter
+     *
+     * @return Builder<TModel>
+     */
+    protected function applyToColumn(Builder $builder, Closure $filter): Builder
+    {
+        $path = ColumnPath::parseRelation($this->column);
+
+        // A qualified SQL column may also contain a dot.
+        if ($path === null || ! $builder->getModel()->isRelation(Str::before($path->relation, '.'))) {
+            $filter($builder, ColumnPath::normalizeJsonPath($this->column));
+
+            return $builder;
+        }
+
+        return $builder->whereHas(
+            $path->relation,
+            fn (Builder $related) => $filter($related, $related->qualifyColumn($path->column)),
+        );
+    }
+}

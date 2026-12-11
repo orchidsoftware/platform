@@ -6,7 +6,10 @@ namespace Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Screen\Layouts\Selection;
 use ReflectionClass;
 
@@ -21,13 +24,26 @@ trait Filterable
      * @return Builder<static>
      */
     #[Scope]
-    protected function filtersApply(Builder $query, iterable $filters = []): Builder
-    {
-        // @phpstan-ignore return.type (Filters preserve the query's model type.)
-        return collect($filters)
-            ->map(fn ($filter) => is_object($filter) ? $filter : resolve($filter))
-            // @phpstan-ignore argument.type (The accumulator keeps the model type.)
-            ->reduce(fn (Builder $query, Filter $filter) => $filter->filter($query), $query);
+    protected function filtersApply(
+        Builder $query,
+        iterable $filters = [],
+        ?Request $request = null,
+    ): Builder {
+        foreach ($filters as $filter) {
+            $filter = is_string($filter) ? resolve($filter) : $filter;
+
+            // A caller may reuse the same filter instance with a different request.
+            $original = $filter->request;
+            $filter->request = $request ?? $original;
+
+            try {
+                $query = $filter->filter($query);
+            } finally {
+                $filter->request = $original;
+            }
+        }
+
+        return $query;
     }
 
     /**
@@ -39,19 +55,22 @@ trait Filterable
      * @return Builder<static>
      */
     #[Scope]
-    protected function filtersApplySelection(Builder $query, $class): Builder
-    {
+    protected function filtersApplySelection(
+        Builder $query,
+        $class,
+        ?Request $request = null,
+    ): Builder {
         /** @var Selection $selection */
         $selection = is_object($class) ? $class : resolve($class);
 
-        $filters = $selection->filters();
-
-        return $this->filtersApply($query, $filters);
+        return $this->filtersApply($query, $selection->filters(), $request);
     }
 
     /**
      * @param Builder<static>                                             $builder
      * @param iterable<Filter|class-string<Filter>>|string|Selection|null $kit
+     * @param array<string, class-string<Filter>>|null                    $filterableBy
+     * @param array<int|string, string>|null                              $sortableBy
      *
      * @return Builder<static>
      */
@@ -59,18 +78,20 @@ trait Filterable
     protected function filters(
         Builder $builder,
         mixed $kit = null,
-        ?HttpFilter $httpFilter = null
+        ?HttpFilter $httpFilter = null,
+        ?array $filterableBy = null,
+        ?array $sortableBy = null,
     ): Builder {
-        $filter = $httpFilter ?? new HttpFilter;
-        $filter->build($builder);
+        $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy);
+        $httpFilter->build($builder);
 
         if ($kit === null) {
             return $builder;
         }
 
         return is_iterable($kit)
-            ? $this->filtersApply($builder, $kit)
-            : $this->filtersApplySelection($builder, $kit);
+            ? $this->filtersApply($builder, $kit, $httpFilter->request())
+            : $this->filtersApplySelection($builder, $kit, $httpFilter->request());
     }
 
     /**
@@ -97,15 +118,15 @@ trait Filterable
     public function getOptionsFilter(): Collection
     {
         return collect([
-            'allowedFilters' => collect($this->allowedFilterColumns(AllowedFilters::class)),
-            'allowedSorts'   => collect($this->allowedFilterColumns(AllowedSorts::class)),
+            'allowedFilters' => collect($this->allowedFilterColumns(FilterableBy::class)),
+            'allowedSorts'   => collect($this->allowedFilterColumns(SortableBy::class)),
         ]);
     }
 
     /**
      * Use the nearest declaration, including an explicitly empty list.
      *
-     * @param class-string<AllowedFilters|AllowedSorts> $attribute
+     * @param class-string<FilterableBy|SortableBy> $attribute
      *
      * @return array<array-key, string>
      */

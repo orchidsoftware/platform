@@ -9,19 +9,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Access\Permissions;
 use Orchid\Access\RoleAccess;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Metrics\Chartable;
 use Orchid\Platform\Database\Factories\RoleFactory;
 use Orchid\Screen\AsSource;
 
-#[AllowedFilters([
+#[FilterableBy([
     'name'        => Like::class,
     'permissions' => Like::class,
 ])]
-#[AllowedSorts([
+#[SortableBy([
     'name',
     'updated_at',
     'created_at',

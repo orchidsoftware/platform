@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Access\Permissions;
 use Orchid\Access\RoleAccess;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
@@ -18,12 +18,12 @@ use Orchid\Metrics\Chartable;
 use Orchid\Screen\AsSource;
 use Orchid\Tests\App\Enums\RoleNames;
 
-#[AllowedFilters([
+#[FilterableBy([
     'id'          => Where::class,
     'name'        => Like::class,
     'permissions' => Like::class,
 ])]
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'name',
     'updated_at',

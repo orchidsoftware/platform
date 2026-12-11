@@ -11,12 +11,12 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Orchid\Access\Permissions;
 use Orchid\Access\UserAccess;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
-use Orchid\Filters\Types\WhereDateStartEnd;
+use Orchid\Filters\Types\WhereDateBetween;
 use Orchid\Metrics\Chartable;
 use Orchid\Platform\Database\Factories\UserFactory;
 use Orchid\Presenter\Presentable;
@@ -39,14 +39,14 @@ use Orchid\Support\Facades\Orchid;
  * unintended changes in the behavior of the entire system.
  */
 #[UsePresenter(UserPresenter::class)]
-#[AllowedFilters([
+#[FilterableBy([
     'id'         => Where::class,
     'name'       => Like::class,
     'email'      => Like::class,
-    'updated_at' => WhereDateStartEnd::class,
-    'created_at' => WhereDateStartEnd::class,
+    'updated_at' => WhereDateBetween::class,
+    'created_at' => WhereDateBetween::class,
 ])]
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'name',
     'email',
