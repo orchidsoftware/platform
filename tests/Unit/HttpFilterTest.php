@@ -73,9 +73,10 @@ class HttpFilterTest extends TestUnitCase
             ],
         ]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = $this->getModelBuilder();
 
-        $this->assertStringContainsString('"WhereIn" in (?, ?)', $sql);
+        $this->assertStringContainsString('"WhereIn" in (?, ?)', $query->toSql());
+        $this->assertSame(['bar', 'qux'], $query->getBindings());
 
         request()->merge([
             'filter' => [
@@ -83,9 +84,10 @@ class HttpFilterTest extends TestUnitCase
             ],
         ]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = $this->getModelBuilder();
 
-        $this->assertStringContainsString('"WhereIn" in (?, ?)', $sql);
+        $this->assertStringContainsString('"WhereIn" in (?, ?)', $query->toSql());
+        $this->assertSame(['bar', 'qux'], $query->getBindings());
     }
 
     public function testWhereBetween(): void

@@ -9,14 +9,17 @@ use Illuminate\Support\Str;
 /**
  * @internal
  */
-final class ColumnSelector
+final readonly class ColumnSelector
 {
+    private function __construct(
+        public string $relation,
+        public string $column,
+    ) {}
+
     /**
      * Only dots before the first JSON selector separate relationships.
-     *
-     * @return array{string, string}|null
      */
-    public static function relation(string $selector): ?array
+    public static function related(string $selector): ?self
     {
         $column = Str::before($selector, '->');
 
@@ -26,7 +29,7 @@ final class ColumnSelector
 
         $relation = Str::beforeLast($column, '.');
 
-        return [$relation, Str::after($selector, $relation.'.')];
+        return new self($relation, self::json(Str::after($selector, $relation.'.')));
     }
 
     /**
@@ -38,10 +41,10 @@ final class ColumnSelector
             return $selector;
         }
 
-        [$column, $path] = explode('->', $selector, 2);
-        $json = $column.'->';
+        $segments = Str::of($selector)->explode('->');
+        $json = $segments->shift().'->';
 
-        foreach (explode('->', $path) as $index => $key) {
+        foreach ($segments as $index => $key) {
             if (ctype_digit($key) && ($key === '0' || ! str_starts_with($key, '0'))) {
                 $json .= '['.$key.']';
 

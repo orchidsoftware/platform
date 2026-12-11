@@ -34,9 +34,9 @@ class HttpFilter
     /**
      * Sort directions in the order requested by the client.
      *
-     * @var array<array-key, 'asc'|'desc'>
+     * @var Collection<array-key, RequestedSort>
      */
-    protected array $sorts = [];
+    protected Collection $sorts;
 
     /**
      * Filters and sorts allowed by the model.
@@ -58,13 +58,10 @@ class HttpFilter
         }
 
         // Reassigning a key preserves its first position and uses its last direction.
-        foreach ($this->request->collect('sort') as $sort) {
-            if (! is_string($sort)) {
-                continue;
-            }
-
-            $this->sorts[ltrim($sort, '-')] = str_starts_with($sort, '-') ? 'desc' : 'asc';
-        }
+        $this->sorts = $this->request->collect('sort')
+            ->filter(static fn (mixed $sort): bool => is_string($sort))
+            ->mapInto(RequestedSort::class)
+            ->keyBy('property');
     }
 
     /**
@@ -149,7 +146,7 @@ class HttpFilter
     {
         $allowedSorts = $this->options->get('allowedSorts');
 
-        if ($this->sorts === [] || $allowedSorts->isEmpty()) {
+        if ($this->sorts->isEmpty() || $allowedSorts->isEmpty()) {
             return $this;
         }
 
@@ -161,17 +158,16 @@ class HttpFilter
             static fn (string $property): array => [$property => ColumnSelector::json($property)],
         );
 
-        foreach ($this->sorts as $property => $direction) {
-            $property = (string) $property;
-            $customSort = $customSorts->get($property);
+        foreach ($this->sorts as $sort) {
+            $customSort = $customSorts->get($sort->property);
 
             if ($customSort !== null) {
-                $this->applyCustomSort($builder, $customSort, $property, $direction);
+                $this->applyCustomSort($builder, $customSort, $sort);
 
                 continue;
             }
 
-            $this->applyColumnSort($builder, $columns, $property, $direction);
+            $this->applyColumnSort($builder, $columns, $sort);
         }
 
         return $this;
@@ -182,34 +178,28 @@ class HttpFilter
      *
      * @param Builder<TModel>               $query
      * @param Collection<array-key, string> $columns
-     * @param 'asc'|'desc'                  $direction
      */
-    private function applyColumnSort(
-        Builder $query,
-        Collection $columns,
-        string $property,
-        string $direction,
-    ): void {
-        $column = $columns->get($property);
+    private function applyColumnSort(Builder $query, Collection $columns, RequestedSort $sort): void
+    {
+        $column = $columns->get($sort->property);
 
         if ($column === null) {
             // Older URLs used dots for JSON paths. Never interpret them as undeclared relations.
-            $column = ColumnSelector::json(str_replace('.', '->', $property));
+            $column = ColumnSelector::json(str_replace('.', '->', $sort->property));
 
             if (! $columns->containsStrict($column) && ! $columns->has(Str::before($column, '->'))) {
                 return;
             }
 
-            $query->orderBy(static::sanitize($column), $direction);
+            $query->orderBy(static::sanitize($column), $sort->direction);
 
             return;
         }
 
-        $relation = ColumnSelector::relation($property);
+        $selector = ColumnSelector::related($sort->property);
 
-        if ($relation !== null) {
-            [$name, $field] = $relation;
-            $this->applyRelationSort($query, $name, $field, $direction);
+        if ($selector !== null) {
+            $this->applyRelationSort($query, $selector, $sort->direction);
 
             return;
         }
@@ -219,7 +209,7 @@ class HttpFilter
             $column = static::sanitize($column);
         }
 
-        $query->orderBy($column, $direction);
+        $query->orderBy($column, $sort->direction);
     }
 
     /**
@@ -228,8 +218,9 @@ class HttpFilter
      * @param Builder<TModel> $query
      * @param 'asc'|'desc'    $direction
      */
-    private function applyRelationSort(Builder $query, string $name, string $column, string $direction): void
+    private function applyRelationSort(Builder $query, ColumnSelector $selector, string $direction): void
     {
+        $name = $selector->relation;
         $relation = $query->getModel()->isRelation($name) ? $query->getRelation($name) : null;
         $sortable = $relation instanceof HasOne
             || ($relation instanceof BelongsTo && ! $relation instanceof MorphTo);
@@ -238,7 +229,7 @@ class HttpFilter
             throw new LogicException(sprintf(
                 'Sort [%s.%s] requires a HasOne or BelongsTo relationship or a custom Sort.',
                 $name,
-                $column,
+                $selector->column,
             ));
         }
 
@@ -246,7 +237,7 @@ class HttpFilter
             ->mergeConstraintsFrom($relation->getQuery());
 
         $this->copyRelationOrder($related, $relation->getBaseQuery());
-        $column = $related->qualifyColumn(ColumnSelector::json($column));
+        $column = $related->qualifyColumn($selector->column);
 
         $query->orderBy($related->select($column)->limit(1), $direction);
     }
@@ -278,17 +269,16 @@ class HttpFilter
 
     /**
      * @param Builder<covariant Model> $query
-     * @param 'asc'|'desc'             $direction
      */
-    private function applyCustomSort(Builder $query, string $sort, string $property, string $direction): void
+    private function applyCustomSort(Builder $query, string $class, RequestedSort $sort): void
     {
-        $handler = resolve($sort);
+        $handler = resolve($class);
 
         if (! $handler instanceof Sort) {
-            throw new LogicException(sprintf('Sort handler [%s] must implement [%s].', $sort, Sort::class));
+            throw new LogicException(sprintf('Sort handler [%s] must implement [%s].', $class, Sort::class));
         }
 
-        $handler($query, $property, $direction);
+        $handler($query, $sort->property, $sort->direction);
     }
 
     /**
@@ -296,7 +286,7 @@ class HttpFilter
      */
     public function isSort(?string $property = null): bool
     {
-        return $property === null ? $this->sorts === [] : isset($this->sorts[$property]);
+        return $property === null ? $this->sorts->isEmpty() : $this->sorts->has($property);
     }
 
     /**
@@ -314,7 +304,7 @@ class HttpFilter
      */
     public function getSort(string $property): string
     {
-        return $this->sorts[$property] ?? 'desc';
+        return $this->sorts->get($property)->direction ?? 'desc';
     }
 
     /**

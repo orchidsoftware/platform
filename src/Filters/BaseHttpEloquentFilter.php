@@ -63,14 +63,14 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     protected function applyRange(Builder $builder, string $from, string $to, string $method): Builder
     {
-        $value = $this->getHttpValue();
-        $bounds = array_filter([
-            '>=' => $value[$from] ?? null,
-            '<=' => $value[$to] ?? null,
-        ], filled(...));
+        $value = collect($this->getHttpValue());
+        $bounds = collect([
+            '>=' => $value->get($from),
+            '<=' => $value->get($to),
+        ])->filter(filled(...));
 
         // An empty whereHas would exclude models without a related row.
-        if ($bounds === []) {
+        if ($bounds->isEmpty()) {
             return $builder;
         }
 
@@ -94,21 +94,18 @@ abstract class BaseHttpEloquentFilter extends Filter
      */
     protected function applyToColumn(Builder $builder, Closure $filter): Builder
     {
-        $selector = ColumnSelector::relation($this->column);
+        $selector = ColumnSelector::related($this->column);
 
         // A qualified SQL column may also contain a dot.
-        if ($selector === null || ! $builder->getModel()->isRelation(Str::before($selector[0], '.'))) {
+        if ($selector === null || ! $builder->getModel()->isRelation(Str::before($selector->relation, '.'))) {
             $filter($builder, ColumnSelector::json($this->column));
 
             return $builder;
         }
 
-        [$relation, $column] = $selector;
-        $column = ColumnSelector::json($column);
-
         return $builder->whereHas(
-            $relation,
-            fn (Builder $related) => $filter($related, $related->qualifyColumn($column)),
+            $selector->relation,
+            fn (Builder $related) => $filter($related, $related->qualifyColumn($selector->column)),
         );
     }
 }

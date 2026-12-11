@@ -15,7 +15,7 @@ class WhereIn extends BaseHttpEloquentFilter
     public function run(Builder $builder): Builder
     {
         $value = $this->getHttpValue();
-        $values = is_array($value) ? $value : explode(',', (string) $value);
+        $values = collect(is_string($value) ? explode(',', $value) : $value);
 
         return $this->applyToColumn(
             $builder,
