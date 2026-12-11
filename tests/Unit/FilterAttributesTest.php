@@ -18,39 +18,60 @@ class FilterAttributesTest extends TestUnitCase
 {
     public function testFiltersAndSortsAreInheritedThroughMultipleLevels(): void
     {
-        request()->merge(['filter' => ['name' => 'Taylor'], 'sort' => '-id']);
+        request()->replace([
+            'filter' => ['name' => 'Taylor'],
+            'sort'   => '-id',
+        ]);
 
-        $query = (new InheritedFilterModel)->filters();
+        $query = InheritedFilterModel::filters();
 
-        $this->assertSame('select * from "users" where "name" like ? order by "id" desc', $query->toSql());
+        $this->assertSame(
+            'select * from "users" where "name" like ? order by "id" desc',
+            $query->toSql(),
+        );
         $this->assertSame(['%Taylor%'], $query->getBindings());
     }
 
     public function testChildFiltersReplaceParentFiltersAndKeepInheritedSorts(): void
     {
-        request()->merge(['filter' => ['id' => 1, 'email' => 'taylor@example.com'], 'sort' => 'name']);
+        request()->replace([
+            'filter' => ['id' => 1, 'email' => 'taylor@example.com'],
+            'sort'   => 'name',
+        ]);
 
-        $query = (new ReplacedFiltersModel)->filters();
+        $query = ReplacedFiltersModel::filters();
 
-        $this->assertSame('select * from "users" where "email" = ? order by "name" asc', $query->toSql());
+        $this->assertSame(
+            'select * from "users" where "email" = ? order by "name" asc',
+            $query->toSql(),
+        );
         $this->assertSame(['taylor@example.com'], $query->getBindings());
     }
 
     public function testChildSortsReplaceParentSortsAndKeepInheritedFilters(): void
     {
-        request()->merge(['filter' => ['name' => 'Taylor'], 'sort' => ['id', '-email']]);
+        request()->replace([
+            'filter' => ['name' => 'Taylor'],
+            'sort'   => ['id', '-email'],
+        ]);
 
-        $query = (new ReplacedSortsModel)->filters();
+        $query = ReplacedSortsModel::filters();
 
-        $this->assertSame('select * from "users" where "name" like ? order by "email" desc', $query->toSql());
+        $this->assertSame(
+            'select * from "users" where "name" like ? order by "email" desc',
+            $query->toSql(),
+        );
         $this->assertSame(['%Taylor%'], $query->getBindings());
     }
 
     public function testEmptyFiltersDisableInheritedFiltersWithoutDisablingSorts(): void
     {
-        request()->merge(['filter' => ['id' => 1], 'sort' => '-name']);
+        request()->replace([
+            'filter' => ['id' => 1],
+            'sort'   => '-name',
+        ]);
 
-        $query = (new EmptyFiltersModel)->filters();
+        $query = EmptyFiltersModel::filters();
 
         $this->assertSame('select * from "users" order by "name" desc', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -58,9 +79,12 @@ class FilterAttributesTest extends TestUnitCase
 
     public function testEmptyAttributesDisableBothInheritedLists(): void
     {
-        request()->merge(['filter' => ['id' => 1], 'sort' => 'name']);
+        request()->replace([
+            'filter' => ['id' => 1],
+            'sort'   => 'name',
+        ]);
 
-        $query = (new EmptyFilterOptionsModel)->filters();
+        $query = EmptyFilterOptionsModel::filters();
 
         $this->assertSame('select * from "users"', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -68,9 +92,12 @@ class FilterAttributesTest extends TestUnitCase
 
     public function testEmptySortsDisableInheritedSortsWithoutDisablingFilters(): void
     {
-        request()->merge(['filter' => ['id' => 1], 'sort' => 'name']);
+        request()->replace([
+            'filter' => ['id' => 1],
+            'sort'   => 'name',
+        ]);
 
-        $query = (new EmptySortsModel)->filters();
+        $query = EmptySortsModel::filters();
 
         $this->assertSame('select * from "users" where "id" = ?', $query->toSql());
         $this->assertSame([1], $query->getBindings());
@@ -78,9 +105,12 @@ class FilterAttributesTest extends TestUnitCase
 
     public function testMissingAttributesAllowNoFiltersOrSorts(): void
     {
-        request()->merge(['filter' => ['id' => 1], 'sort' => 'name']);
+        request()->replace([
+            'filter' => ['id' => 1],
+            'sort'   => 'name',
+        ]);
 
-        $query = (new UnconfiguredFilterModel)->filters();
+        $query = UnconfiguredFilterModel::filters();
 
         $this->assertSame('select * from "users"', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -88,27 +118,33 @@ class FilterAttributesTest extends TestUnitCase
 
     public function testExplicitSortsCanUseAHandlerForASingleProperty(): void
     {
-        request()->merge(['sort' => ['name', '-id']]);
+        request()->replace(['sort' => ['name', '-id']]);
 
-        $query = (new CustomSortModel)->filters();
+        $query = CustomSortModel::filters();
 
-        $this->assertSame('select * from "users" order by "name" desc, "id" desc', $query->toSql());
+        $this->assertSame(
+            'select * from "users" order by "name" desc, "id" desc',
+            $query->toSql(),
+        );
     }
 
     public function testCustomSortRequiresAnExactPropertyMatch(): void
     {
-        request()->merge(['sort' => 'name.path']);
+        request()->replace(['sort' => 'name.path']);
 
-        $query = (new CustomSortModel)->filters();
+        $query = CustomSortModel::filters();
 
         $this->assertSame('select * from "users"', $query->toSql());
     }
 
     public function testUndeclaredColumnsCannotBeFilteredOrSorted(): void
     {
-        request()->merge(['filter' => ['password' => 'secret'], 'sort' => '-password']);
+        request()->replace([
+            'filter' => ['password' => 'secret'],
+            'sort'   => '-password',
+        ]);
 
-        $query = (new AttributedFilterModel)->filters();
+        $query = AttributedFilterModel::filters();
 
         $this->assertSame('select * from "users"', $query->toSql());
         $this->assertSame([], $query->getBindings());

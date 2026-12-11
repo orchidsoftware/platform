@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit\Filters;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\FilterableBy;
@@ -13,51 +12,32 @@ use Orchid\Tests\TestUnitCase;
 
 class WhereDateTest extends TestUnitCase
 {
-    /**
-     * @return Builder<DateFilteredTestModel>
-     */
-    private function getModelBuilder(): Builder
+    public function testThePublicationDateIsBoundAsADate(): void
     {
-        $model = new DateFilteredTestModel;
+        request()->replace(['filter' => ['published_at' => '2023-01-15']]);
 
-        return $model->filters();
+        $query = DateFilteredTestModel::filters();
+
+        $this->assertStringContainsString(
+            'where strftime(\'%Y-%m-%d\', "published_at") = cast(? as text)',
+            $query->toSql(),
+        );
+        $this->assertSame(['2023-01-15'], $query->getBindings());
     }
 
-    public function testWhereDate(): void
+    public function testMissingDateLeavesTheQueryUnchanged(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereDate' => '2023-01-15',
-            ],
-        ]);
+        $query = DateFilteredTestModel::filters();
 
-        $sql = $this->getModelBuilder()->toSql();
-
-        $this->assertStringContainsString('WhereDate', $sql);
-    }
-
-    public function testWhereDateChecksBindings(): void
-    {
-        request()->merge([
-            'filter' => [
-                'WhereDate' => '2023-01-15',
-            ],
-        ]);
-
-        $builder = $this->getModelBuilder();
-
-        $this->assertContains('2023-01-15', $builder->getBindings());
-    }
-
-    public function testWhereDateNotAppliedWhenNoFilter(): void
-    {
-        $sql = $this->getModelBuilder()->toSql();
-        $this->assertStringContainsString('select *', $sql);
+        $this->assertSame('select * from "posts"', $query->toSql());
+        $this->assertSame([], $query->getBindings());
     }
 }
 
-#[FilterableBy(['WhereDate' => WhereDate::class])]
+#[FilterableBy(['published_at' => WhereDate::class])]
 class DateFilteredTestModel extends Model
 {
     use Filterable;
+
+    protected $table = 'posts';
 }

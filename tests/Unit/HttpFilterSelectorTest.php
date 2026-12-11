@@ -20,6 +20,7 @@ use Orchid\Filters\Types\WhereDateStartEnd;
 use Orchid\Filters\Types\WhereMaxMin;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class HttpFilterSelectorTest extends TestUnitCase
 {
@@ -42,12 +43,22 @@ class HttpFilterSelectorTest extends TestUnitCase
             $table->date('reviewed_on')->nullable();
         });
 
+        $this->createUsers();
+        $this->createProfiles();
+    }
+
+    private function createUsers(): void
+    {
         DB::table('selector_test_users')->insert([
             ['id' => 1, 'name' => 'Zoe', 'metadata' => '{"languages":["fr"],"rank":10}'],
             ['id' => 2, 'name' => 'Amy', 'metadata' => '{"languages":["en"],"rank":2}'],
             ['id' => 3, 'name' => 'Max', 'metadata' => '{"languages":["en"],"rank":1}'],
         ]);
+    }
 
+    private function createProfiles(): void
+    {
+        // Zoe has two profiles, Amy has one and Max has none.
         DB::table('selector_test_profiles')->insert([
             ['id' => 1, 'user_id' => 1, 'city' => 'Berlin', 'published' => false, 'score' => 9],
             ['id' => 2, 'user_id' => 1, 'city' => 'Paris', 'published' => true, 'score' => 1],
@@ -55,26 +66,43 @@ class HttpFilterSelectorTest extends TestUnitCase
         ]);
     }
 
-    public function testRelatedFilterUsesTheFormKeyAndRespectsTheRelationConstraint(): void
+    public function testTheFormKeyTakesPrecedenceOverNestedInput(): void
     {
-        request()->replace(Request::create('/?filter[profile.city]=Lyon&filter[profile][city]=Paris')->query());
+        $request = Request::create('/?filter[profile.city]=Lyon&filter[profile][city]=Paris');
+        request()->replace($request->query());
 
-        $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+        $names = SelectorTestUser::filters()->pluck('name');
 
-        request()->replace(Request::create('/?filter[profile][city]=Paris')->query());
-
-        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
-
-        request()->replace(Request::create('/?filter[profile.city]=Berlin')->query());
-
-        $this->assertSame([], SelectorTestUser::filters()->pluck('name')->all());
+        $this->assertSame(['Amy'], $names->all());
     }
 
-    public function testRelatedRangeRequiresBothBoundsOnTheSameRecord(): void
+    public function testNestedInputAlsoFiltersByCity(): void
     {
-        request()->replace(Request::create('/?filter[profiles.score][min]=3&filter[profiles.score][max]=7')->query());
+        request()->replace(Request::create('/?filter[profile][city]=Paris')->query());
 
-        $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+        $names = SelectorTestUser::filters()->pluck('name');
+
+        $this->assertSame(['Zoe'], $names->all());
+    }
+
+    public function testUnpublishedProfilesDoNotMatchTheCityFilter(): void
+    {
+        request()->replace(['filter' => ['profile.city' => 'Berlin']]);
+
+        $names = SelectorTestUser::filters()->pluck('name');
+
+        $this->assertSame([], $names->all());
+    }
+
+    public function testBothScoreBoundsMustMatchTheSameProfile(): void
+    {
+        // Zoe has scores of 1 and 9. Only Amy has a score inside the range.
+        $request = Request::create('/?filter[profiles.score][min]=3&filter[profiles.score][max]=7');
+        request()->replace($request->query());
+
+        $names = SelectorTestUser::filters()->pluck('name');
+
+        $this->assertSame(['Amy'], $names->all());
     }
 
     public function testEmptyRangesIncludeUsersWithoutRelatedRows(): void
@@ -84,18 +112,28 @@ class HttpFilterSelectorTest extends TestUnitCase
             'profiles.reviewed_on' => ['start' => '', 'end' => null],
         ]]);
 
-        $this->assertSame(['Amy', 'Max', 'Zoe'], SelectorTestUser::filters()->orderBy('name')->pluck('name')->all());
+        $names = SelectorTestUser::filters()
+            ->orderBy('name')
+            ->pluck('name');
+
+        $this->assertSame(['Amy', 'Max', 'Zoe'], $names->all());
     }
 
-    public function testRelatedRangeAcceptsZeroAsABound(): void
+    /** @param list<string> $expected */
+    #[TestWith(['max', ['Amy']])]
+    #[TestWith(['min', ['Amy', 'Zoe']])]
+    public function testZeroIsAValidScoreBound(string $bound, array $expected): void
     {
-        DB::table('selector_test_profiles')->where('id', 3)->update(['score' => 0]);
+        DB::table('selector_test_profiles')->where('city', 'Lyon')->update(['score' => 0]);
 
-        request()->replace(Request::create('/?filter[profiles.score][max]=0')->query());
-        $this->assertSame(['Amy'], SelectorTestUser::filters()->pluck('name')->all());
+        $request = Request::create("/?filter[profiles.score][$bound]=0");
+        request()->replace($request->query());
 
-        request()->replace(Request::create('/?filter[profiles.score][min]=0')->query());
-        $this->assertSame(['Amy', 'Zoe'], SelectorTestUser::filters()->orderBy('name')->pluck('name')->all());
+        $names = SelectorTestUser::filters()
+            ->orderBy('name')
+            ->pluck('name');
+
+        $this->assertSame($expected, $names->all());
     }
 
     public function testHasOneSortRespectsTheRelationAndPreservesSortPriority(): void
@@ -108,51 +146,78 @@ class HttpFilterSelectorTest extends TestUnitCase
         $this->assertSame(3, $page->total());
     }
 
-    public function testFilterSortAndEagerLoadingUseTheSameLatestProfile(): void
+    public function testSortingAndEagerLoadingUseTheSameLatestProfile(): void
     {
         request()->replace(['sort' => '-latestProfile.city']);
 
-        $users = SelectorTestUser::filters()->with('latestProfile')->has('latestProfile')->get();
+        $users = SelectorTestUser::filters()
+            ->with('latestProfile')
+            ->has('latestProfile')
+            ->get();
 
         $this->assertSame(['Paris', 'Lyon'], $users->pluck('latestProfile.city')->all());
-
-        request()->replace(['filter' => ['latestProfile.city' => 'Berlin']]);
-
-        $this->assertSame([], SelectorTestUser::filters()->pluck('name')->all());
-
-        request()->replace(['filter' => ['latestProfile.city' => 'Paris']]);
-
-        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
     }
 
-    public function testDeclaredLiteralJsonKeyIsSharedByTheFilterAndSort(): void
+    /** @param list<string> $expected */
+    #[TestWith(['Berlin', []])]
+    #[TestWith(['Paris', ['Zoe']])]
+    public function testCityFilterUsesOnlyTheLatestProfile(string $city, array $expected): void
     {
-        DB::table('selector_test_users')->where('id', 1)->update([
+        request()->replace(['filter' => ['latestProfile.city' => $city]]);
+
+        $names = SelectorTestUser::filters()->pluck('name');
+
+        $this->assertSame($expected, $names->all());
+    }
+
+    private function createConflictingJsonKeys(): void
+    {
+        // The literal key and the nested path produce opposite orders.
+        DB::table('selector_test_users')->where('name', 'Zoe')->update([
             'metadata' => '{"section.name":"Zulu","section":{"name":"Alpha"}}',
         ]);
-        DB::table('selector_test_users')->where('id', 2)->update([
+
+        DB::table('selector_test_users')->where('name', 'Amy')->update([
             'metadata' => '{"section.name":"Alpha","section":{"name":"Zulu"}}',
         ]);
+    }
 
-        $key = 'metadata->section.name';
-        request()->replace(['sort' => $key]);
+    public function testSortingPreservesADotInADeclaredJsonKey(): void
+    {
+        $this->createConflictingJsonKeys();
 
-        $names = SelectorTestUser::filters()->whereIn('id', [1, 2])->pluck('name')->all();
-        $this->assertSame(['Amy', 'Zoe'], $names);
+        request()->replace(['sort' => 'metadata->section.name']);
 
-        request()->replace(['filter' => [$key => 'Zulu']]);
+        $names = SelectorTestUser::filters()
+            ->whereIn('name', ['Zoe', 'Amy'])
+            ->pluck('name');
 
-        $this->assertSame(['Zoe'], SelectorTestUser::filters()->pluck('name')->all());
+        $this->assertSame(['Amy', 'Zoe'], $names->all());
+    }
+
+    public function testFilteringPreservesADotInADeclaredJsonKey(): void
+    {
+        $this->createConflictingJsonKeys();
+
+        request()->replace(['filter' => ['metadata->section.name' => 'Zulu']]);
+
+        $names = SelectorTestUser::filters()->pluck('name');
+
+        $this->assertSame(['Zoe'], $names->all());
     }
 
     public function testHasOneSortUsesTheSameProfileAsEagerLoading(): void
     {
         request()->replace(['sort' => 'orderedProfile.city']);
 
-        $query = SelectorTestUser::with('orderedProfile')->has('orderedProfile')->filters();
+        $query = SelectorTestUser::with('orderedProfile')
+            ->has('orderedProfile')
+            ->filters();
+
+        $cities = $query->get()->pluck('orderedProfile.city');
 
         $this->assertSame(['Paris'], $query->getBindings());
-        $this->assertSame(['Lyon', 'Paris'], $query->get()->pluck('orderedProfile.city')->all());
+        $this->assertSame(['Lyon', 'Paris'], $cities->all());
     }
 
     public function testSelfRelationSortAppliesQualifiedConditionsToTheRelatedRow(): void
@@ -164,7 +229,9 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         request()->replace(['sort' => 'publishedSibling.city']);
 
-        $profiles = SelectorTestProfile::with('publishedSibling')->filters()->get();
+        $profiles = SelectorTestProfile::with('publishedSibling')
+            ->filters()
+            ->get();
 
         $this->assertSame(
             ['Athens', 'Athens', 'Athens', 'Athens', 'Lyon'],
@@ -176,29 +243,48 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['sort' => 'user.name']);
 
-        $this->assertSame([3, 1, 2], SelectorTestProfile::filters()->defaultSort('id')->pluck('id')->all());
+        $cities = SelectorTestProfile::filters()
+            ->defaultSort('id')
+            ->pluck('city');
+
+        $this->assertSame(['Lyon', 'Berlin', 'Paris'], $cities->all());
     }
 
     public function testDeclaringARelatedSelectorDoesNotAllowSiblingColumns(): void
     {
-        request()->replace(['filter' => ['profile.score' => 5], 'sort' => '-profile.score']);
+        request()->replace([
+            'filter' => ['profile.score' => 5],
+            'sort'   => '-profile.score',
+        ]);
 
-        $this->assertSame(['Zoe', 'Amy', 'Max'], SelectorTestUser::filters()->orderBy('id')->pluck('name')->all());
+        $names = SelectorTestUser::filters()
+            ->orderBy('id')
+            ->pluck('name');
+
+        $this->assertSame(['Zoe', 'Amy', 'Max'], $names->all());
     }
 
-    public function testJsonFilterAndSortUseTheRequestKeysFromTheTableHeader(): void
+    public function testTableHeaderPreservesTheJsonArrayIndex(): void
     {
         $filter = TD::make('metadata->languages->0')->filter();
-        $rank = TD::make('metadata->rank')->sort();
+
         $heading = $this->xpath($filter->buildTh()->render());
         $input = $this->firstElement($heading, '//input[@form="filters"]');
+
         $this->assertSame('filter[metadata->languages->0]', $input->getAttribute('name'));
+    }
 
-        request()->replace(Request::create($rank->buildSortUrl().'&'.http_build_query([
-            'filter' => ['metadata->languages->0' => 'en'],
-        ]))->query());
+    public function testTableSortUrlCombinesWithTheJsonLanguageFilter(): void
+    {
+        $rank = TD::make('metadata->rank')->sort();
+        $filter = http_build_query(['filter' => ['metadata->languages->0' => 'en']]);
 
-        $this->assertSame(['Max', 'Amy'], SelectorTestUser::filters()->pluck('name')->all());
+        $request = Request::create($rank->buildSortUrl().'&'.$filter);
+        request()->replace($request->query());
+
+        $names = SelectorTestUser::filters()->pluck('name');
+
+        $this->assertSame(['Max', 'Amy'], $names->all());
     }
 }
 
@@ -210,7 +296,13 @@ class HttpFilterSelectorTest extends TestUnitCase
     'profiles.reviewed_on'   => WhereDateStartEnd::class,
     'metadata->languages->0' => Where::class,
 ])]
-#[SortableBy(['profile.city', 'orderedProfile.city', 'latestProfile.city', 'metadata', 'metadata->section.name'])]
+#[SortableBy([
+    'profile.city',
+    'orderedProfile.city',
+    'latestProfile.city',
+    'metadata',
+    'metadata->section.name',
+])]
 class SelectorTestUser extends Model
 {
     use Filterable;

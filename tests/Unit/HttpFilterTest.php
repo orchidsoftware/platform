@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Orchid\Filters\Filterable;
@@ -15,203 +14,150 @@ use Orchid\Filters\Types\Ilike;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereBetween;
-use Orchid\Filters\Types\WhereDate;
 use Orchid\Filters\Types\WhereDateStartEnd;
 use Orchid\Filters\Types\WhereIn;
 use Orchid\Filters\Types\WhereMaxMin;
 use Orchid\Tests\TestUnitCase;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
-/**
- * Class HttpFilterTest.
- */
 class HttpFilterTest extends TestUnitCase
 {
-    public function testHttpIsSort(): void
+    public function testLikeMatchesPartOfTheTitle(): void
     {
-        request()->merge([
-            'sort' => 'foobar',
-        ]);
+        request()->replace(['filter' => ['title' => 'Laravel']]);
 
-        $filter = new HttpFilter;
-        $this->assertTrue($filter->isSort('foobar'));
+        $query = FilteredPost::filters();
 
-        $sql = $this->getModelBuilder()->toSql();
-
-        $this->assertStringContainsString('order by "foobar" asc', $sql);
+        $this->assertStringContainsString('"title" like ?', $query->toSql());
+        $this->assertSame(['%Laravel%'], $query->getBindings());
     }
 
-    public function testLike(): void
+    public function testIlikeMatchesPartOfTheSummaryIgnoringCase(): void
     {
-        request()->merge([
-            'filter' => [
-                'Like' => 'qux',
-            ],
-        ]);
+        request()->replace(['filter' => ['summary' => 'orchid']]);
 
-        $this->assertStringContainsString('"Like" like ?', $this->getModelBuilder()->toSql());
-        $this->assertContains('%qux%', $this->getModelBuilder()->getBindings());
+        $query = FilteredPost::filters();
+
+        $this->assertStringContainsString('"summary" ILIKE ?', $query->toSql());
+        $this->assertSame(['%orchid%'], $query->getBindings());
     }
 
-    public function testIlike(): void
+    /** @param string|list<string> $statuses */
+    #[TestWith(['draft,published'])]
+    #[TestWith([['draft', 'published']])]
+    public function testWhereInAcceptsBothFormsOfTheStatusList(string|array $statuses): void
     {
-        request()->merge([
-            'filter' => [
-                'Ilike' => 'qux',
-            ],
-        ]);
+        request()->replace(['filter' => ['status' => $statuses]]);
 
-        $this->assertStringContainsString('"Ilike" ILIKE ?', $this->getModelBuilder()->toSql());
-        $this->assertContains('%qux%', $this->getModelBuilder()->getBindings());
+        $query = FilteredPost::filters();
+
+        $this->assertStringContainsString('"status" in (?, ?)', $query->toSql());
+        $this->assertSame(['draft', 'published'], $query->getBindings());
     }
 
-    public function testWhereIn(): void
+    public function testBetweenPreservesTheOrderOfTheBounds(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereIn' => 'bar,qux',
-            ],
-        ]);
+        request()->replace(['filter' => ['views' => [2, 10]]]);
 
-        $query = $this->getModelBuilder();
+        $query = FilteredPost::filters();
 
-        $this->assertStringContainsString('"WhereIn" in (?, ?)', $query->toSql());
-        $this->assertSame(['bar', 'qux'], $query->getBindings());
-
-        request()->merge([
-            'filter' => [
-                'WhereIn' => ['bar', 'qux'],
-            ],
-        ]);
-
-        $query = $this->getModelBuilder();
-
-        $this->assertStringContainsString('"WhereIn" in (?, ?)', $query->toSql());
-        $this->assertSame(['bar', 'qux'], $query->getBindings());
+        $this->assertStringContainsString('"views" between ? and ?', $query->toSql());
+        $this->assertSame([2, 10], $query->getBindings());
     }
 
-    public function testWhereBetween(): void
+    public function testScoreRangeIncludesBothBounds(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereBetween' => [2, 10],
-            ],
-        ]);
+        request()->replace(['filter' => ['score' => ['min' => 1, 'max' => 5]]]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters();
 
-        $this->assertStringContainsString('"WhereBetween" between ? and ?', $sql);
+        $this->assertStringContainsString('"score" >= ? and "score" <= ?', $query->toSql());
+        $this->assertSame([1, 5], $query->getBindings());
     }
 
-    public function testFilterRange(): void
+    public function testMinimumScoreDoesNotRequireAMaximum(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereMaxMin' => ['min' => 1, 'max' => 5],
-            ],
-        ]);
+        request()->replace(['filter' => ['score' => ['min' => 1]]]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters();
 
-        $this->assertStringContainsString('"WhereMaxMin" >= ? and "WhereMaxMin" <= ?', $sql);
+        $this->assertSame('select * from "posts" where "score" >= ?', $query->toSql());
+        $this->assertSame([1], $query->getBindings());
     }
 
-    public function testFilterRangePartial(): void
+    public function testPublicationRangeIncludesBothDates(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereMaxMin' => ['min' => 1],
-            ],
-        ]);
+        request()->replace(['filter' => [
+            'published_at' => ['start' => '2023-01-01', 'end' => '2023-02-01'],
+        ]]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters();
 
-        $this->assertStringContainsString('"WhereMaxMin" >= ?', $sql);
+        $date = 'strftime(\'%Y-%m-%d\', "published_at")';
+        $this->assertStringContainsString(
+            "where $date >= cast(? as text) and $date <= cast(? as text)",
+            $query->toSql(),
+        );
+        $this->assertSame(['2023-01-01', '2023-02-01'], $query->getBindings());
     }
 
-    public function testFilterDateRange(): void
+    public function testStartDateDoesNotRequireAnEndDate(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereDateStartEnd' => ['start' => '2023-01-01', 'end' => '2023-02-01'],
-            ],
-        ]);
+        request()->replace(['filter' => ['published_at' => ['start' => '2023-01-01']]]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters();
 
-        $this->assertStringContainsString('strftime(\'%Y-%m-%d\', "WhereDateStartEnd") >= cast(? as text) and strftime(\'%Y-%m-%d\', "WhereDateStartEnd") <= cast(? as text)', $sql);
+        $this->assertStringContainsString(
+            'where strftime(\'%Y-%m-%d\', "published_at") >= cast(? as text)',
+            $query->toSql(),
+        );
+        $this->assertSame(['2023-01-01'], $query->getBindings());
     }
 
-    public function testFilterDateRangePartial(): void
+    public function testExactAndPartialMatchesApplyTogether(): void
     {
-        request()->merge([
-            'filter' => [
-                'WhereDateStartEnd' => ['start' => '2023-01-01'],
-            ],
-        ]);
+        request()->replace(['filter' => [
+            'author_id' => 42,
+            'title'     => 'Laravel',
+        ]]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters();
 
-        $this->assertStringContainsString('where strftime(\'%Y-%m-%d\', "WhereDateStartEnd") >= cast(? as text)', $sql);
+        $this->assertStringContainsString('"author_id" = ? and "title" like ?', $query->toSql());
+        $this->assertSame([42, '%Laravel%'], $query->getBindings());
     }
 
-    public function testMultiple(): void
+    public function testUnknownColumnsAreIgnored(): void
     {
-        request()->merge([
-            'filter' => [
-                'Where'  => '42',
-                'Like'   => '42',
-            ],
-        ]);
-
-        $sql = $this->getModelBuilder()->toSql();
-
-        $this->assertStringContainsString('"Where" = ?', $sql);
-        $this->assertStringContainsString('"Like" like ?', $sql);
-    }
-
-    public function testUnknownAttributes(): void
-    {
-        request()->merge([
+        request()->replace([
+            'filter' => ['unknown' => 'ignored'],
             'sort'   => 'unknown',
-            'filter' => [
-                'unknown' => 'not allow',
-            ],
         ]);
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters();
 
-        $this->assertStringNotContainsStringIgnoringCase('order by "unknown"', $sql);
-        $this->assertStringNotContainsStringIgnoringCase('"unknown" like ?', $sql);
-    }
-
-    public function testHttpSort(): void
-    {
-        $filter = new HttpFilter(new Request([
-            'sort' => 'foobar',
-        ]));
-
-        $this->assertEquals('asc', $filter->getSort('foobar'));
-
-        $filter = new HttpFilter(new Request([
-            'sort' => '-foobar',
-        ]));
-
-        $this->assertEquals('desc', $filter->getSort('foobar'));
+        $this->assertSame('select * from "posts"', $query->toSql());
+        $this->assertSame([], $query->getBindings());
     }
 
     public function testInjectedRequestSuppliesBothFiltersAndSorts(): void
     {
-        request()->replace(['filter' => ['Where' => 'global']]);
-        $filter = new HttpFilter(new Request(['filter' => ['Where' => 'local'], 'sort' => '-foobar']));
+        request()->replace(['filter' => ['author_id' => 1]]);
 
-        $query = $this->getModelBuilder($filter);
+        $request = new Request([
+            'filter' => ['author_id' => 2],
+            'sort'   => '-title',
+        ]);
+
+        $query = FilteredPost::filters(httpFilter: new HttpFilter($request));
 
         $this->assertSame(
-            'select * from "http_filter_test_models" where "Where" = ? order by "foobar" desc',
+            'select * from "posts" where "author_id" = ? order by "title" desc',
             $query->toSql(),
         );
-        $this->assertSame(['local'], $query->getBindings());
+
+        $this->assertSame([2], $query->getBindings());
     }
 
     public function testJsonRequestKeepsTheOriginalFilterWhenBuildingTheQuery(): void
@@ -220,42 +166,38 @@ class HttpFilterTest extends TestUnitCase
             '/',
             'POST',
             server: ['CONTENT_TYPE' => 'application/json'],
-            content: '{"filter":{"Where":0}}',
+            content: '{"filter":{"author_id":0}}',
         );
         $filter = new HttpFilter($request);
 
-        $request->replace(['filter' => ['Where' => 42]]);
+        $request->replace(['filter' => ['author_id' => 42]]);
+        $query = FilteredPost::filters(httpFilter: $filter);
 
-        $this->assertSame(0, $filter->getFilter('Where'));
-        $this->assertSame([0], $this->getModelBuilder($filter)->getBindings());
+        $this->assertSame(0, $filter->getFilter('author_id'));
+        $this->assertSame([0], $query->getBindings());
     }
 
     public function testNullFiltersAreIgnored(): void
     {
-        request()->replace(['filter' => ['Where' => null]]);
+        request()->replace(['filter' => ['author_id' => null]]);
 
-        $this->assertSame('select * from "http_filter_test_models"', $this->getModelBuilder()->toSql());
+        $query = FilteredPost::filters();
+
+        $this->assertSame('select * from "posts"', $query->toSql());
     }
 
-    public function testInvalidSortValuesDoNotPreventSortingByAllowedColumns(): void
-    {
-        request()->replace(['sort' => [['unexpected'], '42', '-foobar']]);
-
-        $this->assertSame(
-            'select * from "http_filter_test_models" order by "foobar" desc',
-            $this->getModelBuilder()->toSql(),
-        );
-    }
-
-    public function testAnExactNullFilterKeyTakesPrecedenceOverTheNestedValue(): void
+    public function testAnExactNullKeyTakesPrecedenceOverTheNestedValue(): void
     {
         request()->replace(['filter' => [
             'profile.city' => null,
             'profile'      => ['city' => 'Paris'],
         ]]);
 
-        $this->assertNull((new HttpFilter)->getFilter('profile.city'));
-        $this->assertNull((new Where('profile.city'))->getHttpValue());
+        $filter = new HttpFilter;
+        $city = new Where('profile.city');
+
+        $this->assertNull($filter->getFilter('profile.city'));
+        $this->assertNull($city->getHttpValue());
     }
 
     public function testHttpFilterKeepsTheValuesFromTheOriginalRequest(): void
@@ -268,68 +210,72 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame('Paris', $filter->getFilter('profile.city'));
     }
 
-    public function testJSONSort(): void
+    #[TestWith(['title', 'asc'])]
+    #[TestWith(['-title', 'desc'])]
+    public function testTableAndQueryUseTheSameSortDirection(string $sort, string $direction): void
     {
-        request()->merge([
-            'sort' => 'foobar.ru.name',
-        ]);
+        $filter = new HttpFilter(new Request(['sort' => $sort]));
 
-        $sql = $this->getModelBuilder()->toSql();
+        $query = FilteredPost::filters(httpFilter: $filter);
 
-        $this->assertStringContainsString("order by json_extract(\"foobar\", '$.\"ru\".\"name\"') asc", $sql);
-
-        request()->merge([
-            'sort' => '-foobar.ru.name',
-        ]);
-
-        $sql = $this->getModelBuilder()->toSql();
-
-        $this->assertStringContainsString("order by json_extract(\"foobar\", '$.\"ru\".\"name\"') desc", $sql);
+        $this->assertTrue($filter->isSort('title'));
+        $this->assertSame($direction, $filter->getSort('title'));
+        $this->assertStringContainsString('order by "title" '.$direction, $query->toSql());
     }
 
-    public function testHttpSanitize(): void
+    public function testInvalidSortValuesDoNotPreventSortingByAllowedColumns(): void
     {
-        $this->assertEquals('content->name', HttpFilter::sanitize('content->name'));
-        $this->assertEquals('email', HttpFilter::sanitize('email'));
+        request()->replace(['sort' => [['unexpected'], '42', '-title']]);
+
+        $query = FilteredPost::filters();
+
+        $this->assertSame('select * from "posts" order by "title" desc', $query->toSql());
     }
 
-    public function testEmptyJsonPathSegmentsAreRejected(): void
+    #[TestWith(['metadata.ru.name', 'asc'])]
+    #[TestWith(['-metadata.ru.name', 'desc'])]
+    public function testLegacyJsonSortPreservesTheDirection(string $sort, string $direction): void
+    {
+        request()->replace(['sort' => $sort]);
+
+        $query = FilteredPost::filters();
+
+        $this->assertStringContainsString(
+            "order by json_extract(\"metadata\", '$.\"ru\".\"name\"') $direction",
+            $query->toSql(),
+        );
+    }
+
+    #[TestWith(['email'])]
+    #[TestWith(['content->name'])]
+    public function testValidColumnNamesRemainUnchanged(string $column): void
+    {
+        $this->assertSame($column, HttpFilter::sanitize($column));
+    }
+
+    #[TestWith(['metadata->->name'])]
+    #[TestWith(['email->"%27))%23injectedSQL'])]
+    public function testInvalidColumnNamesAreRejected(string $column): void
     {
         $this->expectException(HttpException::class);
 
-        HttpFilter::sanitize('metadata->->name');
-    }
-
-    public function testHttpInjectedSQL(): void
-    {
-        $this->expectException(HttpException::class);
-
-        HttpFilter::sanitize('email->"%27))%23injectedSQL');
-    }
-
-    /**
-     * @return Builder<HttpFilterTestModel>
-     */
-    private function getModelBuilder(?HttpFilter $filter = null): Builder
-    {
-        $model = new HttpFilterTestModel;
-
-        return $model->filters(null, $filter);
+        HttpFilter::sanitize($column);
     }
 }
 
 #[FilterableBy([
-    'WhereIn'           => WhereIn::class,
-    'Like'              => Like::class,
-    'Ilike'             => Ilike::class,
-    'Where'             => Where::class,
-    'WhereBetween'      => WhereBetween::class,
-    'WhereMaxMin'       => WhereMaxMin::class,
-    'WhereDate'         => WhereDate::class,
-    'WhereDateStartEnd' => WhereDateStartEnd::class,
+    'author_id'    => Where::class,
+    'title'        => Like::class,
+    'summary'      => Ilike::class,
+    'status'       => WhereIn::class,
+    'views'        => WhereBetween::class,
+    'score'        => WhereMaxMin::class,
+    'published_at' => WhereDateStartEnd::class,
 ])]
-#[SortableBy(['foobar'])]
-class HttpFilterTestModel extends Model
+#[SortableBy(['title', 'metadata'])]
+class FilteredPost extends Model
 {
     use Filterable;
+
+    protected $table = 'posts';
 }
