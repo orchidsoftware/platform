@@ -214,7 +214,12 @@ class HttpFilterTest extends TestUnitCase
 
     public function testJsonRequestKeepsTheOriginalFilterWhenBuildingTheQuery(): void
     {
-        $request = Request::create('/', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"filter":{"Where":0}}');
+        $request = Request::create(
+            '/',
+            'POST',
+            server: ['CONTENT_TYPE' => 'application/json'],
+            content: '{"filter":{"Where":0}}',
+        );
         $filter = new HttpFilter($request);
 
         $request->replace(['filter' => ['Where' => 42]]);
@@ -234,7 +239,10 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['sort' => [['unexpected'], '42', '-foobar']]);
 
-        $this->assertSame('select * from "http_filter_test_models" order by "foobar" desc', $this->getModelBuilder()->toSql());
+        $this->assertSame(
+            'select * from "http_filter_test_models" order by "foobar" desc',
+            $this->getModelBuilder()->toSql(),
+        );
     }
 
     public function testAnExactNullFilterKeyTakesPrecedenceOverTheNestedValue(): void
@@ -281,6 +289,13 @@ class HttpFilterTest extends TestUnitCase
     {
         $this->assertEquals('content->name', HttpFilter::sanitize('content->name'));
         $this->assertEquals('email', HttpFilter::sanitize('email'));
+    }
+
+    public function testEmptyJsonPathSegmentsAreRejected(): void
+    {
+        $this->expectException(HttpException::class);
+
+        HttpFilter::sanitize('metadata->->name');
     }
 
     public function testHttpInjectedSQL(): void

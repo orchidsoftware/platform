@@ -96,21 +96,19 @@ abstract class BaseHttpEloquentFilter extends Filter
     {
         $selector = ColumnSelector::relation($this->column);
 
-        if ($selector !== null) {
-            [$relation, $column] = $selector;
+        // A qualified SQL column may also contain a dot.
+        if ($selector === null || ! $builder->getModel()->isRelation(Str::before($selector[0], '.'))) {
+            $filter($builder, ColumnSelector::json($this->column));
 
-            if ($builder->getModel()->isRelation(Str::before($relation, '.'))) {
-                $column = ColumnSelector::json($column);
-
-                return $builder->whereHas(
-                    $relation,
-                    fn (Builder $related) => $filter($related, $related->qualifyColumn($column)),
-                );
-            }
+            return $builder;
         }
 
-        $filter($builder, ColumnSelector::json($this->column));
+        [$relation, $column] = $selector;
+        $column = ColumnSelector::json($column);
 
-        return $builder;
+        return $builder->whereHas(
+            $relation,
+            fn (Builder $related) => $filter($related, $related->qualifyColumn($column)),
+        );
     }
 }

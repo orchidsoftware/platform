@@ -22,31 +22,48 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 class HttpFilter
 {
     /**
-     * Characters accepted in URL column names before Laravel wraps the identifier.
+     * A column followed by optional JSON keys and numeric indexes, e.g. metadata->scores[0].
      */
-    private const string VALID_COLUMN_NAME_REGEX = '/\A[a-z_>-][a-z0-9_>-]*\z/i';
+    private const string VALID_COLUMN_NAME_REGEX = '/\A[a-z_][\w-]*(?:->(?:[\w-]+|\[\d+\])(?:\[\d+\])*)*\z/i';
 
+    /**
+     * The request used by both the table helpers and the Eloquent filters.
+     */
     protected Request $request;
 
-    /** @var array<array-key, 'asc'|'desc'> */
+    /**
+     * Sort directions in the order requested by the client.
+     *
+     * @var array<array-key, 'asc'|'desc'>
+     */
     protected array $sorts = [];
 
-    /** @var Collection<string, Collection<array-key, string>> */
+    /**
+     * Filters and sorts allowed by the model.
+     *
+     * @var Collection<string, Collection<array-key, string>>
+     */
     protected $options;
 
+    /**
+     * Capture the current request unless the caller supplies one.
+     */
     public function __construct(?Request $request = null)
     {
         $this->request = ($request ?? request())->duplicate();
 
+        // Symfony duplicates the query and form bags, but Laravel keeps its JSON input separately.
         if ($this->request->isJson()) {
             $this->request->setJson(clone $this->request->json());
         }
 
         // Reassigning a key preserves its first position and uses its last direction.
         foreach ($this->request->collect('sort') as $sort) {
-            if (is_string($sort)) {
-                $this->sorts[ltrim($sort, '-')] = str_starts_with($sort, '-') ? 'desc' : 'asc';
+            if (! is_string($sort)) {
+                continue;
             }
+
+            $this->sorts[ltrim($sort, '-')] = str_starts_with($sort, '-') ? 'desc' : 'asc';
         }
     }
 
@@ -84,12 +101,7 @@ class HttpFilter
      */
     public static function sanitize(string $column): string
     {
-        // Laravel accepts numeric array indexes at the end of a JSON path segment.
-        $name = str_contains($column, '->')
-            ? preg_replace('/(?:\[\d+\])+(?=->|\z)/', '', $column)
-            : $column;
-
-        abort_unless(Str::isMatch(self::VALID_COLUMN_NAME_REGEX, $name), Response::HTTP_BAD_REQUEST);
+        abort_unless(Str::isMatch(self::VALID_COLUMN_NAME_REGEX, $column), Response::HTTP_BAD_REQUEST);
 
         return $column;
     }
@@ -105,13 +117,18 @@ class HttpFilter
      */
     protected function addFiltersToQuery(Builder $builder)
     {
-        $filters = $this->options->get('allowedFilters')
-            ->map(function ($filter, string $column) {
-                $instance = app()->make($filter, ['column' => $column]);
-                $instance->request = $this->request;
+        $allowedFilters = $this->options->get('allowedFilters');
 
-                return $instance;
-            });
+        if ($allowedFilters->isEmpty()) {
+            return $this;
+        }
+
+        $filters = $allowedFilters->map(function ($filter, string $column) {
+            $instance = app()->make($filter, ['column' => $column]);
+            $instance->request = $this->request;
+
+            return $instance;
+        });
 
         // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
         $builder->filtersApply($filters);
@@ -173,34 +190,36 @@ class HttpFilter
         string $property,
         string $direction,
     ): void {
-        $relation = $columns->has($property) ? ColumnSelector::relation($property) : null;
-
-        if ($relation !== null) {
-            [$name, $column] = $relation;
-            $this->applyRelationSort($query, $name, $column, $direction);
-
-            return;
-        }
-
         $column = $columns->get($property);
 
-        // Only a model declaration can authorize a literal key such as metadata->section.name.
-        if ($column !== null && ! Str::isMatch(self::VALID_COLUMN_NAME_REGEX, $column)) {
-            $query->orderBy($column, $direction);
-
-            return;
-        }
-
         if ($column === null) {
-            // Older URLs used dots for JSON paths.
+            // Older URLs used dots for JSON paths. Never interpret them as undeclared relations.
             $column = ColumnSelector::json(str_replace('.', '->', $property));
 
             if (! $columns->containsStrict($column) && ! $columns->has(Str::before($column, '->'))) {
                 return;
             }
+
+            $query->orderBy(static::sanitize($column), $direction);
+
+            return;
         }
 
-        $query->orderBy(static::sanitize($column), $direction);
+        $relation = ColumnSelector::relation($property);
+
+        if ($relation !== null) {
+            [$name, $field] = $relation;
+            $this->applyRelationSort($query, $name, $field, $direction);
+
+            return;
+        }
+
+        // Exact matches come from the model. Honor custom sanitizers for standard column names.
+        if (static::class !== self::class && Str::isMatch(self::VALID_COLUMN_NAME_REGEX, $column)) {
+            $column = static::sanitize($column);
+        }
+
+        $query->orderBy($column, $direction);
     }
 
     /**
@@ -239,10 +258,14 @@ class HttpFilter
      */
     private function copyRelationOrder(Builder $related, QueryBuilder $source): void
     {
+        if (empty($source->orders)) {
+            return;
+        }
+
         $from = $source->from;
         $to = $related->getModel()->getTable();
 
-        foreach ($source->orders ?? [] as $order) {
+        foreach ($source->orders as $order) {
             if (is_string($from) && $from !== $to && is_string($order['column'] ?? null)) {
                 $order['column'] = Str::replaceStart($from.'.', $to.'.', $order['column']);
             }

@@ -166,7 +166,10 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         $profiles = SelectorTestProfile::with('publishedSibling')->filters()->get();
 
-        $this->assertSame(['Athens', 'Athens', 'Athens', 'Athens', 'Lyon'], $profiles->pluck('publishedSibling.city')->all());
+        $this->assertSame(
+            ['Athens', 'Athens', 'Athens', 'Athens', 'Lyon'],
+            $profiles->pluck('publishedSibling.city')->all(),
+        );
     }
 
     public function testBelongsToSortUsesTheRelatedColumn(): void

@@ -12,27 +12,45 @@ use Illuminate\Support\Str;
 final class ColumnSelector
 {
     /**
+     * Only dots before the first JSON selector separate relationships.
+     *
      * @return array{string, string}|null
      */
     public static function relation(string $selector): ?array
     {
-        $path = Str::of($selector);
-        $column = $path->before('->');
+        $column = Str::before($selector, '->');
 
-        if (! $column->contains('.')) {
+        if (! str_contains($column, '.')) {
             return null;
         }
 
-        $relation = $column->beforeLast('.')->toString();
+        $relation = Str::beforeLast($column, '.');
 
-        return [$relation, $path->after($relation.'.')->toString()];
+        return [$relation, Str::after($selector, $relation.'.')];
     }
 
+    /**
+     * Convert numeric path segments to Laravel array indexes, e.g. scores->items->0 to scores->items[0].
+     */
     public static function json(string $selector): string
     {
-        return Str::of($selector)
-            ->replaceMatches('/->(0|[1-9][0-9]*)(?=->|\z)/', '[$1]')
-            ->replaceMatches('/\A([A-Za-z0-9_-]+)\[/', '$1->[')
-            ->toString();
+        if (! str_contains($selector, '->')) {
+            return $selector;
+        }
+
+        [$column, $path] = explode('->', $selector, 2);
+        $json = $column.'->';
+
+        foreach (explode('->', $path) as $index => $key) {
+            if (ctype_digit($key) && ($key === '0' || ! str_starts_with($key, '0'))) {
+                $json .= '['.$key.']';
+
+                continue;
+            }
+
+            $json .= $index === 0 ? $key : '->'.$key;
+        }
+
+        return $json;
     }
 }
