@@ -85,6 +85,40 @@ class HttpFilterSelectorTest extends TestUnitCase
         $this->assertSame(['Zoe'], $names->all());
     }
 
+    public function testRelatedFilterBindsTheCityWithoutChangingTheRelationConstraint(): void
+    {
+        $city = "L'Haÿ-les-Roses";
+
+        DB::table('selector_test_profiles')
+            ->whereIn('city', ['Berlin', 'Lyon'])
+            ->update(['city' => $city]);
+
+        request()->replace(['filter' => ['profile.city' => $city]]);
+
+        $query = SelectorTestUser::filters();
+
+        $this->assertStringNotContainsString($city, $query->toSql());
+        $this->assertSame([$city, true], $query->getBindings());
+        $this->assertSame(['Amy'], $query->pluck('name')->all());
+    }
+
+    public function testJsonFilterTreatsQuotedTextAsAValue(): void
+    {
+        $value = "O'Reilly; -- draft";
+
+        DB::table('selector_test_users')->where('name', 'Amy')->update([
+            'metadata' => json_encode(['section.name' => $value]),
+        ]);
+
+        request()->replace(['filter' => ['metadata->section.name' => $value]]);
+
+        $query = SelectorTestUser::filters();
+
+        $this->assertStringNotContainsString($value, $query->toSql());
+        $this->assertSame([$value], $query->getBindings());
+        $this->assertSame(['Amy'], $query->pluck('name')->all());
+    }
+
     public function testUnpublishedProfilesDoNotMatchTheCityFilter(): void
     {
         request()->replace(['filter' => ['profile.city' => 'Berlin']]);
