@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class Like extends BaseHttpEloquentFilter
+class Like extends ColumnFilter
 {
     /**
      * Apply a substring condition using the available Laravel query API.
@@ -16,6 +16,9 @@ class Like extends BaseHttpEloquentFilter
     {
         $value = '%'.$this->getHttpValue().'%';
 
-        return $builder->whereLike($this->column, $value);
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->whereLike($column, $value),
+        );
     }
 }

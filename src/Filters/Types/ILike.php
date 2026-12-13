@@ -5,19 +5,20 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class Ilike extends BaseHttpEloquentFilter
+class ILike extends ColumnFilter
 {
     /**
      * Apply a case-insensitive substring condition to the query.
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->where(
-            $this->column,
-            'ILIKE',
-            '%'.$this->getHttpValue().'%'
+        $value = '%'.$this->getHttpValue().'%';
+
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->where($column, 'ILIKE', $value),
         );
     }
 }

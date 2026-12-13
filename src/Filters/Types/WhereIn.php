@@ -5,20 +5,21 @@ declare(strict_types=1);
 namespace Orchid\Filters\Types;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Str;
-use Orchid\Filters\BaseHttpEloquentFilter;
+use Orchid\Filters\ColumnFilter;
 
-class WhereIn extends BaseHttpEloquentFilter
+class WhereIn extends ColumnFilter
 {
     /**
      * Constrain the column to an array or comma-separated list of values.
      */
     public function run(Builder $builder): Builder
     {
-        $query = $this->getHttpValue();
+        $value = $this->getHttpValue();
+        $values = collect(is_string($value) ? explode(',', $value) : $value);
 
-        $value = is_array($query) ? $query : Str::of($query)->explode(',');
-
-        return $builder->whereIn($this->column, $value);
+        return $this->applyToColumn(
+            $builder,
+            fn (Builder $query, string $column) => $query->whereIn($column, $values),
+        );
     }
 }

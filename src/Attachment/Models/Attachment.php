@@ -14,8 +14,8 @@ use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Orchid\Attachment\MimeTypes;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Platform\Concerns\HasManualOrder;
@@ -29,7 +29,7 @@ use Orchid\Support\Facades\Orchid;
  *
  * @property-read string|null $url
  */
-#[AllowedFilters([
+#[FilterableBy([
     'name'          => Like::class,
     'original_name' => Like::class,
     'mime'          => Like::class,
@@ -37,7 +37,7 @@ use Orchid\Support\Facades\Orchid;
     'disk'          => Like::class,
     'group'         => Like::class,
 ])]
-#[AllowedSorts([
+#[SortableBy([
     'name',
     'original_name',
     'mime',
