@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
-use Orchid\Screen\Layouts\Selection;
+use Orchid\Filters\Contracts\FilterGroup;
 use ReflectionClass;
 
 trait Filterable
@@ -49,8 +49,8 @@ trait Filterable
     /**
      * Apply the filter to the given selection.
      *
-     * @param Builder<static>  $query
-     * @param string|Selection $class
+     * @param Builder<static>                       $query
+     * @param class-string<FilterGroup>|FilterGroup $class
      *
      * @return Builder<static>
      */
@@ -60,17 +60,17 @@ trait Filterable
         $class,
         ?Request $request = null,
     ): Builder {
-        /** @var Selection $selection */
+        /** @var FilterGroup $selection */
         $selection = is_object($class) ? $class : resolve($class);
 
         return $this->filtersApply($query, $selection->filters(), $request);
     }
 
     /**
-     * @param Builder<static>                                             $builder
-     * @param iterable<Filter|class-string<Filter>>|string|Selection|null $kit
-     * @param array<string, class-string<Filter>>|null                    $filterableBy
-     * @param array<int|string, string>|null                              $sortableBy
+     * @param Builder<static>                                                                  $builder
+     * @param iterable<Filter|class-string<Filter>>|class-string<FilterGroup>|FilterGroup|null $kit
+     * @param array<string, class-string<Filter>>|null                                         $filterableBy
+     * @param array<int|string, string>|null                                                   $sortableBy
      *
      * @return Builder<static>
      */

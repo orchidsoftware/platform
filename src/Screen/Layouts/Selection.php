@@ -6,6 +6,7 @@ namespace Orchid\Screen\Layouts;
 
 use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
+use Orchid\Filters\Contracts\FilterGroup;
 use Orchid\Filters\Filter;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
@@ -13,7 +14,7 @@ use Orchid\Screen\Repository;
 /**
  * Class Selection.
  */
-abstract class Selection extends Layout
+abstract class Selection extends Layout implements FilterGroup
 {
     /**
      * Drop-down filters.

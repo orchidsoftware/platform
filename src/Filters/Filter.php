@@ -8,8 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Orchid\Screen\Contracts\Fieldable;
-use Orchid\Screen\Repository;
+use Orchid\Filters\Contracts\FilterRenderer;
 
 abstract class Filter
 {
@@ -88,7 +87,7 @@ abstract class Filter
     /**
      * Get the display fields.
      *
-     * @return iterable<Fieldable>
+     * @return iterable<object>
      */
     public function display(): iterable
     {
@@ -105,13 +104,7 @@ abstract class Filter
 
     public function render(): string
     {
-        $fields = collect($this->display())
-            ->map(fn (Fieldable $field) => $field->set('form', 'filters'));
-        $params = $this->query();
-
-        $builder = new \Orchid\Screen\Builder($fields, new Repository($params));
-
-        return $builder->generateForm();
+        return app(FilterRenderer::class)->render($this);
     }
 
     /**

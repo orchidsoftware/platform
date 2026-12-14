@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Octane\Events\RequestReceived;
 use Laravel\Scout\ScoutServiceProvider;
+use Orchid\Filters\Contracts\FilterRenderer;
 use Orchid\Icons\IconServiceProvider;
 use Orchid\Platform\Components\Breadcrumbs;
 use Orchid\Platform\Components\EmptyState;
@@ -123,6 +124,8 @@ class FoundationServiceProvider extends ServiceProvider
         $this
             ->registerTranslations()
             ->registerProviders();
+
+        $this->app->bind(FilterRenderer::class, \Orchid\Screen\FilterRenderer::class);
 
         $this->app->singleton(
             Orchid::class,

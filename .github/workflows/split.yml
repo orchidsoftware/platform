@@ -1,0 +1,66 @@
+name: Split packages
+
+on:
+  pull_request:
+    paths:
+      - 'src/Filters/**'
+      - '.github/tests/filters.php'
+      - '.github/workflows/split.yml'
+      - 'composer.json'
+  push:
+    branches: [master]
+    tags: ['[0-9]*.[0-9]*.[0-9]*', 'v[0-9]*.[0-9]*.[0-9]*']
+    paths:
+      - 'src/Filters/**'
+      - '.github/workflows/split.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  filters:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        laravel: ['^12.4', '^13.0']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Test Filters without Platform
+        run: |
+          mkdir "$RUNNER_TEMP/filters"
+          git archive HEAD:src/Filters | tar -x -C "$RUNNER_TEMP/filters"
+          cd "$RUNNER_TEMP/filters"
+          composer validate --strict
+          composer update --with "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-progress --prefer-dist
+          php "$GITHUB_WORKSPACE/.github/tests/filters.php"
+
+  publish:
+    needs: filters
+    if: >-
+      github.repository == 'orchidsoftware/platform' &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/master' || github.ref_type == 'tag')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Publish Filters
+        env:
+          GH_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Set SPLIT_TOKEN to publish Filters}"
+          commit=$(git subtree split --quiet --prefix=src/Filters)
+          git -c credential.helper='!gh auth git-credential' push https://github.com/orchidsoftware/filters.git "$commit:$GITHUB_REF"
