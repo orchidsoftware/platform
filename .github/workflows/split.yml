@@ -44,12 +44,8 @@ jobs:
           composer update --with "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-progress --prefer-dist
           php "$GITHUB_WORKSPACE/.github/tests/filters.php"
 
-  publish:
+  split:
     needs: filters
-    if: >-
-      github.repository == 'orchidsoftware/platform' &&
-      github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/master' || github.ref_type == 'tag')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -57,10 +53,22 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Export only the history of src/Filters
+        run: |
+          python3 -m venv "$RUNNER_TEMP/split"
+          "$RUNNER_TEMP/split/bin/pip" install git-filter-repo==2.47.0
+          tree=$(git rev-parse HEAD:src/Filters)
+          git switch --detach
+          "$RUNNER_TEMP/split/bin/git-filter-repo" --subdirectory-filter src/Filters --force --refs HEAD
+          test "$tree" = "$(git rev-parse 'HEAD^{tree}')"
+
       - name: Publish Filters
+        if: >-
+          github.repository == 'orchidsoftware/platform' &&
+          github.event_name != 'pull_request' &&
+          (github.ref == 'refs/heads/master' || github.ref_type == 'tag')
         env:
           GH_TOKEN: ${{ secrets.SPLIT_TOKEN }}
         run: |
           : "${GH_TOKEN:?Set SPLIT_TOKEN to publish Filters}"
-          commit=$(git subtree split --quiet --prefix=src/Filters)
-          git -c credential.helper='!gh auth git-credential' push https://github.com/orchidsoftware/filters.git "$commit:$GITHUB_REF"
+          git -c credential.helper='!gh auth git-credential' push https://github.com/orchidsoftware/filters.git "HEAD:$GITHUB_REF"
