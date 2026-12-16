@@ -18,43 +18,20 @@ on:
       - '**.yaml'
       - '**.yml'
 
+permissions:
+  contents: read
+
 jobs:
-  php-cs-fixer:
-    runs-on: ubuntu-latest
+  pint:
+    if: github.event_name == 'push'
+    permissions:
+      contents: write
+    uses: orchidsoftware/.github/.github/workflows/pint.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+    with:
+      prettier: true
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup PHP 🔧
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: 8.3
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
-          coverage: none
-          tools: composer:v2
-        env:
-          COMPOSER_TOKEN: ${{ secrets.TOKEN }}
-
-      - name: Install Dependencies 🔧
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
-
-      - name: Run Pint
-        run: vendor/bin/pint
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 'lts/*'
-          package-manager-cache: false
-
-      - name: Install Dependencies 🔧
-        run: npm install --no-package-lock
-
-      - name: Run Prettier
-        run: npx prettier . --write
-
-      - name: Commit changes
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          commit_message: Fixed code style
+  check:
+    if: github.event_name == 'pull_request'
+    uses: orchidsoftware/.github/.github/workflows/pint.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+    with:
+      prettier: true
