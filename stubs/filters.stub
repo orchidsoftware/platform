@@ -19,16 +19,6 @@ class DummyClass extends Filter
     }
 
     /**
-     * The array of matched parameters.
-     *
-     * @return array<string>
-     */
-    public function parameters(): array
-    {
-        return [];
-    }
-
-    /**
      * Apply to a given Eloquent query builder.
      *
      * @param Builder $builder

@@ -62,7 +62,10 @@ abstract class Filter
      *
      * @return array<string>
      */
-    abstract public function parameters(): array;
+    public function parameters(): array
+    {
+        return [];
+    }
 
     /**
      * Apply to a given Eloquent query builder.
