@@ -7,10 +7,6 @@ namespace Orchid\Filters;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
-use Orchid\Filters\Attributes\FilterableBy;
-use Orchid\Filters\Attributes\SortableBy;
-use ReflectionClass;
 use Traversable;
 
 /**
@@ -20,20 +16,56 @@ use Traversable;
 trait Filterable
 {
     /**
-     * Apply the filter to the given query.
-     *
-     * @param Builder<static>      $query
-     * @param iterable<FilterItem> $filters
+     * @param Builder<static>                               $builder
+     * @param FilterSet|null                                $filters
+     * @param array<string, class-string<QueryFilter>>|null $filterableBy
+     * @param array<int|string, string>|null                $sortableBy
+     * @param list<string>|null                             $includable
      *
      * @return Builder<static>
      */
     #[Scope]
-    protected function filtersApply(
-        Builder $query,
-        iterable $filters = [],
-        ?Request $request = null,
+    protected function filter(
+        Builder $builder,
+        iterable|string|null $filters = null,
+        ?HttpFilter $httpFilter = null,
+        ?array $filterableBy = null,
+        ?array $sortableBy = null,
+        ?array $includable = null,
     ): Builder {
-        foreach ($filters as $filter) {
+        $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy, $includable);
+        $httpFilter->build($builder);
+
+        return $filters === null
+            ? $builder
+            : $this->filterOnly($builder, $filters, $httpFilter->request());
+    }
+
+    /**
+     * Apply only the supplied filters, sorts and includes.
+     *
+     * @param Builder<static>                          $query
+     * @param FilterSet                                $filters
+     * @param array<string, class-string<QueryFilter>> $filterableBy
+     * @param array<int|string, string>                $sortableBy
+     * @param list<string>                             $includable
+     *
+     * @return Builder<static>
+     */
+    #[Scope]
+    protected function filterOnly(
+        Builder $query,
+        iterable|string $filters = [],
+        ?Request $request = null,
+        array $filterableBy = [],
+        array $sortableBy = [],
+        array $includable = [],
+    ): Builder {
+        if ($filterableBy !== [] || $sortableBy !== [] || $includable !== []) {
+            (new HttpFilter($request))->withOptions($filterableBy, $sortableBy, $includable)->build($query);
+        }
+
+        foreach ($this->resolveFilters($filters) as $filter) {
             $filter = is_string($filter) ? resolve($filter) : $filter;
 
             // A caller may reuse the same filter instance with a different request.
@@ -51,46 +83,25 @@ trait Filterable
     }
 
     /**
-     * Apply the filter to the given selection.
+     * Load requested relationships that are missing from this model.
      *
-     * @param Builder<static> $query
-     * @param FilterSet       $class
-     *
-     * @return Builder<static>
+     * @param list<string>|null $includable
      */
-    #[Scope]
-    protected function filtersApplySelection(
-        Builder $query,
-        iterable|string $class,
-        ?Request $request = null,
-    ): Builder {
-        $filters = is_string($class) ? resolve($class) : $class;
+    public function loadIncludes(?array $includable = null): static
+    {
+        $filter = (new HttpFilter)->withOptions(includable: $includable);
 
-        return $this->filtersApply($query, $filters, $request);
+        return $this->loadMissing($filter->includes($this));
     }
 
     /**
-     * @param Builder<static>                               $builder
-     * @param FilterSet|null                                $kit
-     * @param array<string, class-string<QueryFilter>>|null $filterableBy
-     * @param array<int|string, string>|null                $sortableBy
+     * @param FilterSet $filters
      *
-     * @return Builder<static>
+     * @return iterable<FilterItem>
      */
-    #[Scope]
-    protected function filters(
-        Builder $builder,
-        iterable|string|null $kit = null,
-        ?HttpFilter $httpFilter = null,
-        ?array $filterableBy = null,
-        ?array $sortableBy = null,
-    ): Builder {
-        $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy);
-        $httpFilter->build($builder);
-
-        return $kit === null
-            ? $builder
-            : $this->filtersApplySelection($builder, $kit, $httpFilter->request());
+    private function resolveFilters(iterable|string $filters): iterable
+    {
+        return is_string($filters) ? resolve($filters) : $filters;
     }
 
     /**
@@ -107,42 +118,5 @@ trait Filterable
         }
 
         return $builder;
-    }
-
-    /**
-     * Return the model's allowed filters and sort columns.
-     *
-     * @return Collection<string, Collection<array-key, string>>
-     */
-    public function getOptionsFilter(): Collection
-    {
-        return collect([
-            'allowedFilters' => collect($this->allowedFilterColumns(FilterableBy::class)),
-            'allowedSorts'   => collect($this->allowedFilterColumns(SortableBy::class)),
-        ]);
-    }
-
-    /**
-     * Use the nearest declaration, including an explicitly empty list.
-     *
-     * @param class-string<FilterableBy|SortableBy> $attribute
-     *
-     * @return array<array-key, string>
-     */
-    private function allowedFilterColumns(string $attribute): array
-    {
-        $class = new ReflectionClass($this);
-
-        while ($class !== false) {
-            $attributes = $class->getAttributes($attribute);
-
-            if ($attributes !== []) {
-                return $attributes[0]->newInstance()->columns;
-            }
-
-            $class = $class->getParentClass();
-        }
-
-        return [];
     }
 }

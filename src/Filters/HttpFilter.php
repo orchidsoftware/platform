@@ -17,6 +17,10 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use LogicException;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\Includable;
+use Orchid\Filters\Attributes\SortableBy;
+use ReflectionClass;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class HttpFilter
@@ -77,18 +81,23 @@ class HttpFilter
      *
      * @param array<string, class-string<QueryFilter>>|null $filterableBy
      * @param array<int|string, string>|null                $sortableBy
+     * @param list<string>|null                             $includable
      */
-    public function withOptions(?array $filterableBy = null, ?array $sortableBy = null): static
-    {
-        if ($filterableBy === null && $sortableBy === null) {
+    public function withOptions(
+        ?array $filterableBy = null,
+        ?array $sortableBy = null,
+        ?array $includable = null,
+    ): static {
+        if ($filterableBy === null && $sortableBy === null && $includable === null) {
             return $this;
         }
 
         $filter = clone $this;
         $filter->overrides = collect([
-            'allowedFilters' => $filterableBy,
-            'allowedSorts'   => $sortableBy,
-        ])->whereNotNull()->map(collect(...));
+            'allowedFilters'  => $filterableBy,
+            'allowedSorts'    => $sortableBy,
+            'allowedIncludes' => $includable,
+        ])->whereNotNull()->map(collect(...))->union($this->overrides ?? []);
 
         return $filter;
     }
@@ -106,8 +115,12 @@ class HttpFilter
      */
     public function build(Builder $builder): Builder
     {
-        // @phpstan-ignore method.notFound (The model uses Filterable.)
-        $this->options = $builder->getModel()->getOptionsFilter();
+        $model = $builder->getModel();
+
+        $this->options = collect([
+            'allowedFilters' => $this->allowedValues($model, FilterableBy::class),
+            'allowedSorts'   => $this->allowedValues($model, SortableBy::class),
+        ]);
 
         if ($this->overrides !== null) {
             $this->options = $this->options->replace($this->overrides);
@@ -117,7 +130,62 @@ class HttpFilter
             ->addFiltersToQuery($builder)
             ->addSortsToQuery($builder);
 
+        $includes = $this->includes($model);
+
+        if ($includes !== []) {
+            // Eloquent adds parent paths for nested includes. Keep their existing constraints.
+            $existing = $builder->getEagerLoads();
+            $builder->with($includes);
+            $builder->setEagerLoads($existing + $builder->getEagerLoads());
+        }
+
         return $builder;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function includes(Model $model): array
+    {
+        $include = $this->request->input('include');
+
+        if (! is_string($include) || $include === '') {
+            return [];
+        }
+
+        $allowed = $this->overrides?->get('allowedIncludes')
+            ?? $this->allowedValues($model, Includable::class);
+
+        $requested = Str::of($include)->explode(',')
+            ->map(static fn (string $path) => trim($path));
+
+        return array_values($allowed->intersect($requested)->all());
+    }
+
+    /**
+     * Use the nearest declaration, including an explicitly empty list.
+     *
+     * @param class-string<FilterableBy|SortableBy|Includable> $attribute
+     *
+     * @return Collection<array-key, string>
+     */
+    private function allowedValues(Model $model, string $attribute): Collection
+    {
+        $class = new ReflectionClass($model);
+
+        while ($class !== false) {
+            $attributes = $class->getAttributes($attribute);
+
+            if ($attributes !== []) {
+                $instance = $attributes[0]->newInstance();
+
+                return collect($instance instanceof Includable ? $instance->relations : $instance->columns);
+            }
+
+            $class = $class->getParentClass();
+        }
+
+        return collect();
     }
 
     /**
@@ -158,7 +226,7 @@ class HttpFilter
         );
 
         // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
-        $builder->filtersApply($filters, $this->request);
+        $builder->filterOnly($filters, $this->request);
 
         return $this;
     }

@@ -22,7 +22,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => '-id',
         ]);
 
-        $query = InheritedFilterModel::filters();
+        $query = InheritedFilterModel::filter();
 
         $this->assertSame(
             'select * from "users" where "name" like ? order by "id" desc',
@@ -38,7 +38,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => 'name',
         ]);
 
-        $query = ReplacedFiltersModel::filters();
+        $query = ReplacedFiltersModel::filter();
 
         $this->assertSame(
             'select * from "users" where "email" = ? order by "name" asc',
@@ -54,7 +54,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => ['id', '-email'],
         ]);
 
-        $query = ReplacedSortsModel::filters();
+        $query = ReplacedSortsModel::filter();
 
         $this->assertSame(
             'select * from "users" where "name" like ? order by "email" desc',
@@ -70,7 +70,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => '-name',
         ]);
 
-        $query = EmptyFiltersModel::filters();
+        $query = EmptyFiltersModel::filter();
 
         $this->assertSame('select * from "users" order by "name" desc', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -83,7 +83,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => 'name',
         ]);
 
-        $query = EmptyFilterOptionsModel::filters();
+        $query = EmptyFilterOptionsModel::filter();
 
         $this->assertSame('select * from "users"', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -96,7 +96,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => 'name',
         ]);
 
-        $query = EmptySortsModel::filters();
+        $query = EmptySortsModel::filter();
 
         $this->assertSame('select * from "users" where "id" = ?', $query->toSql());
         $this->assertSame([1], $query->getBindings());
@@ -109,7 +109,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => 'name',
         ]);
 
-        $query = UnconfiguredFilterModel::filters();
+        $query = UnconfiguredFilterModel::filter();
 
         $this->assertSame('select * from "users"', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -119,7 +119,7 @@ class FilterAttributesTest extends TestUnitCase
     {
         request()->replace(['sort' => ['name', '-id']]);
 
-        $query = CustomSortModel::filters();
+        $query = CustomSortModel::filter();
 
         $this->assertSame(
             'select * from "users" order by "name" desc, "id" desc',
@@ -131,7 +131,7 @@ class FilterAttributesTest extends TestUnitCase
     {
         request()->replace(['sort' => 'name.path']);
 
-        $query = CustomSortModel::filters();
+        $query = CustomSortModel::filter();
 
         $this->assertSame('select * from "users"', $query->toSql());
     }
@@ -143,7 +143,7 @@ class FilterAttributesTest extends TestUnitCase
             'sort'   => '-password',
         ]);
 
-        $query = AttributedFilterModel::filters();
+        $query = AttributedFilterModel::filter();
 
         $this->assertSame('select * from "users"', $query->toSql());
         $this->assertSame([], $query->getBindings());

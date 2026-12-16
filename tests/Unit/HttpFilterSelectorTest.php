@@ -71,7 +71,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         $request = Request::create('/?filter[profile.city]=Lyon&filter[profile][city]=Paris');
         request()->replace($request->query());
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame(['Amy'], $names->all());
     }
@@ -80,7 +80,7 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(Request::create('/?filter[profile][city]=Paris')->query());
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame(['Zoe'], $names->all());
     }
@@ -95,7 +95,7 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         request()->replace(['filter' => ['profile.city' => $city]]);
 
-        $query = SelectorTestUser::filters();
+        $query = SelectorTestUser::filter();
 
         $this->assertStringNotContainsString($city, $query->toSql());
         $this->assertSame([$city, true], $query->getBindings());
@@ -112,7 +112,7 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         request()->replace(['filter' => ['metadata->section.name' => $value]]);
 
-        $query = SelectorTestUser::filters();
+        $query = SelectorTestUser::filter();
 
         $this->assertStringNotContainsString($value, $query->toSql());
         $this->assertSame([$value], $query->getBindings());
@@ -123,7 +123,7 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['filter' => ['profile.city' => 'Berlin']]);
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame([], $names->all());
     }
@@ -134,7 +134,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         $request = Request::create('/?filter[profiles.score][min]=3&filter[profiles.score][max]=7');
         request()->replace($request->query());
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame(['Amy'], $names->all());
     }
@@ -146,7 +146,7 @@ class HttpFilterSelectorTest extends TestUnitCase
             'profiles.reviewed_on' => ['start' => '', 'end' => null],
         ]]);
 
-        $names = SelectorTestUser::filters()
+        $names = SelectorTestUser::filter()
             ->orderBy('name')
             ->pluck('name');
 
@@ -163,7 +163,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         $request = Request::create("/?filter[profiles.score][$bound]=0");
         request()->replace($request->query());
 
-        $names = SelectorTestUser::filters()
+        $names = SelectorTestUser::filter()
             ->orderBy('name')
             ->pluck('name');
 
@@ -174,7 +174,7 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['sort' => ['profile.city', '-id', '-profile.city']]);
 
-        $page = SelectorTestUser::filters()->select('name')->paginate(10);
+        $page = SelectorTestUser::filter()->select('name')->paginate(10);
 
         $this->assertSame(['Zoe', 'Amy', 'Max'], $page->pluck('name')->all());
         $this->assertSame(3, $page->total());
@@ -184,7 +184,7 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['sort' => '-latestProfile.city']);
 
-        $users = SelectorTestUser::filters()
+        $users = SelectorTestUser::filter()
             ->with('latestProfile')
             ->has('latestProfile')
             ->get();
@@ -199,7 +199,7 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['filter' => ['latestProfile.city' => $city]]);
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame($expected, $names->all());
     }
@@ -222,7 +222,7 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         request()->replace(['sort' => 'metadata->section.name']);
 
-        $names = SelectorTestUser::filters()
+        $names = SelectorTestUser::filter()
             ->whereIn('name', ['Zoe', 'Amy'])
             ->pluck('name');
 
@@ -235,7 +235,7 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         request()->replace(['filter' => ['metadata->section.name' => 'Zulu']]);
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame(['Zoe'], $names->all());
     }
@@ -246,7 +246,7 @@ class HttpFilterSelectorTest extends TestUnitCase
 
         $query = SelectorTestUser::with('orderedProfile')
             ->has('orderedProfile')
-            ->filters();
+            ->filter();
 
         $cities = $query->get()->pluck('orderedProfile.city');
 
@@ -264,7 +264,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         request()->replace(['sort' => 'publishedSibling.city']);
 
         $profiles = SelectorTestProfile::with('publishedSibling')
-            ->filters()
+            ->filter()
             ->get();
 
         $this->assertSame(
@@ -277,7 +277,7 @@ class HttpFilterSelectorTest extends TestUnitCase
     {
         request()->replace(['sort' => 'user.name']);
 
-        $cities = SelectorTestProfile::filters()
+        $cities = SelectorTestProfile::filter()
             ->defaultSort('id')
             ->pluck('city');
 
@@ -291,7 +291,7 @@ class HttpFilterSelectorTest extends TestUnitCase
             'sort'   => '-profile.score',
         ]);
 
-        $names = SelectorTestUser::filters()
+        $names = SelectorTestUser::filter()
             ->orderBy('id')
             ->pluck('name');
 
@@ -316,7 +316,7 @@ class HttpFilterSelectorTest extends TestUnitCase
         $request = Request::create($rank->buildSortUrl().'&'.$filter);
         request()->replace($request->query());
 
-        $names = SelectorTestUser::filters()->pluck('name');
+        $names = SelectorTestUser::filter()->pluck('name');
 
         $this->assertSame(['Max', 'Amy'], $names->all());
     }
