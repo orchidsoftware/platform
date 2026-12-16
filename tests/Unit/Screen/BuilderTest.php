@@ -122,6 +122,15 @@ class BuilderTest extends TestUnitCase
         $this->assertStringContainsString('value="Alexandr"', $form);
     }
 
+    public function testGroupWithOnlyHiddenFieldsRendersNothing(): void
+    {
+        $builder = new Builder([
+            Group::make([Input::make('name')->canSee(false)]),
+        ]);
+
+        $this->assertSame('', $builder->generateForm());
+    }
+
     public function testNestedGroupsBuild(): void
     {
         $builder = new Builder([
