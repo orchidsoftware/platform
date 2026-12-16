@@ -63,7 +63,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => $sort]);
 
-        $names = SortableTestRow::filters()->pluck('name');
+        $names = SortableTestRow::filter()->pluck('name');
 
         $this->assertSame($expected, $names->all());
     }
@@ -76,7 +76,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => $sort]);
 
-        $names = SortableTestRow::filters()
+        $names = SortableTestRow::filter()
             ->defaultSort('id')
             ->pluck('name');
 
@@ -87,7 +87,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => 'metadata->priority']);
 
-        $names = SortableTestRow::filters()
+        $names = SortableTestRow::filter()
             ->defaultSort('id')
             ->pluck('name');
 
@@ -102,7 +102,7 @@ class SortableByTest extends TestUnitCase
 
         $ids = $projection->newQuery()
             ->fromSub(DB::table('sortable_test_rows')->select('id'), 'projection')
-            ->filters()
+            ->filter()
             ->pluck('id')
             ->all();
 
@@ -113,7 +113,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => 'metadata->section.name']);
 
-        $names = SortableTestRow::filters()
+        $names = SortableTestRow::filter()
             ->defaultSort('id')
             ->pluck('name');
 
@@ -124,7 +124,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => 'metadata.section.name']);
 
-        $names = SortableTestRow::filters()
+        $names = SortableTestRow::filter()
             ->defaultSort('id', 'desc')
             ->pluck('name');
 
@@ -135,7 +135,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => 'metadata->section.name']);
 
-        $names = JsonColumnSortableTestRow::filters()
+        $names = JsonColumnSortableTestRow::filter()
             ->defaultSort('id', 'desc')
             ->pluck('name');
 
@@ -151,7 +151,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => $sort]);
 
-        $names = JsonColumnSortableTestRow::filters()
+        $names = JsonColumnSortableTestRow::filter()
             ->defaultSort('id')
             ->pluck('name');
 
@@ -170,7 +170,7 @@ class SortableByTest extends TestUnitCase
 
         request()->replace(['sort' => 'metadata.0.scores.0']);
 
-        $names = JsonColumnSortableTestRow::filters()
+        $names = JsonColumnSortableTestRow::filter()
             ->defaultSort('id')
             ->pluck('name');
 
@@ -185,14 +185,14 @@ class SortableByTest extends TestUnitCase
 
         $this->expectException(HttpException::class);
 
-        JsonColumnSortableTestRow::filters();
+        JsonColumnSortableTestRow::filter();
     }
 
     public function testDottedArrayIndexDoesNotAllowAnUndeclaredColumn(): void
     {
         request()->replace(['sort' => 'unlisted.scores.0']);
 
-        $names = JsonColumnSortableTestRow::filters()
+        $names = JsonColumnSortableTestRow::filter()
             ->defaultSort('id')
             ->pluck('name');
 
@@ -203,7 +203,7 @@ class SortableByTest extends TestUnitCase
     {
         request()->replace(['sort' => '-name']);
 
-        $names = SortableTestRow::filters(httpFilter: new OrderingNameHttpFilter)
+        $names = SortableTestRow::filter(httpFilter: new OrderingNameHttpFilter)
             ->defaultSort('id')
             ->pluck('name');
 
@@ -220,7 +220,7 @@ class SortableByTest extends TestUnitCase
 
         request()->replace(['sort' => 'metadata->rank']);
 
-        $names = SortableTestRow::filters(httpFilter: new OrderingNameHttpFilter)
+        $names = SortableTestRow::filter(httpFilter: new OrderingNameHttpFilter)
             ->defaultSort('id', 'desc')
             ->pluck('name');
 
@@ -236,7 +236,7 @@ class SortableByTest extends TestUnitCase
 
         $names = SortableTestRow::query()
             ->from('sortable_test_rows', 'accounts')
-            ->filters()
+            ->filter()
             ->pluck('name');
 
         $this->assertSame($expected, $names->all());
@@ -257,7 +257,7 @@ class SortableByTest extends TestUnitCase
         request()->replace(['sort' => ['profile.city', 'id', '-profile.city']]);
         $filter = new HttpFilter;
 
-        $names = ProfileSortableTestRow::filters(httpFilter: $filter)
+        $names = ProfileSortableTestRow::filter(httpFilter: $filter)
             ->pluck('sortable_test_rows.name');
 
         $this->assertSame(['Alpha', 'Beta'], $names->all());

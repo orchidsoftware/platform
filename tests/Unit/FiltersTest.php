@@ -103,7 +103,7 @@ class FiltersTest extends TestUnitCase
             ],
         ]);
 
-        $sql = User::filters([
+        $sql = User::filter([
             new PatternFilter(['pattern.*']),
         ])->toSql();
 
@@ -116,7 +116,7 @@ class FiltersTest extends TestUnitCase
             'pattern' => 'any',
         ]);
 
-        $sql = User::filters([
+        $sql = User::filter([
             new PatternFilter(['pattern.*']),
         ])->toSql();
 
@@ -129,7 +129,7 @@ class FiltersTest extends TestUnitCase
             'test.pattern.name' => 'any',
         ]);
 
-        $sql = User::filters([
+        $sql = User::filter([
             new PatternFilter(['*.pattern.*']),
         ])->toSql();
 

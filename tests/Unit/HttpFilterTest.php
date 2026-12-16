@@ -33,7 +33,7 @@ class HttpFilterTest extends TestUnitCase
 
         $query = FilteredUser::query()
             ->withCount('posts')
-            ->filters(
+            ->filter(
                 sortableBy: ['posts_count'],
             );
 
@@ -50,7 +50,7 @@ class HttpFilterTest extends TestUnitCase
             'sort'   => '-title',
         ]);
 
-        $query = FilteredPost::filters(
+        $query = FilteredPost::filter(
             filterableBy: ['title' => Where::class],
         );
 
@@ -62,6 +62,21 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame(['Orchid'], $query->getBindings());
     }
 
+    public function testFilterOnlyDoesNotInheritOmittedLists(): void
+    {
+        request()->replace([
+            'filter' => ['title' => 'Orchid', 'author_id' => 42],
+            'sort'   => '-title',
+        ]);
+
+        $filtered = FilteredPost::filterOnly(filterableBy: ['title' => Where::class]);
+        $sorted = FilteredPost::filterOnly(sortableBy: ['title']);
+
+        $this->assertSame('select * from "posts" where "title" = ?', $filtered->toSql());
+        $this->assertSame(['Orchid'], $filtered->getBindings());
+        $this->assertSame('select * from "posts" order by "title" desc', $sorted->toSql());
+    }
+
     public function testLocalSortsAreLimitedToOneQuery(): void
     {
         $filter = new HttpFilter(new Request([
@@ -69,12 +84,12 @@ class HttpFilterTest extends TestUnitCase
             'sort'   => ['title', '-views'],
         ]));
 
-        $local = FilteredPost::filters(
+        $local = FilteredPost::filter(
             httpFilter: $filter,
             sortableBy: ['views'],
         );
 
-        $ordinary = FilteredPost::filters(httpFilter: $filter);
+        $ordinary = FilteredPost::filter(httpFilter: $filter);
 
         $this->assertSame(
             'select * from "posts" where "author_id" = ? order by "views" desc',
@@ -94,7 +109,7 @@ class HttpFilterTest extends TestUnitCase
             'sort'   => '-title',
         ]);
 
-        $query = FilteredPost::filters(
+        $query = FilteredPost::filter(
             filterableBy: [],
             sortableBy: [],
         );
@@ -107,7 +122,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['title' => 'Laravel']]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString('"title" like ?', $query->toSql());
         $this->assertSame(['%Laravel%'], $query->getBindings());
@@ -117,7 +132,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['summary' => 'orchid']]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString('"summary" ILIKE ?', $query->toSql());
         $this->assertSame(['%orchid%'], $query->getBindings());
@@ -130,7 +145,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['status' => $statuses]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString('"status" in (?, ?)', $query->toSql());
         $this->assertSame(['draft', 'published'], $query->getBindings());
@@ -140,7 +155,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['views' => [2, 10]]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString('"views" between ? and ?', $query->toSql());
         $this->assertSame([2, 10], $query->getBindings());
@@ -150,7 +165,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['score' => ['min' => 1, 'max' => 5]]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString('"score" >= ? and "score" <= ?', $query->toSql());
         $this->assertSame([1, 5], $query->getBindings());
@@ -160,7 +175,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['score' => ['min' => 1]]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertSame('select * from "posts" where "score" >= ?', $query->toSql());
         $this->assertSame([1], $query->getBindings());
@@ -172,7 +187,7 @@ class HttpFilterTest extends TestUnitCase
             'published_at' => ['start' => '2023-01-01', 'end' => '2023-02-01'],
         ]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $date = 'strftime(\'%Y-%m-%d\', "published_at")';
         $this->assertStringContainsString(
@@ -186,7 +201,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['published_at' => ['start' => '2023-01-01']]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString(
             'where strftime(\'%Y-%m-%d\', "published_at") >= cast(? as text)',
@@ -202,7 +217,7 @@ class HttpFilterTest extends TestUnitCase
             'title'     => 'Laravel',
         ]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString('"author_id" = ? and "title" like ?', $query->toSql());
         $this->assertSame([42, '%Laravel%'], $query->getBindings());
@@ -218,7 +233,7 @@ class HttpFilterTest extends TestUnitCase
             'summary'   => $text,
         ]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertSame(
             'select * from "posts" where "author_id" = ? and "title" like ? and "summary" ILIKE ?',
@@ -234,7 +249,7 @@ class HttpFilterTest extends TestUnitCase
 
         request()->replace(['filter' => ['status' => $statuses]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertSame('select * from "posts" where "status" in (?, ?, ?)', $query->toSql());
         $this->assertSame($statuses, $query->getBindings());
@@ -252,7 +267,7 @@ class HttpFilterTest extends TestUnitCase
 
         $query = FilteredPost::query()
             ->where('published', true)
-            ->filters();
+            ->filter();
 
         $this->assertSame(
             'select * from "posts" where "published" = ? and "author_id" = ? order by "title" asc',
@@ -270,7 +285,7 @@ class HttpFilterTest extends TestUnitCase
         $request = Request::create('/posts?'.http_build_query(['sort' => $sort]));
 
         try {
-            FilteredPost::filters(httpFilter: new HttpFilter($request));
+            FilteredPost::filter(httpFilter: new HttpFilter($request));
             $this->fail('Expected an invalid JSON path to be rejected.');
         } catch (HttpException $exception) {
             $this->assertSame(400, $exception->getStatusCode());
@@ -284,7 +299,7 @@ class HttpFilterTest extends TestUnitCase
             'sort'   => 'unknown',
         ]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertSame('select * from "posts"', $query->toSql());
         $this->assertSame([], $query->getBindings());
@@ -299,7 +314,7 @@ class HttpFilterTest extends TestUnitCase
             'sort'   => '-title',
         ]);
 
-        $query = FilteredPost::filters(httpFilter: new HttpFilter($request));
+        $query = FilteredPost::filter(httpFilter: new HttpFilter($request));
 
         $this->assertSame(
             'select * from "posts" where "author_id" = ? order by "title" desc',
@@ -328,7 +343,7 @@ class HttpFilterTest extends TestUnitCase
             'sort'   => 'title',
         ]);
 
-        $query = FilteredPost::filters(httpFilter: $filter);
+        $query = FilteredPost::filter(httpFilter: $filter);
 
         $this->assertSame(
             'select * from "posts" where "author_id" = ? order by "title" asc',
@@ -346,11 +361,11 @@ class HttpFilterTest extends TestUnitCase
         request()->replace(['sort' => '-title']);
         $filter = new HttpFilter;
 
-        $first = FilteredPost::filters(httpFilter: $filter)->defaultSort('id');
+        $first = FilteredPost::filter(httpFilter: $filter)->defaultSort('id');
 
         request()->replace([]);
 
-        $second = FilteredPost::filters(httpFilter: $filter)->defaultSort('id');
+        $second = FilteredPost::filter(httpFilter: $filter)->defaultSort('id');
 
         $this->assertFalse($filter->isSort('title'));
         $this->assertSame('select * from "posts" order by "title" desc', $first->toSql());
@@ -364,7 +379,7 @@ class HttpFilterTest extends TestUnitCase
 
         $request->headers->set('X-Locale', 'fr');
 
-        $query = FilteredPost::filters([PostLocaleFilter::class], $filter);
+        $query = FilteredPost::filter([PostLocaleFilter::class], $filter);
 
         $this->assertSame([42, 'fr'], $query->getBindings());
     }
@@ -376,8 +391,8 @@ class HttpFilterTest extends TestUnitCase
 
         $request = Request::create('/', server: ['HTTP_X_LOCALE' => 'fr']);
 
-        $first = FilteredPost::filters([$locale], new HttpFilter($request));
-        $second = FilteredPost::filtersApply([$locale]);
+        $first = FilteredPost::filter([$locale], new HttpFilter($request));
+        $second = FilteredPost::filterOnly([$locale]);
 
         $this->assertSame(['fr'], $first->getBindings());
         $this->assertSame(['de'], $second->getBindings());
@@ -396,7 +411,7 @@ class HttpFilterTest extends TestUnitCase
             }
         };
 
-        $query = FilteredPost::filters($selection, new HttpFilter($request));
+        $query = FilteredPost::filter($selection, new HttpFilter($request));
 
         $this->assertSame(['fr'], $query->getBindings());
     }
@@ -405,7 +420,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['filter' => ['author_id' => null]]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertSame('select * from "posts"', $query->toSql());
     }
@@ -440,7 +455,7 @@ class HttpFilterTest extends TestUnitCase
     {
         $filter = new HttpFilter(new Request(['sort' => $sort]));
 
-        $query = FilteredPost::filters(httpFilter: $filter);
+        $query = FilteredPost::filter(httpFilter: $filter);
 
         $this->assertTrue($filter->isSort('title'));
         $this->assertSame($direction, $filter->getSort('title'));
@@ -451,7 +466,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['sort' => [['unexpected'], '42', '-title']]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertSame('select * from "posts" order by "title" desc', $query->toSql());
     }
@@ -462,7 +477,7 @@ class HttpFilterTest extends TestUnitCase
     {
         request()->replace(['sort' => $sort]);
 
-        $query = FilteredPost::filters();
+        $query = FilteredPost::filter();
 
         $this->assertStringContainsString(
             "order by json_extract(\"metadata\", '$.\"ru\".\"name\"') $direction",

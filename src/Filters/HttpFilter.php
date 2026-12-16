@@ -17,6 +17,9 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use LogicException;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
+use ReflectionClass;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class HttpFilter
@@ -106,8 +109,12 @@ class HttpFilter
      */
     public function build(Builder $builder): Builder
     {
-        // @phpstan-ignore method.notFound (The model uses Filterable.)
-        $this->options = $builder->getModel()->getOptionsFilter();
+        $model = $builder->getModel();
+
+        $this->options = collect([
+            'allowedFilters' => $this->allowedColumns($model, FilterableBy::class),
+            'allowedSorts'   => $this->allowedColumns($model, SortableBy::class),
+        ]);
 
         if ($this->overrides !== null) {
             $this->options = $this->options->replace($this->overrides);
@@ -118,6 +125,30 @@ class HttpFilter
             ->addSortsToQuery($builder);
 
         return $builder;
+    }
+
+    /**
+     * Use the nearest declaration, including an explicitly empty list.
+     *
+     * @param class-string<FilterableBy|SortableBy> $attribute
+     *
+     * @return Collection<array-key, string>
+     */
+    private function allowedColumns(Model $model, string $attribute): Collection
+    {
+        $class = new ReflectionClass($model);
+
+        while ($class !== false) {
+            $attributes = $class->getAttributes($attribute);
+
+            if ($attributes !== []) {
+                return collect($attributes[0]->newInstance()->columns);
+            }
+
+            $class = $class->getParentClass();
+        }
+
+        return collect();
     }
 
     /**
@@ -158,7 +189,7 @@ class HttpFilter
         );
 
         // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
-        $builder->filtersApply($filters, $this->request);
+        $builder->filterOnly($filters, $this->request);
 
         return $this;
     }

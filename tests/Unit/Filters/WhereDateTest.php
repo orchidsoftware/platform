@@ -16,7 +16,7 @@ class WhereDateTest extends TestUnitCase
     {
         request()->replace(['filter' => ['published_at' => '2023-01-15']]);
 
-        $query = DateFilteredTestModel::filters();
+        $query = DateFilteredTestModel::filter();
 
         $this->assertStringContainsString(
             'where strftime(\'%Y-%m-%d\', "published_at") = cast(? as text)',
@@ -27,7 +27,7 @@ class WhereDateTest extends TestUnitCase
 
     public function testMissingDateLeavesTheQueryUnchanged(): void
     {
-        $query = DateFilteredTestModel::filters();
+        $query = DateFilteredTestModel::filter();
 
         $this->assertSame('select * from "posts"', $query->toSql());
         $this->assertSame([], $query->getBindings());
