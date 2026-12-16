@@ -195,6 +195,32 @@ class ModelFiltersTest extends TestUnitCase
         );
     }
 
+    public function testQueryFiltersCanMatchNestedParameters(): void
+    {
+        $filter = new class extends QueryFilter
+        {
+            /** @return list<string> */
+            public function parameters(): array
+            {
+                return ['verified', 'accounts.*.verified'];
+            }
+
+            public function run(Builder $builder): Builder
+            {
+                return $builder->whereNotNull('email_verified_at');
+            }
+        };
+
+        $this->assertSame('select * from "users"', User::filterOnly([$filter])->toSql());
+
+        request()->replace(['accounts' => [['verified' => true]]]);
+
+        $this->assertSame(
+            'select * from "users" where "email_verified_at" is not null',
+            User::filterOnly([$filter])->toSql(),
+        );
+    }
+
     public function testSelectionCanYieldFilterClassesAndInstances(): void
     {
         request()->merge(['name' => 'Jane', 'email' => 'jane@example.com']);

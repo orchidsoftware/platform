@@ -9,14 +9,8 @@ use Orchid\Filters\ColumnFilter;
 
 class WhereDate extends ColumnFilter
 {
-    /**
-     * Filter the column by the submitted date.
-     */
-    public function run(Builder $builder): Builder
+    protected function apply(Builder $query, string $column): void
     {
-        return $this->applyToColumn(
-            $builder,
-            fn (Builder $query, string $column) => $query->whereDate($column, $this->getHttpValue()),
-        );
+        $query->whereDate($column, self::dateValue($this->getHttpValue()));
     }
 }
