@@ -118,7 +118,7 @@ class AttachmentController extends Controller
      */
     public function media(): JsonResponse
     {
-        $attachments = $this->attachment->filters()->paginate(12);
+        $attachments = $this->attachment->filter()->paginate(12);
 
         return response()->json($attachments);
     }

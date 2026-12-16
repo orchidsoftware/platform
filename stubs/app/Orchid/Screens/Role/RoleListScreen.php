@@ -24,7 +24,7 @@ class RoleListScreen extends Screen
     public function query(): iterable
     {
         return [
-            'roles' => Role::filters()->defaultSort('id', 'desc')->paginate(),
+            'roles' => Role::filter()->defaultSort('id', 'desc')->paginate(),
         ];
     }
 

@@ -78,7 +78,7 @@ class SelectionTest extends TestUnitCase
         request()->replace(['filter' => ['id' => 42], 'name' => 'Jane']);
 
         $selection = LayoutFactory::selection([new Where('id'), NameFilter::class]);
-        $query = User::filtersApply($selection);
+        $query = User::applyFilters($selection);
 
         $this->assertSame('select * from "users" where "id" = ? and "name" = ?', $query->toSql());
         $this->assertSame([42, 'Jane'], $query->getBindings());
