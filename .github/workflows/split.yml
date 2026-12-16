@@ -1,4 +1,4 @@
-name: Split packages
+name: Split Filters
 
 on:
   pull_request:
@@ -8,11 +8,8 @@ on:
       - '.github/workflows/split.yml'
       - 'composer.json'
   push:
-    branches: [master]
-    tags: ['[0-9]*.[0-9]*.[0-9]*', 'v[0-9]*.[0-9]*.[0-9]*']
-    paths:
-      - 'src/Filters/**'
-      - '.github/workflows/split.yml'
+    branches: [master, '[0-9]+.x']
+    tags: ['[0-9]+.[0-9]+.[0-9]+*', 'v[0-9]+.[0-9]+.[0-9]+*']
   workflow_dispatch:
 
 permissions:
@@ -20,10 +17,11 @@ permissions:
 
 jobs:
   filters:
+    if: github.event.deleted != true
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        laravel: ['^12.4', '^13.0']
+        laravel: ['12.*', '13.*']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -53,7 +51,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Export only the history of src/Filters
+      - name: Export the history of src/Filters
         run: |
           python3 -m venv "$RUNNER_TEMP/split"
           "$RUNNER_TEMP/split/bin/pip" install git-filter-repo==2.47.0
@@ -62,11 +60,26 @@ jobs:
           "$RUNNER_TEMP/split/bin/git-filter-repo" --subdirectory-filter src/Filters --force --refs HEAD
           test "$tree" = "$(git rev-parse 'HEAD^{tree}')"
 
+      - name: Select master, release branches and tags starting at 15.x
+        id: mirror
+        shell: bash
+        run: |
+          branch='^refs/heads/([1-9][0-9]*)\.x$'
+          tag='^refs/tags/v?([1-9][0-9]*)\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$'
+
+          if [[ $GITHUB_REF =~ $branch || $GITHUB_REF =~ $tag ]]; then
+            (( BASH_REMATCH[1] >= 15 )) || exit 0
+          elif [[ $GITHUB_REF != refs/heads/master ]]; then
+            exit 0
+          fi
+
+          echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
+
       - name: Publish Filters
         if: >-
           github.repository == 'orchidsoftware/platform' &&
           github.event_name != 'pull_request' &&
-          (github.ref == 'refs/heads/master' || github.ref_type == 'tag')
+          steps.mirror.outputs.ref != ''
         env:
           GH_TOKEN: ${{ secrets.SPLIT_TOKEN }}
         run: |

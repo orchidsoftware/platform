@@ -75,8 +75,8 @@ class HttpFilter
     /**
      * Override only the lists supplied for this query, including empty lists.
      *
-     * @param array<string, class-string<Filter>>|null $filterableBy
-     * @param array<int|string, string>|null           $sortableBy
+     * @param array<string, class-string<QueryFilter>>|null $filterableBy
+     * @param array<int|string, string>|null                $sortableBy
      */
     public function withOptions(?array $filterableBy = null, ?array $sortableBy = null): static
     {

@@ -6,15 +6,19 @@ namespace Orchid\Screen\Layouts;
 
 use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
-use Orchid\Filters\Contracts\FilterGroup;
-use Orchid\Filters\Filter;
+use IteratorAggregate;
+use Orchid\Filters\QueryFilter;
+use Orchid\Screen\Filter;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
+use Traversable;
 
 /**
- * Class Selection.
+ * @phpstan-type FilterItem QueryFilter|class-string<QueryFilter>
+ *
+ * @implements IteratorAggregate<array-key, FilterItem>
  */
-abstract class Selection extends Layout implements FilterGroup
+abstract class Selection extends Layout implements IteratorAggregate
 {
     /**
      * Drop-down filters.
@@ -39,9 +43,10 @@ abstract class Selection extends Layout implements FilterGroup
             return;
         }
 
-        $filters = collect($this->filters())
-            ->map(static fn ($filter) => is_string($filter) ? resolve($filter) : $filter)
-            ->filter(fn (Filter $filter) => $filter->isDisplay());
+        $filters = collect($this)
+            ->map(static fn ($filter): QueryFilter => is_string($filter) ? resolve($filter) : $filter)
+            ->whereInstanceOf(Filter::class)
+            ->filter->isDisplay();
 
         if ($filters->isEmpty()) {
             return;
@@ -54,7 +59,12 @@ abstract class Selection extends Layout implements FilterGroup
     }
 
     /**
-     * @return array<Filter|class-string<Filter>>|\Traversable<array-key, Filter|class-string<Filter>>
+     * @return array<FilterItem>|Traversable<array-key, FilterItem>
      */
     abstract public function filters(): iterable;
+
+    public function getIterator(): Traversable
+    {
+        yield from $this->filters();
+    }
 }

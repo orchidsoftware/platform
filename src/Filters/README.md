@@ -32,5 +32,5 @@ return Product::filters()->paginate()->withQueryString();
 A request to `/products?filter[status]=active&sort=-price` returns active products with the highest prices first.
 Use `sort=price` for ascending order.
 
-Orchid Platform already includes this package and provides the renderer for filter forms.
+Orchid Platform 15 already includes these filters. For filters with form fields, extend `Orchid\Screen\Filter` in your Platform application.
 Report issues and send pull requests to [orchidsoftware/platform](https://github.com/orchidsoftware/platform).

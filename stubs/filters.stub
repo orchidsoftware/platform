@@ -3,8 +3,8 @@
 namespace DummyNamespace;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Field;
+use Orchid\Screen\Filter;
 
 class DummyClass extends Filter
 {
@@ -16,16 +16,6 @@ class DummyClass extends Filter
     public function name(): string
     {
         return '';
-    }
-
-    /**
-     * The array of matched parameters.
-     *
-     * @return array|null
-     */
-    public function parameters(): ?array
-    {
-        return [];
     }
 
     /**

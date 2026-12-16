@@ -2,13 +2,16 @@
 
 namespace DummyNamespace;
 
-use Orchid\Filters\Filter;
+use Orchid\Filters\QueryFilter;
 use Orchid\Screen\Layouts\Selection;
 
 class DummyClass extends Selection
 {
     /**
-     * @return Filter[]
+     * The filters to apply to the query.
+     * Only screen filters display fields.
+     *
+     * @return iterable<QueryFilter|class-string<QueryFilter>>
      */
     public function filters(): iterable
     {

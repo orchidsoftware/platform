@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
-abstract class ColumnFilter extends Filter
+abstract class ColumnFilter extends QueryFilter
 {
     /**
      * Constructor that initializes the filter with the specified column.
@@ -29,7 +29,7 @@ abstract class ColumnFilter extends Filter
      *
      * @return list<string> The array containing the filter parameter name.
      */
-    public function parameters(): ?array
+    public function parameters(): array
     {
         return ['filter.'.$this->column];
     }

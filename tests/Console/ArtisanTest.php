@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use Orchid\Access\Permissions;
 use Orchid\Platform\Events\InstallEvent;
 use Orchid\Platform\Models\User;
+use Orchid\Screen\Filter;
 use Orchid\Support\Facades\Orchid;
 use Orchid\Tests\TestConsoleCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -45,6 +46,19 @@ class ArtisanTest extends TestConsoleCase
             ->assertOk();
 
         $this->assertFileExists(app_path($path.$file.'.php'));
+    }
+
+    public function testGeneratedFilterIsAScreenFilter(): void
+    {
+        $name = 'Filter'.Str::random();
+
+        $this->artisan('orchid:filter', ['name' => $name])->assertOk();
+
+        require app_path('Orchid/Filters/'.$name.'.php');
+
+        $class = 'App\\Orchid\\Filters\\'.$name;
+
+        $this->assertInstanceOf(Filter::class, new $class);
     }
 
     public function testArtisanOrchidAdmin(): void

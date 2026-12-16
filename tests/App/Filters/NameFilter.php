@@ -3,15 +3,16 @@
 namespace Orchid\Tests\App\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Field;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 
 class NameFilter extends Filter
 {
-    public $parameters = [
-        'name',
-    ];
+    public function parameters(): array
+    {
+        return ['name'];
+    }
 
     public function name(): string
     {

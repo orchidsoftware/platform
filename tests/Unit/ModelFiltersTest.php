@@ -6,11 +6,15 @@ namespace Orchid\Tests\Unit;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\QueryFilter;
 use Orchid\Platform\Models\User;
+use Orchid\Screen\Layouts\Selection;
 use Orchid\Tests\App\Filters\EmailFilter;
 use Orchid\Tests\App\Filters\NameFilter;
 use Orchid\Tests\App\Layouts\GroupNameAndEmail;
 use Orchid\Tests\TestUnitCase;
+use stdClass;
+use TypeError;
 
 class ModelFiltersTest extends TestUnitCase
 {
@@ -158,5 +162,51 @@ class ModelFiltersTest extends TestUnitCase
         $shortSqlSelection = User::filters(GroupNameAndEmail::class)->toSql();
 
         $this->assertSame($sqlSelection, $shortSqlSelection);
+    }
+
+    public function testQueryFilterCanBeAppliedWithoutAScreen(): void
+    {
+        $filter = new class extends QueryFilter
+        {
+            public function run(Builder $builder): Builder
+            {
+                return $builder->whereNotNull('email_verified_at');
+            }
+        };
+
+        $query = User::filters([$filter]);
+
+        $this->assertSame(
+            'select * from "users" where "email_verified_at" is not null',
+            $query->toSql(),
+        );
+    }
+
+    public function testSelectionCanYieldFilterClassesAndInstances(): void
+    {
+        request()->merge(['name' => 'Jane', 'email' => 'jane@example.com']);
+
+        $selection = new class extends Selection
+        {
+            public function filters(): iterable
+            {
+                yield NameFilter::class;
+                yield new EmailFilter;
+            }
+        };
+
+        $query = User::filtersApply($selection);
+
+        $this->assertSame('select * from "users" where "name" = ? and "email" = ?', $query->toSql());
+        $this->assertSame(['Jane', 'jane@example.com'], $query->getBindings());
+    }
+
+    public function testInvalidSelectionCannotSilentlySkipFilters(): void
+    {
+        $this->app->instance(GroupNameAndEmail::class, new stdClass);
+
+        $this->expectException(TypeError::class);
+
+        User::filters(GroupNameAndEmail::class);
     }
 }

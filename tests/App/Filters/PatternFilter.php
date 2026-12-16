@@ -3,22 +3,20 @@
 namespace Orchid\Tests\App\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
+use Orchid\Screen\Filter;
 
 class PatternFilter extends Filter
 {
-    /**
-     * @param list<string> $parameters
-     */
-    public function __construct(array $parameters = ['*'])
+    /** @param list<string> $patterns */
+    public function __construct(private readonly array $patterns)
     {
         parent::__construct();
-        $this->parameters = $parameters;
     }
 
-    public $parameters = [
-        'pattern.*',
-    ];
+    public function parameters(): array
+    {
+        return $this->patterns;
+    }
 
     public function name(): string
     {

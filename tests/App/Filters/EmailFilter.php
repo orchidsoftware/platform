@@ -3,15 +3,16 @@
 namespace Orchid\Tests\App\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Field;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 
 class EmailFilter extends Filter
 {
-    public $parameters = [
-        'email',
-    ];
+    public function parameters(): array
+    {
+        return ['email'];
+    }
 
     public function name(): string
     {

@@ -34,6 +34,34 @@ class FiltersTest extends TestUnitCase
         $this->assertSame('Roles: Selected role', $filter->value());
     }
 
+    public function testFilterWithoutParametersAppliesWithoutReadingUnrelatedInput(): void
+    {
+        request()->replace(['sort' => '-email']);
+
+        $filter = new WithoutDisplayFilter;
+
+        $this->assertTrue($filter->isApply());
+        $this->assertSame([], $filter->query());
+        $this->assertStringNotContainsString('-email', $filter->value());
+        $this->assertSame(request()->url().'?sort=-email', $filter->resetLink());
+    }
+
+    public function testFormValuesDoNotReplaceTheAppliedFilterValue(): void
+    {
+        request()->replace(['name' => 'Jane']);
+
+        $filter = new class extends NameFilter
+        {
+            public function query(): iterable
+            {
+                return ['name' => 'Joan'];
+            }
+        };
+
+        $this->assertStringContainsString('value="Joan"', $filter->render());
+        $this->assertSame('Name: Jane', $filter->value());
+    }
+
     public function testSimpleValue(): void
     {
         request()->merge([
