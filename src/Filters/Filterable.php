@@ -20,6 +20,7 @@ trait Filterable
      * @param FilterSet|null                                $filters
      * @param array<string, class-string<QueryFilter>>|null $filterableBy
      * @param array<int|string, string>|null                $sortableBy
+     * @param list<string>|null                             $includable
      *
      * @return Builder<static>
      */
@@ -30,8 +31,9 @@ trait Filterable
         ?HttpFilter $httpFilter = null,
         ?array $filterableBy = null,
         ?array $sortableBy = null,
+        ?array $includable = null,
     ): Builder {
-        $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy);
+        $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy, $includable);
         $httpFilter->build($builder);
 
         return $filters === null
@@ -40,12 +42,13 @@ trait Filterable
     }
 
     /**
-     * Apply only the supplied filters and sorts, ignoring the model defaults.
+     * Apply only the supplied filters, sorts and includes.
      *
      * @param Builder<static>                          $query
      * @param FilterSet                                $filters
      * @param array<string, class-string<QueryFilter>> $filterableBy
      * @param array<int|string, string>                $sortableBy
+     * @param list<string>                             $includable
      *
      * @return Builder<static>
      */
@@ -56,9 +59,10 @@ trait Filterable
         ?Request $request = null,
         array $filterableBy = [],
         array $sortableBy = [],
+        array $includable = [],
     ): Builder {
-        if ($filterableBy !== [] || $sortableBy !== []) {
-            (new HttpFilter($request))->withOptions($filterableBy, $sortableBy)->build($query);
+        if ($filterableBy !== [] || $sortableBy !== [] || $includable !== []) {
+            (new HttpFilter($request))->withOptions($filterableBy, $sortableBy, $includable)->build($query);
         }
 
         foreach ($this->resolveFilters($filters) as $filter) {
@@ -76,6 +80,18 @@ trait Filterable
         }
 
         return $query;
+    }
+
+    /**
+     * Load requested relationships that are missing from this model.
+     *
+     * @param list<string>|null $includable
+     */
+    public function loadIncludes(?array $includable = null): static
+    {
+        $filter = (new HttpFilter)->withOptions(includable: $includable);
+
+        return $this->loadMissing($filter->includes($this));
     }
 
     /**
