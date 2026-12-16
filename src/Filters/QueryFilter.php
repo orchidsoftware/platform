@@ -18,9 +18,6 @@ abstract class QueryFilter
      */
     public $request;
 
-    /**
-     * Filter constructor.
-     */
     public function __construct()
     {
         $this->request = request();
