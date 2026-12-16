@@ -37,7 +37,7 @@ class ModelFiltersTest extends TestUnitCase
 
     public function testMissingRequestKeysLeaveTheQueryUnchanged(): void
     {
-        $sql = User::applyFilters([
+        $sql = User::filterOnly([
             NameFilter::class,
             EmailFilter::class,
         ])->toSql();
@@ -51,7 +51,7 @@ class ModelFiltersTest extends TestUnitCase
             'name' => 'Alexandr',
         ]);
 
-        $sql = User::applyFilters([
+        $sql = User::filterOnly([
             NameFilter::class,
             EmailFilter::class,
         ])->toSql();
@@ -66,7 +66,7 @@ class ModelFiltersTest extends TestUnitCase
             'email' => 'bliz48rus@gmail.com',
         ]);
 
-        $sql = User::applyFilters([
+        $sql = User::filterOnly([
             NameFilter::class,
             EmailFilter::class,
         ])->toSql();
@@ -81,7 +81,7 @@ class ModelFiltersTest extends TestUnitCase
             'email' => 'bliz48rus@gmail.com',
         ]);
 
-        $sql = User::applyFilters([
+        $sql = User::filterOnly([
             NameFilter::class,
             EmailFilter::class,
         ])
@@ -129,21 +129,21 @@ class ModelFiltersTest extends TestUnitCase
             'email' => 'bliz48rus@gmail.com',
         ]);
 
-        $sqlApply = User::applyFilters([
+        $sqlApply = User::filterOnly([
             NameFilter::class,
             EmailFilter::class,
         ])->toSql();
 
-        $sqlSelection = User::applyFilters(GroupNameAndEmail::class)->toSql();
+        $sqlSelection = User::filterOnly(GroupNameAndEmail::class)->toSql();
 
         $this->assertSame($sqlApply, $sqlSelection);
     }
 
-    public function testApplyFiltersSkipsAutomaticColumnFiltersAndSorting(): void
+    public function testFilterOnlySkipsModelFiltersAndSorting(): void
     {
         request()->replace(['filter' => ['id' => 42], 'sort' => '-id', 'name' => 'Jane']);
 
-        $explicit = User::applyFilters(GroupNameAndEmail::class);
+        $explicit = User::filterOnly(GroupNameAndEmail::class);
         $combined = User::filter(filters: GroupNameAndEmail::class);
 
         $this->assertSame('select * from "users" where "name" = ?', $explicit->toSql());
@@ -159,7 +159,7 @@ class ModelFiltersTest extends TestUnitCase
             'email' => 'bliz48rus@gmail.com',
         ]);
 
-        $sqlApply = User::applyFilters([
+        $sqlApply = User::filterOnly([
             NameFilter::class,
             EmailFilter::class,
         ])->toSql();
@@ -171,7 +171,7 @@ class ModelFiltersTest extends TestUnitCase
 
         $this->assertSame($sqlApply, $shortSqlApply);
 
-        $sqlSelection = User::applyFilters(GroupNameAndEmail::class)->toSql();
+        $sqlSelection = User::filterOnly(GroupNameAndEmail::class)->toSql();
         $shortSqlSelection = User::filter(GroupNameAndEmail::class)->toSql();
 
         $this->assertSame($sqlSelection, $shortSqlSelection);
@@ -208,7 +208,7 @@ class ModelFiltersTest extends TestUnitCase
             }
         };
 
-        $query = User::applyFilters($selection);
+        $query = User::filterOnly($selection);
 
         $this->assertSame('select * from "users" where "name" = ? and "email" = ?', $query->toSql());
         $this->assertSame(['Jane', 'jane@example.com'], $query->getBindings());

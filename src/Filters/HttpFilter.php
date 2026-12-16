@@ -189,7 +189,7 @@ class HttpFilter
         );
 
         // @phpstan-ignore method.notFound (The scope is supplied by Filterable.)
-        $builder->applyFilters($filters, $this->request);
+        $builder->filterOnly($filters, $this->request);
 
         return $this;
     }

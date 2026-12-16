@@ -36,23 +36,31 @@ trait Filterable
 
         return $filters === null
             ? $builder
-            : $this->applyFilters($builder, $filters, $httpFilter->request());
+            : $this->filterOnly($builder, $filters, $httpFilter->request());
     }
 
     /**
-     * Apply only the supplied filters, skipping automatic column filters and sorting.
+     * Apply only the supplied filters and sorts, ignoring the model defaults.
      *
-     * @param Builder<static> $query
-     * @param FilterSet       $filters
+     * @param Builder<static>                          $query
+     * @param FilterSet                                $filters
+     * @param array<string, class-string<QueryFilter>> $filterableBy
+     * @param array<int|string, string>                $sortableBy
      *
      * @return Builder<static>
      */
     #[Scope]
-    protected function applyFilters(
+    protected function filterOnly(
         Builder $query,
-        iterable|string $filters,
+        iterable|string $filters = [],
         ?Request $request = null,
+        array $filterableBy = [],
+        array $sortableBy = [],
     ): Builder {
+        if ($filterableBy !== [] || $sortableBy !== []) {
+            (new HttpFilter($request))->withOptions($filterableBy, $sortableBy)->build($query);
+        }
+
         foreach ($this->resolveFilters($filters) as $filter) {
             $filter = is_string($filter) ? resolve($filter) : $filter;
 

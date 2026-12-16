@@ -62,6 +62,21 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame(['Orchid'], $query->getBindings());
     }
 
+    public function testFilterOnlyDoesNotInheritOmittedLists(): void
+    {
+        request()->replace([
+            'filter' => ['title' => 'Orchid', 'author_id' => 42],
+            'sort'   => '-title',
+        ]);
+
+        $filtered = FilteredPost::filterOnly(filterableBy: ['title' => Where::class]);
+        $sorted = FilteredPost::filterOnly(sortableBy: ['title']);
+
+        $this->assertSame('select * from "posts" where "title" = ?', $filtered->toSql());
+        $this->assertSame(['Orchid'], $filtered->getBindings());
+        $this->assertSame('select * from "posts" order by "title" desc', $sorted->toSql());
+    }
+
     public function testLocalSortsAreLimitedToOneQuery(): void
     {
         $filter = new HttpFilter(new Request([
@@ -377,7 +392,7 @@ class HttpFilterTest extends TestUnitCase
         $request = Request::create('/', server: ['HTTP_X_LOCALE' => 'fr']);
 
         $first = FilteredPost::filter([$locale], new HttpFilter($request));
-        $second = FilteredPost::applyFilters([$locale]);
+        $second = FilteredPost::filterOnly([$locale]);
 
         $this->assertSame(['fr'], $first->getBindings());
         $this->assertSame(['de'], $second->getBindings());
