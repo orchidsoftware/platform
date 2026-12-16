@@ -1,6 +1,6 @@
 {
     "name": "orchid/filters",
-    "description": "Filter and sort Laravel Eloquent queries using URL parameters.",
+    "description": "Filter and sort Laravel Eloquent queries and load relationships using URL parameters.",
     "license": "MIT",
     "support": {
         "issues": "https://github.com/orchidsoftware/platform/issues",
