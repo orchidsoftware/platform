@@ -76,10 +76,13 @@ class SelectionTest extends TestUnitCase
     {
         $filter = new class extends WithoutDisplayFilter
         {
-            public $parameters = ['name'];
-
             /** @var \Generator<int, Input>|null */
             private ?\Generator $fields = null;
+
+            public function parameters(): array
+            {
+                return ['name'];
+            }
 
             public function display(): iterable
             {
