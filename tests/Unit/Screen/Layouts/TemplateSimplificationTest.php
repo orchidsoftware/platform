@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit\Screen\Layouts;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\MessageBag;
-use Orchid\Filters\Filter;
-use Orchid\Screen\Fields\Input;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Layouts\Selection;
 use Orchid\Screen\Repository;
+use Orchid\Tests\App\Filters\NameFilter;
 use Orchid\Tests\TestUnitCase;
 
 class TemplateSimplificationTest extends TestUnitCase
@@ -73,21 +71,7 @@ class TemplateSimplificationTest extends TestUnitCase
 
     public function testLineResetKeepsTheExistingControllerWithoutPostingTheScreen(): void
     {
-        $filter = new class extends Filter
-        {
-            public $parameters = ['name'];
-
-            public function run(Builder $builder): Builder
-            {
-                return $builder;
-            }
-
-            public function display(): iterable
-            {
-                return [Input::make('name')];
-            }
-        };
-        $layout = LayoutFactory::selection([$filter]);
+        $layout = LayoutFactory::selection([NameFilter::class]);
         $layout->template = Selection::TEMPLATE_LINE;
         $xpath = $this->xpath('<form method="post">'.$layout->build(new Repository)->render().'</form>');
         $reset = $this->firstElement($xpath, '//button[@data-action="filter#clear"]');

@@ -9,9 +9,10 @@ use Orchid\Screen\Fields\Input;
 
 class NameFilter extends Filter
 {
-    public $parameters = [
-        'name',
-    ];
+    public function parameters(): array
+    {
+        return ['name'];
+    }
 
     public function name(): string
     {

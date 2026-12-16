@@ -21,13 +21,6 @@ abstract class Filter
     public $request;
 
     /**
-     * The array of matched parameters.
-     *
-     * @var array<string>|null
-     */
-    public $parameters;
-
-    /**
      * The value delimiter.
      *
      * @var string
@@ -47,7 +40,7 @@ abstract class Filter
      */
     public function query(): iterable
     {
-        return $this->request->only($this->parameters(), []);
+        return $this->request->only($this->parameters());
     }
 
     /**
@@ -65,13 +58,13 @@ abstract class Filter
     }
 
     /**
-     * The array of matched parameters.
+     * Return the request keys that activate the filter, or an empty array to always apply it.
      *
-     * @return array<string>|null
+     * @return array<string>
      */
-    public function parameters(): ?array
+    public function parameters(): array
     {
-        return $this->parameters;
+        return [];
     }
 
     /**
@@ -129,7 +122,7 @@ abstract class Filter
     {
         $parameters = $this->parameters();
 
-        return empty($parameters)
+        return $parameters === []
             || $this->request->hasAny($parameters)
             || $this->request->collect()
                 ->dot()
@@ -151,7 +144,7 @@ abstract class Filter
      */
     public function value(): string
     {
-        $params = $this->request->only($this->parameters(), []);
+        $params = $this->request->only($this->parameters());
         $values = collect($params)->flatten()->implode(static::$delimiter);
 
         return $this->name().': '.$values;
