@@ -118,45 +118,19 @@ class ModelFiltersTest extends TestUnitCase
         $this->assertEquals('select * from "users" order by "created_at" asc', $sql);
     }
 
-    public function testFiltersApplySomeSelection(): void
+    public function testFilterScopesAcceptListsAndSelections(): void
     {
-        request()->merge([
-            'name'  => 'Alexandr',
-            'email' => 'bliz48rus@gmail.com',
-        ]);
+        request()->merge(['name' => 'Jane', 'email' => 'jane@example.com']);
 
-        $sqlApply = User::filtersApply([
-            NameFilter::class,
-            EmailFilter::class,
-        ])->toSql();
-
-        $sqlSelection = User::filtersApplySelection(GroupNameAndEmail::class)->toSql();
-
-        $this->assertSame($sqlApply, $sqlSelection);
-    }
-
-    public function testShortFilters(): void
-    {
-        request()->merge([
-            'name'  => 'Alexandr',
-            'email' => 'bliz48rus@gmail.com',
-        ]);
-
-        $sqlApply = User::filtersApply([
-            NameFilter::class,
-            EmailFilter::class,
-        ])->toSql();
-
-        $shortSqlApply = User::filters([
-            NameFilter::class,
-            EmailFilter::class,
-        ])->toSql();
-
-        $this->assertSame($sqlApply, $shortSqlApply);
-
-        $sqlSelection = User::filtersApplySelection(GroupNameAndEmail::class)->toSql();
-        $shortSqlSelection = User::filters(GroupNameAndEmail::class)->toSql();
-
-        $this->assertSame($sqlSelection, $shortSqlSelection);
+        foreach ([
+            User::filters([NameFilter::class, EmailFilter::class]),
+            User::filters(GroupNameAndEmail::class),
+            User::filtersApply(new GroupNameAndEmail),
+            User::filtersApply(GroupNameAndEmail::class),
+            User::filtersApplySelection(GroupNameAndEmail::class),
+        ] as $query) {
+            $this->assertSame('select * from "users" where "name" = ? and "email" = ?', $query->toSql());
+            $this->assertSame(['Jane', 'jane@example.com'], $query->getBindings());
+        }
     }
 }

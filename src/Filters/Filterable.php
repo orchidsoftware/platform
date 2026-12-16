@@ -10,25 +10,30 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
-use Orchid\Screen\Layouts\Selection;
 use ReflectionClass;
+use Traversable;
 
+/**
+ * @phpstan-type FilterSet iterable<Filter|class-string<Filter>>|class-string<Traversable<array-key, Filter|class-string<Filter>>>
+ */
 trait Filterable
 {
     /**
      * Apply the filter to the given query.
      *
-     * @param Builder<static>                       $query
-     * @param iterable<Filter|class-string<Filter>> $filters
+     * @param Builder<static> $query
+     * @param FilterSet       $filters
      *
      * @return Builder<static>
      */
     #[Scope]
     protected function filtersApply(
         Builder $query,
-        iterable $filters = [],
+        iterable|string $filters = [],
         ?Request $request = null,
     ): Builder {
+        $filters = is_string($filters) ? resolve($filters) : $filters;
+
         foreach ($filters as $filter) {
             $filter = is_string($filter) ? resolve($filter) : $filter;
 
@@ -49,35 +54,32 @@ trait Filterable
     /**
      * Apply the filter to the given selection.
      *
-     * @param Builder<static>  $query
-     * @param string|Selection $class
+     * @param Builder<static> $query
+     * @param FilterSet       $class
      *
      * @return Builder<static>
      */
     #[Scope]
     protected function filtersApplySelection(
         Builder $query,
-        $class,
+        iterable|string $class,
         ?Request $request = null,
     ): Builder {
-        /** @var Selection $selection */
-        $selection = is_object($class) ? $class : resolve($class);
-
-        return $this->filtersApply($query, $selection->filters(), $request);
+        return $this->filtersApply($query, $class, $request);
     }
 
     /**
-     * @param Builder<static>                                             $builder
-     * @param iterable<Filter|class-string<Filter>>|string|Selection|null $kit
-     * @param array<string, class-string<Filter>>|null                    $filterableBy
-     * @param array<int|string, string>|null                              $sortableBy
+     * @param Builder<static>                          $builder
+     * @param FilterSet|null                           $kit
+     * @param array<string, class-string<Filter>>|null $filterableBy
+     * @param array<int|string, string>|null           $sortableBy
      *
      * @return Builder<static>
      */
     #[Scope]
     protected function filters(
         Builder $builder,
-        mixed $kit = null,
+        iterable|string|null $kit = null,
         ?HttpFilter $httpFilter = null,
         ?array $filterableBy = null,
         ?array $sortableBy = null,
@@ -85,13 +87,7 @@ trait Filterable
         $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy);
         $httpFilter->build($builder);
 
-        if ($kit === null) {
-            return $builder;
-        }
-
-        return is_iterable($kit)
-            ? $this->filtersApply($builder, $kit, $httpFilter->request())
-            : $this->filtersApplySelection($builder, $kit, $httpFilter->request());
+        return $this->filtersApply($builder, $kit ?? [], $httpFilter->request());
     }
 
     /**

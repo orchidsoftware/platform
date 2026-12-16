@@ -8,6 +8,7 @@ use Orchid\Filters\Filter;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Repository;
 use Orchid\Tests\App\Filters\HiddenFilter;
+use Orchid\Tests\App\Filters\NameFilter;
 use Orchid\Tests\App\Layouts\GroupNameAndEmail;
 use Orchid\Tests\TestUnitCase;
 
@@ -22,6 +23,16 @@ class SelectionTest extends TestUnitCase
         $html = $layout->build(new Repository);
 
         $this->assertNull($html);
+    }
+
+    public function testNestedSelectionRendersAsOneLayout(): void
+    {
+        $selection = LayoutFactory::selection([NameFilter::class]);
+        $layout = LayoutFactory::blank([$selection]);
+
+        $html = (string) $layout->build(new Repository);
+
+        $this->assertSame(1, substr_count($html, 'name="name"'));
     }
 
     public function testDisplayFilters(): void
