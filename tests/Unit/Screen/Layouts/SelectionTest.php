@@ -11,6 +11,7 @@ use Orchid\Screen\Layouts\Selection;
 use Orchid\Screen\Repository;
 use Orchid\Tests\App\Filters\HiddenFilter;
 use Orchid\Tests\App\Filters\NameFilter;
+use Orchid\Tests\App\Filters\WithoutDisplayFilter;
 use Orchid\Tests\App\Layouts\GroupNameAndEmail;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -69,6 +70,32 @@ class SelectionTest extends TestUnitCase
 
         $this->assertStringNotContainsString('name="name"', $html);
         $this->assertStringContainsString('href="'.request()->url().'?sort=-email"', $html);
+    }
+
+    public function testCheckingVisibilityDoesNotConsumeTheFieldGenerator(): void
+    {
+        $filter = new class extends WithoutDisplayFilter
+        {
+            public $parameters = ['name'];
+
+            /** @var \Generator<int, Input>|null */
+            private ?\Generator $fields = null;
+
+            public function display(): iterable
+            {
+                return $this->fields ??= $this->inputs();
+            }
+
+            /** @return \Generator<int, Input> */
+            private function inputs(): \Generator
+            {
+                yield Input::make('name');
+            }
+        };
+
+        $html = (string) LayoutFactory::selection([$filter])->build(new Repository);
+
+        $this->assertStringContainsString('name="name"', $html);
     }
 
     public function testDisplayFilters(): void
