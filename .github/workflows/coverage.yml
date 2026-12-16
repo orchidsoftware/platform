@@ -11,11 +11,21 @@ on:
       - 'composer.json'
       - 'composer.lock'
 
+permissions:
+  contents: read
+
 jobs:
   coverage:
+    if: github.ref != 'refs/heads/master'
+    uses: orchidsoftware/.github/.github/workflows/coverage.yml@7a4d084722bd75ac307e463f86dfaf625358f811 # v1
+    with:
+      minimum: &minimum 80
+
+  badge:
+    if: github.ref == 'refs/heads/master'
     permissions:
       contents: write
     uses: orchidsoftware/.github/.github/workflows/coverage.yml@7a4d084722bd75ac307e463f86dfaf625358f811 # v1
     with:
-      minimum: 80
+      minimum: *minimum
       badge: true
