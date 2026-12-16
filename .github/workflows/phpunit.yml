@@ -24,11 +24,6 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         laravel: ['12.*', '13.*']
         dependency-version: [prefer-lowest, prefer-stable]
-        include:
-          - laravel: 12.*
-            testbench: 10.*
-          - laravel: 13.*
-            testbench: 11.*
 
     name: P${{ matrix.php }} - ${{ matrix.os }} - L${{ matrix.laravel }} - ${{ matrix.dependency-version }}
 
@@ -51,9 +46,9 @@ jobs:
           tools: composer:v2
 
       - name: Install dependencies 🔧
-        run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
+        run: >-
+          composer update --with "laravel/framework:${{ matrix.laravel }}"
+          --${{ matrix.dependency-version }} --prefer-dist --no-interaction
 
       - name: Execute tests (Unit and Feature tests) via PHPUnit 🧪
         run: vendor/bin/phpunit  --no-coverage --disable-coverage-ignore --order-by=random
