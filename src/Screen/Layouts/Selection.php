@@ -6,14 +6,16 @@ namespace Orchid\Screen\Layouts;
 
 use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
+use IteratorAggregate;
 use Orchid\Filters\Filter;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
+use Traversable;
 
 /**
- * Class Selection.
+ * @implements IteratorAggregate<array-key, Filter|class-string<Filter>>
  */
-abstract class Selection extends Layout
+abstract class Selection extends Layout implements IteratorAggregate
 {
     /**
      * Drop-down filters.
@@ -38,7 +40,7 @@ abstract class Selection extends Layout
             return;
         }
 
-        $filters = collect($this->filters())
+        $filters = collect($this)
             ->map(static fn ($filter) => is_string($filter) ? resolve($filter) : $filter)
             ->filter(fn (Filter $filter) => $filter->isDisplay());
 
@@ -53,7 +55,12 @@ abstract class Selection extends Layout
     }
 
     /**
-     * @return array<Filter|class-string<Filter>>|\Traversable<array-key, Filter|class-string<Filter>>
+     * @return array<Filter|class-string<Filter>>|Traversable<array-key, Filter|class-string<Filter>>
      */
     abstract public function filters(): iterable;
+
+    public function getIterator(): Traversable
+    {
+        yield from $this->filters();
+    }
 }
