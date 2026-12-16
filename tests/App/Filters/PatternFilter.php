@@ -8,7 +8,7 @@ use Orchid\Filters\Filter;
 class PatternFilter extends Filter
 {
     /** @param list<string> $patterns */
-    public function __construct(private array $patterns)
+    public function __construct(private readonly array $patterns)
     {
         parent::__construct();
     }
