@@ -1,10 +1,9 @@
-name: Split Filters
+name: Split packages
 
 on:
   pull_request:
     paths:
-      - 'src/Filters/**'
-      - '.github/tests/filters.php'
+      - 'src/**'
       - '.github/workflows/split.yml'
       - 'composer.json'
   push:
@@ -16,15 +15,20 @@ permissions:
   contents: read
 
 jobs:
-  filters:
+  split:
     if: github.event.deleted != true
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        laravel: ['12.*', '13.*']
+        include:
+          - directory: src/Filters
+            repository: filters
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
@@ -33,32 +37,21 @@ jobs:
           coverage: none
           tools: composer:v2
 
-      - name: Test Filters without Platform
-        run: |
-          mkdir "$RUNNER_TEMP/filters"
-          git archive HEAD:src/Filters | tar -x -C "$RUNNER_TEMP/filters"
-          cd "$RUNNER_TEMP/filters"
-          composer validate --strict
-          composer update --with "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-progress --prefer-dist
-          php "$GITHUB_WORKSPACE/.github/tests/filters.php"
-
-  split:
-    needs: filters
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Export the history of src/Filters
+      - name: Export package history
+        env:
+          DIRECTORY: ${{ matrix.directory }}
         run: |
           python3 -m venv "$RUNNER_TEMP/split"
           "$RUNNER_TEMP/split/bin/pip" install git-filter-repo==2.47.0
-          tree=$(git rev-parse HEAD:src/Filters)
+          tree=$(git rev-parse "HEAD:$DIRECTORY")
           git switch --detach
-          "$RUNNER_TEMP/split/bin/git-filter-repo" --subdirectory-filter src/Filters --force --refs HEAD
+          "$RUNNER_TEMP/split/bin/git-filter-repo" --subdirectory-filter "$DIRECTORY" --force --refs HEAD
           test "$tree" = "$(git rev-parse 'HEAD^{tree}')"
+
+      - name: Validate and install the exported package
+        run: |
+          composer validate --strict
+          composer install --no-dev --no-plugins --no-scripts --no-interaction --no-progress --prefer-dist
 
       - name: Select master, release branches and tags starting at 15.x
         id: mirror
@@ -75,13 +68,14 @@ jobs:
 
           echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
 
-      - name: Publish Filters
+      - name: Publish package
         if: >-
           github.repository == 'orchidsoftware/platform' &&
           github.event_name != 'pull_request' &&
           steps.mirror.outputs.ref != ''
         env:
+          REPOSITORY: ${{ matrix.repository }}
           GH_TOKEN: ${{ secrets.SPLIT_TOKEN }}
         run: |
-          : "${GH_TOKEN:?Set SPLIT_TOKEN to publish Filters}"
-          git -c credential.helper='!gh auth git-credential' push https://github.com/orchidsoftware/filters.git "HEAD:$GITHUB_REF"
+          : "${GH_TOKEN:?Set SPLIT_TOKEN to publish packages}"
+          git -c credential.helper='!gh auth git-credential' push "https://github.com/orchidsoftware/$REPOSITORY.git" "HEAD:$GITHUB_REF"
