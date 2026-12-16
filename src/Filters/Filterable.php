@@ -14,7 +14,8 @@ use ReflectionClass;
 use Traversable;
 
 /**
- * @phpstan-type FilterSet iterable<Filter|class-string<Filter>>|class-string<Traversable<array-key, Filter|class-string<Filter>>>
+ * @phpstan-type FilterItem Filter|class-string<Filter>
+ * @phpstan-type FilterSet iterable<FilterItem>|class-string<Traversable<array-key, FilterItem>>
  */
 trait Filterable
 {
