@@ -11,11 +11,7 @@ use Illuminate\Support\Str;
 
 abstract class QueryFilter
 {
-    /**
-     * The request instance.
-     *
-     * @var Request
-     */
+    /** @var Request */
     public $request;
 
     public function __construct()
@@ -24,8 +20,6 @@ abstract class QueryFilter
     }
 
     /**
-     * Apply filter if the request parameters were satisfied.
-     *
      * @template TModel of Model
      *
      * @param Builder<TModel> $builder
@@ -34,22 +28,10 @@ abstract class QueryFilter
      */
     public function filter(Builder $builder): Builder
     {
-        return $builder->when($this->isApply(), fn (Builder $builder) => $this->run($builder));
+        return $builder->when($this->shouldApply(), fn (Builder $builder) => $this->run($builder));
     }
 
     /**
-     * Return the request keys that activate the filter, or an empty array to always apply it.
-     *
-     * @return array<string>
-     */
-    public function parameters(): array
-    {
-        return [];
-    }
-
-    /**
-     * Apply to a given Eloquent query builder.
-     *
      * @template TModel of Model
      *
      * @param Builder<TModel> $builder
@@ -58,19 +40,18 @@ abstract class QueryFilter
      */
     abstract public function run(Builder $builder): Builder;
 
-    /**
-     * Whether there are suitable parameters in the query to apply the filter.
-     */
-    public function isApply(): bool
+    public function shouldApply(): bool
     {
-        $parameters = $this->parameters();
+        return true;
+    }
 
-        return $parameters === []
-            || $this->request->hasAny($parameters)
+    /** Match any request key, including wildcard paths such as addresses.*.city. */
+    protected function matches(string ...$parameters): bool
+    {
+        return $this->request->hasAny($parameters)
             || $this->request->collect()
                 ->dot()
                 ->keys()
-                ->filter(fn (string $name) => Str::of($name)->is($parameters))
-                ->isNotEmpty();
+                ->contains(fn (string $name) => Str::of($name)->is($parameters));
     }
 }

@@ -23,18 +23,6 @@ abstract class ColumnFilter extends QueryFilter
     }
 
     /**
-     * Returns an array containing the matched filter parameters.
-     *
-     * This is used to map the column to its corresponding filter in the request.
-     *
-     * @return list<string> The array containing the filter parameter name.
-     */
-    public function parameters(): array
-    {
-        return ['filter.'.$this->column];
-    }
-
-    /**
      * Retrieves the value of the filter from the HTTP request.
      *
      * @return mixed The value of the filter input from the request, or null if not present.
@@ -44,13 +32,9 @@ abstract class ColumnFilter extends QueryFilter
         return Arr::get($this->request->input('filter', []), $this->column);
     }
 
-    public function isApply(): bool
+    public function shouldApply(): bool
     {
-        if ($this->parameters() === ['filter.'.$this->column]) {
-            return $this->getHttpValue() !== null;
-        }
-
-        return parent::isApply();
+        return $this->getHttpValue() !== null;
     }
 
     /**

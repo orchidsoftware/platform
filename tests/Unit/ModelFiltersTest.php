@@ -195,6 +195,31 @@ class ModelFiltersTest extends TestUnitCase
         );
     }
 
+    public function testQueryFiltersCanMatchAnyRequestKey(): void
+    {
+        $filter = new class extends QueryFilter
+        {
+            public function shouldApply(): bool
+            {
+                return $this->matches('city', 'addresses.*.city');
+            }
+
+            public function run(Builder $builder): Builder
+            {
+                return $builder->whereNotNull('email_verified_at');
+            }
+        };
+
+        $this->assertSame('select * from "users"', User::filterOnly([$filter])->toSql());
+
+        request()->replace(['addresses' => [['city' => 'Paris']]]);
+
+        $this->assertSame(
+            'select * from "users" where "email_verified_at" is not null',
+            User::filterOnly([$filter])->toSql(),
+        );
+    }
+
     public function testSelectionCanYieldFilterClassesAndInstances(): void
     {
         request()->merge(['name' => 'Jane', 'email' => 'jane@example.com']);

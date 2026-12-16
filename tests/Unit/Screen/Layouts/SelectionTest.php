@@ -91,6 +91,28 @@ class SelectionTest extends TestUnitCase
         $this->assertStringNotContainsString('Where: 42', $html);
     }
 
+    public function testAnInactiveFilterKeepsItsFieldWithoutApplyingTheQueryOrShowingAResetLink(): void
+    {
+        request()->replace(['name' => 'Jane']);
+
+        $filter = new class extends NameFilter
+        {
+            public function shouldApply(): bool
+            {
+                return false;
+            }
+        };
+
+        $selection = LayoutFactory::selection([$filter]);
+
+        $this->assertSame('select * from "users"', User::filterOnly($selection)->toSql());
+
+        $html = (string) $selection->build(new Repository);
+
+        $this->assertStringContainsString('name="name"', $html);
+        $this->assertStringNotContainsString('Name: Jane', $html);
+    }
+
     public function testInvalidFilterCannotSilentlyDisappear(): void
     {
         $this->app->instance(NameFilter::class, new stdClass);
