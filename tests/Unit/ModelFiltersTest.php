@@ -6,6 +6,7 @@ namespace Orchid\Tests\Unit;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\QueryFilter;
 use Orchid\Platform\Models\User;
 use Orchid\Screen\Layouts\Selection;
 use Orchid\Tests\App\Filters\EmailFilter;
@@ -161,6 +162,24 @@ class ModelFiltersTest extends TestUnitCase
         $shortSqlSelection = User::filters(GroupNameAndEmail::class)->toSql();
 
         $this->assertSame($sqlSelection, $shortSqlSelection);
+    }
+
+    public function testQueryFilterCanBeAppliedWithoutAScreen(): void
+    {
+        $filter = new class extends QueryFilter
+        {
+            public function run(Builder $builder): Builder
+            {
+                return $builder->whereNotNull('email_verified_at');
+            }
+        };
+
+        $query = User::filters([$filter]);
+
+        $this->assertSame(
+            'select * from "users" where "email_verified_at" is not null',
+            $query->toSql(),
+        );
     }
 
     public function testSelectionCanYieldFilterClassesAndInstances(): void

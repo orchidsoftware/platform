@@ -14,7 +14,7 @@ use ReflectionClass;
 use Traversable;
 
 /**
- * @phpstan-type FilterItem Filter|class-string<Filter>
+ * @phpstan-type FilterItem QueryFilter|class-string<QueryFilter>
  * @phpstan-type FilterSet iterable<FilterItem>|class-string<Traversable<array-key, FilterItem>>
  */
 trait Filterable
@@ -70,10 +70,10 @@ trait Filterable
     }
 
     /**
-     * @param Builder<static>                          $builder
-     * @param FilterSet|null                           $kit
-     * @param array<string, class-string<Filter>>|null $filterableBy
-     * @param array<int|string, string>|null           $sortableBy
+     * @param Builder<static>                               $builder
+     * @param FilterSet|null                                $kit
+     * @param array<string, class-string<QueryFilter>>|null $filterableBy
+     * @param array<int|string, string>|null                $sortableBy
      *
      * @return Builder<static>
      */
