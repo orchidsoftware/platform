@@ -56,7 +56,8 @@
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-phpunit": "^2.1",
         "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0",
-        "rector/rector": "^2.9"
+        "rector/rector": "^2.9",
+        "symfony/error-handler": "^7.4.14 || ^8.0.14"
     },
     "autoload": {
         "psr-4": {
