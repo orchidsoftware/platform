@@ -21,13 +21,6 @@ abstract class Filter
     public $request;
 
     /**
-     * The array of matched parameters.
-     *
-     * @var array<string>
-     */
-    public $parameters = [];
-
-    /**
      * The value delimiter.
      *
      * @var string
@@ -65,14 +58,11 @@ abstract class Filter
     }
 
     /**
-     * The array of matched parameters.
+     * Return the request keys that activate the filter, or an empty array to always apply it.
      *
      * @return array<string>
      */
-    public function parameters(): array
-    {
-        return $this->parameters;
-    }
+    abstract public function parameters(): array;
 
     /**
      * Apply to a given Eloquent query builder.

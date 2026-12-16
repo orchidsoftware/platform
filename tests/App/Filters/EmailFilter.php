@@ -9,9 +9,10 @@ use Orchid\Screen\Fields\Input;
 
 class EmailFilter extends Filter
 {
-    public $parameters = [
-        'email',
-    ];
+    public function parameters(): array
+    {
+        return ['email'];
+    }
 
     public function name(): string
     {

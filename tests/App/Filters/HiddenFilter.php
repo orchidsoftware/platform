@@ -13,7 +13,10 @@ class HiddenFilter extends Filter
      */
     public $display = false;
 
-    public $parameters = [];
+    public function parameters(): array
+    {
+        return [];
+    }
 
     public function name(): string
     {
