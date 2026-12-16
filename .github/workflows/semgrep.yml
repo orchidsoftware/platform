@@ -9,23 +9,12 @@ on:
       - '**.js'
       - '**.json'
 
+permissions:
+  contents: read
+
 jobs:
   semgrep:
-    runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Run Semgrep 🔍
-        shell: bash
-        run: |
-          exclusions=(
-            # The rule cites Laravel 9.x docs and treats the authenticated model
-            # returned by Request::user() as user-controlled input.
-            --exclude-rule=php.laravel.security.laravel-unsafe-validator.laravel-unsafe-validator
-          )
-
-          semgrep scan --config auto --error "${exclusions[@]}"
+    uses: orchidsoftware/.github/.github/workflows/semgrep.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+    with:
+      # Request::user() returns the authenticated model.
+      exclude-rule: php.laravel.security.laravel-unsafe-validator.laravel-unsafe-validator

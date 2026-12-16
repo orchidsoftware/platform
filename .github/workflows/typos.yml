@@ -7,16 +7,6 @@ on:
 permissions:
   contents: read
 
-env:
-  CLICOLOR: 1
-
 jobs:
   spelling:
-    name: Spell Check with Typos
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Actions Repository
-        uses: actions/checkout@v7
-
-      - name: Spell Check Repo
-        uses: crate-ci/typos@v1.50.3
+    uses: orchidsoftware/.github/.github/workflows/typos.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
