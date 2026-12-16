@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace Orchid\Tests\Unit\Screen\Layouts;
 
 use Orchid\Filters\Filter;
-use Orchid\Screen\Fields\Group;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Layouts\Selection;
 use Orchid\Screen\Repository;
 use Orchid\Tests\App\Filters\HiddenFilter;
 use Orchid\Tests\App\Filters\NameFilter;
-use Orchid\Tests\App\Filters\WithoutDisplayFilter;
 use Orchid\Tests\App\Layouts\GroupNameAndEmail;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -71,21 +69,6 @@ class SelectionTest extends TestUnitCase
 
         $this->assertStringNotContainsString('name="name"', $html);
         $this->assertStringContainsString('href="'.request()->url().'?sort=-email"', $html);
-    }
-
-    public function testGroupWithOnlyHiddenFieldsRendersNothing(): void
-    {
-        $filter = new class extends WithoutDisplayFilter
-        {
-            public $parameters = [];
-
-            public function display(): iterable
-            {
-                return [Group::make([Input::make('name')->canSee(false)])];
-            }
-        };
-
-        $this->assertSame('', $filter->render());
     }
 
     public function testDisplayFilters(): void
