@@ -3,8 +3,8 @@
 namespace DummyNamespace;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Field;
+use Orchid\Screen\Filter;
 
 class DummyClass extends Filter
 {

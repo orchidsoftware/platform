@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Orchid\Tests\Unit\Screen\Layouts;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Filters\QueryFilter;
 use Orchid\Filters\Types\Where;
 use Orchid\Platform\Models\User;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Repository;
 use Orchid\Tests\App\Filters\HiddenFilter;

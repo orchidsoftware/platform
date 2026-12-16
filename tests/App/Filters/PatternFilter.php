@@ -3,7 +3,7 @@
 namespace Orchid\Tests\App\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
+use Orchid\Screen\Filter;
 
 class PatternFilter extends Filter
 {
