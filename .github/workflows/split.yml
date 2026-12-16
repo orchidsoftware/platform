@@ -41,11 +41,9 @@ jobs:
         env:
           DIRECTORY: ${{ matrix.directory }}
         run: |
-          python3 -m venv "$RUNNER_TEMP/split"
-          "$RUNNER_TEMP/split/bin/pip" install git-filter-repo==2.47.0
           tree=$(git rev-parse "HEAD:$DIRECTORY")
           git switch --detach
-          "$RUNNER_TEMP/split/bin/git-filter-repo" --subdirectory-filter "$DIRECTORY" --force --refs HEAD
+          pipx run git-filter-repo==2.47.0 --subdirectory-filter "$DIRECTORY" --force --refs HEAD
           test "$tree" = "$(git rev-parse 'HEAD^{tree}')"
 
       - name: Validate and install the exported package
@@ -53,17 +51,16 @@ jobs:
           composer validate --strict
           composer install --no-dev --no-plugins --no-scripts --no-interaction --no-progress --prefer-dist
 
-      - name: Select master, release branches and tags starting at 15.x
+      - name: Select mirror ref
         id: mirror
         shell: bash
         run: |
           branch='^refs/heads/([1-9][0-9]*)\.x$'
           tag='^refs/tags/v?([1-9][0-9]*)\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$'
 
-          if [[ $GITHUB_REF =~ $branch || $GITHUB_REF =~ $tag ]]; then
+          if [[ $GITHUB_REF != refs/heads/master ]]; then
+            [[ $GITHUB_REF =~ $branch || $GITHUB_REF =~ $tag ]] || exit 0
             (( BASH_REMATCH[1] >= 15 )) || exit 0
-          elif [[ $GITHUB_REF != refs/heads/master ]]; then
-            exit 0
           fi
 
           echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
@@ -74,8 +71,9 @@ jobs:
           github.event_name != 'pull_request' &&
           steps.mirror.outputs.ref != ''
         env:
+          REF: ${{ steps.mirror.outputs.ref }}
           REPOSITORY: ${{ matrix.repository }}
           GH_TOKEN: ${{ secrets.SPLIT_TOKEN }}
         run: |
           : "${GH_TOKEN:?Set SPLIT_TOKEN to publish packages}"
-          git -c credential.helper='!gh auth git-credential' push "https://github.com/orchidsoftware/$REPOSITORY.git" "HEAD:$GITHUB_REF"
+          git -c credential.helper='!gh auth git-credential' push "https://github.com/orchidsoftware/$REPOSITORY.git" "HEAD:$REF"
