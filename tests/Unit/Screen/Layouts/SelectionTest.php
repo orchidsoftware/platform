@@ -9,6 +9,7 @@ use Orchid\Filters\Filter;
 use Orchid\Filters\QueryFilter;
 use Orchid\Filters\Types\Where;
 use Orchid\Platform\Models\User;
+use Orchid\Screen\Fields\Input;
 use Orchid\Screen\LayoutFactory;
 use Orchid\Screen\Repository;
 use Orchid\Tests\App\Filters\HiddenFilter;
@@ -48,6 +49,22 @@ class SelectionTest extends TestUnitCase
             public function run(Builder $builder): Builder
             {
                 return $builder->whereNotNull('email_verified_at');
+            }
+        };
+
+        $selection = LayoutFactory::selection([$filter]);
+
+        $this->assertNull($selection->build(new Repository));
+    }
+
+    public function testColumnFilterWithFieldsDoesNotRenderAPanel(): void
+    {
+        $filter = new class('id') extends Where
+        {
+            /** @return list<Input> */
+            public function display(): array
+            {
+                return [Input::make('filter.id')];
             }
         };
 

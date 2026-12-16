@@ -175,7 +175,7 @@ class LayoutFactory
              */
             public function __construct(protected array $filters = []) {}
 
-            public function filters(): iterable
+            public function filters(): array
             {
                 return $this->filters;
             }

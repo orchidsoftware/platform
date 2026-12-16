@@ -14,7 +14,9 @@ use Orchid\Screen\Repository;
 use Traversable;
 
 /**
- * @implements IteratorAggregate<array-key, QueryFilter|class-string<QueryFilter>>
+ * @phpstan-type FilterItem QueryFilter|class-string<QueryFilter>
+ *
+ * @implements IteratorAggregate<array-key, FilterItem>
  */
 abstract class Selection extends Layout implements IteratorAggregate
 {
@@ -57,7 +59,7 @@ abstract class Selection extends Layout implements IteratorAggregate
     }
 
     /**
-     * @return iterable<QueryFilter|class-string<QueryFilter>>
+     * @return array<FilterItem>|Traversable<array-key, FilterItem>
      */
     abstract public function filters(): iterable;
 
