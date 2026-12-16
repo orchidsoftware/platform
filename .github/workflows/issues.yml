@@ -9,4 +9,4 @@ permissions:
 
 jobs:
   help-wanted:
-    uses: orchidsoftware/.github/.github/workflows/issues.yml@main
+    uses: orchidsoftware/.github/.github/workflows/issues.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1

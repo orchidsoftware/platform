@@ -13,45 +13,21 @@ on:
   schedule:
     - cron: '0 0 * * *'
 
+permissions:
+  contents: read
+
 jobs:
   phpunit:
-    runs-on: ${{ matrix.os }}
-
     strategy:
       fail-fast: false
       matrix:
-        php: [8.5, 8.4, 8.3]
-        os: [ubuntu-latest, windows-latest]
+        php: ['8.5', '8.4', '8.3']
         laravel: ['12.*', '13.*']
-        dependency-version: [prefer-lowest, prefer-stable]
 
-    name: P${{ matrix.php }} - ${{ matrix.os }} - L${{ matrix.laravel }} - ${{ matrix.dependency-version }}
-
-    steps:
-      - name: Checkout code 🛎️
-        uses: actions/checkout@v7
-
-      - name: Cache dependencies 🔧
-        uses: actions/cache@v6
-        with:
-          path: ~/.composer/cache/files
-          key: dependencies-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
-
-      - name: Setup PHP 🔧
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
-          coverage: none
-          tools: composer:v2
-
-      - name: Install dependencies 🔧
-        run: >-
-          composer update --with "laravel/framework:${{ matrix.laravel }}"
-          --${{ matrix.dependency-version }} --prefer-dist --no-interaction
-
-      - name: Execute tests (Unit and Feature tests) via PHPUnit 🧪
-        run: vendor/bin/phpunit  --no-coverage --disable-coverage-ignore --order-by=random
+    uses: orchidsoftware/.github/.github/workflows/phpunit.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+    with:
+      php: ${{ matrix.php }}
+      laravel: ${{ matrix.laravel }}
 
   dusk:
     runs-on: ubuntu-latest
@@ -59,17 +35,13 @@ jobs:
       COMPOSER_ROOT_VERSION: dev-master
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
 
-      - name: Setup PHP 🔧
-        uses: shivammathur/setup-php@v2
+      - uses: orchidsoftware/.github/actions/setup-php@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
-          php-version: 8.3
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
-          coverage: none
-          tools: composer:v2
+          php: '8.3'
 
       - name: Install Dependencies
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
@@ -86,14 +58,14 @@ jobs:
           CI: true
 
       - name: Upload Failed Screenshots
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
           name: screenshots
           path: tests/Browser/screenshots/*
 
       - name: Upload Console Logs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
           name: console-logs

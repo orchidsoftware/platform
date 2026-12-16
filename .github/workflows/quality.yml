@@ -13,125 +13,21 @@ on:
       - 'composer.json'
       - 'composer.lock'
 
+permissions:
+  contents: read
+
 jobs:
   rector:
-    name: Rector
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup PHP
-        id: php
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          extensions: mbstring, dom, fileinfo, pdo_sqlite
-          coverage: none
-          tools: composer:v2
-
-      - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
-
-      - name: Check Rector
-        run: vendor/bin/rector process --dry-run --no-progress-bar
+    uses: orchidsoftware/.github/.github/workflows/rector.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   soda:
-    name: Soda
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Checkout Soda
-        uses: actions/checkout@v7
-        with:
-          repository: cosmira/soda
-          ref: master
-          path: .tools/soda
-          persist-credentials: false
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          coverage: none
-          tools: composer:v2
-
-      - name: Install Soda dependencies
-        run: composer install --working-dir=.tools/soda --no-dev --no-interaction --no-progress --prefer-dist
-
-      - name: Run Soda
-        run: php .tools/soda/soda quality --config=soda.php
+    uses: orchidsoftware/.github/.github/workflows/soda.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   composer:
-    name: composer
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Setup PHP 🔧
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: 8.3
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
-          coverage: none
-          tools: composer:v2
-
-      - name: Validate composer.json and composer.lock 👀
-        run: composer validate
-
-      - name: Install dependencies
-        run: composer install --no-progress --no-suggest
-
-      - name: Check for outdated dependencies
-        run: |
-          if [ -n "$(composer outdated --direct --no-dev)" ]; then
-            echo "❌ There are outdated dependencies!"
-            composer outdated --direct
-            exit 1
-          fi
-        shell: bash
+    uses: orchidsoftware/.github/.github/workflows/composer-validate.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   phpstan:
-    name: PHPStan
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Setup PHP 🔧
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: 8.3
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
-          coverage: none
-          tools: composer:v2
-
-      - name: Install Dependencies 🔧
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
-
-      - name: Run PHPStan
-        run: vendor/bin/phpstan analyse --no-progress --error-format=github --memory-limit=3G
+    uses: orchidsoftware/.github/.github/workflows/phpstan.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   phploc:
-    name: phploc
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Setup PHP 🔧
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: 8.3
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
-          coverage: none
-          tools: composer:v2
-
-      - name: Download phploc 🔧
-        run: wget https://phar.phpunit.de/phploc.phar
-
-      - name: Run phploc
-        run: php phploc.phar src/
+    uses: orchidsoftware/.github/.github/workflows/phploc.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1

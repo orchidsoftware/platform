@@ -89,6 +89,8 @@ export default class extends ApplicationController {
             return;
         }
 
+        // generate() supplies fixed UTM keys. Only the values come from the form.
+        // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
         let replace = new RegExp("([?&]" + name + "=)[^&]+", "");
 
         if (this.urlTarget.value.indexOf("?") === -1) {

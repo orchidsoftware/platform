@@ -148,6 +148,8 @@ export default class extends ApplicationController {
      */
     getUrlParameter(property) {
         const name = property.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+        // Both callers pass the literal key "sort".
+        // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
         const regex = new RegExp("[\\?&]" + name + "=([^&#]*)");
         const results = regex.exec(window.location.search);
         return results === null
