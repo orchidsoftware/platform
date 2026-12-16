@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: orchidsoftware/.github/actions/setup-php@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+      - uses: orchidsoftware/.github/actions/setup-php@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
           php: '8.3'
           coverage: pcov

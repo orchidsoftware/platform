@@ -18,16 +18,16 @@ permissions:
 
 jobs:
   rector:
-    uses: orchidsoftware/.github/.github/workflows/rector.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+    uses: orchidsoftware/.github/.github/workflows/rector.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   soda:
-    uses: orchidsoftware/.github/.github/workflows/soda.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+    uses: orchidsoftware/.github/.github/workflows/soda.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   composer:
-    uses: orchidsoftware/.github/.github/workflows/composer-validate.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+    uses: orchidsoftware/.github/.github/workflows/composer-validate.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   phpstan:
-    uses: orchidsoftware/.github/.github/workflows/phpstan.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+    uses: orchidsoftware/.github/.github/workflows/phpstan.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
 
   phploc:
-    uses: orchidsoftware/.github/.github/workflows/phploc.yml@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+    uses: orchidsoftware/.github/.github/workflows/phploc.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
