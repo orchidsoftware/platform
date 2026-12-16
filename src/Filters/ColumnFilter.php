@@ -29,7 +29,7 @@ abstract class ColumnFilter extends Filter
      *
      * @return list<string> The array containing the filter parameter name.
      */
-    public function parameters(): ?array
+    public function parameters(): array
     {
         return ['filter.'.$this->column];
     }

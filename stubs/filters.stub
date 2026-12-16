@@ -21,9 +21,9 @@ class DummyClass extends Filter
     /**
      * The array of matched parameters.
      *
-     * @return array|null
+     * @return array<string>
      */
-    public function parameters(): ?array
+    public function parameters(): array
     {
         return [];
     }
