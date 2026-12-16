@@ -392,7 +392,7 @@ class HttpFilterTest extends TestUnitCase
         {
             public function filters(): iterable
             {
-                yield new PostLocaleFilter;
+                return [new PostLocaleFilter];
             }
         };
 

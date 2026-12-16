@@ -7,10 +7,13 @@ namespace Orchid\Tests\Unit;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Orchid\Platform\Models\User;
+use Orchid\Screen\Layouts\Selection;
 use Orchid\Tests\App\Filters\EmailFilter;
 use Orchid\Tests\App\Filters\NameFilter;
 use Orchid\Tests\App\Layouts\GroupNameAndEmail;
 use Orchid\Tests\TestUnitCase;
+use stdClass;
+use TypeError;
 
 class ModelFiltersTest extends TestUnitCase
 {
@@ -118,19 +121,73 @@ class ModelFiltersTest extends TestUnitCase
         $this->assertEquals('select * from "users" order by "created_at" asc', $sql);
     }
 
-    public function testFilterScopesAcceptListsAndSelections(): void
+    public function testFiltersApplySomeSelection(): void
+    {
+        request()->merge([
+            'name'  => 'Alexandr',
+            'email' => 'bliz48rus@gmail.com',
+        ]);
+
+        $sqlApply = User::filtersApply([
+            NameFilter::class,
+            EmailFilter::class,
+        ])->toSql();
+
+        $sqlSelection = User::filtersApplySelection(GroupNameAndEmail::class)->toSql();
+
+        $this->assertSame($sqlApply, $sqlSelection);
+    }
+
+    public function testShortFilters(): void
+    {
+        request()->merge([
+            'name'  => 'Alexandr',
+            'email' => 'bliz48rus@gmail.com',
+        ]);
+
+        $sqlApply = User::filtersApply([
+            NameFilter::class,
+            EmailFilter::class,
+        ])->toSql();
+
+        $shortSqlApply = User::filters([
+            NameFilter::class,
+            EmailFilter::class,
+        ])->toSql();
+
+        $this->assertSame($sqlApply, $shortSqlApply);
+
+        $sqlSelection = User::filtersApplySelection(GroupNameAndEmail::class)->toSql();
+        $shortSqlSelection = User::filters(GroupNameAndEmail::class)->toSql();
+
+        $this->assertSame($sqlSelection, $shortSqlSelection);
+    }
+
+    public function testSelectionCanYieldFilterClassesAndInstances(): void
     {
         request()->merge(['name' => 'Jane', 'email' => 'jane@example.com']);
 
-        foreach ([
-            User::filters([NameFilter::class, EmailFilter::class]),
-            User::filters(GroupNameAndEmail::class),
-            User::filtersApply(new GroupNameAndEmail),
-            User::filtersApply(GroupNameAndEmail::class),
-            User::filtersApplySelection(GroupNameAndEmail::class),
-        ] as $query) {
-            $this->assertSame('select * from "users" where "name" = ? and "email" = ?', $query->toSql());
-            $this->assertSame(['Jane', 'jane@example.com'], $query->getBindings());
-        }
+        $selection = new class extends Selection
+        {
+            public function filters(): iterable
+            {
+                yield NameFilter::class;
+                yield new EmailFilter;
+            }
+        };
+
+        $query = User::filtersApply($selection);
+
+        $this->assertSame('select * from "users" where "name" = ? and "email" = ?', $query->toSql());
+        $this->assertSame(['Jane', 'jane@example.com'], $query->getBindings());
+    }
+
+    public function testInvalidSelectionCannotSilentlySkipFilters(): void
+    {
+        $this->app->instance(GroupNameAndEmail::class, new stdClass);
+
+        $this->expectException(TypeError::class);
+
+        User::filters(GroupNameAndEmail::class);
     }
 }

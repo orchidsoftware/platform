@@ -22,19 +22,17 @@ trait Filterable
     /**
      * Apply the filter to the given query.
      *
-     * @param Builder<static> $query
-     * @param FilterSet       $filters
+     * @param Builder<static>      $query
+     * @param iterable<FilterItem> $filters
      *
      * @return Builder<static>
      */
     #[Scope]
     protected function filtersApply(
         Builder $query,
-        iterable|string $filters = [],
+        iterable $filters = [],
         ?Request $request = null,
     ): Builder {
-        $filters = is_string($filters) ? resolve($filters) : $filters;
-
         foreach ($filters as $filter) {
             $filter = is_string($filter) ? resolve($filter) : $filter;
 
@@ -66,7 +64,9 @@ trait Filterable
         iterable|string $class,
         ?Request $request = null,
     ): Builder {
-        return $this->filtersApply($query, $class, $request);
+        $filters = is_string($class) ? resolve($class) : $class;
+
+        return $this->filtersApply($query, $filters, $request);
     }
 
     /**
@@ -88,7 +88,9 @@ trait Filterable
         $httpFilter = ($httpFilter ?? new HttpFilter)->withOptions($filterableBy, $sortableBy);
         $httpFilter->build($builder);
 
-        return $this->filtersApply($builder, $kit ?? [], $httpFilter->request());
+        return $kit === null
+            ? $builder
+            : $this->filtersApplySelection($builder, $kit, $httpFilter->request());
     }
 
     /**
