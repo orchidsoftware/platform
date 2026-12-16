@@ -65,12 +65,31 @@ class IncludableTest extends TestUnitCase
 
     #[TestWith([null])]
     #[TestWith([['roles']])]
+    #[TestWith(['roles.users.roles'])]
+    #[TestWith(['roles:id'])]
+    #[TestWith(['*'])]
+    #[TestWith(['roles:id,*'])]
     #[TestWith(['roles.users.roles,roles:id,*'])]
     public function testInvalidOrUnlistedPathsAreIgnored(mixed $include): void
     {
         request()->replace(['include' => $include]);
 
         $this->assertSame([], IncludableUser::filter()->getEagerLoads());
+    }
+
+    public function testMixedIncludesLoadOnlyTheRequestedRelationWithItsUsualColumns(): void
+    {
+        $user = User::factory()->create();
+        $user->addRole(Role::factory()->create(['name' => 'Editor']));
+
+        request()->replace(['include' => 'roles,roles:id,*']);
+
+        $result = IncludableUser::filter()->whereKey($user->getKey())->sole();
+
+        $this->assertTrue($result->relationLoaded('roles'));
+        $role = $result->roles->sole();
+        $this->assertSame('Editor', $role->getAttribute('name'));
+        $this->assertFalse($role->relationLoaded('users'));
     }
 
     public function testOnlyExplicitlyAllowedPathsAreLoaded(): void
