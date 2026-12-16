@@ -7,7 +7,7 @@ namespace Orchid\Screen;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Traits\Macroable;
-use Orchid\Filters\Filter;
+use Orchid\Filters\QueryFilter;
 use Orchid\Screen\Contracts\Fieldable;
 use Orchid\Screen\Layouts\Accordion;
 use Orchid\Screen\Layouts\Blank;
@@ -164,18 +164,18 @@ class LayoutFactory
     }
 
     /**
-     * @param array<Filter|class-string<Filter>> $filters
+     * @param array<QueryFilter|class-string<QueryFilter>> $filters
      */
     public static function selection(array $filters): Selection
     {
         return new class($filters) extends Selection
         {
             /**
-             * @param array<Filter|class-string<Filter>> $filters
+             * @param array<QueryFilter|class-string<QueryFilter>> $filters
              */
             public function __construct(protected array $filters = []) {}
 
-            public function filters(): array
+            public function filters(): iterable
             {
                 return $this->filters;
             }

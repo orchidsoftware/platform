@@ -2,14 +2,10 @@
 
 namespace DummyNamespace;
 
-use Orchid\Filters\Filter;
 use Orchid\Screen\Layouts\Selection;
 
 class DummyClass extends Selection
 {
-    /**
-     * @return Filter[]
-     */
     public function filters(): iterable
     {
         return [];

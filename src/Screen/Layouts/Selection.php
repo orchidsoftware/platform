@@ -8,12 +8,13 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
 use IteratorAggregate;
 use Orchid\Filters\Filter;
+use Orchid\Filters\QueryFilter;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Traversable;
 
 /**
- * @implements IteratorAggregate<array-key, Filter|class-string<Filter>>
+ * @implements IteratorAggregate<array-key, QueryFilter|class-string<QueryFilter>>
  */
 abstract class Selection extends Layout implements IteratorAggregate
 {
@@ -41,8 +42,9 @@ abstract class Selection extends Layout implements IteratorAggregate
         }
 
         $filters = collect($this)
-            ->map(static fn ($filter) => is_string($filter) ? resolve($filter) : $filter)
-            ->filter(fn (Filter $filter) => $filter->isDisplay());
+            ->map(static fn ($filter): QueryFilter => is_string($filter) ? resolve($filter) : $filter)
+            ->whereInstanceOf(Filter::class)
+            ->filter->isDisplay();
 
         if ($filters->isEmpty()) {
             return;
@@ -55,7 +57,7 @@ abstract class Selection extends Layout implements IteratorAggregate
     }
 
     /**
-     * @return array<Filter|class-string<Filter>>|Traversable<array-key, Filter|class-string<Filter>>
+     * @return iterable<QueryFilter|class-string<QueryFilter>>
      */
     abstract public function filters(): iterable;
 
