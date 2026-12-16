@@ -11,7 +11,6 @@ use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\HttpFilter;
-use Orchid\Filters\Types\ILike;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereBetween;
@@ -118,6 +117,26 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame([], $query->getBindings());
     }
 
+    public function testColumnFiltersRequireBothTheParameterAndTheValue(): void
+    {
+        $filter = new class('author_id') extends Where
+        {
+            public function parameters(): array
+            {
+                return ['by_author'];
+            }
+        };
+
+        request()->replace(['filter' => ['author_id' => 42]]);
+        $this->assertSame('select * from "posts"', FilteredPost::filterOnly([$filter])->toSql());
+
+        request()->replace(['by_author' => 1]);
+        $this->assertSame('select * from "posts"', FilteredPost::filterOnly([$filter])->toSql());
+
+        request()->replace(['by_author' => 1, 'filter' => ['author_id' => 0]]);
+        $this->assertSame([0], FilteredPost::filterOnly([$filter])->getBindings());
+    }
+
     public function testLikeMatchesPartOfTheTitle(): void
     {
         request()->replace(['filter' => ['title' => 'Laravel']]);
@@ -128,14 +147,35 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame(['%Laravel%'], $query->getBindings());
     }
 
-    public function testILikeMatchesPartOfTheSummaryIgnoringCase(): void
+    public function testLikeUsesCaseInsensitiveSearchOnPostgres(): void
     {
+        config(['database.default' => 'pgsql']);
         request()->replace(['filter' => ['summary' => 'orchid']]);
 
         $query = FilteredPost::filter();
 
-        $this->assertStringContainsString('"summary" ILIKE ?', $query->toSql());
+        $this->assertStringContainsString(' ilike ?', $query->toSql());
         $this->assertSame(['%orchid%'], $query->getBindings());
+    }
+
+    #[TestWith(['author_id', [1, 2]])]
+    #[TestWith(['status', [['draft']]])]
+    #[TestWith(['score', ['min' => [10]]])]
+    #[TestWith(['score', '10'])]
+    #[TestWith(['views', [[2], 10]])]
+    #[TestWith(['views', [2]])]
+    #[TestWith(['title', ['unexpected']])]
+    #[TestWith(['published_at', ['start' => ['unexpected']]])]
+    public function testInvalidFilterValuesAreRejected(string $column, mixed $value): void
+    {
+        request()->replace(['filter' => [$column => $value]]);
+
+        try {
+            FilteredPost::filter();
+            $this->fail('Expected an invalid filter value to be rejected.');
+        } catch (HttpException $exception) {
+            $this->assertSame(400, $exception->getStatusCode());
+        }
     }
 
     /** @param string|list<string> $statuses */
@@ -236,7 +276,7 @@ class HttpFilterTest extends TestUnitCase
         $query = FilteredPost::filter();
 
         $this->assertSame(
-            'select * from "posts" where "author_id" = ? and "title" like ? and "summary" ILIKE ?',
+            'select * from "posts" where "author_id" = ? and "title" like ? and "summary" like ?',
             $query->toSql(),
         );
 
@@ -505,7 +545,7 @@ class HttpFilterTest extends TestUnitCase
 #[FilterableBy([
     'author_id'    => Where::class,
     'title'        => Like::class,
-    'summary'      => ILike::class,
+    'summary'      => Like::class,
     'status'       => WhereIn::class,
     'views'        => WhereBetween::class,
     'score'        => WhereMinMax::class,

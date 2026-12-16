@@ -195,13 +195,14 @@ class ModelFiltersTest extends TestUnitCase
         );
     }
 
-    public function testQueryFiltersCanMatchAnyRequestKey(): void
+    public function testQueryFiltersCanMatchNestedParameters(): void
     {
         $filter = new class extends QueryFilter
         {
-            public function shouldApply(): bool
+            /** @return list<string> */
+            public function parameters(): array
             {
-                return $this->matches('city', 'addresses.*.city');
+                return ['verified', 'accounts.*.verified'];
             }
 
             public function run(Builder $builder): Builder
@@ -212,7 +213,7 @@ class ModelFiltersTest extends TestUnitCase
 
         $this->assertSame('select * from "users"', User::filterOnly([$filter])->toSql());
 
-        request()->replace(['addresses' => [['city' => 'Paris']]]);
+        request()->replace(['accounts' => [['verified' => true]]]);
 
         $this->assertSame(
             'select * from "users" where "email_verified_at" is not null',

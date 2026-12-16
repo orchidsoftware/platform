@@ -32,6 +32,16 @@ abstract class QueryFilter
     }
 
     /**
+     * Return the request keys that activate the filter, or an empty array to always apply it.
+     *
+     * @return array<string>
+     */
+    public function parameters(): array
+    {
+        return [];
+    }
+
+    /**
      * @template TModel of Model
      *
      * @param Builder<TModel> $builder
@@ -42,13 +52,10 @@ abstract class QueryFilter
 
     public function shouldApply(): bool
     {
-        return true;
-    }
+        $parameters = $this->parameters();
 
-    /** Match any request key, including wildcard paths such as addresses.*.city. */
-    protected function matches(string ...$parameters): bool
-    {
-        return $this->request->hasAny($parameters)
+        return $parameters === []
+            || $this->request->hasAny($parameters)
             || $this->request->collect()
                 ->dot()
                 ->keys()

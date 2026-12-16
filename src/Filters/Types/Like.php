@@ -9,16 +9,11 @@ use Orchid\Filters\ColumnFilter;
 
 class Like extends ColumnFilter
 {
-    /**
-     * Apply a substring condition using the available Laravel query API.
-     */
-    public function run(Builder $builder): Builder
+    protected function apply(Builder $query, string $column): void
     {
-        $value = '%'.$this->getHttpValue().'%';
+        $value = $this->getHttpValue();
+        abort_unless(is_scalar($value) || $value instanceof \Stringable, 400, 'Expected a search term.');
 
-        return $this->applyToColumn(
-            $builder,
-            fn (Builder $query, string $column) => $query->whereLike($column, $value),
-        );
+        $query->whereLike($column, '%'.$value.'%');
     }
 }

@@ -9,14 +9,11 @@ use Orchid\Filters\ColumnFilter;
 
 class Where extends ColumnFilter
 {
-    /**
-     * Apply an equality condition using the submitted filter value.
-     */
-    public function run(Builder $builder): Builder
+    protected function apply(Builder $query, string $column): void
     {
-        return $this->applyToColumn(
-            $builder,
-            fn (Builder $query, string $column) => $query->where($column, $this->getHttpValue()),
-        );
+        $value = $this->getHttpValue();
+        abort_if(is_array($value), 400, 'Expected a single value.');
+
+        $query->where($column, $value);
     }
 }

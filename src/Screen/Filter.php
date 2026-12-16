@@ -16,19 +16,6 @@ abstract class Filter extends QueryFilter
      */
     protected static $delimiter = ',';
 
-    /** @return array<string> */
-    public function parameters(): array
-    {
-        return [];
-    }
-
-    public function shouldApply(): bool
-    {
-        $parameters = $this->parameters();
-
-        return $parameters === [] || $this->matches(...$parameters);
-    }
-
     /**
      * @return iterable<string, mixed>
      */
