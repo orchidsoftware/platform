@@ -2,7 +2,7 @@
 
 namespace Orchid\Tests\App\Layouts;
 
-use Orchid\Filters\Filter;
+use Orchid\Screen\Filter;
 use Orchid\Screen\Layouts\Selection;
 use Orchid\Tests\App\Filters\EmailFilter;
 use Orchid\Tests\App\Filters\NameFilter;

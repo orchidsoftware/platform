@@ -2,11 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Orchid\Filters;
+namespace Orchid\Screen;
 
-use Orchid\Screen\Builder;
+use Orchid\Filters\QueryFilter;
 use Orchid\Screen\Contracts\Fieldable;
-use Orchid\Screen\Repository;
 
 abstract class Filter extends QueryFilter
 {

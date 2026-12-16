@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Platform\Models\Role;
 use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Filter;
 
 class RoleFilter extends Filter
 {
