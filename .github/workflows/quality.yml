@@ -31,3 +31,7 @@ jobs:
 
   phploc:
     uses: orchidsoftware/.github/.github/workflows/phploc.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+
+  dependencies:
+    if: github.event_name == 'pull_request'
+    uses: orchidsoftware/.github/.github/workflows/dependency-review.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
