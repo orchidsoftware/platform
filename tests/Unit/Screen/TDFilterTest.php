@@ -42,6 +42,23 @@ class TDFilterTest extends TestUnitCase
         $this->assertStringContainsString('username', $view);
     }
 
+    #[TestWith([TD::FILTER_DATE_RANGE, '2026-01-15'])]
+    #[TestWith([TD::FILTER_NUMBER_RANGE, '0'])]
+    public function testAnExactValueFillsBothRangeInputs(string $type, string $value): void
+    {
+        request()->replace(['filter' => ['total' => $value]]);
+
+        $html = TD::make('total')->filter($type)->buildTh()->render();
+        $xpath = $this->xpath($html);
+
+        foreach (['from', 'to'] as $bound) {
+            $input = $this->firstElement($xpath, '//input[@name="filter[total]['.$bound.']"]');
+            $this->assertSame($value, $input->getAttribute('value'));
+        }
+
+        $this->assertStringContainsString("<span>$value</span>", $html);
+    }
+
     #[TestWith([TD::FILTER_DATE_RANGE, '2026-01-01', '2026-01-31'])]
     #[TestWith([TD::FILTER_NUMBER_RANGE, '0', '50'])]
     public function testRangeFiltersDisplayTheSubmittedBounds(string $type, string $from, string $to): void

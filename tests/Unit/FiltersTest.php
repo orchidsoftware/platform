@@ -14,6 +14,17 @@ use Orchid\Tests\TestUnitCase;
 
 class FiltersTest extends TestUnitCase
 {
+    public function testAnExactCreationDateIncludesTheEntireDay(): void
+    {
+        User::factory()->create(['created_at' => '2026-01-14 23:59:59']);
+        $user = User::factory()->create(['created_at' => '2026-01-15 23:59:59']);
+        User::factory()->create(['created_at' => '2026-01-16 00:00:00']);
+
+        request()->replace(['filter' => ['created_at' => '2026-01-15']]);
+
+        $this->assertSame([$user->getKey()], User::filter()->pluck('id')->all());
+    }
+
     public function testUsersCanBeFilteredByCreationDateWithoutAnEndDate(): void
     {
         User::factory()->create(['created_at' => '2025-12-31 23:59:59']);

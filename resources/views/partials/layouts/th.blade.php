@@ -23,7 +23,7 @@
         @endif
     </div>
 
-    @if($filterString)
+    @if(filled($filterString))
         <div data-controller="filter" class="mt-2">
             <a href="#"
                data-action="filter#clearFilter"

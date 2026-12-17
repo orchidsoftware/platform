@@ -292,10 +292,16 @@ class TD extends Cell
             $filter = $this->detectConstantFilter($filter);
         }
 
+        $value = get_filter($this->column);
+
+        if (is_scalar($value) && ($filter instanceof DateRange || $filter instanceof NumberRange)) {
+            $value = ['from' => $value, 'to' => $value];
+        }
+
         return $filter->name("filter[$this->column]")
             ->placeholder(__('Filter'))
             ->form('filters')
-            ->value(get_filter($this->column))
+            ->value($value)
             ->autofocus();
     }
 
