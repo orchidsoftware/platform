@@ -12,7 +12,8 @@ use PHPUnit\Framework\Attributes\TestWith;
 class TDFilterTest extends TestUnitCase
 {
     #[TestWith([null, null, 'metadata->weight'])]
-    #[TestWith(['metadata.weight', 'asc', '-metadata->weight'])]
+    #[TestWith(['metadata.weight', null, 'metadata->weight'])]
+    #[TestWith(['metadata->weight', 'asc', '-metadata->weight'])]
     #[TestWith(['-metadata->weight', 'desc', 'metadata->weight'])]
     public function testTheHeaderTogglesTheRequestedSort(?string $sort, ?string $direction, string $next): void
     {

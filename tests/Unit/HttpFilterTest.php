@@ -405,9 +405,10 @@ class HttpFilterTest extends TestUnitCase
             }
         };
 
-        $query = FilteredPost::filter($selection, new HttpFilter($request));
+        $filter = new HttpFilter($request);
 
-        $this->assertSame(['fr'], $query->getBindings());
+        $this->assertSame(['fr'], FilteredPost::filter($selection, $filter)->getBindings());
+        $this->assertSame(['fr'], $filter->build(FilteredPost::query(), $selection)->getBindings());
     }
 
     public function testNullFiltersAreIgnored(): void
@@ -465,9 +466,9 @@ class HttpFilterTest extends TestUnitCase
         $this->assertSame('select * from "posts" order by "title" desc', $query->toSql());
     }
 
-    #[TestWith(['metadata.ru.name', 'asc'])]
-    #[TestWith(['-metadata.ru.name', 'desc'])]
-    public function testLegacyJsonSortPreservesTheDirection(string $sort, string $direction): void
+    #[TestWith(['metadata->ru->name', 'asc'])]
+    #[TestWith(['-metadata->ru->name', 'desc'])]
+    public function testJsonSortPreservesTheDirection(string $sort, string $direction): void
     {
         request()->replace(['sort' => $sort]);
 

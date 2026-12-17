@@ -67,19 +67,16 @@ class SortableByTest extends TestUnitCase
         $this->assertSame($expected, $names->all());
     }
 
-    #[TestWith(['metadata->scores->0'])]
+    #[TestWith(['metadata.rank'])]
     #[TestWith(['metadata.scores.0'])]
+    #[TestWith(['-metadata.scores.0'])]
     #[TestWith(['metadata.scores[0]'])]
     #[TestWith(['metadata->scores[0]'])]
-    public function testCurrentAndLegacyUrlsSortByTheFirstScore(string $sort): void
+    public function testOnlyDeclaredJsonPathsAreSortable(string $sort): void
     {
         request()->replace(['sort' => $sort]);
 
-        $names = SortableTestRow::filter()
-            ->defaultSort('id')
-            ->pluck('name');
-
-        $this->assertSame(['Alpha', 'Beta'], $names->all());
+        $this->assertSame('select * from "sortable_test_rows"', SortableTestRow::filter()->toSql());
     }
 
     public function testDeclaredJsonPathDoesNotAllowSiblingPaths(): void
@@ -119,9 +116,9 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Alpha', 'Beta'], $names->all());
     }
 
-    public function testLegacyDotsSelectTheNestedJsonKey(): void
+    public function testArrowsSelectTheNestedJsonKey(): void
     {
-        request()->replace(['sort' => 'metadata.section.name']);
+        request()->replace(['sort' => 'metadata->section->name']);
 
         $names = SortableTestRow::filter()
             ->defaultSort('id', 'desc')
@@ -130,22 +127,18 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Beta', 'Alpha'], $names->all());
     }
 
-    public function testMixedLegacyPathsMustMatchADeclaredPath(): void
+    public function testALiteralDotDoesNotMatchANestedJsonKey(): void
     {
         request()->replace(['sort' => 'metadata->section.name']);
 
-        $names = SortableTestRow::filterOnly(sortableBy: ['metadata->section->name'])
-            ->defaultSort('id', 'desc')
-            ->pluck('name');
+        $query = SortableTestRow::filterOnly(sortableBy: ['metadata->section->name']);
 
-        $this->assertSame(['Beta', 'Alpha'], $names->all());
+        $this->assertSame('select * from "sortable_test_rows"', $query->toSql());
     }
 
     /** @param list<string> $expected */
-    #[TestWith(['metadata.scores.0', ['Alpha', 'Beta']])]
-    #[TestWith(['-metadata.scores.0', ['Beta', 'Alpha']])]
-    #[TestWith(['metadata.scores[0]', ['Alpha', 'Beta']])]
-    #[TestWith(['metadata->scores[0]', ['Alpha', 'Beta']])]
+    #[TestWith(['metadata->scores->0', ['Alpha', 'Beta']])]
+    #[TestWith(['-metadata->scores->0', ['Beta', 'Alpha']])]
     public function testDeclaredArrayIndexPreservesTheSortDirection(string $sort, array $expected): void
     {
         request()->replace(['sort' => $sort]);
@@ -167,7 +160,7 @@ class SortableByTest extends TestUnitCase
             'metadata' => '[{"scores":[2]}]',
         ]);
 
-        request()->replace(['sort' => 'metadata.0.scores.0']);
+        request()->replace(['sort' => 'metadata->0->scores->0']);
 
         $names = SortableTestRow::filterOnly(sortableBy: ['metadata->0->scores->0'])
             ->defaultSort('id')
