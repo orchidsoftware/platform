@@ -14,7 +14,6 @@ use Orchid\Filters\Filterable;
 use Orchid\Filters\HttpFilter;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class SortableByTest extends TestUnitCase
 {
@@ -131,11 +130,11 @@ class SortableByTest extends TestUnitCase
         $this->assertSame(['Beta', 'Alpha'], $names->all());
     }
 
-    public function testDeclaringTheJsonColumnAllowsMixedLegacyPaths(): void
+    public function testMixedLegacyPathsMustMatchADeclaredPath(): void
     {
         request()->replace(['sort' => 'metadata->section.name']);
 
-        $names = JsonColumnSortableTestRow::filter()
+        $names = SortableTestRow::filterOnly(sortableBy: ['metadata->section->name'])
             ->defaultSort('id', 'desc')
             ->pluck('name');
 
@@ -147,11 +146,11 @@ class SortableByTest extends TestUnitCase
     #[TestWith(['-metadata.scores.0', ['Beta', 'Alpha']])]
     #[TestWith(['metadata.scores[0]', ['Alpha', 'Beta']])]
     #[TestWith(['metadata->scores[0]', ['Alpha', 'Beta']])]
-    public function testJsonColumnAllowsArrayIndexes(string $sort, array $expected): void
+    public function testDeclaredArrayIndexPreservesTheSortDirection(string $sort, array $expected): void
     {
         request()->replace(['sort' => $sort]);
 
-        $names = JsonColumnSortableTestRow::filter()
+        $names = SortableTestRow::filterOnly(sortableBy: ['metadata->scores->0'])
             ->defaultSort('id')
             ->pluck('name');
 
@@ -170,7 +169,7 @@ class SortableByTest extends TestUnitCase
 
         request()->replace(['sort' => 'metadata.0.scores.0']);
 
-        $names = JsonColumnSortableTestRow::filter()
+        $names = SortableTestRow::filterOnly(sortableBy: ['metadata->0->scores->0'])
             ->defaultSort('id')
             ->pluck('name');
 
@@ -179,24 +178,16 @@ class SortableByTest extends TestUnitCase
 
     #[TestWith(['metadata.scores[first]'])]
     #[TestWith(['metadata->scores[0]extra'])]
-    public function testInvalidArrayIndexesAreRejected(string $sort): void
+    #[TestWith(['metadata.scores.0'])]
+    #[TestWith(['unlisted.scores.0'])]
+    public function testSortingByAColumnDoesNotAllowUndeclaredPaths(string $sort): void
     {
         request()->replace(['sort' => $sort]);
 
-        $this->expectException(HttpException::class);
+        $query = SortableTestRow::filterOnly(sortableBy: ['metadata'])->defaultSort('id');
 
-        JsonColumnSortableTestRow::filter();
-    }
-
-    public function testDottedArrayIndexDoesNotAllowAnUndeclaredColumn(): void
-    {
-        request()->replace(['sort' => 'unlisted.scores.0']);
-
-        $names = JsonColumnSortableTestRow::filter()
-            ->defaultSort('id')
-            ->pluck('name');
-
-        $this->assertSame(['Beta', 'Alpha'], $names->all());
+        $this->assertSame('select * from "sortable_test_rows" order by "id" asc', $query->toSql());
+        $this->assertSame(['Beta', 'Alpha'], $query->pluck('name')->all());
     }
 
     public function testExplicitPlainSortStillUsesTheInjectedHttpFilter(): void
@@ -280,9 +271,6 @@ class SortableTestRow extends Model
 
     protected $table = 'sortable_test_rows';
 }
-
-#[SortableBy(['metadata'])]
-class JsonColumnSortableTestRow extends SortableTestRow {}
 
 #[SortableBy(['id', 'profile.city' => ProfileCitySort::class])]
 class ProfileSortableTestRow extends SortableTestRow {}

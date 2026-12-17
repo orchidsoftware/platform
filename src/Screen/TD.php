@@ -45,12 +45,12 @@ class TD extends Cell
     public const FILTER_DATE = 'date';
 
     /**
-     * Date range with start and end keys.
+     * Date range with from and to keys.
      */
     public const FILTER_DATE_RANGE = 'dateRange';
 
     /**
-     * Numeric range with min and max keys.
+     * Numeric range with from and to keys.
      */
     public const FILTER_NUMBER_RANGE = 'numberRange';
 
@@ -418,8 +418,8 @@ class TD extends Cell
         }
 
         if (is_array($filter)) {
-            if (isset($filter['start']) || isset($filter['end'])) {
-                return ($filter['start'] ?? '').' - '.($filter['end'] ?? '');
+            if (isset($filter['from']) || isset($filter['to'])) {
+                return ($filter['from'] ?? '').' - '.($filter['to'] ?? '');
             }
 
             $options = $this->getFilterOptions();

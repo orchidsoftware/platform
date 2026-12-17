@@ -7,6 +7,7 @@ use Iterator;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class TDFilterTest extends TestUnitCase
 {
@@ -39,6 +40,20 @@ class TDFilterTest extends TestUnitCase
             ->buildTh();
 
         $this->assertStringContainsString('username', $view);
+    }
+
+    #[TestWith([TD::FILTER_DATE_RANGE, '2026-01-01', '2026-01-31'])]
+    #[TestWith([TD::FILTER_NUMBER_RANGE, '0', '50'])]
+    public function testRangeFiltersDisplayTheSubmittedBounds(string $type, string $from, string $to): void
+    {
+        request()->replace(['filter' => ['total' => ['to' => $to, 'from' => $from]]]);
+
+        $html = TD::make('total')->filter($type)->buildTh()->render();
+
+        $this->assertStringContainsString('name="filter[total][from]"', $html);
+        $this->assertStringContainsString('name="filter[total][to]"', $html);
+        $this->assertStringContainsString("<span>$from - $to</span>", $html);
+        $this->assertSame("$from - $to", get_filter_string('total'));
     }
 
     public function testSelectFilterDisplaysLabelsFromIterableOptions(): void

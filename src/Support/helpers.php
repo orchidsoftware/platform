@@ -54,12 +54,8 @@ if (! function_exists('get_filter_string')) {
     {
         $filter = get_filter($property);
 
-        if (is_array($filter) && (isset($filter['min']) || isset($filter['max']))) {
-            return sprintf('%s - %s', $filter['min'] ?? '', $filter['max'] ?? '');
-        }
-
-        if (is_array($filter) && (isset($filter['start']) || isset($filter['end']))) {
-            return sprintf('%s - %s', $filter['start'] ?? '', $filter['end'] ?? '');
+        if (is_array($filter) && (isset($filter['from']) || isset($filter['to']))) {
+            return sprintf('%s - %s', $filter['from'] ?? '', $filter['to'] ?? '');
         }
 
         if (is_array($filter)) {

@@ -273,16 +273,16 @@ JS)[0]);
     {
         $this->browse(function (Browser $browser) {
             $this->visitFixture($browser);
-            $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][start]'));
-            $this->assertSame('2026-10-12', $this->formValue($browser, 'periods[0][window][end]'));
+            $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][from]'));
+            $this->assertSame('2026-10-12', $this->formValue($browser, 'periods[0][window][to]'));
             $browser->click('[data-repeater-name="periods"] [data-action="repeater#addRow"]');
             $browser->waitUntil(<<<'JS'
 document.querySelectorAll('[data-repeater-name="periods"] [data-controller="datetime"]').length === 2 && [...document.querySelectorAll('[data-repeater-name="periods"] [data-controller="datetime"]')].every(element => window.application.getControllerForElementAndIdentifier(element, 'datetime'))
 JS);
             $this->assertTrue($browser->script(<<<'JS'
-return [...document.querySelectorAll('[data-repeater-name="periods"] [data-controller="datetime"]')].every(element => element.querySelector('input[name$="[end]"]') === document.querySelector(element.dataset.datetimeRange));
+return [...document.querySelectorAll('[data-repeater-name="periods"] [data-controller="datetime"]')].every(element => element.querySelector('input[name$="[to]"]') === document.querySelector(element.dataset.datetimeRange));
 JS)[0]);
-            $browser->click('[name="periods[1][window][start]"]');
+            $browser->click('[name="periods[1][window][from]"]');
             $browser->script(<<<'JS'
 const element = document.querySelectorAll('[data-repeater-name="periods"] [data-controller="datetime"]')[1];
 const controller = window.application.getControllerForElementAndIdentifier(element, 'datetime');
@@ -290,8 +290,8 @@ controller.fp.jumpToDate('2026-10-01');
 JS);
             $browser->click('.flatpickr-calendar.open .flatpickr-day[aria-label="October 20, 2026"]')
                 ->click('.flatpickr-calendar.open .flatpickr-day[aria-label="October 22, 2026"]');
-            $this->assertSame('2026-10-20', $this->formValue($browser, 'periods[1][window][start]'));
-            $this->assertSame('2026-10-22', $this->formValue($browser, 'periods[1][window][end]'));
+            $this->assertSame('2026-10-20', $this->formValue($browser, 'periods[1][window][from]'));
+            $this->assertSame('2026-10-22', $this->formValue($browser, 'periods[1][window][to]'));
             $browser->click('[data-repeater-name="periods"] [data-repeater-row]:nth-child(2) [data-repeater-clone]')
                 ->waitUntil("document.querySelectorAll('[data-repeater-name=\"periods\"] [data-fp-omit]').length === 3");
             $browser->click('[data-repeater-name="periods"] [data-repeater-row]:nth-child(3) [data-action="repeater#moveUp"]');
@@ -299,15 +299,15 @@ JS);
 const element = document.querySelectorAll('[data-repeater-name="periods"] [data-controller="datetime"]')[1];
 window.application.getControllerForElementAndIdentifier(element, 'datetime').fp.setDate(['2026-10-25', '2026-10-27'], true);
 JS);
-            $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][start]'));
-            $this->assertSame('2026-10-22', $this->formValue($browser, 'periods[2][window][end]'));
+            $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][from]'));
+            $this->assertSame('2026-10-22', $this->formValue($browser, 'periods[2][window][to]'));
             $this->assertSame(3, $browser->script('return document.querySelectorAll(".flatpickr-calendar").length')[0]);
             $browser->press('Submit')->waitForText('periods');
             $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
             $this->assertSame([
-                ['window' => ['start' => '2026-10-10', 'end' => '2026-10-12']],
-                ['window' => ['start' => '2026-10-25', 'end' => '2026-10-27']],
-                ['window' => ['start' => '2026-10-20', 'end' => '2026-10-22']],
+                ['window' => ['from' => '2026-10-10', 'to' => '2026-10-12']],
+                ['window' => ['from' => '2026-10-25', 'to' => '2026-10-27']],
+                ['window' => ['from' => '2026-10-20', 'to' => '2026-10-22']],
             ], $payload['periods']);
         });
     }
@@ -341,29 +341,29 @@ JS);
                 $browser->click('[data-repeater-name="periods"] [data-action="repeater#addRow"]')
                     ->waitUntil('document.querySelectorAll(".flatpickr-calendar").length === 2');
                 $this->assertGreaterThan(0, $browser->script('return window.fixtureDateListeners.length')[0]);
-                $browser->click('[name="periods[1][window][start]"]')
+                $browser->click('[name="periods[1][window][from]"]')
                     ->waitFor('.flatpickr-calendar.open')
                     ->click('[data-repeater-name="periods"] [data-repeater-row]:nth-child(2) [data-action="repeater#deleteRow"]');
                 $this->assertSame(1, $browser->script('return document.querySelectorAll(".flatpickr-calendar").length')[0]);
                 $this->assertSame(0, $browser->script('return window.fixtureDateListeners.length')[0]);
             }
-            $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][start]'));
-            $this->assertSame('2026-10-12', $this->formValue($browser, 'periods[0][window][end]'));
-            $browser->click('[name="periods[0][window][start]"]')->waitFor('.flatpickr-calendar.open');
+            $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][from]'));
+            $this->assertSame('2026-10-12', $this->formValue($browser, 'periods[0][window][to]'));
+            $browser->click('[name="periods[0][window][from]"]')->waitFor('.flatpickr-calendar.open');
             $browser->script(<<<'JS'
 const element = document.querySelector('[data-repeater-name="periods"] [data-controller="datetime"]');
 window.application.getControllerForElementAndIdentifier(element, 'datetime').fp.jumpToDate('2026-10-01');
 JS);
             $browser->click('.flatpickr-calendar.open .flatpickr-day[aria-label="October 25, 2026"]')
-                ->click('[name="periods[0][window][end]"]')
+                ->click('[name="periods[0][window][to]"]')
                 ->waitFor('.flatpickr-calendar.open')
                 ->click('.flatpickr-calendar.open .flatpickr-day[aria-label="October 27, 2026"]');
-            $this->assertSame('2026-10-25', $this->formValue($browser, 'periods[0][window][start]'));
-            $this->assertSame('2026-10-27', $this->formValue($browser, 'periods[0][window][end]'));
+            $this->assertSame('2026-10-25', $this->formValue($browser, 'periods[0][window][from]'));
+            $this->assertSame('2026-10-27', $this->formValue($browser, 'periods[0][window][to]'));
             $browser->press('Submit')->waitForText('periods');
             $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
             $this->assertSame([
-                ['window' => ['start' => '2026-10-25', 'end' => '2026-10-27']],
+                ['window' => ['from' => '2026-10-25', 'to' => '2026-10-27']],
             ], $payload['periods']);
         });
     }

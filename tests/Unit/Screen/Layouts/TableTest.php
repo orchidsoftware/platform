@@ -234,7 +234,7 @@ class TableTest extends TestUnitCase
         request()->query->replace([
             'filter' => [
                 'name'  => '',
-                'range' => ['start' => null, 'end' => ''],
+                'range' => ['from' => null, 'to' => ''],
             ],
         ]);
 

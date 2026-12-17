@@ -15,25 +15,25 @@ class DateRangeTest extends TestFieldsUnitCase
 
         $view = self::renderField($field);
 
-        $this->assertStringContainsString('name="date[start]"', $view);
-        $this->assertStringContainsString('name="date[end]"', $view);
+        $this->assertStringContainsString('name="date[from]"', $view);
+        $this->assertStringContainsString('name="date[to]"', $view);
     }
 
     public function testValueInstance(): void
     {
-        $start = now()->subMonth();
-        $end = now();
+        $from = now()->subMonth();
+        $to = now();
 
         $field = DateRange::make('date')
             ->value([
-                'start' => $start,
-                'end'   => $end,
+                'from' => $from,
+                'to'   => $to,
             ]);
 
         $view = self::renderField($field);
 
-        $this->assertStringContainsString(sprintf('value="%s"', $start->toDateTimeString()), $view);
-        $this->assertStringContainsString(sprintf('value="%s"', $end->toDateTimeString()), $view);
+        $this->assertStringContainsString(sprintf('value="%s"', $from->toDateTimeString()), $view);
+        $this->assertStringContainsString(sprintf('value="%s"', $to->toDateTimeString()), $view);
     }
 
     public function testDisableMobile(): void
@@ -68,13 +68,13 @@ class DateRangeTest extends TestFieldsUnitCase
 
     public function testServerFormat(): void
     {
-        $start = '2024-01-15 10:00:00';
-        $end = '2024-02-20 14:30:00';
+        $from = '2024-01-15 10:00:00';
+        $to = '2024-02-20 14:30:00';
 
         $field = DateRange::make('date')
             ->value([
-                'start' => $start,
-                'end'   => $end,
+                'from' => $from,
+                'to'   => $to,
             ])
             ->serverFormat('Y-m-d');
 
@@ -86,14 +86,14 @@ class DateRangeTest extends TestFieldsUnitCase
 
     public function testServerFormatUsesDefaultFormat(): void
     {
-        $start = '2024-01-15 10:00:00';
-        $end = '2024-02-20 14:30:00';
+        $from = '2024-01-15 10:00:00';
+        $to = '2024-02-20 14:30:00';
 
         $field = DateRange::make('date')
             ->format('d/m/Y')
             ->value([
-                'start' => $start,
-                'end'   => $end,
+                'from' => $from,
+                'to'   => $to,
             ])
             ->serverFormat();
 
@@ -103,18 +103,30 @@ class DateRangeTest extends TestFieldsUnitCase
         $this->assertStringContainsString('20/02/2024', $view);
     }
 
+    public function testAnEmptyEndDateStaysEmptyAfterFormatting(): void
+    {
+        $field = DateRange::make('date')
+            ->value(['from' => '2026-01-01', 'to' => ''])
+            ->serverFormat('Y-m-d');
+
+        $view = self::renderField($field);
+
+        $this->assertStringContainsString('value="2026-01-01"', $view);
+        $this->assertStringContainsString('value=""', $view);
+    }
+
     public function testServerFormatWithNullValues(): void
     {
         $field = DateRange::make('date')
             ->value([
-                'start' => null,
-                'end'   => null,
+                'from' => null,
+                'to'   => null,
             ])
             ->serverFormat('Y-m-d');
 
         $view = self::renderField($field);
 
-        $this->assertStringContainsString('name="date[start]"', $view);
-        $this->assertStringContainsString('name="date[end]"', $view);
+        $this->assertStringContainsString('name="date[from]"', $view);
+        $this->assertStringContainsString('name="date[to]"', $view);
     }
 }
