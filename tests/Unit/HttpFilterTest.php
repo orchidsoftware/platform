@@ -330,8 +330,8 @@ class HttpFilterTest extends TestUnitCase
 
         $filter = new HttpFilter($request);
 
-        $this->assertSame(0, $filter->getFilter('author_id'));
-        $this->assertSame('desc', $filter->getSort('title'));
+        $this->assertSame(0, $filter->filterValue('author_id'));
+        $this->assertSame('desc', $filter->sortDirection('title'));
 
         $request->replace([
             'filter' => ['author_id' => 42],
@@ -346,9 +346,8 @@ class HttpFilterTest extends TestUnitCase
         );
 
         $this->assertSame([42], $query->getBindings());
-        $this->assertSame(42, $filter->getFilter('author_id'));
-        $this->assertSame('asc', $filter->getSort('title'));
-        $this->assertSame('-title', $filter->revertSort('title'));
+        $this->assertSame(42, $filter->filterValue('author_id'));
+        $this->assertSame('asc', $filter->sortDirection('title'));
     }
 
     public function testReusingTheFilterAfterRemovingTheSortRestoresTheDefaultOrder(): void
@@ -362,7 +361,7 @@ class HttpFilterTest extends TestUnitCase
 
         $second = FilteredPost::filter(httpFilter: $filter)->defaultSort('id');
 
-        $this->assertFalse($filter->isSort('title'));
+        $this->assertFalse($filter->isSortedBy('title'));
         $this->assertSame('select * from "posts" order by "title" desc', $first->toSql());
         $this->assertSame('select * from "posts" order by "id" asc', $second->toSql());
     }
@@ -430,7 +429,7 @@ class HttpFilterTest extends TestUnitCase
         $filter = new HttpFilter;
         $city = new Where('profile.city');
 
-        $this->assertNull($filter->getFilter('profile.city'));
+        $this->assertNull($filter->filterValue('profile.city'));
         $this->assertNull($city->value());
     }
 
@@ -441,7 +440,7 @@ class HttpFilterTest extends TestUnitCase
 
         $request->replace(['filter' => ['profile.city' => 'Lyon']]);
 
-        $this->assertSame('Lyon', $filter->getFilter('profile.city'));
+        $this->assertSame('Lyon', $filter->filterValue('profile.city'));
     }
 
     #[TestWith(['title', 'asc'])]
@@ -452,8 +451,8 @@ class HttpFilterTest extends TestUnitCase
 
         $query = FilteredPost::filter(httpFilter: $filter);
 
-        $this->assertTrue($filter->isSort('title'));
-        $this->assertSame($direction, $filter->getSort('title'));
+        $this->assertTrue($filter->isSortedBy('title'));
+        $this->assertSame($direction, $filter->sortDirection('title'));
         $this->assertStringContainsString('order by "title" '.$direction, $query->toSql());
     }
 

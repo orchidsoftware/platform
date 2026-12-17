@@ -252,7 +252,7 @@ class SortableByTest extends TestUnitCase
             ->pluck('sortable_test_rows.name');
 
         $this->assertSame(['Alpha', 'Beta'], $names->all());
-        $this->assertSame('desc', $filter->getSort('profile.city'));
+        $this->assertSame('desc', $filter->sortDirection('profile.city'));
     }
 }
 

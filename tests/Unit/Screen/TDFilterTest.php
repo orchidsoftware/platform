@@ -11,6 +11,18 @@ use PHPUnit\Framework\Attributes\TestWith;
 
 class TDFilterTest extends TestUnitCase
 {
+    #[TestWith([null, null, 'metadata->weight'])]
+    #[TestWith(['metadata.weight', 'asc', '-metadata->weight'])]
+    #[TestWith(['-metadata->weight', 'desc', 'metadata->weight'])]
+    public function testTheHeaderTogglesTheRequestedSort(?string $sort, ?string $direction, string $next): void
+    {
+        request()->replace(['sort' => $sort]);
+
+        $this->assertSame($direction, get_sort('metadata->weight'));
+        $this->assertSame($direction !== null, is_sort('metadata->weight'));
+        $this->assertStringEndsWith('?sort='.urlencode($next), TD::make('metadata->weight')->sort()->buildSortUrl());
+    }
+
     public function testFilterIsRenderedBeforeTheColumnTitle(): void
     {
         $view = (string) TD::make('name', 'Column title')
