@@ -42,6 +42,13 @@ class TDFilterTest extends TestUnitCase
         $this->assertStringContainsString('username', $view);
     }
 
+    public function testTheDateRangePickerSubmitsCalendarDatesWithoutTime(): void
+    {
+        $html = TD::make('created_at')->filter(TD::FILTER_DATE_RANGE)->buildTh()->render();
+
+        $this->assertStringContainsString('data-datetime-date-format="Y-m-d"', $html);
+    }
+
     #[TestWith([TD::FILTER_DATE_RANGE, '2026-01-15'])]
     #[TestWith([TD::FILTER_NUMBER_RANGE, '0'])]
     public function testAnExactValueFillsBothRangeInputs(string $type, string $value): void

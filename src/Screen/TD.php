@@ -308,7 +308,7 @@ class TD extends Cell
     protected function detectConstantFilter(string $filter): Field
     {
         return match ($filter) {
-            self::FILTER_DATE_RANGE   => DateRange::make()->disableMobile(),
+            self::FILTER_DATE_RANGE   => DateRange::make()->format('Y-m-d')->disableMobile(),
             self::FILTER_NUMBER_RANGE => NumberRange::make(),
             self::FILTER_SELECT       => Select::make()
                 ->options($this->getFilterOptions())
