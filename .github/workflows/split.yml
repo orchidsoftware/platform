@@ -1,0 +1,79 @@
+name: Split packages
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - '.github/workflows/split.yml'
+      - 'composer.json'
+  push:
+    branches: [master, '[0-9]+.x']
+    tags: ['[0-9]+.[0-9]+.[0-9]+*', 'v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  split:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: src/Filters
+            repository: filters
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Export package history
+        env:
+          DIRECTORY: ${{ matrix.directory }}
+        run: |
+          tree=$(git rev-parse "HEAD:$DIRECTORY")
+          git switch --detach
+          pipx run git-filter-repo==2.47.0 --subdirectory-filter "$DIRECTORY" --force --refs HEAD
+          test "$tree" = "$(git rev-parse 'HEAD^{tree}')"
+
+      - name: Validate and install the exported package
+        run: |
+          composer validate --strict
+          composer install --no-dev --no-plugins --no-scripts --no-interaction --no-progress --prefer-dist
+
+      - name: Select mirror ref
+        id: mirror
+        shell: bash
+        run: |
+          branch='^refs/heads/([1-9][0-9]*)\.x$'
+          tag='^refs/tags/v?([1-9][0-9]*)\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$'
+
+          if [[ $GITHUB_REF != refs/heads/master ]]; then
+            [[ $GITHUB_REF =~ $branch || $GITHUB_REF =~ $tag ]] || exit 0
+            (( BASH_REMATCH[1] >= 15 )) || exit 0
+          fi
+
+          echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Publish package
+        if: >-
+          github.repository == 'orchidsoftware/platform' &&
+          github.event_name != 'pull_request' &&
+          steps.mirror.outputs.ref != ''
+        env:
+          REF: ${{ steps.mirror.outputs.ref }}
+          REPOSITORY: ${{ matrix.repository }}
+          GH_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Set SPLIT_TOKEN to publish packages}"
+          git -c credential.helper='!gh auth git-credential' push "https://github.com/orchidsoftware/$REPOSITORY.git" "HEAD:$REF"
