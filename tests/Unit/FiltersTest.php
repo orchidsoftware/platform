@@ -14,6 +14,31 @@ use Orchid\Tests\TestUnitCase;
 
 class FiltersTest extends TestUnitCase
 {
+    public function testAnExactCreationDateIncludesTheEntireDay(): void
+    {
+        User::factory()->create(['created_at' => '2026-01-14 23:59:59']);
+        $user = User::factory()->create(['created_at' => '2026-01-15 23:59:59']);
+        User::factory()->create(['created_at' => '2026-01-16 00:00:00']);
+
+        request()->replace(['filter' => ['created_at' => '2026-01-15']]);
+
+        $this->assertSame([$user->getKey()], User::filter()->pluck('id')->all());
+    }
+
+    public function testUsersCanBeFilteredByCreationDateWithoutAnEndDate(): void
+    {
+        User::factory()->create(['created_at' => '2025-12-31 23:59:59']);
+        $first = User::factory()->create(['created_at' => '2026-01-01 00:00:00']);
+        $later = User::factory()->create(['created_at' => '2026-02-01 12:00:00']);
+
+        request()->replace(['filter' => ['created_at' => ['from' => '2026-01-01']]]);
+
+        $this->assertSame(
+            [$first->getKey(), $later->getKey()],
+            User::filter()->orderBy('created_at')->pluck('id')->all(),
+        );
+    }
+
     public function testRoleFilterFiltersAndDisplaysSelectedRole(): void
     {
         $other = Role::factory()->create(['name' => 'Other role']);
@@ -40,7 +65,7 @@ class FiltersTest extends TestUnitCase
 
         $filter = new WithoutDisplayFilter;
 
-        $this->assertTrue($filter->isApply());
+        $this->assertTrue($filter->shouldApply());
         $this->assertSame([], $filter->query());
         $this->assertStringNotContainsString('-email', $filter->value());
         $this->assertSame(request()->url().'?sort=-email', $filter->resetLink());

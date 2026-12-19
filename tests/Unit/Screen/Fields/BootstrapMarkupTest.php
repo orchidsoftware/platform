@@ -16,8 +16,8 @@ class BootstrapMarkupTest extends TestFieldsUnitCase
     public function testRangeLabelsTargetPopulatedControlsWithoutDuplicateAttributes(): void
     {
         foreach ([
-            DateRange::make('period')->value(['start' => '2026-10-10', 'end' => '2026-10-12']),
-            NumberRange::make('price')->value(['min' => 10, 'max' => 20]),
+            DateRange::make('period')->value(['from' => '2026-10-10', 'to' => '2026-10-12']),
+            NumberRange::make('price')->value(['from' => 10, 'to' => 20]),
         ] as $field) {
             $html = self::renderField($field->form('order'));
             $xpath = $this->xpath($html);

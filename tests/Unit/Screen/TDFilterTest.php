@@ -7,9 +7,23 @@ use Iterator;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\TD;
 use Orchid\Tests\TestUnitCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class TDFilterTest extends TestUnitCase
 {
+    #[TestWith([null, null, 'metadata->weight'])]
+    #[TestWith(['metadata.weight', null, 'metadata->weight'])]
+    #[TestWith(['metadata->weight', 'asc', '-metadata->weight'])]
+    #[TestWith(['-metadata->weight', 'desc', 'metadata->weight'])]
+    public function testTheHeaderTogglesTheRequestedSort(?string $sort, ?string $direction, string $next): void
+    {
+        request()->replace(['sort' => $sort]);
+
+        $this->assertSame($direction, get_sort('metadata->weight'));
+        $this->assertSame($direction !== null, is_sort('metadata->weight'));
+        $this->assertStringEndsWith('?sort='.urlencode($next), TD::make('metadata->weight')->sort()->buildSortUrl());
+    }
+
     public function testFilterIsRenderedBeforeTheColumnTitle(): void
     {
         $view = (string) TD::make('name', 'Column title')
@@ -39,6 +53,44 @@ class TDFilterTest extends TestUnitCase
             ->buildTh();
 
         $this->assertStringContainsString('username', $view);
+    }
+
+    public function testTheDateRangePickerSubmitsCalendarDatesWithoutTime(): void
+    {
+        $html = TD::make('created_at')->filter(TD::FILTER_DATE_RANGE)->buildTh()->render();
+
+        $this->assertStringContainsString('data-datetime-date-format="Y-m-d"', $html);
+    }
+
+    #[TestWith([TD::FILTER_DATE_RANGE, '2026-01-15'])]
+    #[TestWith([TD::FILTER_NUMBER_RANGE, '0'])]
+    public function testAnExactValueFillsBothRangeInputs(string $type, string $value): void
+    {
+        request()->replace(['filter' => ['total' => $value]]);
+
+        $html = TD::make('total')->filter($type)->buildTh()->render();
+        $xpath = $this->xpath($html);
+
+        foreach (['from', 'to'] as $bound) {
+            $input = $this->firstElement($xpath, '//input[@name="filter[total]['.$bound.']"]');
+            $this->assertSame($value, $input->getAttribute('value'));
+        }
+
+        $this->assertStringContainsString("<span>$value</span>", $html);
+    }
+
+    #[TestWith([TD::FILTER_DATE_RANGE, '2026-01-01', '2026-01-31'])]
+    #[TestWith([TD::FILTER_NUMBER_RANGE, '0', '50'])]
+    public function testRangeFiltersDisplayTheSubmittedBounds(string $type, string $from, string $to): void
+    {
+        request()->replace(['filter' => ['total' => ['to' => $to, 'from' => $from]]]);
+
+        $html = TD::make('total')->filter($type)->buildTh()->render();
+
+        $this->assertStringContainsString('name="filter[total][from]"', $html);
+        $this->assertStringContainsString('name="filter[total][to]"', $html);
+        $this->assertStringContainsString("<span>$from - $to</span>", $html);
+        $this->assertSame("$from - $to", get_filter_string('total'));
     }
 
     public function testSelectFilterDisplaysLabelsFromIterableOptions(): void

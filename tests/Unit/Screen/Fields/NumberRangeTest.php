@@ -18,24 +18,24 @@ class NumberRangeTest extends TestFieldsUnitCase
 
         $view = self::renderField($field);
 
-        $this->assertStringContainsString('name="num[min]"', $view);
-        $this->assertStringContainsString('name="num[max]"', $view);
+        $this->assertStringContainsString('name="num[from]"', $view);
+        $this->assertStringContainsString('name="num[to]"', $view);
     }
 
     public function testValueInstance(): void
     {
-        $min = 3.14;
-        $max = 42;
+        $from = 3.14;
+        $to = 42;
 
         $field = NumberRange::make('num')
             ->value([
-                'min' => $min,
-                'max' => $max,
+                'from' => $from,
+                'to'   => $to,
             ]);
 
         $view = self::renderField($field);
 
-        $this->assertStringContainsString(sprintf('value="%s"', $min), $view);
-        $this->assertStringContainsString(sprintf('value="%s"', $max), $view);
+        $this->assertStringContainsString(sprintf('value="%s"', $from), $view);
+        $this->assertStringContainsString(sprintf('value="%s"', $to), $view);
     }
 }
