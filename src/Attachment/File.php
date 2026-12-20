@@ -26,6 +26,15 @@ use Orchid\Support\Facades\Orchid;
 class File
 {
     /**
+     * Extensions that may be interpreted as active content by a web server
+     * or a browser and must never be stored from an untrusted upload.
+     */
+    protected const DISALLOWED_EXTENSIONS = [
+        'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar',
+        'htaccess', 'html', 'htm', 'xhtml', 'shtml', 'svg', 'svgz', 'xml', 'swf', 'jsp', 'asp', 'aspx', 'cgi', 'pl',
+    ];
+
+    /**
      * @var UploadedFile
      */
     protected $file;
@@ -97,6 +106,12 @@ class File
      */
     public function load(): Model
     {
+        abort_if(
+            in_array(strtolower((string) $this->engine->extension()), static::DISALLOWED_EXTENSIONS, true),
+            415,
+            'The uploaded file type is not allowed.'
+        );
+
         $attachment = $this->getMatchesHash();
 
         if ($attachment === null) {
