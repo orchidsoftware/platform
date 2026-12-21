@@ -40,7 +40,7 @@ class FiltersTest extends TestUnitCase
 
         $filter = new WithoutDisplayFilter;
 
-        $this->assertTrue($filter->isApply());
+        $this->assertTrue($filter->shouldApply());
         $this->assertSame([], $filter->query());
         $this->assertStringNotContainsString('-email', $filter->value());
         $this->assertSame(request()->url().'?sort=-email', $filter->resetLink());

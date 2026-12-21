@@ -9,14 +9,18 @@ use Orchid\Filters\ColumnFilter;
 
 class WhereBetween extends ColumnFilter
 {
-    /**
-     * Constrain the column to the submitted value range.
-     */
-    public function run(Builder $builder): Builder
+    protected function apply(Builder $query, string $column): void
     {
-        return $this->applyToColumn(
-            $builder,
-            fn (Builder $query, string $column) => $query->whereBetween($column, $this->getHttpValue()),
+        $values = $this->getHttpValue();
+
+        abort_unless(
+            is_array($values)
+                && count($values) === 2
+                && collect($values)->every(fn ($value) => is_scalar($value)),
+            400,
+            'Expected two bounds.'
         );
+
+        $query->whereBetween($column, $values);
     }
 }

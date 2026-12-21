@@ -9,11 +9,15 @@ use Orchid\Filters\ColumnFilter;
 
 class WhereMinMax extends ColumnFilter
 {
-    /**
-     * Apply the submitted minimum and maximum bounds when present.
-     */
-    public function run(Builder $builder): Builder
+    public function shouldApply(): bool
     {
-        return $this->applyRange($builder, 'min', 'max', 'where');
+        return parent::shouldApply() && $this->bounds('min', 'max') !== [];
+    }
+
+    protected function apply(Builder $query, string $column): void
+    {
+        foreach ($this->bounds('min', 'max') as $operator => $bound) {
+            $query->where($column, $operator, $bound);
+        }
     }
 }

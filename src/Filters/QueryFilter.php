@@ -11,11 +11,7 @@ use Illuminate\Support\Str;
 
 abstract class QueryFilter
 {
-    /**
-     * The request instance.
-     *
-     * @var Request
-     */
+    /** @var Request */
     public $request;
 
     public function __construct()
@@ -24,8 +20,6 @@ abstract class QueryFilter
     }
 
     /**
-     * Apply filter if the request parameters were satisfied.
-     *
      * @template TModel of Model
      *
      * @param Builder<TModel> $builder
@@ -34,7 +28,7 @@ abstract class QueryFilter
      */
     public function filter(Builder $builder): Builder
     {
-        return $builder->when($this->isApply(), fn (Builder $builder) => $this->run($builder));
+        return $builder->when($this->shouldApply(), fn (Builder $builder) => $this->run($builder));
     }
 
     /**
@@ -48,8 +42,6 @@ abstract class QueryFilter
     }
 
     /**
-     * Apply to a given Eloquent query builder.
-     *
      * @template TModel of Model
      *
      * @param Builder<TModel> $builder
@@ -58,10 +50,7 @@ abstract class QueryFilter
      */
     abstract public function run(Builder $builder): Builder;
 
-    /**
-     * Whether there are suitable parameters in the query to apply the filter.
-     */
-    public function isApply(): bool
+    public function shouldApply(): bool
     {
         $parameters = $this->parameters();
 
@@ -70,7 +59,6 @@ abstract class QueryFilter
             || $this->request->collect()
                 ->dot()
                 ->keys()
-                ->filter(fn (string $name) => Str::of($name)->is($parameters))
-                ->isNotEmpty();
+                ->contains(fn (string $name) => Str::of($name)->is($parameters));
     }
 }

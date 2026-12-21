@@ -9,8 +9,15 @@ use Orchid\Filters\ColumnFilter;
 
 class WhereDateBetween extends ColumnFilter
 {
-    public function run(Builder $builder): Builder
+    public function shouldApply(): bool
     {
-        return $this->applyRange($builder, 'start', 'end', 'whereDate');
+        return parent::shouldApply() && $this->bounds('start', 'end') !== [];
+    }
+
+    protected function apply(Builder $query, string $column): void
+    {
+        foreach ($this->bounds('start', 'end') as $operator => $bound) {
+            $query->whereDate($column, $operator, self::dateValue($bound));
+        }
     }
 }
