@@ -64,7 +64,7 @@ class TimeZone extends Field
     {
         $this->listIdentifiers();
 
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this
                 ->set('isOptionList', array_is_list((array) $this->get('options', [])))
                 ->set('selectedValues', $this->selectedValues())
@@ -79,7 +79,7 @@ class TimeZone extends Field
     public function listIdentifiers(int $time = DateTimeZone::ALL): static
     {
         return $this->set('options', collect(DateTimeZone::listIdentifiers($time))
-            ->mapWithKeys(static fn ($timezone) => [$timezone => $timezone])
+            ->mapWithKeys(static fn ($timezone): array => [$timezone => $timezone])
             ->toArray());
     }
 

@@ -71,7 +71,7 @@ class Init
         ];
 
         // @phpstan-ignore argument.type (PHP registers both upload size directives.)
-        $ini = array_map(fn ($item) => self::toBytes(ini_get($item)), $ini);
+        $ini = array_map(fn ($item): int => self::toBytes(ini_get($item)), $ini);
 
         $value = min($ini);
 

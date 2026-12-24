@@ -82,7 +82,7 @@ class Menu extends Link
     public function __construct()
     {
         $this
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 $href = $this->get('href');
 
                 if ($href !== null) {
@@ -96,7 +96,7 @@ class Menu extends Link
                     ->set('data-bs-toggle', 'collapse')
                     ->set('href', '#menu-'.$slug);
             })
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 if ($this->get('active') !== null) {
                     return;
                 }
@@ -106,7 +106,7 @@ class Menu extends Link
                     ->map(fn (Menu $menu) => $menu->get('href'))
                     ->push($this->get('href'))
                     ->filter()
-                    ->map(fn ($href) => [
+                    ->map(fn ($href): array => [
                         $href,
                         $href.'?*',
                         $href.'/*',
@@ -115,7 +115,7 @@ class Menu extends Link
 
                 $this->set('active', $active->toArray());
             })
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 if (collect($this->get('list', []))->isEmpty()) {
                     return;
                 }

@@ -15,7 +15,7 @@ class ConfirmButtonTest extends TestBrowserCase
      */
     public function testConfirmButton(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.confirm')

@@ -44,9 +44,9 @@ trait ManagesMenu
     {
         return collect($this->menuItems)
             ->sort(
-                fn (Menu $current, Menu $next) => $current->get('sort', 0) <=> $next->get('sort', 0)
+                fn (Menu $current, Menu $next): int => $current->get('sort', 0) <=> $next->get('sort', 0)
             )
-            ->map(fn (Menu $menu) => (string) $menu->render())
+            ->map(fn (Menu $menu): string => (string) $menu->render())
             ->implode('');
     }
 
@@ -71,7 +71,7 @@ trait ManagesMenu
     public function addMenuSubElements(string $slug, array $list): static
     {
         $this->menuItems = collect($this->menuItems)
-            ->map(fn (Menu $menu) => $slug === $menu->get('slug')
+            ->map(fn (Menu $menu): Menu => $slug === $menu->get('slug')
                 ? $menu->list($list)
                 : $menu)
             ->all();

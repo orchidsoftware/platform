@@ -84,7 +84,7 @@ class Builder
      */
     public function generateForm(): string
     {
-        collect($this->fields)->each(function (Fieldable $field) {
+        collect($this->fields)->each(function (Fieldable $field): void {
             $this->form .= is_subclass_of($field, Groupable::class)
                 ? $this->renderGroup($field)
                 : $this->render($field);

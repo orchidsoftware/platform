@@ -15,7 +15,7 @@ class DependentListenerTest extends TestBrowserCase
      */
     public function testLoadData(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.dependent-listener')
@@ -32,7 +32,7 @@ class DependentListenerTest extends TestBrowserCase
 
     public function testLoadDataFromModal(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.dependent-listener-modal')
@@ -51,7 +51,7 @@ class DependentListenerTest extends TestBrowserCase
 
     public function testLoadDataFromNestedTargets(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.dependent-listener-nested-targets')

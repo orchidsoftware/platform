@@ -37,9 +37,9 @@ class RepeaterTest extends TestCase
 
     protected function defineRoutes($router): void
     {
-        Route::middleware('web')->group(function () {
-            Route::get('/repeater', fn () => RepeaterBrowserFixture::render());
-            Route::get('/repeater/sparse', function () {
+        Route::middleware('web')->group(function (): void {
+            Route::get('/repeater', fn (): string => RepeaterBrowserFixture::render());
+            Route::get('/repeater/sparse', function (): string {
                 session()->flashInput(['sparse' => [1 => ['name' => 'First'], 2 => ['name' => 'Second']]]);
 
                 return RepeaterBrowserFixture::render();
@@ -62,7 +62,7 @@ class RepeaterTest extends TestCase
 
     public function testQuillCloneEditReorderAndDeleteSubmitIndependentValues(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->click('[data-repeater-name="articles"] [data-repeater-clone]')
                 ->waitUntil('document.querySelectorAll(\'[data-repeater-name="articles"] .ql-editor\').length === 2');
@@ -87,7 +87,7 @@ JS);
 
     public function testAttachClonePreservesIdsAndIndependentWidgetState(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->script(<<<'JS'
 const element = document.querySelector('[data-repeater-name="uploads"] [data-controller="attach"]');
@@ -108,7 +108,7 @@ JS);
 
     public function testRadioButtonsPreserveDistinctRowSelectionsAfterMoveAndClone(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $this->assertSame('draft', $this->formValue($browser, 'choices[0][status]'));
             $this->assertSame('published', $this->formValue($browser, 'choices[1][status]'));
@@ -135,7 +135,7 @@ JS);
 
     public function testAttachCloneAndPostPreserveTheVisibleSortedIds(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->script(<<<'JS'
 const element = document.querySelector('[data-repeater-name="uploads"] [data-controller="attach"]');
@@ -163,7 +163,7 @@ JS);
 
     public function testReadonlyAttachIdsAndEmptyNullableSubmitOnlyToTheirOwningForm(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $this->assertNull($this->formValue($browser, 'external_uploads[0][files][]'));
             $this->assertNull($this->formValue($browser, 'external_uploads[0][empty]'));
@@ -180,7 +180,7 @@ JS);
 
     public function testReadonlyAttachRejectsCustomRemoveAndUploadEvents(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->script(<<<'JS'
 window.fixtureUploadRequests = [];
@@ -210,7 +210,7 @@ JS);
 
     public function testAddedAndReorderedAttachRowsUseTheirCurrentNames(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->click('[data-repeater-name="uploads"] [data-action="repeater#addRow"]')
                 ->waitUntil('document.querySelectorAll(\'[data-repeater-name="uploads"] [data-controller="attach"]\').length === 2');
@@ -234,7 +234,7 @@ JS);
 
     public function testReadonlyQuillAndNestedValuesRespectNativeFormOwnershipAndDisabledControls(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $this->assertSame('false', $browser->attribute('[data-repeater-name="locked"] .ql-editor', 'contenteditable'));
             $this->assertSame('<p>Read only</p>', $this->formValue($browser, 'locked[0][body]'));
@@ -253,7 +253,7 @@ JS);
 
     public function testSparseRetryHydratesBeforeReindexAndAllocatesUniqueIds(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit('/repeater/sparse')->waitUntil('window.application && document.querySelectorAll(\'[data-repeater-name="sparse"] input[name="sparse[0][name]"]\').length === 1');
             $this->assertSame('First', $this->formValue($browser, 'sparse[0][name]'));
             $this->assertSame('Second', $this->formValue($browser, 'sparse[1][name]'));
@@ -271,7 +271,7 @@ JS)[0]);
 
     public function testDateRangePairsStayIndependentAfterAddCloneAndReorder(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $this->assertSame('2026-10-10', $this->formValue($browser, 'periods[0][window][start]'));
             $this->assertSame('2026-10-12', $this->formValue($browser, 'periods[0][window][end]'));
@@ -314,7 +314,7 @@ JS);
 
     public function testDeletingDateRowsReleasesCalendarsAndGlobalListeners(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->waitUntil('document.querySelectorAll(".flatpickr-calendar").length === 1');
             $browser->script(<<<'JS'

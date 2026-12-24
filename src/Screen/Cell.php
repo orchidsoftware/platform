@@ -103,9 +103,9 @@ abstract class Cell
         $paramsKeys = Arr::isAssoc($params) ? array_keys($params) : $params;
 
         return collect($parameters)
-            ->filter(fn (\ReflectionParameter $parameter) => ! $parameter->isOptional())
+            ->filter(fn (\ReflectionParameter $parameter): bool => ! $parameter->isOptional())
             ->whenEmpty(fn () => collect($parameters))
-            ->map(fn (\ReflectionParameter $parameter) => $parameter->getName())
+            ->map(fn (\ReflectionParameter $parameter): string => $parameter->getName())
             ->diff($paramsKeys)
             ->last();
     }
@@ -156,7 +156,7 @@ abstract class Cell
             $params = Arr::first($params);
         }
 
-        return $this->render(fn ($value) => $this->renderComponent($component, $value, $params));
+        return $this->render(fn ($value): ?string => $this->renderComponent($component, $value, $params));
     }
 
     /**
@@ -171,7 +171,7 @@ abstract class Cell
     public function asComponent(string $component, array $params = []): static
     {
         return $this->render(
-            fn ($value) => $this->renderComponent($component, $this->getContent($value), $params)
+            fn ($value): ?string => $this->renderComponent($component, $this->getContent($value), $params)
         );
     }
 

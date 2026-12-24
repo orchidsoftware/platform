@@ -157,7 +157,7 @@ class HttpFilter
             ?? $this->allowedValues($model, Includable::class);
 
         $requested = Str::of($include)->explode(',')
-            ->map(static fn (string $path) => trim($path));
+            ->map(static fn (string $path): string => trim($path));
 
         return array_values($allowed->intersect($requested)->all());
     }

@@ -99,7 +99,7 @@ class Input extends Field
      */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $mask = $this->get('mask');
 
             if (is_array($mask)) {
@@ -132,7 +132,7 @@ class Input extends Field
 
         $this->set('datalist', $datalist);
 
-        return $this->addBeforeRender(function () {
+        return $this->addBeforeRender(function (): void {
             $this->set('list', 'datalist-'.$this->get('name'));
         });
     }

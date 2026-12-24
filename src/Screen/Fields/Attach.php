@@ -76,16 +76,16 @@ class Attach extends Field
     public function __construct()
     {
         // Ensure file size does not exceed server limits
-        $this->addBeforeRender(fn () => $this->ensureMaxSizeWithinServerLimits());
+        $this->addBeforeRender(fn (): static => $this->ensureMaxSizeWithinServerLimits());
 
         // Load attachment relations if applicable
-        $this->addBeforeRender(fn () => $this->loadRelatedAttachments());
+        $this->addBeforeRender(fn (): static => $this->loadRelatedAttachments());
 
         // Filter attachments by the specified group
-        $this->addBeforeRender(fn () => $this->filterAttachmentsByGroup());
+        $this->addBeforeRender(fn (): static => $this->filterAttachmentsByGroup());
 
         // Set the max count to 1 if multiple file uploads are not enabled
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             if (! $this->get('multiple')) {
                 $this->set('maxCount', 1);
             }

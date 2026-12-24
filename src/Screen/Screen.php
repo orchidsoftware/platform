@@ -324,7 +324,7 @@ abstract class Screen extends Controller
             return null;
         }
 
-        collect(request()->query())->each(function ($value, string $key) use ($route) {
+        collect(request()->query())->each(function ($value, string $key) use ($route): void {
             $route->setParameter($key, $value);
         });
 
@@ -353,7 +353,7 @@ abstract class Screen extends Controller
             ->getMethods(\ReflectionMethod::IS_PUBLIC);
 
         return collect($class)
-            ->mapWithKeys(fn (\ReflectionMethod $method) => [$method->name => $method])
+            ->mapWithKeys(fn (\ReflectionMethod $method): array => [$method->name => $method])
             ->except(get_class_methods(Screen::class))
             ->except(['query'])
             /*
@@ -371,7 +371,7 @@ abstract class Screen extends Controller
     {
         $properties = collect((new \ReflectionClass(static::class))
             ->getProperties(\ReflectionProperty::IS_PUBLIC))
-            ->map(fn (\ReflectionProperty $property) => $property->getName())
+            ->map(fn (\ReflectionProperty $property): string => $property->getName())
             ->toArray();
 
         $currentState = collect(get_object_vars($this))

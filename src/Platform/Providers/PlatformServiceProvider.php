@@ -25,7 +25,7 @@ class PlatformServiceProvider extends ServiceProvider
             $iconFinder->registerIconDirectory($key, $path);
         }
 
-        $this->app->booted(function () {
+        $this->app->booted(function (): void {
             $this->orchid
                 ->registerResource('stylesheets', config('orchid.resource.stylesheets'))
                 ->registerResource('scripts', config('orchid.resource.scripts'))

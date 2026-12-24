@@ -147,7 +147,7 @@ class DateTimer extends Field
      */
     public function serverFormat(?string $format = null): static
     {
-        return $this->addBeforeRender(function () use ($format) {
+        return $this->addBeforeRender(function () use ($format): void {
             $value = $this->get('value');
 
             if ($value === null) {
@@ -344,7 +344,7 @@ class DateTimer extends Field
     public function multiple(): static
     {
         $this->set('data-datetime-mode', 'multiple')
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 $this->set('data-datetime-default-date', json_encode($this->attributes['value']));
                 $this->attributes['value'] = null;
             });

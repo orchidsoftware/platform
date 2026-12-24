@@ -43,7 +43,7 @@ class SortableTest extends TestFeatureCase
         $ids = array_column($attachments, 'id');
         $sortBefore = Attachment::whereIn('id', $ids)->pluck('sort', 'id')->toArray();
 
-        $sortItems = collect($ids)->map(fn ($id, $index) => [
+        $sortItems = collect($ids)->map(fn ($id, $index): array => [
             'id'        => $id,
             'sortOrder' => $index,
         ])->values()->all();
@@ -75,7 +75,7 @@ class SortableTest extends TestFeatureCase
         $attachments = $response->json();
 
         $ids = array_column($attachments, 'id');
-        $sortItems = collect($ids)->reverse()->values()->map(fn ($id, $index) => [
+        $sortItems = collect($ids)->reverse()->values()->map(fn ($id, $index): array => [
             'id'        => $id,
             'sortOrder' => $index,
         ])->all();
@@ -124,7 +124,7 @@ class SortableTest extends TestFeatureCase
         arsort($originalFiles);
         $sort = array_flip($files);
         $sortItems = collect($sort)
-            ->map(fn ($sort, $id) => ['id' => $id, 'sortOrder' => $sort])
+            ->map(fn ($sort, $id): array => ['id' => $id, 'sortOrder' => $sort])
             ->all();
 
         $response = $this
@@ -159,7 +159,7 @@ class SortableTest extends TestFeatureCase
         $attachments = $response->json();
 
         $ids = array_column($attachments, 'id');
-        $sortItems = collect($ids)->reverse()->values()->map(fn ($id, $index) => [
+        $sortItems = collect($ids)->reverse()->values()->map(fn ($id, $index): array => [
             'id'        => $id,
             'sortOrder' => $index,
         ])->all();

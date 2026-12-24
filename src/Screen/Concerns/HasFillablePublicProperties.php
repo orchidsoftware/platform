@@ -16,7 +16,7 @@ trait HasFillablePublicProperties
     protected function fillPublicProperty(Repository $repository): void
     {
         $this->getPublicPropertyNames()
-            ->each(function (string $property) use ($repository) {
+            ->each(function (string $property) use ($repository): void {
                 $default = property_exists($this, $property) && isset($this->$property)
                     ? $this->$property
                     : null;
@@ -40,10 +40,10 @@ trait HasFillablePublicProperties
         );
 
         return collect($properties)
-            ->mapWithKeys(fn (\ReflectionProperty $property) => [$property->getName() => $property])
-            ->filter(fn (\ReflectionProperty $property) => ! $property->isStatic())
+            ->mapWithKeys(fn (\ReflectionProperty $property): array => [$property->getName() => $property])
+            ->filter(fn (\ReflectionProperty $property): bool => ! $property->isStatic())
             ->except(array_map(
-                fn (\ReflectionProperty $property) => $property->getName(),
+                fn (\ReflectionProperty $property): string => $property->getName(),
                 $baseProperties
             ))
             ->keys();

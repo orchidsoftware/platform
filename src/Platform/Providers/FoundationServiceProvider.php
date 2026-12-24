@@ -126,7 +126,7 @@ class FoundationServiceProvider extends ServiceProvider
 
         $this->app->singleton(
             Orchid::class,
-            static fn (Application $app) => new Orchid
+            static fn (Application $app): Orchid => new Orchid
         );
 
         $this

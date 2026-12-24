@@ -121,7 +121,7 @@ class NotificationTest extends TestFeatureCase
             ->post(route('orchid.notifications.markAllAsRead'))
             ->assertRedirect();
 
-        $updates = collect(DB::getQueryLog())->filter(fn ($query) => str_starts_with($query['query'], 'update')
+        $updates = collect(DB::getQueryLog())->filter(fn ($query): bool => str_starts_with($query['query'], 'update')
             && str_contains($query['query'], 'notifications'));
 
         $this->assertCount(1, $updates);

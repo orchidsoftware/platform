@@ -43,7 +43,7 @@ abstract class Listener extends Layout
 
         $this->variables = array_merge($this->variables, [
             'targets'    => collect($this->targets)
-                ->map(fn ($target) => Builder::convertDotToArray($target))
+                ->map(fn ($target): string => Builder::convertDotToArray($target))
                 ->toJson(),
             'asyncRoute' => $this->asyncRoute(),
         ]);

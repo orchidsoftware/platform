@@ -205,8 +205,8 @@ class Field implements \Stringable, Fieldable, Htmlable
     protected function ensureRequiredAttributesArePresent(): static
     {
         collect($this->required)
-            ->filter(fn ($attribute) => ! array_key_exists($attribute, $this->attributes))
-            ->each(function ($attribute) {
+            ->filter(fn ($attribute): bool => ! array_key_exists($attribute, $this->attributes))
+            ->each(function ($attribute): never {
                 throw new FieldRequiredAttributeException($attribute);
             });
 
@@ -264,8 +264,8 @@ class Field implements \Stringable, Fieldable, Htmlable
         $lang = $this->get('lang');
 
         collect($this->attributes)
-            ->filter(fn ($value, $key) => is_string($value) && $this->shouldTranslate($key))
-            ->each(function ($value, $key) use ($lang) {
+            ->filter(fn ($value, $key): bool => is_string($value) && $this->shouldTranslate($key))
+            ->each(function ($value, $key) use ($lang): void {
                 $translation = __($value, [], $lang);
                 $this->set($key, is_string($translation) ? $translation : $value);
             });
@@ -289,18 +289,18 @@ class Field implements \Stringable, Fieldable, Htmlable
     protected function getAllowAttributes(): ComponentAttributeBag
     {
         $allow = collect(array_merge($this->universalAttributes, $this->inlineAttributes));
-        [$wildcards, $exact] = $allow->partition(fn ($attribute) => str_contains($attribute, '*'));
+        [$wildcards, $exact] = $allow->partition(fn ($attribute): bool => str_contains($attribute, '*'));
 
         $allowsDataAttributes = $wildcards->contains('data-*');
         $allowsAriaAttributes = $wildcards->contains('aria-*');
         $wildcards = $wildcards
-            ->reject(fn ($attribute) => in_array($attribute, ['data-*', 'aria-*'], true))
+            ->reject(fn ($attribute): bool => in_array($attribute, ['data-*', 'aria-*'], true))
             ->values()
             ->all();
         $exact = $exact->flip();
 
         $attributes = collect($this->getAttributes())
-            ->filter(fn ($value, $attribute) => $exact->has($attribute)
+            ->filter(fn ($value, $attribute): bool => $exact->has($attribute)
                 || ($allowsDataAttributes && str_starts_with($attribute, 'data-'))
                 || ($allowsAriaAttributes && str_starts_with($attribute, 'aria-'))
                 || ($wildcards !== [] && Str::is($wildcards, $attribute)))

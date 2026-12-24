@@ -184,8 +184,8 @@ class BlockEditorTest extends TestFieldsUnitCase
     {
         $path = $prefix === null ? $name : $prefix.'.'.$name;
 
-        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () use ($name, $prefix, $path) {
-            Route::post('/block-editor', function (Request $request) use ($path) {
+        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () use ($name, $prefix, $path): void {
+            Route::post('/block-editor', function (Request $request) use ($path): void {
                 $request->validate([
                     $path      => ['nullable', 'json'],
                     'required' => ['required'],

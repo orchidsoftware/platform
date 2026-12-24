@@ -43,7 +43,7 @@ class SourceTest extends TestUnitCase
 
         $model->setAttribute('color', 'red');
 
-        $relationModel = fn (string $name) => new class(['name' => $name]) extends Model
+        $relationModel = fn (string $name): object => new class(['name' => $name]) extends Model
         {
             protected $fillable = ['name'];
         };
@@ -157,7 +157,7 @@ class SourceModel extends Model
      */
     protected function greeting(): Attribute
     {
-        return Attribute::make(get: function () {
+        return Attribute::make(get: function (): string {
             return 'Hello '.$this->getAttribute('name');
         });
     }
