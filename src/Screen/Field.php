@@ -206,7 +206,7 @@ class Field implements \Stringable, Fieldable, Htmlable
     {
         collect($this->required)
             ->filter(fn ($attribute) => ! array_key_exists($attribute, $this->attributes))
-            ->each(function ($attribute): void {
+            ->each(function ($attribute): never {
                 throw new FieldRequiredAttributeException($attribute);
             });
 
