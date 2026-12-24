@@ -126,7 +126,7 @@ class Input extends Field
      */
     public function datalist(array $datalist = []): static
     {
-        if (empty($datalist)) {
+        if ($datalist === []) {
             return $this;
         }
 

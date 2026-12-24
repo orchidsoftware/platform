@@ -56,7 +56,7 @@ class ModalToggle extends Button
     {
         $this->set('modal', $name);
 
-        if (! empty($options)) {
+        if ($options !== []) {
             $this->asyncParameters($options);
         }
 
