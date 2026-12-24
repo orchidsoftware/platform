@@ -76,7 +76,7 @@ class LayoutTest extends TestUnitCase
                 $this->query = $repository;
 
                 if (! $this->isSee()) {
-                    return;
+                    return null;
                 }
 
                 return 'display';
