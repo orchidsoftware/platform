@@ -6,6 +6,10 @@ use Rector\Config\RectorConfig;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\PHPUnit\PHPUnit120\Rector\Class_\AllowMockObjectsForDataProviderRector;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
+use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
+use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
+use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
 use RectorLaravel\Rector\ClassMethod\MigrateToSimplifiedAttributeRector;
 
 return RectorConfig::configure()
@@ -30,6 +34,12 @@ return RectorConfig::configure()
         maxNumberOfProcess: 8,
         jobSize: 20,
     )
+    ->withRules([
+        AddArrowFunctionReturnTypeRector::class,
+        AddClosureNeverReturnTypeRector::class,
+        AddClosureVoidReturnTypeWhereNoReturnRector::class,
+        ClosureReturnTypeRector::class,
+    ])
     ->withSkip([
         // Keep the suite compatible with PHPUnit 11.
         AllowMockObjectsForDataProviderRector::class,
