@@ -52,7 +52,7 @@ class ExemplarServiceProvider extends ServiceProvider
             ->prefix(Orchid::prefix('/'))
             ->middleware(config('orchid.middleware.private'))
             ->as('test.')
-            ->group(function ($route) {
+            ->group(function ($route): void {
                 $route->screen('modal-validation', ModalValidationScreen::class)->name('modal-validation');
                 $route->screen('modal-open', ModelAutoOpenScreen::class)->name('modal-open');
                 $route->screen('dependent-listener-nested-targets', NestedTargetsDependentSumListenerScreen::class)->name('dependent-listener-nested-targets');

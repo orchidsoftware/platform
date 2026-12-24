@@ -206,7 +206,7 @@ class Field implements \Stringable, Fieldable, Htmlable
     {
         collect($this->required)
             ->filter(fn ($attribute) => ! array_key_exists($attribute, $this->attributes))
-            ->each(function ($attribute) {
+            ->each(function ($attribute): void {
                 throw new FieldRequiredAttributeException($attribute);
             });
 
@@ -265,7 +265,7 @@ class Field implements \Stringable, Fieldable, Htmlable
 
         collect($this->attributes)
             ->filter(fn ($value, $key) => is_string($value) && $this->shouldTranslate($key))
-            ->each(function ($value, $key) use ($lang) {
+            ->each(function ($value, $key) use ($lang): void {
                 $translation = __($value, [], $lang);
                 $this->set($key, is_string($translation) ? $translation : $value);
             });

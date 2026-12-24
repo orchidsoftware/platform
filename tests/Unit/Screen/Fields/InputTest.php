@@ -160,7 +160,7 @@ class InputTest extends TestFieldsUnitCase
 
     public function testLongNumericValue(): void
     {
-        $session = tap(app()->make(Store::class), function ($session) {
+        $session = tap(app()->make(Store::class), function ($session): void {
             $session->start();
             $session->put('_old_input', [
                 'numeric' => '1234567890123456789012345678901234567890',
@@ -176,7 +176,7 @@ class InputTest extends TestFieldsUnitCase
 
     public function testMediumLongNumericValue(): void
     {
-        $session = tap(app()->make(Store::class), function ($session) {
+        $session = tap(app()->make(Store::class), function ($session): void {
             $session->start();
             $session->put('_old_input', [
                 'numeric' => '66666666666666666666',

@@ -324,7 +324,7 @@ class TableTest extends TestUnitCase
             'target'  => $values,
         ]))->render();
 
-        $values->each(function ($item, $key) use ($html) {
+        $values->each(function ($item, $key) use ($html): void {
             $this->assertStringContainsString('index:'.$key, $html);
         });
 

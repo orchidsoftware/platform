@@ -69,7 +69,7 @@ class Button extends Action
      */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             if ($this->get('action') !== null) {
                 return;
             }
@@ -92,7 +92,7 @@ class Button extends Action
 
             $action = rtrim("{$path}/{$this->get('method')}?{$query}", '/?');
             $this->set('action', $action);
-        })->addBeforeRender(function () {
+        })->addBeforeRender(function (): void {
             $action = $this->get('action');
 
             if ($action !== null) {

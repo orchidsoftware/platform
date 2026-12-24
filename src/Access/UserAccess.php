@@ -53,7 +53,7 @@ trait UserAccess
         }
 
         return $this->roles()
-            ->where(function (Builder $builder) use ($role) {
+            ->where(function (Builder $builder) use ($role): void {
                 $builder->whereKey($role);
 
                 if (is_string($role)) {

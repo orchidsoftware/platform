@@ -69,7 +69,7 @@ abstract class SideMenu extends Layout
     ): void {
         collect($navigations)
             ->values()
-            ->each(function (Menu $navigation, int $index) use ($prefix, $parent) {
+            ->each(function (Menu $navigation, int $index) use ($prefix, $parent): void {
                 $slug = $prefix.'-'.$index;
                 $children = collect($navigation->get('list', []))
                     ->filter(fn (Menu $child) => $child->isSee())
@@ -98,7 +98,7 @@ abstract class SideMenu extends Layout
                     ->set('visibleDivider', true)
                     ->set('list', $children);
 
-                $navigation->addBeforeRender(function () use ($navigation) {
+                $navigation->addBeforeRender(function () use ($navigation): void {
                     if ((string) active($navigation->get('active')) !== '') {
                         $navigation->addClass('fw-semibold');
                     }

@@ -192,7 +192,7 @@ class FieldTest extends TestUnitCase
 
     public function testOldName(): void
     {
-        $session = tap(app()->make(Store::class), function ($session) {
+        $session = tap(app()->make(Store::class), function ($session): void {
             $session->start();
             $session->put('_old_input', [
                 'name' => "The heart of Seoul's nightlife",
@@ -206,7 +206,7 @@ class FieldTest extends TestUnitCase
 
     public function testNumericOldName(): void
     {
-        $session = tap(app()->make(Store::class), function ($session) {
+        $session = tap(app()->make(Store::class), function ($session): void {
             $session->start();
             $session->put('_old_input', [
                 'numeric' => '3.141',

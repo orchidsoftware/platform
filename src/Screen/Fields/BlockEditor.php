@@ -106,7 +106,7 @@ class BlockEditor extends Field
      */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this->set('toolbarButtons', $this->prepareToolbarButtons());
             $this->set('encodedValue', $this->prepareValue());
         });

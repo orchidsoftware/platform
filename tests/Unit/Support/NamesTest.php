@@ -34,9 +34,9 @@ class NamesTest extends TestUnitCase
 
     protected function setRouteName(string $name): void
     {
-        Route::get($name, function () {})->name($name);
+        Route::get($name, function (): void {})->name($name);
 
-        $request = tap(new Request, function (Request $request) use ($name) {
+        $request = tap(new Request, function (Request $request) use ($name): void {
             $request->server->set('REQUEST_URI', \route($name));
         });
 

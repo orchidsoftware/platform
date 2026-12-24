@@ -11,7 +11,7 @@ class SideMenuTest extends TestBrowserCase
 {
     public function testResponsiveSideMenuNavigation(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $activity = '[data-side-menu-list] a[href$="/side-menu/activity"]';
 
             $browser
