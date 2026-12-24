@@ -87,7 +87,7 @@ class Repository extends \Illuminate\Config\Repository implements Countable
     public static function elements(array $items): array
     {
         return collect($items)
-            ->map(fn ($item) => new self($item))
+            ->map(fn ($item): self => new self($item))
             ->all();
     }
 }

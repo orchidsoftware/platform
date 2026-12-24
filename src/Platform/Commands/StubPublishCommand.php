@@ -51,7 +51,7 @@ class StubPublishCommand extends Command
             'table.stub',
             'tabMenu.stub',
         ])
-            ->mapWithKeys(fn (string $file) => [
+            ->mapWithKeys(fn (string $file): array => [
                 Orchid::path("stubs/{$file}") => $file,
             ]);
 

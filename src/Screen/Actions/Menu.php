@@ -106,7 +106,7 @@ class Menu extends Link
                     ->map(fn (Menu $menu) => $menu->get('href'))
                     ->push($this->get('href'))
                     ->filter()
-                    ->map(fn ($href) => [
+                    ->map(fn ($href): array => [
                         $href,
                         $href.'?*',
                         $href.'/*',

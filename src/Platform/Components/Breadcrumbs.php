@@ -88,8 +88,8 @@ class Breadcrumbs extends Component
     {
         return $breadcrumbs->when(
             $breadcrumbs->count() <= self::MAX_VISIBLE_WITHOUT_COLLAPSE,
-            fn () => $this->mapAsBreadcrumbs($breadcrumbs),
-            fn () => $this->buildCollapsedItems($breadcrumbs),
+            fn (): Collection => $this->mapAsBreadcrumbs($breadcrumbs),
+            fn (): Collection => $this->buildCollapsedItems($breadcrumbs),
         );
     }
 
@@ -103,7 +103,7 @@ class Breadcrumbs extends Component
     private function mapAsBreadcrumbs(Collection $breadcrumbs): Collection
     {
         return $breadcrumbs->map(
-            fn (Crumb $breadcrumb, int $index) => $this->makeBreadcrumbItem(
+            fn (Crumb $breadcrumb, int $index): array => $this->makeBreadcrumbItem(
                 $breadcrumb,
                 current: $index === $breadcrumbs->count() - 1
             )

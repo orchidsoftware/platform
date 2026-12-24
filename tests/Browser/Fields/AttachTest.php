@@ -38,7 +38,7 @@ class AttachTest extends TestCase
     protected function defineRoutes($router): void
     {
         Route::middleware('web')->group(function (): void {
-            Route::get('/attach', fn () => AttachBrowserFixture::render());
+            Route::get('/attach', fn (): string => AttachBrowserFixture::render());
             Route::post('/attach/upload', function (Request $request) {
                 abort_unless($request->hasFile('file'), 422);
 

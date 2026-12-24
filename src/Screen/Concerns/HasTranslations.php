@@ -42,7 +42,7 @@ trait HasTranslations
         }
 
         $this->translations = $this->translations()
-            ->reject(fn ($item) => in_array($item, Arr::wrap($value), true))
+            ->reject(fn ($item): bool => in_array($item, Arr::wrap($value), true))
             ->toArray();
 
         return $this;

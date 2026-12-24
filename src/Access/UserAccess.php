@@ -72,12 +72,12 @@ trait UserAccess
             $this->cachePermissions = $this->roles()
                 ->pluck('permissions')
                 ->prepend($this->permissions)
-                ->map(fn ($permission) => Permissions::make($permission))
-                ->filter(fn (Permissions $permission) => ! $permission->isEmpty());
+                ->map(fn ($permission): Permissions => Permissions::make($permission))
+                ->filter(fn (Permissions $permission): bool => ! $permission->isEmpty());
         }
 
         return $this->cachePermissions
-            ->filter(fn (Permissions $permissions) => $permissions->allows($permit))
+            ->filter(fn (Permissions $permissions): bool => $permissions->allows($permit))
             ->isNotEmpty();
     }
 
@@ -127,7 +127,7 @@ trait UserAccess
     protected function byAnyAccess(Builder $builder, $permitsWithoutWildcard): Builder
     {
         $columns = collect($permitsWithoutWildcard)
-            ->map(fn (string $permit) => 'permissions->'.$permit)
+            ->map(fn (string $permit): string => 'permissions->'.$permit)
             ->all();
 
         if ($columns === []) {

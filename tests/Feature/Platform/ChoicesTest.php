@@ -57,7 +57,7 @@ class ChoicesTest extends TestFeatureCase
             scope: $scope,
         ));
 
-        $json = $this->users->map(fn ($user) => [
+        $json = $this->users->map(fn ($user): array => [
             'value' => $user->id,
             'label' => $user->email,
         ])->toArray();
@@ -81,7 +81,7 @@ class ChoicesTest extends TestFeatureCase
             append: 'full',
         ));
 
-        $json = $this->users->map(fn ($user) => [
+        $json = $this->users->map(fn ($user): array => [
             'value' => $user->id,
             'label' => $user->name.' ('.$user->email.')',
         ])->toArray();
@@ -171,7 +171,7 @@ class ChoicesTest extends TestFeatureCase
             'chunk'  => 2,
         ]);
 
-        $response->assertExactJson($users->take(2)->map(fn (User $user) => [
+        $response->assertExactJson($users->take(2)->map(fn (User $user): array => [
             'value' => $user->id,
             'label' => $user->name,
         ])->values()->all());
@@ -234,7 +234,7 @@ class ChoicesTest extends TestFeatureCase
             'chunk' => 3,
         ]);
 
-        $response->assertExactJson($this->users->take(3)->map(fn (User $user) => [
+        $response->assertExactJson($this->users->take(3)->map(fn (User $user): array => [
             'value' => $user->id,
             'label' => $user->email,
         ])->values()->all());

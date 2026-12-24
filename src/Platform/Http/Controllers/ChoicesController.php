@@ -33,7 +33,7 @@ class ChoicesController extends Controller
         if (! $query instanceof Builder) {
             return collect($query)
                 ->take($payload->chunk)
-                ->map(fn ($item) => $payload->optionFrom($item))
+                ->map(fn ($item): array => $payload->optionFrom($item))
                 ->values()
                 ->all();
         }
@@ -43,7 +43,7 @@ class ChoicesController extends Controller
         return $query
             ->limit($payload->chunk)
             ->get()
-            ->map(fn ($item) => $payload->optionFrom($item))
+            ->map(fn ($item): array => $payload->optionFrom($item))
             ->values()
             ->all();
     }

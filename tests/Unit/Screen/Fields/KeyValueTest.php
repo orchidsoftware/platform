@@ -119,7 +119,7 @@ class KeyValueTest extends TestFieldsUnitCase
 
     public function testClosureAndNullValuesAreNormalizedAtRender(): void
     {
-        $field = KeyValue::make('meta')->value(fn () => ['zero' => 0, 'empty' => null]);
+        $field = KeyValue::make('meta')->value(fn (): array => ['zero' => 0, 'empty' => null]);
         $field->render();
         $this->assertSame([
             ['key' => 'zero', 'value' => 0],

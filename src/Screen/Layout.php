@@ -125,7 +125,7 @@ abstract class Layout implements JsonSerializable
                 return $layout->findBySlug($slug);
             })
             ->filter()
-            ->filter(static fn ($layout) => $slug === $layout->getSlug())
+            ->filter(static fn ($layout): bool => $slug === $layout->getSlug())
             ->first();
     }
 

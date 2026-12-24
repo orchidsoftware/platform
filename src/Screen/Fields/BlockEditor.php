@@ -175,8 +175,8 @@ class BlockEditor extends Field
         // @phpstan-ignore return.type (values() reindexes)
         return collect($this->get('toolbar'))
             ->unique()
-            ->filter(fn ($type) => is_string($type) && array_key_exists($type, $buttons))
-            ->map(fn (string $type) => [
+            ->filter(fn ($type): bool => is_string($type) && array_key_exists($type, $buttons))
+            ->map(fn (string $type): array => [
                 'type'  => $type,
                 'title' => $buttons[$type],
             ])

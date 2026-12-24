@@ -34,7 +34,7 @@ abstract class QueryFilter
      */
     public function filter(Builder $builder): Builder
     {
-        return $builder->when($this->isApply(), fn (Builder $builder) => $this->run($builder));
+        return $builder->when($this->isApply(), fn (Builder $builder): Builder => $this->run($builder));
     }
 
     /**

@@ -30,7 +30,7 @@ class InputTest extends TestFieldsUnitCase
         $session->flashInput($oldInput);
         request()->setLaravelSession($session);
 
-        $input = Input::make('post.title')->value(fn (array $attributes) => 'Original title');
+        $input = Input::make('post.title')->value(fn (array $attributes): string => 'Original title');
         $document = new \DOMDocument;
         $document->loadHTML($input->render()->render());
 
