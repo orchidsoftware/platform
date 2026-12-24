@@ -122,7 +122,7 @@ class HttpFilter
             'allowedSorts'   => $this->allowedValues($model, SortableBy::class),
         ]);
 
-        if ($this->overrides !== null) {
+        if ($this->overrides instanceof Collection) {
             $this->options = $this->options->replace($this->overrides);
         }
 
