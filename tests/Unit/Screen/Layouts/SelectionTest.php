@@ -109,7 +109,7 @@ class SelectionTest extends TestUnitCase
         $html = (string) $layout->build(new Repository);
 
         collect($layout->filters())
-            ->map(fn (string $filter) => resolve($filter))->each(function (Filter $filter) use ($html) {
+            ->map(fn (string $filter) => resolve($filter))->each(function (Filter $filter) use ($html): void {
                 $this->assertStringContainsString($filter->render(), $html);
             });
 
@@ -122,7 +122,7 @@ class SelectionTest extends TestUnitCase
         $htmlParameterized = (string) $layout->build(new Repository);
 
         collect($layout->filters())
-            ->map(fn (string $filter) => resolve($filter))->each(function (Filter $filter) use ($html, $htmlParameterized) {
+            ->map(fn (string $filter) => resolve($filter))->each(function (Filter $filter) use ($html, $htmlParameterized): void {
                 $render = $filter->render();
                 $this->assertStringContainsString($render, $htmlParameterized);
                 $this->assertStringNotContainsString($render, $html);

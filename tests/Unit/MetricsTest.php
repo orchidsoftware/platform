@@ -244,7 +244,7 @@ class MetricsTest extends TestUnitCase
             'Friday',
             'Saturday',
             'Sunday',
-        ])->each(function (string $value) use ($chart) {
+        ])->each(function (string $value) use ($chart): void {
             $this->assertContains($value, $chart['labels']);
         });
 
@@ -262,7 +262,7 @@ class MetricsTest extends TestUnitCase
             'Пятница',
             'Суббота',
             'Воскресенье',
-        ])->each(function (string $value) use ($chart) {
+        ])->each(function (string $value) use ($chart): void {
             $this->assertContains($value, $chart['labels']);
         });
     }

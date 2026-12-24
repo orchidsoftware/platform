@@ -85,7 +85,7 @@ class ScreenSerializeTest extends TestUnitCase
         $reflectionClass = new ReflectionClass($unserializedScreen);
 
         collect($reflectionClass->getProperties())
-            ->each(function (ReflectionProperty $property) use ($unserializedScreen) {
+            ->each(function (ReflectionProperty $property) use ($unserializedScreen): void {
                 $this->assertTrue(
                     $property->isInitialized($unserializedScreen),
                     "The property {$property->getName()} is not initialized."
@@ -149,7 +149,7 @@ class ScreenSerializeTest extends TestUnitCase
         $reflectionClass = new ReflectionClass($unserializedScreen);
 
         collect($reflectionClass->getProperties())
-            ->each(function (ReflectionProperty $property) use ($unserializedScreen) {
+            ->each(function (ReflectionProperty $property) use ($unserializedScreen): void {
                 $this->assertTrue(
                     $property->isInitialized($unserializedScreen),
                     "The property {$property->getName()} is not initialized."

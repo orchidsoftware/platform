@@ -324,7 +324,7 @@ abstract class Screen extends Controller
             return null;
         }
 
-        collect(request()->query())->each(function ($value, string $key) use ($route) {
+        collect(request()->query())->each(function ($value, string $key) use ($route): void {
             $route->setParameter($key, $value);
         });
 

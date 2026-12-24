@@ -85,7 +85,7 @@ class Attach extends Field
         $this->addBeforeRender(fn () => $this->filterAttachmentsByGroup());
 
         // Set the max count to 1 if multiple file uploads are not enabled
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             if (! $this->get('multiple')) {
                 $this->set('maxCount', 1);
             }

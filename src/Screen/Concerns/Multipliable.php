@@ -18,7 +18,7 @@ trait Multipliable
 
         $this->inlineAttributes[] = 'multiple';
 
-        return $this->addBeforeRender(function () {
+        return $this->addBeforeRender(function (): void {
             $name = $this->get('name');
 
             $this->set('name', Str::finish($name, '[]'));

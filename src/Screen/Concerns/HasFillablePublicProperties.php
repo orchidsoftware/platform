@@ -16,7 +16,7 @@ trait HasFillablePublicProperties
     protected function fillPublicProperty(Repository $repository): void
     {
         $this->getPublicPropertyNames()
-            ->each(function (string $property) use ($repository) {
+            ->each(function (string $property) use ($repository): void {
                 $default = property_exists($this, $property) && isset($this->$property)
                     ? $this->$property
                     : null;

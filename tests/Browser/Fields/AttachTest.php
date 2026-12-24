@@ -37,7 +37,7 @@ class AttachTest extends TestCase
 
     protected function defineRoutes($router): void
     {
-        Route::middleware('web')->group(function () {
+        Route::middleware('web')->group(function (): void {
             Route::get('/attach', fn () => AttachBrowserFixture::render());
             Route::post('/attach/upload', function (Request $request) {
                 abort_unless($request->hasFile('file'), 422);
@@ -59,7 +59,7 @@ class AttachTest extends TestCase
 
     public function testStoredAttachmentMetadataCannotCreateMarkupOrEventHandlers(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->waitUntil('document.querySelectorAll(".pip img")[0].complete');
             $this->assertFalse($browser->script('return window.attachExecuted')[0]);
@@ -75,7 +75,7 @@ JS)[0]);
 
     public function testUploadResponseMetadataCannotExecuteAndItsIdIsPosted(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->script(<<<'JS'
 window.attachExecuted = false;
@@ -98,7 +98,7 @@ JS);
 
     public function testClonedAttachmentRemovalLeavesOriginalIdInPostedForm(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitFixture($browser);
             $browser->click('[data-repeater-name="rows"] [data-repeater-clone]')
                 ->waitUntil('document.querySelectorAll(\'[data-repeater-name="rows"] .pip\').length === 2');

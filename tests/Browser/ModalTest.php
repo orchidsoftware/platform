@@ -11,7 +11,7 @@ class ModalTest extends TestBrowserCase
 {
     public function testReopenModalForValidationFailed(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.modal-validation')
@@ -34,7 +34,7 @@ class ModalTest extends TestBrowserCase
 
     public function testDoubleReopenModalForValidationFailed(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.modal-validation')
@@ -55,7 +55,7 @@ class ModalTest extends TestBrowserCase
 
     public function testAutoOpenModal(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.modal-open')

@@ -234,8 +234,8 @@ class RepeaterTest extends TestFieldsUnitCase
 
     public function testInvalidTextChildValuesRedisplayAfterRealValidationFailure(): void
     {
-        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () {
-            Route::post('/repeater-text-fields', function (Request $request) {
+        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function (): void {
+            Route::post('/repeater-text-fields', function (Request $request): void {
                 $request->validate([
                     'members.*.name' => ['string'],
                     'members.*.bio'  => ['string'],
@@ -266,8 +266,8 @@ class RepeaterTest extends TestFieldsUnitCase
 
     private function registerValidationRoutes(): void
     {
-        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () {
-            Route::post('/repeater', function (Request $request) {
+        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function (): void {
+            Route::post('/repeater', function (Request $request): void {
                 $request->validate([
                     'team.members'                => ['nullable', 'array'],
                     'team.members.*'              => ['array'],

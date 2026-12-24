@@ -11,7 +11,7 @@ class ItemAddChildScreenFlowTest extends TestBrowserCase
 {
     public function testItemAddChildScreenFlow(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $user = $this->createAdminUser();
 
             // check that the first screen is working
@@ -21,7 +21,7 @@ class ItemAddChildScreenFlowTest extends TestBrowserCase
                 ->waitForText('Items List')
                 ->press('Add Item');
 
-            $browser->whenAvailable('.modal.show', function (Browser $modal) {
+            $browser->whenAvailable('.modal.show', function (Browser $modal): void {
                 $modal->waitForText('Create Item')
                     ->assertSee('Create Item')
                     ->type('item[name]', 'name 7')
@@ -44,7 +44,7 @@ class ItemAddChildScreenFlowTest extends TestBrowserCase
                 // check that the first screen is still working
                 ->press('Add Item');
 
-            $browser->whenAvailable('.modal.show', function (Browser $modal) {
+            $browser->whenAvailable('.modal.show', function (Browser $modal): void {
                 $modal->waitForText('Create Item')
                     ->assertSee('Create Item')
                     ->type('item[name]', 'name 7')

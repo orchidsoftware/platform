@@ -646,7 +646,7 @@ class PermissionTest extends TestUnitCase
         $this->assertFalse($user->hasAccess('new.access'));
 
         $events = [];
-        Event::listen([RemoveRoleEvent::class, AddRoleEvent::class], function ($event) use ($user, &$events) {
+        Event::listen([RemoveRoleEvent::class, AddRoleEvent::class], function ($event) use ($user, &$events): void {
             $this->assertSame($user, $event->user);
             $this->assertFalse($event->user->hasAccess('previous.access'));
             $this->assertTrue($event->user->hasAccess('new.access'));
@@ -666,7 +666,7 @@ class PermissionTest extends TestUnitCase
         $this->assertFalse($user->hasAccess('role.access'));
 
         $grants = [];
-        Event::listen([AddRoleEvent::class, RemoveRoleEvent::class], function ($event) use (&$grants) {
+        Event::listen([AddRoleEvent::class, RemoveRoleEvent::class], function ($event) use (&$grants): void {
             $grants[] = $event->user->hasAccess('role.access');
         });
 

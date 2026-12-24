@@ -43,7 +43,7 @@ class Toggle extends Button
     {
         parent::__construct();
 
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this->set('placeholder', $this->get('title'));
             $this->set('title', null);
         });
