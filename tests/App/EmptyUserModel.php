@@ -58,7 +58,7 @@ class EmptyUserModel extends Model
      */
     protected function full(): Attribute
     {
-        return Attribute::make(get: function () {
+        return Attribute::make(get: function (): string {
             return $this->attributes['name'].' ('.$this->attributes['email'].')';
         });
     }

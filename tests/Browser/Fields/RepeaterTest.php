@@ -39,7 +39,7 @@ class RepeaterTest extends TestCase
     {
         Route::middleware('web')->group(function (): void {
             Route::get('/repeater', fn () => RepeaterBrowserFixture::render());
-            Route::get('/repeater/sparse', function () {
+            Route::get('/repeater/sparse', function (): string {
                 session()->flashInput(['sparse' => [1 => ['name' => 'First'], 2 => ['name' => 'Second']]]);
 
                 return RepeaterBrowserFixture::render();

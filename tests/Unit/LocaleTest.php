@@ -30,7 +30,7 @@ class LocaleTest extends TestUnitCase
     public function testUsageAllTranslateString(): void
     {
         $this->getTranslationFiles()
-            ->map(function (string $file) {
+            ->map(function (string $file): array {
                 $content = File::get($file);
 
                 $this->assertJson($content, "$file is not valid JSON");
