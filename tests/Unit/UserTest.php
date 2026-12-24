@@ -14,7 +14,7 @@ class UserTest extends TestUnitCase
 {
     public function testInvalidImpersonationGuardPreservesTheOriginalUser(): void
     {
-        Auth::viaRequest('stateless', fn () => null);
+        Auth::viaRequest('stateless', fn (): null => null);
         config()->set('auth.guards.stateless', ['driver' => 'stateless']);
         config()->set('orchid.guard', 'stateless');
         session()->put(Impersonation::SESSION_NAME, 123);

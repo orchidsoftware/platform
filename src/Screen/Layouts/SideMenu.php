@@ -29,7 +29,7 @@ abstract class SideMenu extends Layout
         $this->query = $repository;
 
         $navigations = collect($this->navigations())
-            ->filter(fn (Menu $navigation) => $navigation->isSee())
+            ->filter(fn (Menu $navigation): bool => $navigation->isSee())
             ->values();
 
         if (! $this->isSee() || $navigations->isEmpty()) {
@@ -72,7 +72,7 @@ abstract class SideMenu extends Layout
             ->each(function (Menu $navigation, int $index) use ($prefix, $parent): void {
                 $slug = $prefix.'-'.$index;
                 $children = collect($navigation->get('list', []))
-                    ->filter(fn (Menu $child) => $child->isSee())
+                    ->filter(fn (Menu $child): bool => $child->isSee())
                     ->values();
 
                 if ($navigation->get('active') === null) {
@@ -126,7 +126,7 @@ abstract class SideMenu extends Layout
 
         return $urls
             ->filter()
-            ->flatMap(fn (string $url) => $children->isEmpty()
+            ->flatMap(fn (string $url): array => $children->isEmpty()
                 ? [$url, $url.'?*']
                 : [$url, $url.'?*', $url.'/*'])
             ->unique()

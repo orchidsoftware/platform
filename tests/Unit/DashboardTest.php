@@ -106,7 +106,7 @@ class DashboardTest extends TestUnitCase
      */
     public function testIsMacro($name = 'customMarcoName'): void
     {
-        OrchidFacade::macro('returnNameMacroFunction', fn (string $test) => $test);
+        OrchidFacade::macro('returnNameMacroFunction', fn (string $test): string => $test);
 
         $this->assertEquals(OrchidFacade::returnNameMacroFunction($name), $name);
     }

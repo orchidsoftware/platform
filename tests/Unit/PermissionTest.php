@@ -609,9 +609,9 @@ class PermissionTest extends TestUnitCase
         $this->assertFalse($user->hasAccess('previous.access'));
         $this->assertTrue($user->hasAccess('new.access'));
 
-        Event::assertDispatched(RemoveRoleEvent::class, fn ($event) => $event->user === $user
+        Event::assertDispatched(RemoveRoleEvent::class, fn ($event): bool => $event->user === $user
             && $event->roles->all() === [$previous->id]);
-        Event::assertDispatched(AddRoleEvent::class, fn ($event) => $event->user === $user
+        Event::assertDispatched(AddRoleEvent::class, fn ($event): bool => $event->user === $user
             && $event->roles->all() === [$added->id]);
 
         $user->replaceRoles($roles);

@@ -173,7 +173,7 @@ class Markdown extends Field
         $toolbar = collect($this->get('toolbar'));
 
         /** @var Collection<array-key, array<string>|string> $groups */
-        $groups = $toolbar->contains(fn ($buttons) => is_array($buttons))
+        $groups = $toolbar->contains(fn ($buttons): bool => is_array($buttons))
             ? $toolbar
             : collect([$toolbar->all()]);
 

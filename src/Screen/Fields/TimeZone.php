@@ -79,7 +79,7 @@ class TimeZone extends Field
     public function listIdentifiers(int $time = DateTimeZone::ALL): static
     {
         return $this->set('options', collect(DateTimeZone::listIdentifiers($time))
-            ->mapWithKeys(static fn ($timezone) => [$timezone => $timezone])
+            ->mapWithKeys(static fn ($timezone): array => [$timezone => $timezone])
             ->toArray());
     }
 
