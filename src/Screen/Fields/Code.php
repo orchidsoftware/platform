@@ -83,7 +83,7 @@ class Code extends Field
      */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $value = $this->get('value');
 
             if ($value === null || is_string($value)) {

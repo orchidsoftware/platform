@@ -11,7 +11,7 @@ class LoginTest extends TestBrowserCase
 {
     public function testLogin(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $user = $this->createAdminUser();
 
             // login
@@ -53,7 +53,7 @@ class LoginTest extends TestBrowserCase
 
     public function testLogout(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('orchid.profile')

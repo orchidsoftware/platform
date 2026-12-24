@@ -72,7 +72,7 @@ abstract class OrchidServiceProvider extends ServiceProvider
     private function defineMenu(): static
     {
         // Register the menu items
-        View::composer('orchid::dashboard', function () {
+        View::composer('orchid::dashboard', function (): void {
             $elements = [
                 ...$this->menu(),
                 ...$this->registerMenu(),
@@ -119,7 +119,7 @@ abstract class OrchidServiceProvider extends ServiceProvider
         Route::domain((string) config('orchid.domain'))
             ->prefix(Orchid::prefix('/'))
             ->middleware(config('orchid.middleware.private'))
-            ->group(function (Router $route) {
+            ->group(function (Router $route): void {
                 $this->routes($route);
             });
 

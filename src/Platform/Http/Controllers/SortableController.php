@@ -38,7 +38,7 @@ class SortableController extends Controller
             $this->authorize('isSortable', $model);
         }
 
-        $request->collect('items')->each(function ($item) use ($model) {
+        $request->collect('items')->each(function ($item) use ($model): void {
             $model->where($model->getKeyName(), '=', $item['id'])->update([
                 $model->getSortColumnName() => $item['sortOrder'],
             ]);

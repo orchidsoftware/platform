@@ -26,7 +26,7 @@ class SelectTest extends TestBrowserCase
             'relationFromModelMultipleWithValue' => ['1'],
         ])->toJson(JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 
-        $this->browse(function (Browser $browser) use ($assert) {
+        $this->browse(function (Browser $browser) use ($assert): void {
             $browser
                 ->loginAs($this->createAdminUser())
                 ->visitRoute('test.base-select-screen')

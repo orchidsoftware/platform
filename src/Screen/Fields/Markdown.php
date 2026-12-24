@@ -140,7 +140,7 @@ class Markdown extends Field
      */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this->set('toolbarGroups', $this->prepareToolbarGroups());
         });
     }

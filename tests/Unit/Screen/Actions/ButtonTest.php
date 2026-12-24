@@ -153,7 +153,7 @@ class ButtonTest extends TestFieldsUnitCase
     {
         $button = Button::make('About')
             ->method('test')
-            ->when(true, function (Button $button) {
+            ->when(true, function (Button $button): void {
                 $button->disabled(true);
             });
 
@@ -163,7 +163,7 @@ class ButtonTest extends TestFieldsUnitCase
 
         $button = Button::make('About')
             ->method('test')
-            ->when(false, function (Button $button) {
+            ->when(false, function (Button $button): void {
                 $button->disabled(true);
             });
 
