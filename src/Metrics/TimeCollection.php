@@ -76,7 +76,7 @@ class TimeCollection extends Collection
      */
     public function transformLabel(callable $callback): TimeCollection
     {
-        return $this->transform(function (array $value) use ($callback) {
+        return $this->transform(function (array $value) use ($callback): array {
             $value['label'] = $callback($value);
 
             return $value;

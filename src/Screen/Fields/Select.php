@@ -371,7 +371,7 @@ class Select extends Field
     {
         $options = $source instanceof Model
             ? $source->pluck($name, $key)
-            : $source->toBase()->mapWithKeys(function (Model $model) use ($name, $key) {
+            : $source->toBase()->mapWithKeys(function (Model $model) use ($name, $key): array {
                 $optionKey = $this->enumValue(data_get($model, $key));
                 $optionKey = $optionKey instanceof \Stringable ? (string) $optionKey : $optionKey;
 

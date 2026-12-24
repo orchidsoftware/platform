@@ -157,7 +157,7 @@ class SourceModel extends Model
      */
     protected function greeting(): Attribute
     {
-        return Attribute::make(get: function () {
+        return Attribute::make(get: function (): string {
             return 'Hello '.$this->getAttribute('name');
         });
     }
