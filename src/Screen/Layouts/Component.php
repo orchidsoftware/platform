@@ -36,7 +36,7 @@ abstract class Component extends Layout
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $data = array_merge($repository->toArray(), $this->data);
