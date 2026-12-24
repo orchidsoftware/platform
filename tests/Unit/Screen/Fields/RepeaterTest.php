@@ -118,7 +118,7 @@ class RepeaterTest extends TestFieldsUnitCase
     public function testClosureValueAndEmptySubmissionNormalizeToRows(): void
     {
         $field = Repeater::make('members')->fields([Input::make('name')])
-            ->value(fn () => [5 => ['name' => 'Deferred']]);
+            ->value(fn (): array => [5 => ['name' => 'Deferred']]);
         $html = $field->render()->render();
 
         $this->assertStringContainsString('name="members[0][name]"', $html);
@@ -242,7 +242,7 @@ class RepeaterTest extends TestFieldsUnitCase
                     'members.*.body' => ['string'],
                 ]);
             });
-            Route::get('/repeater-text-fields', fn () => (new Builder([
+            Route::get('/repeater-text-fields', fn (): string => (new Builder([
                 Repeater::make('members')->fields([
                     Input::make('name')->value('Stored name'),
                     TextArea::make('bio')->value('Stored bio'),
@@ -275,7 +275,7 @@ class RepeaterTest extends TestFieldsUnitCase
                     'required'                    => ['required'],
                 ]);
             });
-            Route::get('/repeater', fn () => (new Builder([
+            Route::get('/repeater', fn (): string => (new Builder([
                 Repeater::make('team.members')->fields([Input::make('profile.name')->value('Default')]),
             ], new Repository(['team' => ['members' => [['profile' => ['name' => 'Stored']]]]])))->generateForm());
         });

@@ -25,7 +25,7 @@ class SideMenuExample extends SideMenu
             Menu::make('Recent activity')
                 ->icon('bs.clock-history')
                 ->route('test.side-menu.activity')
-                ->badge(fn () => 12, Color::PRIMARY),
+                ->badge(fn (): int => 12, Color::PRIMARY),
 
             Menu::make('Workspace settings')
                 ->icon('bs.gear')

@@ -228,7 +228,7 @@ class ScreenSerializeTest extends TestUnitCase
     public function testWithClosure(): void
     {
         $screen = app()->make(SerializeRetrievableScreen::class);
-        $screen->callback = fn () => 'hello world';
+        $screen->callback = fn (): string => 'hello world';
 
         $serializedScreen = serialize($screen);
 
@@ -328,7 +328,7 @@ class ScreenSerializeTest extends TestUnitCase
         $this->assertNotNull(Signed::$signer, 'Expected a Signer to be registered via APP_KEY.');
 
         $screen = app()->make(SerializeRetrievableScreen::class);
-        $screen->callback = fn () => 'secure';
+        $screen->callback = fn (): string => 'secure';
 
         $serialized = serialize($screen);
 

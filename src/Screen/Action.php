@@ -49,7 +49,7 @@ class Action extends Field implements Actionable
      */
     public function type(Color $visual): self
     {
-        $colors = array_map(static fn (Color $color) => 'btn-'.$color->name(), Color::cases());
+        $colors = array_map(static fn (Color $color): string => 'btn-'.$color->name(), Color::cases());
 
         $class = str_replace($colors, '', (string) $this->get('class'));
 

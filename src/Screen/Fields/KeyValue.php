@@ -170,7 +170,7 @@ class KeyValue extends Field
     {
         return collect($rows)
             ->filter(fn (array $row) => filled($row['key'] ?? null))
-            ->mapWithKeys(fn (array $row) => [$row['key'] => $row['value'] ?? null])
+            ->mapWithKeys(fn (array $row): array => [$row['key'] => $row['value'] ?? null])
             ->all();
     }
 }

@@ -15,7 +15,7 @@ class Assert
     {
         return self::isArrayClosure(
             $array,
-            static fn ($value) => is_string($value) || is_int($value)
+            static fn ($value): bool => is_string($value) || is_int($value)
         );
     }
 

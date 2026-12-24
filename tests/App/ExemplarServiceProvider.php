@@ -34,7 +34,7 @@ class ExemplarServiceProvider extends ServiceProvider
         AliasLoader::getInstance()->alias('Alert', Alert::class);
 
         // @phpstan-ignore argument.type (The fixture factories follow the model naming convention.)
-        Factory::guessFactoryNamesUsing(fn (string $model) => 'Orchid\\Platform\\Database\\Factories\\'.class_basename($model).'Factory');
+        Factory::guessFactoryNamesUsing(fn (string $model): string => 'Orchid\\Platform\\Database\\Factories\\'.class_basename($model).'Factory');
     }
 
     /**
