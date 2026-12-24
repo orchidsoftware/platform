@@ -42,7 +42,7 @@ class InstallCommand extends Command
         if ($model !== null) {
             $userModel = class_exists($model) ? new ReflectionClass($model) : null;
 
-            if ($userModel === null || ! $this->supportsOrchidAccess($userModel)) {
+            if (! $userModel instanceof ReflectionClass || ! $this->supportsOrchidAccess($userModel)) {
                 $this->error(
                     'Before installing Orchid, make your authentication model extend '.User::class.'.'
                 );
@@ -221,7 +221,7 @@ class InstallCommand extends Command
      */
     private function screenUserModel(?ReflectionClass $model): string
     {
-        if ($model === null || $model->isAnonymous() || ! $model->isSubclassOf(User::class)) {
+        if (! $model instanceof ReflectionClass || $model->isAnonymous() || ! $model->isSubclassOf(User::class)) {
             return User::class;
         }
 
