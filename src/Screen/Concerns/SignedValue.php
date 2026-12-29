@@ -26,7 +26,7 @@ final class SignedValue
      */
     public function __construct(mixed $value)
     {
-        $this->payload = new SerializableClosure(static fn () => $value);
+        $this->payload = new SerializableClosure(static fn (): mixed => $value);
     }
 
     /**

@@ -426,7 +426,7 @@ class Select extends Field
         $items = $value instanceof Collection ? $value : collect(Arr::wrap($value));
 
         return $items
-            ->map(fn ($item) => $this->normalizeSelectedValue($item, $key))
+            ->map(fn ($item): mixed => $this->normalizeSelectedValue($item, $key))
             ->filter(static fn ($item): bool => $item !== null)
             ->values()
             ->all();

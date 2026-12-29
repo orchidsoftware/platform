@@ -360,7 +360,7 @@ abstract class Screen extends Controller
              * Route filtering requires at least one element to be present.
              * We set __invoke by default, since it must be public.
              */
-            ->whenEmpty(fn () => collect(['__invoke']))
+            ->whenEmpty(fn (): Collection => collect(['__invoke']))
             ->keys();
     }
 

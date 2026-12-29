@@ -101,7 +101,12 @@ class KeyValue extends Field
         $rows = [];
         foreach ($value as $key => $item) {
             $cells = is_array($item) ? $this->rowCells($item) : ['key' => $key, 'value' => $item];
-            $rows[] = array_map(static fn ($cell) => $cell === null || is_scalar($cell) ? $cell : '', $cells);
+            $rows[] = array_map(
+                static fn ($cell): int|float|string|bool|null => $cell === null || is_scalar($cell)
+                    ? $cell
+                    : '',
+                $cells,
+            );
         }
 
         return $rows;
@@ -169,7 +174,7 @@ class KeyValue extends Field
     public static function rowsToArray(array $rows): array
     {
         return collect($rows)
-            ->filter(fn (array $row) => filled($row['key'] ?? null))
+            ->filter(fn (array $row): bool => filled($row['key'] ?? null))
             ->mapWithKeys(fn (array $row): array => [$row['key'] => $row['value'] ?? null])
             ->all();
     }

@@ -49,7 +49,7 @@ abstract class Legend extends Layout
             return null;
         }
 
-        $columns = collect($this->columns())->filter(static fn (Sight $sight) => $sight->isSee());
+        $columns = collect($this->columns())->filter(static fn (Sight $sight): bool => $sight->isSee());
 
         $repository = $this->target
             ? $repository->getContent($this->target)

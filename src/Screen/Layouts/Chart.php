@@ -347,7 +347,7 @@ class Chart extends Layout
             }
 
             $dataset['values'] = array_values(array_map(
-                fn ($value) => is_numeric($value) ? $value + 0 : $value,
+                fn ($value): mixed => is_numeric($value) ? $value + 0 : $value,
                 $dataset['values'],
             ));
 

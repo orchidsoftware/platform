@@ -24,7 +24,7 @@ $this->get('name'));
 
     public function testMacroFieldSelfReturn(): void
     {
-        Field::macro('returnSelf', fn () => /** @var Field $this */
+        Field::macro('returnSelf', fn (): Field => /** @var Field $this */
 $this);
 
         $field = Field::make();
