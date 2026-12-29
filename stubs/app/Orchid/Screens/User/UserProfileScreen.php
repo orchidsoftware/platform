@@ -126,7 +126,7 @@ class UserProfileScreen extends Screen
             'password'     => 'required|confirmed|different:old_password',
         ]);
 
-        tap($request->user(), function ($user) use ($request) {
+        tap($request->user(), function ($user) use ($request): void {
             $user->password = Hash::make($request->input('password'));
         })->save();
 

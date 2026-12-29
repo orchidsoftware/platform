@@ -171,7 +171,7 @@ class ExampleActionsScreen extends Screen
      */
     public function export()
     {
-        return response()->streamDownload(function () {
+        return response()->streamDownload(function (): void {
             $csv = new \SplFileObject('php://output', 'w');
 
             foreach ([
