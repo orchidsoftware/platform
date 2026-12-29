@@ -158,7 +158,7 @@ class AttachmentTest extends TestUnitCase
         $upload = new Attachment;
 
         $this->assertNull($upload->url());
-        $this->assertEquals('default', $upload->url('default'));
+        $this->assertSame('default', $upload->url('default'));
     }
 
     public function testAttachmentMimeType(): void
@@ -239,7 +239,7 @@ class AttachmentTest extends TestUnitCase
 
         $attachment->original_name = 'blob';
 
-        $this->assertEquals($attachment->name.'.'.$attachment->extension, $attachment->getTitleAttribute());
+        $this->assertSame($attachment->name.'.'.$attachment->extension, $attachment->getTitleAttribute());
     }
 
     public function testAttachmentTrait(): void

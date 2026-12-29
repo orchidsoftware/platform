@@ -95,7 +95,7 @@ class FiltersTest extends TestUnitCase
 
         $value = (new NameFilter)->value();
 
-        $this->assertEquals('Name: Alexandr', $value);
+        $this->assertSame('Name: Alexandr', $value);
     }
 
     public function testMultipleValue(): void
@@ -109,14 +109,14 @@ class FiltersTest extends TestUnitCase
 
         $value = (new NameFilter)->value();
 
-        $this->assertEquals('Name: Alexandr,Alena', $value);
+        $this->assertSame('Name: Alexandr,Alena', $value);
     }
 
     public function testWithoutDisplayName(): void
     {
         $name = (new WithoutDisplayFilter)->name();
 
-        $this->assertEquals('WithoutDisplayFilter', $name);
+        $this->assertSame('WithoutDisplayFilter', $name);
     }
 
     public function testPatternValue(): void

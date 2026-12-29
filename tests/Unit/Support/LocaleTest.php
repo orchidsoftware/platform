@@ -12,7 +12,7 @@ class LocaleTest extends TestUnitCase
         $rtlLanguages = ['ar', 'he', 'fa', 'ur', 'yi'];
 
         foreach ($rtlLanguages as $locale) {
-            $this->assertEquals('rtl', Locale::currentDir($locale), "Failed asserting that $locale is RTL.");
+            $this->assertSame('rtl', Locale::currentDir($locale), "Failed asserting that $locale is RTL.");
         }
     }
 
@@ -21,22 +21,22 @@ class LocaleTest extends TestUnitCase
         $ltrLanguages = ['en', 'fr', 'de', 'ru', 'zh'];
 
         foreach ($ltrLanguages as $locale) {
-            $this->assertEquals('ltr', Locale::currentDir($locale), "Failed asserting that $locale is LTR.");
+            $this->assertSame('ltr', Locale::currentDir($locale), "Failed asserting that $locale is LTR.");
         }
     }
 
     public function testCurrentDirDefaultsToAppLocale(): void
     {
         app()->setLocale('ru');
-        $this->assertEquals('ltr', Locale::currentDir());
+        $this->assertSame('ltr', Locale::currentDir());
 
         app()->setLocale('ar');
-        $this->assertEquals('rtl', Locale::currentDir());
+        $this->assertSame('rtl', Locale::currentDir());
 
     }
 
     public function testCurrentDirHandlesInvalidLocale(): void
     {
-        $this->assertEquals('ltr', Locale::currentDir('invalid-locale'));
+        $this->assertSame('ltr', Locale::currentDir('invalid-locale'));
     }
 }

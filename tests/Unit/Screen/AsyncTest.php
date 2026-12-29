@@ -43,7 +43,7 @@ class AsyncTest extends TestUnitCase
         $first = new DependentSumListener('modal-1');
         $second = new DependentSumListener('modal-2');
 
-        $this->assertNotEquals($first->getSlug(), $second->getSlug());
+        $this->assertNotSame($first->getSlug(), $second->getSlug());
     }
 
     public function testAnonymousClass(): void

@@ -52,7 +52,7 @@ class UserTest extends TestUnitCase
         $presenter = $user->presenter();
         $this->assertInstanceOf(UserPresenter::class, $presenter);
 
-        $this->assertEquals('Regular User', $presenter->subTitle());
+        $this->assertSame('Regular User', $presenter->subTitle());
     }
 
     public function testLoginAs(): void
