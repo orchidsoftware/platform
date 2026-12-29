@@ -71,7 +71,7 @@ class LayoutTest extends TestUnitCase
                 return $this->query->get('show');
             }
 
-            public function build(Repository $repository)
+            public function build(Repository $repository): ?string
             {
                 $this->query = $repository;
 
@@ -100,7 +100,7 @@ class LayoutTest extends TestUnitCase
     {
         $layout = new class extends Layout
         {
-            public function build(Repository $repository)
+            public function build(Repository $repository): null
             {
                 return null;
             }
@@ -115,7 +115,7 @@ class LayoutTest extends TestUnitCase
     {
         $inner = new class extends Layout
         {
-            public function build(Repository $repository)
+            public function build(Repository $repository): null
             {
                 return null;
             }
@@ -128,7 +128,7 @@ class LayoutTest extends TestUnitCase
                 $this->layouts = [$inner];
             }
 
-            public function build(Repository $repository)
+            public function build(Repository $repository): null
             {
                 return null;
             }
@@ -147,7 +147,7 @@ class LayoutTest extends TestUnitCase
         {
             protected $template = 'orchid::layouts.blank';
 
-            public function build(Repository $repository)
+            public function build(Repository $repository): null
             {
                 return null;
             }

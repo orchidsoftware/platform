@@ -17,12 +17,12 @@ class RouteSolving implements Stringable, UrlRoutable
         // TODO: Implement getRouteKey() method.
     }
 
-    public function getRouteKeyName()
+    public function getRouteKeyName(): string
     {
         return 'id';
     }
 
-    public function resolveChildRouteBinding($childType, $value, $field)
+    public function resolveChildRouteBinding($childType, $value, $field): null
     {
         return null;
     }

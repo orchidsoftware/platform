@@ -116,10 +116,7 @@ class ItemListScreen extends Screen
         Toast::info(__('Added Item'));
     }
 
-    /**
-     * @return void
-     */
-    public function delete(Repository $item)
+    public function delete(Repository $item): void
     {
         Toast::info('Item '.$item->get('id').' deleted');
     }
