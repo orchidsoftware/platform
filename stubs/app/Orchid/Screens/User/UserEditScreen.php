@@ -178,7 +178,7 @@ class UserEditScreen extends Screen
             ],
         ]);
 
-        $user->when($request->filled('user.password'), function (Builder $builder) use ($request) {
+        $user->when($request->filled('user.password'), function (Builder $builder) use ($request): void {
             $builder->getModel()->password = Hash::make($request->input('user.password'));
         });
 

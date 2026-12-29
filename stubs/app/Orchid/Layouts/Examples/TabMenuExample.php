@@ -26,7 +26,7 @@ class TabMenuExample extends TabMenu
 
             Menu::make('Example Screen')
                 ->route('orchid.example')
-                ->badge(fn () => 6),
+                ->badge(fn (): int => 6),
         ];
     }
 }

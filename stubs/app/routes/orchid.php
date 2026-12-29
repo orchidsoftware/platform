@@ -38,56 +38,56 @@ Route::screen('/main', WelcomeScreen::class)
 // Orchid > Profile
 Route::screen('profile', UserProfileScreen::class)
     ->name('orchid.profile')
-    ->breadcrumbs(fn (Trail $trail) => $trail
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail
         ->parent('orchid.index')
         ->push(__('Profile'), route('orchid.profile')));
 
 // Orchid > Users > User
 Route::screen('users/{user}/edit', UserEditScreen::class)
     ->name('orchid.users.edit')
-    ->breadcrumbs(fn (Trail $trail, $user) => $trail
+    ->breadcrumbs(fn (Trail $trail, $user): Trail => $trail
         ->parent('orchid.users')
         ->push($user->name, route('orchid.users.edit', $user)));
 
 // Orchid > Users > Create
 Route::screen('users/create', UserEditScreen::class)
     ->name('orchid.users.create')
-    ->breadcrumbs(fn (Trail $trail) => $trail
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail
         ->parent('orchid.users')
         ->push(__('Create'), route('orchid.users.create')));
 
 // Orchid > Users
 Route::screen('users', UserListScreen::class)
     ->name('orchid.users')
-    ->breadcrumbs(fn (Trail $trail) => $trail
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail
         ->parent('orchid.index')
         ->push(__('Users'), route('orchid.users')));
 
 // Orchid > Roles > Role
 Route::screen('roles/{role}/edit', RoleEditScreen::class)
     ->name('orchid.roles.edit')
-    ->breadcrumbs(fn (Trail $trail, $role) => $trail
+    ->breadcrumbs(fn (Trail $trail, $role): Trail => $trail
         ->parent('orchid.roles')
         ->push($role->name, route('orchid.roles.edit', $role)));
 
 // Orchid > Roles > Create
 Route::screen('roles/create', RoleEditScreen::class)
     ->name('orchid.roles.create')
-    ->breadcrumbs(fn (Trail $trail) => $trail
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail
         ->parent('orchid.roles')
         ->push(__('Create'), route('orchid.roles.create')));
 
 // Orchid > Roles
 Route::screen('roles', RoleListScreen::class)
     ->name('orchid.roles')
-    ->breadcrumbs(fn (Trail $trail) => $trail
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail
         ->parent('orchid.index')
         ->push(__('Roles'), route('orchid.roles')));
 
 // Example...
 Route::screen('example', ExampleScreen::class)
     ->name('orchid.example')
-    ->breadcrumbs(fn (Trail $trail) => $trail
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail
         ->parent('orchid.index')
         ->push('Example Screen'));
 

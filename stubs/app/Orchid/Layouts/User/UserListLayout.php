@@ -32,7 +32,7 @@ class UserListLayout extends Table
                 ->sort()
                 ->cantHide()
                 ->filter(Input::make())
-                ->render(fn (User $user) => new Persona($user->presenter())),
+                ->render(fn (User $user): Persona => new Persona($user->presenter())),
 
             TD::make('email', __('Email'))
                 ->sort()

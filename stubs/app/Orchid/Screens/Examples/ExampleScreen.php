@@ -124,7 +124,7 @@ class ExampleScreen extends Screen
             Layout::table('table', [
                 TD::make('id', 'ID')
                     ->width('100')
-                    ->render(fn (Repository $model) => // Please use view('path')
+                    ->render(fn (Repository $model): string => // Please use view('path')
                     "<img src='https://loremflickr.com/500/300?random={$model->get('id')}'
                               alt='sample'
                               loading='lazy'
