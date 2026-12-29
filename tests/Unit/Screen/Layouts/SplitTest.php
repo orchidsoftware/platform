@@ -64,7 +64,7 @@ class SplitTest extends TestUnitCase
     /**
      * @param array<\Orchid\Screen\Layout> $layouts
      */
-    private function getSplitClass($layouts): Split
+    private function getSplitClass(array $layouts): Split
     {
         return new class($layouts) extends Split {};
     }
