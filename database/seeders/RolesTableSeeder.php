@@ -12,7 +12,7 @@ class RolesTableSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         Role::factory()->count(5)->create();
     }
