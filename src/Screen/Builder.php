@@ -41,10 +41,8 @@ class Builder
 
     /**
      * HTML form string.
-     *
-     * @var string
      */
-    private $form = '';
+    private string $form = '';
 
     /**
      * @param iterable<Fieldable> $fields

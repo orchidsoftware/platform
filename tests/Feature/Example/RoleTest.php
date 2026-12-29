@@ -9,10 +9,7 @@ use Orchid\Tests\TestFeatureCase;
 
 class RoleTest extends TestFeatureCase
 {
-    /**
-     * @var Role
-     */
-    private $role;
+    private Role $role;
 
     protected function setUp(): void
     {
