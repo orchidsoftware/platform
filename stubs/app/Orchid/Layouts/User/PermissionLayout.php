@@ -49,7 +49,10 @@ class PermissionLayout extends Rows
     private function generatedPermissionFields(Collection $permissionsRaw): array
     {
         return $permissionsRaw
-            ->map(fn (Collection $permissions, $title) => $this->makeCheckBoxGroup($permissions, $title))
+            ->map(fn (Collection $permissions, $title): Collection => $this->makeCheckBoxGroup(
+                $permissions,
+                $title
+            ))
             ->flatten()
             ->toArray();
     }

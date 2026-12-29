@@ -19,7 +19,7 @@ use Tabuna\Breadcrumbs\Trail;
 */
 Route::get('/', [IndexController::class, 'index'])
     ->name('index')
-    ->breadcrumbs(fn (Trail $trail) => $trail->push(__('Home'), route('orchid.index')));
+    ->breadcrumbs(fn (Trail $trail): Trail => $trail->push(__('Home'), route('orchid.index')));
 
 /*
 |--------------------------------------------------------------------------
