@@ -25,6 +25,8 @@ return RectorConfig::configure()
         __DIR__.'/src',
         __DIR__.'/tests',
         __DIR__.'/workbench',
+        __DIR__.'/routes',
+        __DIR__.'/stubs/app',
     ])
     ->withPreparedSets(
         deadCode: true,

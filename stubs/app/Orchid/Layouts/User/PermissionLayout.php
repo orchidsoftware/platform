@@ -18,10 +18,8 @@ class PermissionLayout extends Rows
 {
     /**
      * Currently inspected user.
-     *
-     * @var User|null
      */
-    private ?User $user;
+    private ?User $user = null;
 
     /**
      * The screen's layout elements.
@@ -61,7 +59,6 @@ class PermissionLayout extends Rows
      * Build a grouped set of checkbox fields for a permission category.
      *
      * @param Collection<int, Permission> $permissions
-     * @param string                      $title
      *
      * @return Collection<int, Group>
      */
@@ -83,8 +80,6 @@ class PermissionLayout extends Rows
      * Create a single checkbox for a permission.
      *
      * @param Permission $permission
-     *
-     * @return CheckBox
      */
     private function makeCheckBox(array $permission): CheckBox
     {
@@ -103,8 +98,6 @@ class PermissionLayout extends Rows
      *
      * @param string     $permission Permission slug
      * @param bool|mixed $value      Role's permission active flag
-     *
-     * @return bool
      */
     private function getIndeterminateStatus(string $permission, $value): bool
     {

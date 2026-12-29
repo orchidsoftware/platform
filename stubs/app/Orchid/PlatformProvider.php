@@ -14,10 +14,6 @@ class PlatformProvider extends OrchidServiceProvider
 {
     /**
      * Bootstrap the application services.
-     *
-     * @param Orchid $orchid
-     *
-     * @return void
      */
     public function boot(Orchid $orchid): void
     {
