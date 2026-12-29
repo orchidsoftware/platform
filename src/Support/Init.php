@@ -70,8 +70,9 @@ class Init
             'post_max_size',
         ];
 
+        // PHP does not limit the size when a directive is set to zero.
         // @phpstan-ignore argument.type (PHP registers both upload size directives.)
-        $ini = array_map(fn ($item) => self::toBytes(ini_get($item)), $ini);
+        $ini = array_map(fn ($item) => self::toBytes(ini_get($item)) ?: PHP_INT_MAX, $ini);
 
         $value = min($ini);
 
