@@ -93,7 +93,7 @@ class LayoutTest extends TestUnitCase
             'show' => true,
         ]));
 
-        $this->assertEquals('display', $render);
+        $this->assertSame('display', $render);
     }
 
     public function testGetSlug(): void
