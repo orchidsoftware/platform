@@ -19,7 +19,7 @@ class HtmlableComponent extends Component
     {
         return new class implements Htmlable
         {
-            public function toHtml()
+            public function toHtml(): string
             {
                 return 'Hello word';
             }
