@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchid\Screen\Fields;
 
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
@@ -363,9 +364,9 @@ class DateTimer extends Field
     public function withQuickDates(array $presets): static
     {
         $formattedPresets = collect($presets)
-            ->map(fn ($value) => collect($value))
+            ->map(fn ($value): Collection => collect($value))
             ->map
-            ->map(fn ($value) => Carbon::parse($value)
+            ->map(fn ($value): string => Carbon::parse($value)
                 ->format($this->attributes['data-datetime-date-format']))
             ->all();
 

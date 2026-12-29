@@ -150,8 +150,8 @@ class Button extends Action
         }
 
         return collect($parameters)
-            ->filter(fn ($value) => filled($value))
-            ->map(fn ($value) => $this->extractRouteKey($value))
+            ->filter(fn ($value): bool => filled($value))
+            ->map(fn ($value): mixed => $this->extractRouteKey($value))
             ->all();
     }
 

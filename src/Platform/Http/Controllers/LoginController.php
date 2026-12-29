@@ -32,7 +32,7 @@ class LoginController extends Controller
     {
         $this->guard = $auth->guard(config('orchid.guard'));
 
-        RedirectIfAuthenticated::redirectUsing(static fn () => route(config('orchid.index')));
+        RedirectIfAuthenticated::redirectUsing(static fn (): string => route(config('orchid.index')));
 
         $this->middleware(RedirectIfAuthenticated::class, [
             'except' => [

@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Macroable;
 use Orchid\Screen\Concerns\CanSee;
@@ -104,7 +105,7 @@ abstract class Cell
 
         return collect($parameters)
             ->filter(fn (\ReflectionParameter $parameter): bool => ! $parameter->isOptional())
-            ->whenEmpty(fn () => collect($parameters))
+            ->whenEmpty(fn (): Collection => collect($parameters))
             ->map(fn (\ReflectionParameter $parameter): string => $parameter->getName())
             ->diff($paramsKeys)
             ->last();

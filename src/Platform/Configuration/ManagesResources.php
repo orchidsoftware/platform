@@ -74,7 +74,7 @@ trait ManagesResources
             ->useStyleTagAttributes(['data-turbo-track' => 'reload'])
             ->useScriptTagAttributes(['data-turbo-track' => 'reload'])
             ->withEntryPoints(['resources/js/app.js', 'resources/sass/app.scss'])
-            ->createAssetPathsUsing(function (string $path, ?bool $secure) {
+            ->createAssetPathsUsing(function (string $path, ?bool $secure): string {
 
                 if (Locale::isRtl() && Str::endsWith($path, '.css')) {
                     $path = Str::replaceLast('.css', '.rtl.css', $path);

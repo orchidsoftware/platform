@@ -192,7 +192,7 @@ class BlockEditorTest extends TestFieldsUnitCase
                 ]);
             });
 
-            Route::get('/block-editor', function () use ($name, $prefix, $path) {
+            Route::get('/block-editor', function () use ($name, $prefix, $path): string {
                 $data = [];
                 data_set($data, $path, '{"blocks":[{"type":"paragraph","text":"Persisted content"}]}');
                 $repository = new Repository($data);

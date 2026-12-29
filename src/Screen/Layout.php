@@ -88,7 +88,7 @@ abstract class Layout implements JsonSerializable
         return collect($layouts)
             ->flatten()
             ->map(fn ($layout) => is_object($layout) ? $layout : resolve($layout))
-            ->filter(fn (self $layout) => $layout->isSee())
+            ->filter(fn (self $layout): bool => $layout->isSee())
             ->reduce(function (array $build, self $layout) use ($key, $repository): array {
                 $build[$key][] = $layout->build($repository);
 

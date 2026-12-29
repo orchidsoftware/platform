@@ -100,7 +100,7 @@ class SideMenuTest extends TestUnitCase
 
     public function testEachLayoutGetsItsOwnCollapseTarget(): void
     {
-        $makeLayout = fn (): object => new class extends SideMenu
+        $makeLayout = fn (): SideMenu => new class extends SideMenu
         {
             protected function navigations(): iterable
             {

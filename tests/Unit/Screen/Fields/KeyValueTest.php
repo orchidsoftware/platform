@@ -326,7 +326,7 @@ class KeyValueTest extends TestFieldsUnitCase
                 ]);
             });
 
-            Route::get('/key-value', function () use ($name, $prefix, $path) {
+            Route::get('/key-value', function () use ($name, $prefix, $path): string {
                 $data = [];
                 data_set($data, $path, ['saved' => 'Persisted value']);
 
