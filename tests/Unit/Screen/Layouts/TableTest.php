@@ -313,7 +313,7 @@ class TableTest extends TestUnitCase
             protected function columns(): array
             {
                 return [
-                    TD::make('serial number')->render(fn ($item, $loop) => 'index:'.$loop->index),
+                    TD::make('serial number')->render(fn ($item, $loop): string => 'index:'.$loop->index),
                 ];
             }
         };
@@ -324,7 +324,7 @@ class TableTest extends TestUnitCase
             'target'  => $values,
         ]))->render();
 
-        $values->each(function ($item, $key) use ($html) {
+        $values->each(function ($item, $key) use ($html): void {
             $this->assertStringContainsString('index:'.$key, $html);
         });
 

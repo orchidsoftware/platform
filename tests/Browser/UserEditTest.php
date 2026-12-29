@@ -12,7 +12,7 @@ class UserEditTest extends TestBrowserCase
 {
     public function testEditPage(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $user = $this->createAdminUser();
             $email = $this->faker()->safeEmail();
             $browser
@@ -35,7 +35,7 @@ class UserEditTest extends TestBrowserCase
 
     public function testListPage(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $user = $this->createAdminUser();
             $browser
                 ->loginAs($user, 'web')
@@ -48,7 +48,7 @@ class UserEditTest extends TestBrowserCase
 
     public function testListAsync(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $user = $this->createAdminUser();
             $string = Str::random(5);
 

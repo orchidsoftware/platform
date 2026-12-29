@@ -19,8 +19,6 @@ class Card extends Content
     protected $commandBar;
 
     /**
-     * Card constructor.
-     *
      * @param string|Cardable $target
      * @param Action[]        $commandBar
      */

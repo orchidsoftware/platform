@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Orchid\Screen\Fields;
 
 /**
- * Class Cropper.
- *
  * @method $this accept($value = true)
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)

@@ -6,8 +6,6 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
 /**
- * Class Split.
- *
  * Represents a layout that divides the available space into two sections with a fixed width ratio.
  */
 abstract class Split extends Layout
@@ -28,8 +26,6 @@ abstract class Split extends Layout
     ];
 
     /**
-     * Split constructor.
-     *
      * @param array<Layout|string|array<Layout|string>> $layouts Layouts to place in the split.
      */
     public function __construct(array $layouts = [])

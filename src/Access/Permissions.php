@@ -39,7 +39,7 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
      */
     public function __construct(array $states = [])
     {
-        $this->states = self::normalize($states);
+        $this->states = $this->normalize($states);
     }
 
     /**
@@ -182,7 +182,7 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
      *
      * @return array<string, bool>
      */
-    private static function normalize(array $permissions): array
+    private function normalize(array $permissions): array
     {
         $normalized = [];
 
@@ -191,7 +191,7 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
                 continue;
             }
 
-            $normalized[$permission] = self::normalizeValue($allowed);
+            $normalized[$permission] = $this->normalizeValue($allowed);
         }
 
         return $normalized;
@@ -200,7 +200,7 @@ class Permissions implements Arrayable, CastsAttributes, Countable, JsonSerializ
     /**
      * Normalize a permission value to a boolean, including string representations.
      */
-    private static function normalizeValue(mixed $value): bool
+    private function normalizeValue(mixed $value): bool
     {
         return match (true) {
             is_bool($value)   => $value,

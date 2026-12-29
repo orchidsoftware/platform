@@ -44,8 +44,8 @@ class BootstrapTest extends TestCase
 
     protected function defineRoutes($router): void
     {
-        Route::middleware('web')->group(function () {
-            Route::get('/bootstrap-fields', function () {
+        Route::middleware('web')->group(function (): void {
+            Route::get('/bootstrap-fields', function (): string {
                 $layout = LayoutFactory::tabs([
                     'Fields' => LayoutFactory::rows([
                         DateRange::make('period')->format('Y-m-d')->disableMobile()
@@ -82,7 +82,7 @@ class BootstrapTest extends TestCase
 
     public function testExistingValuesNativeControlsAndMatrixSurviveAtDesktopAndMobileWidths(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             foreach ([1440, 390] as $width) {
                 $browser->driver->executeCustomCommand('/session/:sessionId/goog/cdp/execute', 'POST', [
                     'cmd'    => 'Emulation.setDeviceMetricsOverride',

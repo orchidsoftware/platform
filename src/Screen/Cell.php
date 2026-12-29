@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Macroable;
 use Orchid\Screen\Concerns\CanSee;
@@ -49,9 +50,6 @@ abstract class Cell
      */
     protected $popover;
 
-    /**
-     * Cell constructor.
-     */
     public function __construct(string $name)
     {
         $this->name = $name;
@@ -103,9 +101,9 @@ abstract class Cell
         $paramsKeys = Arr::isAssoc($params) ? array_keys($params) : $params;
 
         return collect($parameters)
-            ->filter(fn (\ReflectionParameter $parameter) => ! $parameter->isOptional())
-            ->whenEmpty(fn () => collect($parameters))
-            ->map(fn (\ReflectionParameter $parameter) => $parameter->getName())
+            ->filter(fn (\ReflectionParameter $parameter): bool => ! $parameter->isOptional())
+            ->whenEmpty(fn (): Collection => collect($parameters))
+            ->map(fn (\ReflectionParameter $parameter): string => $parameter->getName())
             ->diff($paramsKeys)
             ->last();
     }
@@ -156,7 +154,7 @@ abstract class Cell
             $params = Arr::first($params);
         }
 
-        return $this->render(fn ($value) => $this->renderComponent($component, $value, $params));
+        return $this->render(fn ($value): ?string => $this->renderComponent($component, $value, $params));
     }
 
     /**
@@ -171,7 +169,7 @@ abstract class Cell
     public function asComponent(string $component, array $params = []): static
     {
         return $this->render(
-            fn ($value) => $this->renderComponent($component, $this->getContent($value), $params)
+            fn ($value): ?string => $this->renderComponent($component, $this->getContent($value), $params)
         );
     }
 

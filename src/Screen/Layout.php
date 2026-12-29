@@ -8,9 +8,6 @@ use Illuminate\Support\Arr;
 use JsonSerializable;
 use Orchid\Screen\Concerns\CanSee;
 
-/**
- * Class Layout.
- */
 abstract class Layout implements JsonSerializable
 {
     use CanSee;
@@ -56,7 +53,7 @@ abstract class Layout implements JsonSerializable
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $build = collect($this->layouts)
@@ -88,7 +85,7 @@ abstract class Layout implements JsonSerializable
         return collect($layouts)
             ->flatten()
             ->map(fn ($layout) => is_object($layout) ? $layout : resolve($layout))
-            ->filter(fn (self $layout) => $layout->isSee())
+            ->filter(fn (self $layout): bool => $layout->isSee())
             ->reduce(function (array $build, self $layout) use ($key, $repository): array {
                 $build[$key][] = $layout->build($repository);
 
@@ -125,7 +122,7 @@ abstract class Layout implements JsonSerializable
                 return $layout->findBySlug($slug);
             })
             ->filter()
-            ->filter(static fn ($layout) => $slug === $layout->getSlug())
+            ->filter(static fn ($layout): bool => $slug === $layout->getSlug())
             ->first();
     }
 

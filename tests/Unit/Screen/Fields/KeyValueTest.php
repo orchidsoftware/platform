@@ -119,7 +119,7 @@ class KeyValueTest extends TestFieldsUnitCase
 
     public function testClosureAndNullValuesAreNormalizedAtRender(): void
     {
-        $field = KeyValue::make('meta')->value(fn () => ['zero' => 0, 'empty' => null]);
+        $field = KeyValue::make('meta')->value(fn (): array => ['zero' => 0, 'empty' => null]);
         $field->render();
         $this->assertSame([
             ['key' => 'zero', 'value' => 0],
@@ -316,8 +316,8 @@ class KeyValueTest extends TestFieldsUnitCase
     {
         $path = $prefix === null ? $name : $prefix.'.'.$name;
 
-        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () use ($name, $prefix, $path) {
-            Route::post('/key-value', function (Request $request) use ($path) {
+        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () use ($name, $prefix, $path): void {
+            Route::post('/key-value', function (Request $request) use ($path): void {
                 $request->validate([
                     $path            => ['nullable', 'array'],
                     $path.'.*.key'   => ['nullable', 'string'],
@@ -326,7 +326,7 @@ class KeyValueTest extends TestFieldsUnitCase
                 ]);
             });
 
-            Route::get('/key-value', function () use ($name, $prefix, $path) {
+            Route::get('/key-value', function () use ($name, $prefix, $path): string {
                 $data = [];
                 data_set($data, $path, ['saved' => 'Persisted value']);
 

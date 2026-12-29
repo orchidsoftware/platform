@@ -16,7 +16,7 @@ class TimeCollection extends Collection
      */
     public function makeFromKeyValue($values, string $format = 'Y-m-d'): TimeCollection
     {
-        $prepare = collect($values)->map(fn ($value, $key) => [
+        $prepare = collect($values)->map(fn ($value, $key): array => [
             'label' => Carbon::parse($key)->format($format),
             // @phpstan-ignore argument.type (PHP coerces numeric strings here.)
             'value' => round($value),
@@ -76,7 +76,7 @@ class TimeCollection extends Collection
      */
     public function transformLabel(callable $callback): TimeCollection
     {
-        return $this->transform(function (array $value) use ($callback) {
+        return $this->transform(function (array $value) use ($callback): array {
             $value['label'] = $callback($value);
 
             return $value;
@@ -88,6 +88,6 @@ class TimeCollection extends Collection
      */
     public function withoutZeroValues(): TimeCollection
     {
-        return $this->filter(fn (array $item) => $item['value'] !== 0);
+        return $this->filter(fn (array $item): bool => $item['value'] !== 0);
     }
 }

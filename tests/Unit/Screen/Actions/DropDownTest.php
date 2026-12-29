@@ -9,9 +9,6 @@ use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Repository;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class DropDownTest.
- */
 class DropDownTest extends TestFieldsUnitCase
 {
     public function testDropDownInstance(): void

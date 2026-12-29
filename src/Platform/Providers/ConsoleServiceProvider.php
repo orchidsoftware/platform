@@ -54,7 +54,7 @@ class ConsoleServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        AboutCommand::add('Orchid', fn () => [
+        AboutCommand::add('Orchid', fn (): array => [
             'Version'       => Orchid::version(),
             'Domain'        => config('orchid.domain'),
             'Prefix'        => config('orchid.prefix'),

@@ -11,8 +11,6 @@ use Orchid\Screen\Contracts\Actionable;
 use Orchid\Screen\Repository;
 
 /**
- * Class DropDown.
- *
  * @method DropDown name(string $name = null)
  * @method DropDown modal(string $modalName = null)
  * @method DropDown icon(string $icon = null)

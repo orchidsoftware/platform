@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class CheckBox.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this checked($value = true)

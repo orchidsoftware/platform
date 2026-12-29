@@ -25,8 +25,6 @@ use Orchid\Screen\AsSource;
 use Orchid\Support\Facades\Orchid;
 
 /**
- * Class Attachment.
- *
  * @property-read string|null $url
  */
 #[FilterableBy([

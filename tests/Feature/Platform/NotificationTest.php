@@ -111,7 +111,7 @@ class NotificationTest extends TestFeatureCase
         DatabaseNotificationFactory::new()->count(3)->for($user, 'notifiable')->create();
 
         DatabaseNotification::retrieved(
-            fn () => $this->fail('Marking all notifications as read must not hydrate notification models.')
+            fn (): never => $this->fail('Marking all notifications as read must not hydrate notification models.')
         );
 
         DB::enableQueryLog();
@@ -121,7 +121,7 @@ class NotificationTest extends TestFeatureCase
             ->post(route('orchid.notifications.markAllAsRead'))
             ->assertRedirect();
 
-        $updates = collect(DB::getQueryLog())->filter(fn ($query) => str_starts_with($query['query'], 'update')
+        $updates = collect(DB::getQueryLog())->filter(fn ($query): bool => str_starts_with($query['query'], 'update')
             && str_contains($query['query'], 'notifications'));
 
         $this->assertCount(1, $updates);
@@ -177,7 +177,7 @@ class NotificationTest extends TestFeatureCase
         $this->actingAs($user);
 
         DatabaseNotification::retrieved(
-            fn () => $this->fail('Rendering the notification badge must not hydrate notification models.')
+            fn (): never => $this->fail('Rendering the notification badge must not hydrate notification models.')
         );
 
         $view = $this->app->make(Notification::class)->render();

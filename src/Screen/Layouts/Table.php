@@ -13,9 +13,6 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Orchid\Screen\TD;
 
-/**
- * Class Table.
- */
 abstract class Table extends Layout
 {
     use HasEmptyState;
@@ -59,9 +56,9 @@ abstract class Table extends Layout
             return null;
         }
 
-        $columns = collect($this->columns())->filter(static fn (TD $column) => $column->isSee());
+        $columns = collect($this->columns())->filter(static fn (TD $column): bool => $column->isSee());
 
-        $total = collect($this->total())->filter(static fn (TD $column) => $column->isSee());
+        $total = collect($this->total())->filter(static fn (TD $column): bool => $column->isSee());
 
         $content = $repository->getContent($this->target);
 
@@ -107,7 +104,7 @@ abstract class Table extends Layout
         return request()
             ->collect('filter')
             ->flatten()
-            ->contains(static fn ($value) => filled($value));
+            ->contains(static fn ($value): bool => filled($value));
     }
 
     /**

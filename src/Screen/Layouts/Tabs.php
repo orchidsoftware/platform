@@ -7,9 +7,6 @@ namespace Orchid\Screen\Layouts;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Tabs.
- */
 abstract class Tabs extends Layout
 {
     public $template = 'orchid::layouts.tabs';
@@ -19,8 +16,6 @@ abstract class Tabs extends Layout
     ];
 
     /**
-     * Layout constructor.
-     *
      * @param array<Layout|string|array<Layout|string>> $layouts
      */
     public function __construct(array $layouts = [])

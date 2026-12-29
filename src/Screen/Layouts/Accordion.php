@@ -8,9 +8,6 @@ use Illuminate\Support\Arr;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Accordion.
- */
 abstract class Accordion extends Layout
 {
     protected $template = 'orchid::layouts.accordion';
@@ -21,8 +18,6 @@ abstract class Accordion extends Layout
     ];
 
     /**
-     * Layout constructor.
-     *
      * @param array<Layout|string|array<Layout|string>> $layouts
      */
     public function __construct(array $layouts = [])

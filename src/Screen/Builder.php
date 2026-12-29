@@ -47,8 +47,6 @@ class Builder
     private $form = '';
 
     /**
-     * Builder constructor.
-     *
      * @param iterable<Fieldable> $fields
      */
     public function __construct(iterable $fields, ?Repository $data = null)
@@ -84,7 +82,7 @@ class Builder
      */
     public function generateForm(): string
     {
-        collect($this->fields)->each(function (Fieldable $field) {
+        collect($this->fields)->each(function (Fieldable $field): void {
             $this->form .= is_subclass_of($field, Groupable::class)
                 ? $this->renderGroup($field)
                 : $this->render($field);

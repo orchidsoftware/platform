@@ -8,8 +8,6 @@ use Illuminate\Support\Arr;
 use Orchid\Screen\Field;
 
 /**
- * Class BlockEditor.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
@@ -101,12 +99,9 @@ class BlockEditor extends Field
         'tabindex',
     ];
 
-    /**
-     * BlockEditor constructor.
-     */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this->set('toolbarButtons', $this->prepareToolbarButtons());
             $this->set('encodedValue', $this->prepareValue());
         });
@@ -175,8 +170,8 @@ class BlockEditor extends Field
         // @phpstan-ignore return.type (values() reindexes)
         return collect($this->get('toolbar'))
             ->unique()
-            ->filter(fn ($type) => is_string($type) && array_key_exists($type, $buttons))
-            ->map(fn (string $type) => [
+            ->filter(fn ($type): bool => is_string($type) && array_key_exists($type, $buttons))
+            ->map(fn (string $type): array => [
                 'type'  => $type,
                 'title' => $buttons[$type],
             ])

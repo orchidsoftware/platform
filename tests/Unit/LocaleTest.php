@@ -20,7 +20,7 @@ class LocaleTest extends TestUnitCase
     public function testTranslationsJsonValidation(): void
     {
         $this->getTranslationFiles()
-            ->each(function (string $file) {
+            ->each(function (string $file): void {
                 $content = File::get($file);
 
                 $this->assertJson($content);
@@ -30,7 +30,7 @@ class LocaleTest extends TestUnitCase
     public function testUsageAllTranslateString(): void
     {
         $this->getTranslationFiles()
-            ->map(function (string $file) {
+            ->map(function (string $file): array {
                 $content = File::get($file);
 
                 $this->assertJson($content, "$file is not valid JSON");
@@ -39,7 +39,7 @@ class LocaleTest extends TestUnitCase
             })
             ->flatten()
             ->unique()
-            ->each(function (string $translate) {
+            ->each(function (string $translate): void {
                 $this->assertTrue(
                     $this->checkUsageTranslateStringInProject($translate),
                     "The string '$translate' is not used in the project!"

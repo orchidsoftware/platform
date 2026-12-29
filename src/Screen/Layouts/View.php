@@ -8,14 +8,9 @@ use Illuminate\Contracts\Support\Arrayable;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class View.
- */
 abstract class View extends Layout
 {
     /**
-     * View constructor.
-     *
      * @param view-string                                   $template
      * @param Arrayable<string, mixed>|array<string, mixed> $data
      */
@@ -32,7 +27,7 @@ abstract class View extends Layout
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $defaults = $this->data instanceof Arrayable ? $this->data->toArray() : $this->data;

@@ -118,7 +118,7 @@ class RepeaterTest extends TestFieldsUnitCase
     public function testClosureValueAndEmptySubmissionNormalizeToRows(): void
     {
         $field = Repeater::make('members')->fields([Input::make('name')])
-            ->value(fn () => [5 => ['name' => 'Deferred']]);
+            ->value(fn (): array => [5 => ['name' => 'Deferred']]);
         $html = $field->render()->render();
 
         $this->assertStringContainsString('name="members[0][name]"', $html);
@@ -234,15 +234,15 @@ class RepeaterTest extends TestFieldsUnitCase
 
     public function testInvalidTextChildValuesRedisplayAfterRealValidationFailure(): void
     {
-        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () {
-            Route::post('/repeater-text-fields', function (Request $request) {
+        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function (): void {
+            Route::post('/repeater-text-fields', function (Request $request): void {
                 $request->validate([
                     'members.*.name' => ['string'],
                     'members.*.bio'  => ['string'],
                     'members.*.body' => ['string'],
                 ]);
             });
-            Route::get('/repeater-text-fields', fn () => (new Builder([
+            Route::get('/repeater-text-fields', fn (): string => (new Builder([
                 Repeater::make('members')->fields([
                     Input::make('name')->value('Stored name'),
                     TextArea::make('bio')->value('Stored bio'),
@@ -266,8 +266,8 @@ class RepeaterTest extends TestFieldsUnitCase
 
     private function registerValidationRoutes(): void
     {
-        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function () {
-            Route::post('/repeater', function (Request $request) {
+        Route::middleware(['web', ConvertEmptyStringsToNull::class])->group(function (): void {
+            Route::post('/repeater', function (Request $request): void {
                 $request->validate([
                     'team.members'                => ['nullable', 'array'],
                     'team.members.*'              => ['array'],
@@ -275,7 +275,7 @@ class RepeaterTest extends TestFieldsUnitCase
                     'required'                    => ['required'],
                 ]);
             });
-            Route::get('/repeater', fn () => (new Builder([
+            Route::get('/repeater', fn (): string => (new Builder([
                 Repeater::make('team.members')->fields([Input::make('profile.name')->value('Default')]),
             ], new Repository(['team' => ['members' => [['profile' => ['name' => 'Stored']]]]])))->generateForm());
         });

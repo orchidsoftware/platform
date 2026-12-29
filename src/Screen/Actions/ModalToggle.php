@@ -7,8 +7,6 @@ namespace Orchid\Screen\Actions;
 use Illuminate\Support\Arr;
 
 /**
- * Class ModalToggle.
- *
  * @method ModalToggle name(string $name = null)
  * @method ModalToggle icon(string $icon = null)
  * @method ModalToggle class(string $classes = null)
@@ -56,7 +54,7 @@ class ModalToggle extends Button
     {
         $this->set('modal', $name);
 
-        if (! empty($options)) {
+        if ($options !== []) {
             $this->asyncParameters($options);
         }
 

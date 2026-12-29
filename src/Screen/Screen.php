@@ -24,8 +24,6 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
 /**
- * Class Screen.
- *
  * This is the main class for creating screens in the Orchid. A screen is a web page
  * that displays content and allows for user interaction.
  */
@@ -84,7 +82,7 @@ abstract class Screen extends Controller
      */
     public function permission(): ?iterable
     {
-        return isset($this->permission)
+        return property_exists($this, 'permission') && $this->permission !== null
             ? Arr::wrap($this->permission)
             : null;
     }
@@ -324,7 +322,7 @@ abstract class Screen extends Controller
             return null;
         }
 
-        collect(request()->query())->each(function ($value, string $key) use ($route) {
+        collect(request()->query())->each(function ($value, string $key) use ($route): void {
             $route->setParameter($key, $value);
         });
 
@@ -353,14 +351,14 @@ abstract class Screen extends Controller
             ->getMethods(\ReflectionMethod::IS_PUBLIC);
 
         return collect($class)
-            ->mapWithKeys(fn (\ReflectionMethod $method) => [$method->name => $method])
+            ->mapWithKeys(fn (\ReflectionMethod $method): array => [$method->name => $method])
             ->except(get_class_methods(Screen::class))
             ->except(['query'])
             /*
              * Route filtering requires at least one element to be present.
              * We set __invoke by default, since it must be public.
              */
-            ->whenEmpty(fn () => collect(['__invoke']))
+            ->whenEmpty(fn (): Collection => collect(['__invoke']))
             ->keys();
     }
 
@@ -371,7 +369,7 @@ abstract class Screen extends Controller
     {
         $properties = collect((new \ReflectionClass(static::class))
             ->getProperties(\ReflectionProperty::IS_PUBLIC))
-            ->map(fn (\ReflectionProperty $property) => $property->getName())
+            ->map(fn (\ReflectionProperty $property): string => $property->getName())
             ->toArray();
 
         $currentState = collect(get_object_vars($this))

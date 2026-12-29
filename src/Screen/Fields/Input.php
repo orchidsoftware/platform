@@ -9,8 +9,6 @@ use Orchid\Screen\Concerns\Multipliable;
 use Orchid\Screen\Field;
 
 /**
- * Class Input.
- *
  * @method $this accept($value = true)
  * @method $this accesskey($value = true)
  * @method $this autocomplete($value = true)
@@ -94,12 +92,9 @@ class Input extends Field
         'inputmode',
     ];
 
-    /**
-     * Input constructor.
-     */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $mask = $this->get('mask');
 
             if (is_array($mask)) {
@@ -126,13 +121,13 @@ class Input extends Field
      */
     public function datalist(array $datalist = []): static
     {
-        if (empty($datalist)) {
+        if ($datalist === []) {
             return $this;
         }
 
         $this->set('datalist', $datalist);
 
-        return $this->addBeforeRender(function () {
+        return $this->addBeforeRender(function (): void {
             $this->set('list', 'datalist-'.$this->get('name'));
         });
     }

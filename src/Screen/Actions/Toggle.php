@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Orchid\Screen\Actions;
 
 /**
- * Class Toggle.
- *
  * @method $this name(string $name = null)
  * @method $this title(string $title = null)
  * @method $this placeholder(string $value = null)
@@ -43,7 +41,7 @@ class Toggle extends Button
     {
         parent::__construct();
 
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this->set('placeholder', $this->get('title'));
             $this->set('title', null);
         });

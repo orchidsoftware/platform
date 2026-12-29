@@ -7,9 +7,6 @@ namespace Orchid\Tests\Unit\Screen\Fields;
 use Orchid\Screen\Fields\TextArea;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class TextAreaTest.
- */
 class TextAreaTest extends TestFieldsUnitCase
 {
     public function testInstance(): void
@@ -87,7 +84,7 @@ class TextAreaTest extends TestFieldsUnitCase
 
         $this->app['router']->get('TextAreaTestOldValue', [
             'middleware' => 'web',
-            'uses'       => function () use ($textArea, $oldValue, $oldName) {
+            'uses'       => function () use ($textArea, $oldValue, $oldName): string {
                 request()->merge([
                     $oldName => $oldValue,
                 ])->flash();

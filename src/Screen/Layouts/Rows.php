@@ -11,9 +11,6 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Throwable;
 
-/**
- * Class Rows.
- */
 abstract class Rows extends Layout
 {
     protected $template = 'orchid::layouts.row';

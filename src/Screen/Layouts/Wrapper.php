@@ -9,14 +9,9 @@ use Illuminate\Support\Arr;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Wrapper.
- */
 abstract class Wrapper extends Layout
 {
     /**
-     * Wrapper constructor.
-     *
      * @param view-string                               $template
      * @param array<Layout|string|array<Layout|string>> $layouts
      */
@@ -27,14 +22,14 @@ abstract class Wrapper extends Layout
     }
 
     /**
-     * @return View|void
+     * @return View|null
      */
     public function build(Repository $repository)
     {
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $build = collect($this->layouts)

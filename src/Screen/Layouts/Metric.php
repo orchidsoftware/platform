@@ -8,9 +8,6 @@ use Illuminate\View\View;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Metric.
- */
 class Metric extends Layout
 {
     protected $template = 'orchid::layouts.metric';
@@ -44,7 +41,7 @@ class Metric extends Layout
     {
         $this->query = $repository;
 
-        if (! $this->isSee() || empty($this->labels)) {
+        if (! $this->isSee() || $this->labels === []) {
             return null;
         }
 

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit;
 
+use Illuminate\Process\Factory;
 use Orchid\Support\Formats;
 use Orchid\Support\Init;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class SupportFormatsTest extends TestCase
@@ -44,5 +46,39 @@ class SupportFormatsTest extends TestCase
         $this->assertEquals(128, Init::convertBytesTo(Init::KB, $bytes));
         $this->assertEquals(0, Init::convertBytesTo(Init::MB, $bytes));
         $this->assertEquals(0, Init::convertBytesTo(Init::GB, $bytes));
+    }
+
+    #[DataProvider('uploadLimits')]
+    public function testMaxFileUpload(string $postMaxSize, string $uploadMaxFilesize, int $expected): void
+    {
+        // PHP does not allow changing these directives at runtime.
+        $result = (new Factory)
+            ->newPendingProcess()
+            ->run([
+                PHP_BINARY,
+                '-n',
+                '-d', "post_max_size=$postMaxSize",
+                '-d', "upload_max_filesize=$uploadMaxFilesize",
+                '-r', 'require $argv[1]; echo Orchid\Support\Init::maxFileUpload();',
+                dirname(__DIR__, 2).'/src/Support/Init.php',
+            ])
+            ->throw();
+
+        $this->assertSame((string) $expected, $result->output());
+    }
+
+    /**
+     * @return array<string, array{string, string, int}>
+     */
+    public static function uploadLimits(): array
+    {
+        return [
+            'both limited'                         => ['8M', '2M', 2097152],
+            'unlimited post size'                  => ['0', '2M', 2097152],
+            'unlimited upload size'                => ['8M', '0', 8388608],
+            'both unlimited'                       => ['0', '0', PHP_INT_MAX],
+            'unlimited post size with minus one'   => ['-1', '2M', 2097152],
+            'unlimited upload size with minus one' => ['2M', '-1', 2097152],
+        ];
     }
 }

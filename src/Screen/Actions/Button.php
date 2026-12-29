@@ -9,8 +9,6 @@ use Orchid\Screen\Action;
 use Orchid\Support\Facades\Orchid;
 
 /**
- * Class Button.
- *
  * @method $this name(string $name = null)
  * @method $this modal(string $modalName = null)
  * @method $this icon(string $icon = null)
@@ -64,12 +62,9 @@ class Button extends Action
         'confirm',
     ];
 
-    /**
-     * Button constructor.
-     */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             if ($this->get('action') !== null) {
                 return;
             }
@@ -92,7 +87,7 @@ class Button extends Action
 
             $action = rtrim("{$path}/{$this->get('method')}?{$query}", '/?');
             $this->set('action', $action);
-        })->addBeforeRender(function () {
+        })->addBeforeRender(function (): void {
             $action = $this->get('action');
 
             if ($action !== null) {
@@ -120,7 +115,7 @@ class Button extends Action
     {
         return $this
             ->set('method', $name)
-            ->when(! empty($parameters), fn () => $this->parameters($parameters));
+            ->when($parameters !== [], fn (): static => $this->parameters($parameters));
     }
 
     /**
@@ -150,8 +145,8 @@ class Button extends Action
         }
 
         return collect($parameters)
-            ->filter(fn ($value) => filled($value))
-            ->map(fn ($value) => $this->extractRouteKey($value))
+            ->filter(fn ($value): bool => filled($value))
+            ->map(fn ($value): mixed => $this->extractRouteKey($value))
             ->all();
     }
 

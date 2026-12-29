@@ -11,9 +11,6 @@ use Orchid\Screen\Concerns\HasCommandBar;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Block.
- */
 abstract class Block extends Layout
 {
     use HasCommandBar;
@@ -35,8 +32,6 @@ abstract class Block extends Layout
     protected $commandBar = [];
 
     /**
-     * Layout constructor.
-     *
      * @param array<Layout|string> $layouts
      */
     public function __construct(array $layouts = [])

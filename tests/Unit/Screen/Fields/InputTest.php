@@ -30,7 +30,7 @@ class InputTest extends TestFieldsUnitCase
         $session->flashInput($oldInput);
         request()->setLaravelSession($session);
 
-        $input = Input::make('post.title')->value(fn (array $attributes) => 'Original title');
+        $input = Input::make('post.title')->value(fn (array $attributes): string => 'Original title');
         $document = new \DOMDocument;
         $document->loadHTML($input->render()->render());
 
@@ -160,7 +160,7 @@ class InputTest extends TestFieldsUnitCase
 
     public function testLongNumericValue(): void
     {
-        $session = tap(app()->make(Store::class), function ($session) {
+        $session = tap(app()->make(Store::class), function ($session): void {
             $session->start();
             $session->put('_old_input', [
                 'numeric' => '1234567890123456789012345678901234567890',
@@ -176,7 +176,7 @@ class InputTest extends TestFieldsUnitCase
 
     public function testMediumLongNumericValue(): void
     {
-        $session = tap(app()->make(Store::class), function ($session) {
+        $session = tap(app()->make(Store::class), function ($session): void {
             $session->start();
             $session->put('_old_input', [
                 'numeric' => '66666666666666666666',

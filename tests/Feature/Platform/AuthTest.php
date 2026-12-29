@@ -129,7 +129,7 @@ class AuthTest extends TestFeatureCase
     private function assertLoginDidNotQueryUsers(): void
     {
         $queriesUsers = collect(DB::getQueryLog())
-            ->contains(static fn (array $query) => preg_match('/\bfrom\s+["`]?users["`]?/i', $query['query']) === 1);
+            ->contains(static fn (array $query): bool => preg_match('/\bfrom\s+["`]?users["`]?/i', $query['query']) === 1);
 
         $this->assertFalse($queriesUsers, 'Guest login unexpectedly queried the users table.');
     }

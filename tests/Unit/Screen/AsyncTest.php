@@ -30,8 +30,8 @@ class AsyncTest extends TestUnitCase
             new DependentSumListener('tab-1'),
             new DependentSumListener('tab-2'),
         ])
-            ->map(fn (Listener $listener) => $listener->getSlug())
-            ->each(function (string $slug) use ($screen) {
+            ->map(fn (Listener $listener): string => $listener->getSlug())
+            ->each(function (string $slug) use ($screen): void {
                 $response = $screen->asyncBuild('asyncStub', $slug);
 
                 $this->assertStringContainsString($slug, $response->content());

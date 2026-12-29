@@ -23,9 +23,6 @@ class Browsing extends Layout
         'width'          => '100%',
     ];
 
-    /**
-     * Browsing constructor.
-     */
     public function __construct(string $src)
     {
         $this->src($src);
@@ -39,7 +36,7 @@ class Browsing extends Layout
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         return view($this->template, [

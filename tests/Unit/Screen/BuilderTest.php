@@ -10,9 +10,6 @@ use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Repository;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class BuilderTest.
- */
 class BuilderTest extends TestUnitCase
 {
     /**

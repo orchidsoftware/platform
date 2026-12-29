@@ -8,8 +8,6 @@ use Illuminate\Support\Carbon;
 use Orchid\Screen\Field;
 
 /**
- * Class DateRange.
- *
  * @method $this form($value = true)
  * @method $this name(string $value = null)
  * @method $this value($value = true)
@@ -68,7 +66,7 @@ class DateRange extends Field
      */
     public function serverFormat(?string $format = null): self
     {
-        return $this->addBeforeRender(function () use ($format) {
+        return $this->addBeforeRender(function () use ($format): void {
             $values = $this->get('value');
 
             if ($values === null || (is_array($values) && count($values) === 0)) {

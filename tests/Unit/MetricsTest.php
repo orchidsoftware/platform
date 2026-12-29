@@ -31,7 +31,7 @@ class MetricsTest extends TestUnitCase
             'datasets' => [['values' => [8, 5]]],
         ], $group->toChart());
 
-        $namedLabel = $group->toChart(static fn (bool $title) => $title ? 'Enabled' : 'Disabled');
+        $namedLabel = $group->toChart(static fn (bool $title): string => $title ? 'Enabled' : 'Disabled');
 
         $this->assertSame([
             'labels'   => ['Disabled', 'Enabled'],
@@ -47,7 +47,7 @@ class MetricsTest extends TestUnitCase
             ['label' => 'Wednesday', 'value' => 6],
         ]);
 
-        $chart = $days->withoutZeroValues()->toChart('Visits', fn ($label, $index) => "{$index}. {$label}");
+        $chart = $days->withoutZeroValues()->toChart('Visits', fn ($label, $index): string => "{$index}. {$label}");
 
         $this->assertSame(['0. Tuesday', '1. Wednesday'], $chart['labels']);
         $this->assertSame([4, 6], $chart['datasets'][0]['values']);
@@ -244,7 +244,7 @@ class MetricsTest extends TestUnitCase
             'Friday',
             'Saturday',
             'Sunday',
-        ])->each(function (string $value) use ($chart) {
+        ])->each(function (string $value) use ($chart): void {
             $this->assertContains($value, $chart['labels']);
         });
 
@@ -262,7 +262,7 @@ class MetricsTest extends TestUnitCase
             'Пятница',
             'Суббота',
             'Воскресенье',
-        ])->each(function (string $value) use ($chart) {
+        ])->each(function (string $value) use ($chart): void {
             $this->assertContains($value, $chart['labels']);
         });
     }

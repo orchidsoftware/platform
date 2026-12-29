@@ -15,8 +15,6 @@ abstract class Content extends Layout implements \Stringable
     protected $query;
 
     /**
-     * Card constructor.
-     *
      * @param mixed $target
      */
     public function __construct(

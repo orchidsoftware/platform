@@ -10,9 +10,6 @@ use Orchid\Screen\Exceptions\FieldRequiredAttributeException;
 use Orchid\Screen\Field;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class BaseFieldTest.
- */
 class BaseFieldTest extends TestFieldsUnitCase
 {
     /**

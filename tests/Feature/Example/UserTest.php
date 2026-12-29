@@ -6,6 +6,7 @@ namespace Orchid\Tests\Feature\Example;
 
 use App\Orchid\Screens\User\UserProfileScreen;
 use Illuminate\Http\Request;
+use Orchid\Platform\Models\User;
 use Orchid\Tests\TestFeatureCase;
 
 class UserTest extends TestFeatureCase
@@ -17,7 +18,7 @@ class UserTest extends TestFeatureCase
             'user' => ['name' => 'Submitted', 'email' => $user->email],
         ]);
         $request->attributes->set('user', ['name' => 'Attribute', 'email' => 'other@example.com']);
-        $request->setUserResolver(static fn () => $user);
+        $request->setUserResolver(static fn (): User => $user);
 
         (new UserProfileScreen)->save($request);
 

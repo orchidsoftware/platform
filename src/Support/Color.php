@@ -65,7 +65,7 @@ enum Color
     public static function __callStatic($name, $arguments): self
     {
         return collect(Color::cases())
-            ->filter(fn (Color $color) => $color->name === $name)
+            ->filter(fn (Color $color): bool => $color->name === $name)
             ->first() ?? Color::BASIC;
     }
 }

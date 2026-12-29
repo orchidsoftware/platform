@@ -42,7 +42,7 @@ trait ManagesScreens
         $this->currentScreen = $screen;
         $this->partialRequest = $partialRequest;
 
-        App::singleton($screen::class, static fn () => $screen);
+        App::singleton($screen::class, static fn (): Screen => $screen);
         App::rebinding($screen::class, static fn () => app($screen::class));
 
         return $this;

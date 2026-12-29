@@ -34,7 +34,7 @@ class ExemplarServiceProvider extends ServiceProvider
         AliasLoader::getInstance()->alias('Alert', Alert::class);
 
         // @phpstan-ignore argument.type (The fixture factories follow the model naming convention.)
-        Factory::guessFactoryNamesUsing(fn (string $model) => 'Orchid\\Platform\\Database\\Factories\\'.class_basename($model).'Factory');
+        Factory::guessFactoryNamesUsing(fn (string $model): string => 'Orchid\\Platform\\Database\\Factories\\'.class_basename($model).'Factory');
     }
 
     /**
@@ -52,7 +52,7 @@ class ExemplarServiceProvider extends ServiceProvider
             ->prefix(Orchid::prefix('/'))
             ->middleware(config('orchid.middleware.private'))
             ->as('test.')
-            ->group(function ($route) {
+            ->group(function ($route): void {
                 $route->screen('modal-validation', ModalValidationScreen::class)->name('modal-validation');
                 $route->screen('modal-open', ModelAutoOpenScreen::class)->name('modal-open');
                 $route->screen('dependent-listener-nested-targets', NestedTargetsDependentSumListenerScreen::class)->name('dependent-listener-nested-targets');

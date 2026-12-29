@@ -10,9 +10,6 @@ use Orchid\Screen\Screen;
 use Orchid\Support\Facades\Orchid;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class ButtonTest.
- */
 class ButtonTest extends TestFieldsUnitCase
 {
     public function testButtonInstance(): void
@@ -153,7 +150,7 @@ class ButtonTest extends TestFieldsUnitCase
     {
         $button = Button::make('About')
             ->method('test')
-            ->when(true, function (Button $button) {
+            ->when(true, function (Button $button): void {
                 $button->disabled(true);
             });
 
@@ -163,7 +160,7 @@ class ButtonTest extends TestFieldsUnitCase
 
         $button = Button::make('About')
             ->method('test')
-            ->when(false, function (Button $button) {
+            ->when(false, function (Button $button): void {
                 $button->disabled(true);
             });
 

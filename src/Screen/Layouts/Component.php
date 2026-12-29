@@ -9,9 +9,6 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Orchid\Support\Blade;
 
-/**
- * Class Component.
- */
 abstract class Component extends Layout
 {
     /**
@@ -21,9 +18,6 @@ abstract class Component extends Layout
      */
     private array $data = [];
 
-    /**
-     * Component constructor.
-     */
     public function __construct(private readonly string $component) {}
 
     /**
@@ -36,7 +30,7 @@ abstract class Component extends Layout
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $data = array_merge($repository->toArray(), $this->data);

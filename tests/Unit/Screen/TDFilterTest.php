@@ -173,7 +173,7 @@ class TDFilterTest extends TestUnitCase
 
         $view = TD::make('number', 'Order number')
             ->filter()
-            ->filterValue(fn () => $this->fail('The formatter was called for an empty filter.'))
+            ->filterValue(fn (): never => $this->fail('The formatter was called for an empty filter.'))
             ->buildTh();
 
         $this->assertStringContainsString('Order number', $view);

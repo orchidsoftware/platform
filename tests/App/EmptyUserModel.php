@@ -10,9 +10,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
-/**
- * Class EmptyUserModel.
- */
 class EmptyUserModel extends Model
 {
     /**
@@ -58,7 +55,7 @@ class EmptyUserModel extends Model
      */
     protected function full(): Attribute
     {
-        return Attribute::make(get: function () {
+        return Attribute::make(get: function (): string {
             return $this->attributes['name'].' ('.$this->attributes['email'].')';
         });
     }

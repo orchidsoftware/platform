@@ -8,8 +8,6 @@ use Closure;
 use Orchid\Screen\Field;
 
 /**
- * Class Matrix.
- *
  * @method $this columns(array<array-key, string> $columns)
  * @method $this keyValue(bool $keyValue)
  * @method $this title(string $value = null)
@@ -43,13 +41,10 @@ class Matrix extends Field
         ],
     ];
 
-    /**
-     * Matrix constructor.
-     */
     public function __construct()
     {
         $this
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 $value = collect($this->get('value', []))
                     ->sortKeys()
                     ->toArray();
@@ -59,7 +54,7 @@ class Matrix extends Field
                     empty($value) ? 0 : array_key_last($value)
                 );
             })
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 $fields = $this->get('fields');
 
                 foreach ($this->get('columns') as $key => $column) {
@@ -70,7 +65,7 @@ class Matrix extends Field
 
                 $this->set('fields', $fields);
             })
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 $idPrefix = $this->getIdPrefix();
 
                 $this->set('idPrefix', $idPrefix);

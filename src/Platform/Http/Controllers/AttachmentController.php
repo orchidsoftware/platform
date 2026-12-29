@@ -15,9 +15,6 @@ use Orchid\Platform\Events\UploadedFileEvent;
 use Orchid\Support\Facades\Orchid;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Class AttachmentController.
- */
 class AttachmentController extends Controller
 {
     /**
@@ -25,9 +22,6 @@ class AttachmentController extends Controller
      */
     protected $attachment;
 
-    /**
-     * AttachmentController constructor.
-     */
     public function __construct()
     {
         $this->checkPermission('orchid.attachment');
@@ -41,7 +35,7 @@ class AttachmentController extends Controller
     {
         $attachment = collect($request->allFiles())
             ->flatten()
-            ->map(fn (UploadedFile $file) => $this->createModel($file, $request));
+            ->map(fn (UploadedFile $file): mixed => $this->createModel($file, $request));
 
         $response = $attachment->count() > 1 ? $attachment : $attachment->first();
 
@@ -54,7 +48,7 @@ class AttachmentController extends Controller
     public function sort(Request $request): void
     {
         $request->collect('files')
-            ->each(function ($sort, $id) {
+            ->each(function ($sort, $id): void {
                 $attachment = $this->attachment->find($id);
                 $attachment->sort = $sort;
                 $attachment->save();

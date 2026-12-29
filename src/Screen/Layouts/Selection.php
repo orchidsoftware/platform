@@ -40,7 +40,7 @@ abstract class Selection extends Layout implements IteratorAggregate
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $filters = collect($this)
@@ -49,7 +49,7 @@ abstract class Selection extends Layout implements IteratorAggregate
             ->filter->isDisplay();
 
         if ($filters->isEmpty()) {
-            return;
+            return null;
         }
 
         return view($this->template, [

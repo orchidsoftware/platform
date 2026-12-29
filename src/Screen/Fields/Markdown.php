@@ -8,8 +8,6 @@ use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
- * Class Markdown.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
@@ -135,12 +133,9 @@ class Markdown extends Field
         'tabindex',
     ];
 
-    /**
-     * Markdown constructor.
-     */
     public function __construct()
     {
-        $this->addBeforeRender(function () {
+        $this->addBeforeRender(function (): void {
             $this->set('toolbarGroups', $this->prepareToolbarGroups());
         });
     }
@@ -173,7 +168,7 @@ class Markdown extends Field
         $toolbar = collect($this->get('toolbar'));
 
         /** @var Collection<array-key, array<string>|string> $groups */
-        $groups = $toolbar->contains(fn ($buttons) => is_array($buttons))
+        $groups = $toolbar->contains(fn ($buttons): bool => is_array($buttons))
             ? $toolbar
             : collect([$toolbar->all()]);
 

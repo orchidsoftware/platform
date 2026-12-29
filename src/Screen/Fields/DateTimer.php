@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Orchid\Screen\Fields;
 
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
- * Class DateTimer.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
@@ -147,7 +146,7 @@ class DateTimer extends Field
      */
     public function serverFormat(?string $format = null): static
     {
-        return $this->addBeforeRender(function () use ($format) {
+        return $this->addBeforeRender(function () use ($format): void {
             $value = $this->get('value');
 
             if ($value === null) {
@@ -344,7 +343,7 @@ class DateTimer extends Field
     public function multiple(): static
     {
         $this->set('data-datetime-mode', 'multiple')
-            ->addBeforeRender(function () {
+            ->addBeforeRender(function (): void {
                 $this->set('data-datetime-default-date', json_encode($this->attributes['value']));
                 $this->attributes['value'] = null;
             });
@@ -363,9 +362,9 @@ class DateTimer extends Field
     public function withQuickDates(array $presets): static
     {
         $formattedPresets = collect($presets)
-            ->map(fn ($value) => collect($value))
+            ->map(fn ($value): Collection => collect($value))
             ->map
-            ->map(fn ($value) => Carbon::parse($value)
+            ->map(fn ($value): string => Carbon::parse($value)
                 ->format($this->attributes['data-datetime-date-format']))
             ->all();
 

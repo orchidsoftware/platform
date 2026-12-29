@@ -22,7 +22,7 @@ trait StatusAccess
             fn ($group) => collect($group)
                 ->sortBy('description')
                 ->map(
-                    fn ($item) => [
+                    fn ($item): array => [
                         ...$item,
                         'active' => $this->isActive($item['slug'], $permissions),
                     ]

@@ -23,9 +23,6 @@ use Orchid\Screen\Repository;
 use Orchid\Support\Facades\Orchid as OrchidFacade;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class PermissionTest.
- */
 class PermissionTest extends TestUnitCase
 {
     public function testSubclassPrivateHelpersDoNotChangePermissionNormalization(): void
@@ -609,9 +606,9 @@ class PermissionTest extends TestUnitCase
         $this->assertFalse($user->hasAccess('previous.access'));
         $this->assertTrue($user->hasAccess('new.access'));
 
-        Event::assertDispatched(RemoveRoleEvent::class, fn ($event) => $event->user === $user
+        Event::assertDispatched(RemoveRoleEvent::class, fn ($event): bool => $event->user === $user
             && $event->roles->all() === [$previous->id]);
-        Event::assertDispatched(AddRoleEvent::class, fn ($event) => $event->user === $user
+        Event::assertDispatched(AddRoleEvent::class, fn ($event): bool => $event->user === $user
             && $event->roles->all() === [$added->id]);
 
         $user->replaceRoles($roles);
@@ -646,7 +643,7 @@ class PermissionTest extends TestUnitCase
         $this->assertFalse($user->hasAccess('new.access'));
 
         $events = [];
-        Event::listen([RemoveRoleEvent::class, AddRoleEvent::class], function ($event) use ($user, &$events) {
+        Event::listen([RemoveRoleEvent::class, AddRoleEvent::class], function ($event) use ($user, &$events): void {
             $this->assertSame($user, $event->user);
             $this->assertFalse($event->user->hasAccess('previous.access'));
             $this->assertTrue($event->user->hasAccess('new.access'));
@@ -666,7 +663,7 @@ class PermissionTest extends TestUnitCase
         $this->assertFalse($user->hasAccess('role.access'));
 
         $grants = [];
-        Event::listen([AddRoleEvent::class, RemoveRoleEvent::class], function ($event) use (&$grants) {
+        Event::listen([AddRoleEvent::class, RemoveRoleEvent::class], function ($event) use (&$grants): void {
             $grants[] = $event->user->hasAccess('role.access');
         });
 
@@ -982,9 +979,7 @@ class PermissionTest extends TestUnitCase
         $expectedPermissions = OrchidFacade::permissionGroups()
             ->map
             ->map(function ($permission) {
-                $permission['active'] = in_array($permission['slug'], [
-                    'orchid.attachment',
-                ]);
+                $permission['active'] = $permission['slug'] === 'orchid.attachment';
 
                 return $permission;
             });

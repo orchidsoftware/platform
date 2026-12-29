@@ -28,7 +28,7 @@ class GroupCollection extends Collection
         return [
             'labels'   => $groups->pluck('label')->map($closure)->all(),
             'datasets' => [[
-                'values' => $groups->pluck('value')->map(fn ($value) => (int) $value)->all(),
+                'values' => $groups->pluck('value')->map(fn ($value): int => (int) $value)->all(),
             ]],
         ];
     }

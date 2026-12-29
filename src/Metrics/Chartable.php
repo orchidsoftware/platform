@@ -85,7 +85,7 @@ trait Chartable
 
         $days = $startDate->startOfDay()->daysUntil($stopDate->startOfDay());
 
-        return TimeCollection::make($days->map(function (Carbon $day) use ($values) {
+        return TimeCollection::make($days->map(function (Carbon $day) use ($values): array {
             $label = $day->toDateString();
 
             return [

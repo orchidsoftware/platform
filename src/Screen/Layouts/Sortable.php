@@ -52,7 +52,7 @@ abstract class Sortable extends Layout
             return null;
         }
 
-        $columns = collect($this->columns())->filter(static fn (Sight $sight) => $sight->isSee());
+        $columns = collect($this->columns())->filter(static fn (Sight $sight): bool => $sight->isSee());
 
         $rows = collect()->merge($repository->getContent($this->target));
 
