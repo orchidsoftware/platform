@@ -204,7 +204,7 @@ JS);
             $browser->press('Submit')->waitForText('locked_uploads');
             $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
             $this->assertSame([['files' => ['51']]], $payload['locked_uploads']);
-            $this->assertFalse(is_array($payload['external_uploads'] ?? null));
+            $this->assertIsNotArray($payload['external_uploads'] ?? null);
         });
     }
 

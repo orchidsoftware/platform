@@ -134,7 +134,7 @@ class BlockEditorTest extends TestFieldsUnitCase
                 ->assertSessionHasErrors('required');
 
             $this->assertNull(session()->getOldInput('body'));
-            $this->assertTrue(array_key_exists('body', session()->getOldInput()));
+            $this->assertArrayHasKey('body', session()->getOldInput());
             $this->assertDocument('{"blocks":[]}');
         }
     }
