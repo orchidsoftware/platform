@@ -14,16 +14,11 @@ abstract class TestFeatureCase extends TestCase
 {
     use Environment;
 
-    /**
-     * @var User
-     */
-    private $user;
+    private ?User $user = null;
 
     protected function createAdminUser(): User
     {
-        if ($this->user === null) {
-            $this->user = User::factory()->create();
-        }
+        $this->user ??= User::factory()->create();
 
         return $this->user;
     }

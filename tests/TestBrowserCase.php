@@ -16,15 +16,9 @@ abstract class TestBrowserCase extends TestCase
 {
     use WithWorkbench;
 
-    /**
-     * @var User
-     */
-    private $user;
+    private ?User $user = null;
 
-    /**
-     * @var Generator
-     */
-    private $faker;
+    private ?Generator $faker = null;
 
     /**
      * Define environment setup.
@@ -57,18 +51,14 @@ abstract class TestBrowserCase extends TestCase
      */
     protected function createAdminUser(array $attributes = []): User
     {
-        if ($this->user === null) {
-            $this->user = User::factory()->create($attributes);
-        }
+        $this->user ??= User::factory()->create($attributes);
 
         return $this->user;
     }
 
     protected function faker(): Generator
     {
-        if ($this->faker === null) {
-            $this->faker = Faker::create();
-        }
+        $this->faker ??= Faker::create();
 
         return $this->faker;
     }
