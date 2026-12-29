@@ -303,6 +303,6 @@ class AttachmentTest extends TestUnitCase
         $attachment = new File($file, $this->disk);
         $upload = $attachment->load();
 
-        $this->assertTrue($upload->download() instanceof StreamedResponse);
+        $this->assertInstanceOf(StreamedResponse::class, $upload->download());
     }
 }
