@@ -73,11 +73,12 @@ class SupportFormatsTest extends TestCase
     public static function uploadLimits(): array
     {
         return [
-            'both limited'             => ['8M', '2M', 2097152],
-            'unlimited post size'      => ['0', '2M', 2097152],
-            'unlimited upload size'    => ['8M', '0', 8388608],
-            'both unlimited'           => ['0', '0', PHP_INT_MAX],
-            'unlimited with minus one' => ['-1', '2M', 2097152],
+            'both limited'                         => ['8M', '2M', 2097152],
+            'unlimited post size'                  => ['0', '2M', 2097152],
+            'unlimited upload size'                => ['8M', '0', 8388608],
+            'both unlimited'                       => ['0', '0', PHP_INT_MAX],
+            'unlimited post size with minus one'   => ['-1', '2M', 2097152],
+            'unlimited upload size with minus one' => ['2M', '-1', 2097152],
         ];
     }
 }
