@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Range
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)

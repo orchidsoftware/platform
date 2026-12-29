@@ -7,9 +7,6 @@ namespace Orchid\Screen;
 use Countable;
 use Illuminate\Support\Arr;
 
-/**
- * Class Repository.
- */
 class Repository extends \Illuminate\Config\Repository implements Countable
 {
     /**

@@ -13,8 +13,6 @@ use Orchid\Support\Facades\Orchid;
 use Orchid\Support\Init;
 
 /**
- * Class Attach.
- *
  * @method $this accept(string $value)
  * @method $this required($value = true)
  * @method $this multiple($value = true)
@@ -68,8 +66,6 @@ class Attach extends Field
     ];
 
     /**
-     * Attach constructor.
-     *
      * Set up initial configuration, ensuring file size limits,
      * loading attachment relations, and filtering by group.
      */

@@ -64,8 +64,6 @@ class File
     protected int $sort = 0;
 
     /**
-     * Class constructor
-     *
      * @param UploadedFile $file  - the uploaded file object to store
      * @param string       $disk  - the storage disk (defaults to the configured disk or 'public')
      * @param string       $group - the group to associate the file with

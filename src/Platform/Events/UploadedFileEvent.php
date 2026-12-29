@@ -14,8 +14,5 @@ class UploadedFileEvent
 {
     use SerializesModels;
 
-    /**
-     * UploadedFileEvent constructor.
-     */
     public function __construct(public Attachment $attachment) {}
 }

@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Password.
- *
  * @method $this accept($value = true)
  * @method $this accesskey($value = true)
  * @method $this autocomplete($value = true)

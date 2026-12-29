@@ -9,9 +9,6 @@ use Orchid\Screen\Layouts\Modal;
 use Orchid\Tests\App\Screens\ModalScreen;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class ModalTest.
- */
 class ModalTest extends TestUnitCase
 {
     /**

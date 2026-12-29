@@ -12,9 +12,6 @@ use Orchid\Screen\Repository;
 use Orchid\Screen\Screen;
 use Orchid\Support\Facades\Orchid;
 
-/**
- * Class Modal.
- */
 class Modal extends Layout
 {
     use HasCommandBar;
@@ -76,8 +73,6 @@ class Modal extends Layout
     protected $template = 'orchid::layouts.modal';
 
     /**
-     * Modal constructor.
-     *
      * @param array<Layout|string|array<Layout|string>> $layouts
      */
     public function __construct(string $key, array $layouts = [])

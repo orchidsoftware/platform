@@ -14,9 +14,6 @@ use Orchid\Tests\App\EmptyUserModel;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\TestWith;
 
-/**
- * Class DashboardTest.
- */
 class DashboardTest extends TestUnitCase
 {
     public function testIsVersion(): void

@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Switcher.
- *
  * @method $this accesskey($value = true)
  * @method $this autocomplete($value = true)
  * @method $this autofocus($value = true)

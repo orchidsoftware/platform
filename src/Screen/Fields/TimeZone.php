@@ -10,8 +10,6 @@ use Orchid\Screen\Concerns\Multipliable;
 use Orchid\Screen\Field;
 
 /**
- * Class TimeZone.
- *
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
  * @method $this form($value = true)
@@ -57,9 +55,6 @@ class TimeZone extends Field
         'tabindex',
     ];
 
-    /**
-     * TimeZone constructor.
-     */
     public function __construct()
     {
         $this->listIdentifiers();

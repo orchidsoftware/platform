@@ -50,9 +50,6 @@ abstract class Cell
      */
     protected $popover;
 
-    /**
-     * Cell constructor.
-     */
     public function __construct(string $name)
     {
         $this->name = $name;

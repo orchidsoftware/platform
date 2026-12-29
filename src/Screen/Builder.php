@@ -47,8 +47,6 @@ class Builder
     private $form = '';
 
     /**
-     * Builder constructor.
-     *
      * @param iterable<Fieldable> $fields
      */
     public function __construct(iterable $fields, ?Repository $data = null)

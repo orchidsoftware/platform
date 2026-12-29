@@ -14,9 +14,6 @@ use Orchid\Tests\App\EmptyUserModel;
 use Orchid\Tests\App\Enums\RoleNames;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class SelectTest.
- */
 class SelectTest extends TestFieldsUnitCase
 {
     /**

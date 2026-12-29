@@ -23,9 +23,6 @@ use Orchid\Screen\Repository;
 use Orchid\Support\Facades\Orchid as OrchidFacade;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class PermissionTest.
- */
 class PermissionTest extends TestUnitCase
 {
     public function testSubclassPrivateHelpersDoNotChangePermissionNormalization(): void

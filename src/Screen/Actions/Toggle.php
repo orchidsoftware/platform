@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Orchid\Screen\Actions;
 
 /**
- * Class Toggle.
- *
  * @method $this name(string $name = null)
  * @method $this title(string $title = null)
  * @method $this placeholder(string $value = null)

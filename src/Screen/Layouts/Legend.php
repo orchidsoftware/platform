@@ -9,9 +9,6 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Orchid\Screen\Sight;
 
-/**
- * Class Legend.
- */
 abstract class Legend extends Layout
 {
     protected $template = 'orchid::layouts.legend';

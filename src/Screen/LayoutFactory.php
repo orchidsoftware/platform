@@ -28,9 +28,6 @@ use Orchid\Screen\Layouts\Tabs;
 use Orchid\Screen\Layouts\View;
 use Orchid\Screen\Layouts\Wrapper;
 
-/**
- * Class LayoutFactory.
- */
 class LayoutFactory
 {
     use Macroable;

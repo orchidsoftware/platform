@@ -24,8 +24,6 @@ use Psr\Container\NotFoundExceptionInterface;
 use Throwable;
 
 /**
- * Class Field.
- *
  * @method static accesskey($value = true)
  * @method static class($value = true)
  * @method static dir($value = true)

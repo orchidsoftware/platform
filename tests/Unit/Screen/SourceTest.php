@@ -9,9 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Orchid\Screen\AsSource;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class SourceTest.
- */
 class SourceTest extends TestUnitCase
 {
     private SourceModel $model;

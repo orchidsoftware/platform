@@ -7,9 +7,6 @@ namespace Orchid\Tests\Unit\Screen\Fields;
 use Orchid\Screen\Actions\Link;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class LinkTest.
- */
 class LinkTest extends TestFieldsUnitCase
 {
     public function testLinkInstance(): void

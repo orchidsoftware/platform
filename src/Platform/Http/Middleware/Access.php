@@ -17,9 +17,6 @@ use Illuminate\Support\Facades\Route;
 use Orchid\Access\Impersonation;
 use Orchid\Screen\Screen;
 
-/**
- * Class Access.
- */
 class Access
 {
     /**
@@ -27,9 +24,6 @@ class Access
      */
     protected $guard;
 
-    /**
-     * AccessMiddleware constructor.
-     */
     public function __construct(Auth $auth)
     {
         $auth->shouldUse(config('orchid.guard'));

@@ -7,9 +7,6 @@ namespace Orchid\Tests\Unit\Screen\Fields;
 use Orchid\Screen\Fields\TextArea;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class TextAreaTest.
- */
 class TextAreaTest extends TestFieldsUnitCase
 {
     public function testInstance(): void

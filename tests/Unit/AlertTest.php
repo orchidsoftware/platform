@@ -10,9 +10,6 @@ use Orchid\Support\Facades\Toast;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * Class AlertTest.
- */
 class AlertTest extends TestUnitCase
 {
     public function testHtmlSanitize(): void

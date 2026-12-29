@@ -10,9 +10,6 @@ use Orchid\Screen\Concerns\HasCommandBar;
 use Orchid\Screen\Repository;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class CommanderTest.
- */
 class CommanderTest extends TestUnitCase
 {
     public function testCountCommandItems(): void

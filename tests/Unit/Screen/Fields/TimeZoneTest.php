@@ -8,9 +8,6 @@ use DateTimeZone;
 use Orchid\Screen\Fields\TimeZone;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class TimeZoneTest.
- */
 class TimeZoneTest extends TestFieldsUnitCase
 {
     public function testInstance(): void

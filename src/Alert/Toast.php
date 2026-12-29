@@ -6,9 +6,6 @@ namespace Orchid\Alert;
 
 use Illuminate\Session\Store;
 
-/**
- * Class Toast
- */
 class Toast extends Alert
 {
     /**

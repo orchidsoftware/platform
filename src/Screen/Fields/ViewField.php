@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class ViewField.
- *
  * @method $this name(string $value = null)
  * @method $this help(string $value = null)
  */

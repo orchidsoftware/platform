@@ -23,9 +23,6 @@ class Browsing extends Layout
         'width'          => '100%',
     ];
 
-    /**
-     * Browsing constructor.
-     */
     public function __construct(string $src)
     {
         $this->src($src);

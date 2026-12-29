@@ -9,8 +9,6 @@ use Orchid\Screen\Action;
 use Orchid\Support\Facades\Orchid;
 
 /**
- * Class Button.
- *
  * @method $this name(string $name = null)
  * @method $this modal(string $modalName = null)
  * @method $this icon(string $icon = null)
@@ -64,9 +62,6 @@ class Button extends Action
         'confirm',
     ];
 
-    /**
-     * Button constructor.
-     */
     public function __construct()
     {
         $this->addBeforeRender(function (): void {

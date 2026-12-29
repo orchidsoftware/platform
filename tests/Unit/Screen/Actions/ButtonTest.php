@@ -10,9 +10,6 @@ use Orchid\Screen\Screen;
 use Orchid\Support\Facades\Orchid;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class ButtonTest.
- */
 class ButtonTest extends TestFieldsUnitCase
 {
     public function testButtonInstance(): void
