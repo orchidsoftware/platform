@@ -135,7 +135,7 @@ class FieldTest extends TestUnitCase
 
         $fields = $collect->map(fn ($value) => (new Field)->set('value', $value)->generateId()->get('id'))->unique();
 
-        $this->assertEquals($fields->count(), $collect->count());
+        $this->assertCount($fields->count(), $collect);
 
         $expected = (new Field)->set('value', 'test')->generateId()->get('id');
         $actual = (new Field)->set('value', 'test')->generateId()->get('id');
