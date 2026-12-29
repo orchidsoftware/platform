@@ -46,8 +46,8 @@ class UserFactory extends Factory
         ];
 
         return [
-            'name'           => $this->faker->firstName,
-            'email'          => $this->faker->unique()->safeEmail,
+            'name'           => fake()->firstName(),
+            'email'          => fake()->unique()->safeEmail(),
             'password'       => Hash::make('password'),
             'remember_token' => Str::random(10),
             'permissions'    => $roles['admin'],

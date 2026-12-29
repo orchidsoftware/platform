@@ -42,7 +42,7 @@ class RoleFactory extends Factory
             ],
         ];
 
-        $selRole = $this->faker->randomElement($role);
+        $selRole = fake()->randomElement($role);
 
         return [
             'name'        => 'role-'.Str::ulid(),
