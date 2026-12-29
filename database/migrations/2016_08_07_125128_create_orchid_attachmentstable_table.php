@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('attachments', function (Blueprint $table) {
+        Schema::create('attachments', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->string('name');
             $table->string('original_name');
@@ -27,7 +27,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('attachmentable', function (Blueprint $table) {
+        Schema::create('attachmentable', function (Blueprint $table): void {
             $table->string('attachmentable_type');
             $table->string('attachmentable_id');
 

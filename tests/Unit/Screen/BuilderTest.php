@@ -161,7 +161,7 @@ class BuilderTest extends TestUnitCase
     /**
      * @param array<string, mixed> $value
      */
-    private function getBuilder($value = []): Builder
+    private function getBuilder(array $value = []): Builder
     {
         $fields = [Input::make('name')];
         $data = new Repository($value);

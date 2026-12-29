@@ -58,7 +58,7 @@ class Field implements \Stringable, Fieldable, Htmlable
      *
      * @var Closure[]
      */
-    private $beforeRender = [];
+    private array $beforeRender = [];
 
     /**
      * View template show.

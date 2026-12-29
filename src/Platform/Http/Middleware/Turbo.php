@@ -58,11 +58,9 @@ class Turbo
     }
 
     /**
-     * @param Request $request
-     *
      * @return bool
      */
-    private function turboVisit($request)
+    private function turboVisit(Request $request)
     {
         return Str::contains($request->header('Accept', ''), self::TURBO_STREAM_FORMAT);
     }

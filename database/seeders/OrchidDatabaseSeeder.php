@@ -13,10 +13,8 @@ class OrchidDatabaseSeeder extends Seeder
      *
      * run another class
      * php artisan db:seed --class="Orchid\Platform\Database\Seeders\UsersTableSeeder"
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $this->call([
             // AttachmentsTableSeeder::class,
