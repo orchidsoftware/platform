@@ -19,7 +19,7 @@ class RepeaterBrowserFixture
         $fields = [
             Repeater::make('periods')->cloneableRows()->reorderableRows()->fields([
                 DateRange::make('window')->format('Y-m-d')->disableMobile(),
-            ])->value([['window' => ['start' => '2026-10-10', 'end' => '2026-10-12']]]),
+            ])->value([['window' => ['from' => '2026-10-10', 'to' => '2026-10-12']]]),
             Repeater::make('sparse')->fields([Input::make('name')]),
             Repeater::make('choices')->cloneableRows()->reorderableRows()->fields([
                 RadioButtons::make('status')->options([

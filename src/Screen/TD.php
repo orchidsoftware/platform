@@ -45,12 +45,12 @@ class TD extends Cell
     public const FILTER_DATE = 'date';
 
     /**
-     * Date range with start and end keys.
+     * Date range with from and to keys.
      */
     public const FILTER_DATE_RANGE = 'dateRange';
 
     /**
-     * Numeric range with min and max keys.
+     * Numeric range with from and to keys.
      */
     public const FILTER_NUMBER_RANGE = 'numberRange';
 
@@ -292,17 +292,23 @@ class TD extends Cell
             $filter = $this->detectConstantFilter($filter);
         }
 
+        $value = get_filter($this->column);
+
+        if (is_scalar($value) && ($filter instanceof DateRange || $filter instanceof NumberRange)) {
+            $value = ['from' => $value, 'to' => $value];
+        }
+
         return $filter->name("filter[$this->column]")
             ->placeholder(__('Filter'))
             ->form('filters')
-            ->value(get_filter($this->column))
+            ->value($value)
             ->autofocus();
     }
 
     protected function detectConstantFilter(string $filter): Field
     {
         return match ($filter) {
-            self::FILTER_DATE_RANGE   => DateRange::make()->disableMobile(),
+            self::FILTER_DATE_RANGE   => DateRange::make()->format('Y-m-d')->disableMobile(),
             self::FILTER_NUMBER_RANGE => NumberRange::make(),
             self::FILTER_SELECT       => Select::make()
                 ->options($this->getFilterOptions())
@@ -418,8 +424,8 @@ class TD extends Cell
         }
 
         if (is_array($filter)) {
-            if (isset($filter['start']) || isset($filter['end'])) {
-                return ($filter['start'] ?? '').' - '.($filter['end'] ?? '');
+            if (isset($filter['from']) || isset($filter['to'])) {
+                return ($filter['from'] ?? '').' - '.($filter['to'] ?? '');
             }
 
             $options = $this->getFilterOptions();

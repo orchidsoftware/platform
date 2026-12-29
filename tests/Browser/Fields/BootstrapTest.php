@@ -49,8 +49,8 @@ class BootstrapTest extends TestCase
                 $layout = LayoutFactory::tabs([
                     'Fields' => LayoutFactory::rows([
                         DateRange::make('period')->format('Y-m-d')->disableMobile()
-                            ->value(['start' => '2026-10-10', 'end' => '2026-10-12']),
-                        NumberRange::make('price')->value(['min' => 10, 'max' => 20]),
+                            ->value(['from' => '2026-10-10', 'to' => '2026-10-12']),
+                        NumberRange::make('price')->value(['from' => 10, 'to' => 20]),
                         DateTimer::make('appointment')->format('Y-m-d')->allowEmpty()->disableMobile()->value('2026-10-10'),
                         DateTimer::make('locked')->allowEmpty()->readonly()->value('2026-10-10'),
                         RadioButtons::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->value('draft'),
@@ -113,8 +113,8 @@ class BootstrapTest extends TestCase
                 }
                 $browser->press('Save fields')->waitForText('Added');
                 $payload = json_decode($browser->script('return document.querySelector("pre")?.textContent ?? document.body.textContent')[0], true, 512, JSON_THROW_ON_ERROR);
-                $this->assertSame(['start' => '2026-10-10', 'end' => '2026-10-12'], $payload['period']);
-                $this->assertSame(['min' => '10', 'max' => '20'], $payload['price']);
+                $this->assertSame(['from' => '2026-10-10', 'to' => '2026-10-12'], $payload['period']);
+                $this->assertSame(['from' => '10', 'to' => '20'], $payload['price']);
                 $this->assertSame('published', $payload['status']);
                 $this->assertSame(['Added'], array_column($payload['items'], 'name'));
                 $this->assertSame('Existing notes', $payload['notes']);

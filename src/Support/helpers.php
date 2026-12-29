@@ -25,14 +25,14 @@ if (! function_exists('alert')) {
 if (! function_exists('is_sort')) {
     function is_sort(string $property): bool
     {
-        return (new HttpFilter)->isSort($property);
+        return (new HttpFilter)->isSortedBy($property);
     }
 }
 
 if (! function_exists('get_sort')) {
-    function get_sort(?string $property): string
+    function get_sort(string $property): ?string
     {
-        return (new HttpFilter)->getSort($property);
+        return (new HttpFilter)->sortDirection($property);
     }
 }
 
@@ -42,7 +42,7 @@ if (! function_exists('get_filter')) {
      */
     function get_filter(string $property)
     {
-        return (new HttpFilter)->getFilter($property);
+        return (new HttpFilter)->filterValue($property);
     }
 }
 
@@ -54,12 +54,8 @@ if (! function_exists('get_filter_string')) {
     {
         $filter = get_filter($property);
 
-        if (is_array($filter) && (isset($filter['min']) || isset($filter['max']))) {
-            return sprintf('%s - %s', $filter['min'] ?? '', $filter['max'] ?? '');
-        }
-
-        if (is_array($filter) && (isset($filter['start']) || isset($filter['end']))) {
-            return sprintf('%s - %s', $filter['start'] ?? '', $filter['end'] ?? '');
+        if (is_array($filter) && (isset($filter['from']) || isset($filter['to']))) {
+            return sprintf('%s - %s', $filter['from'] ?? '', $filter['to'] ?? '');
         }
 
         if (is_array($filter)) {
@@ -73,6 +69,6 @@ if (! function_exists('get_filter_string')) {
 if (! function_exists('revert_sort')) {
     function revert_sort(string $property): string
     {
-        return (new HttpFilter)->revertSort($property);
+        return get_sort($property) === 'asc' ? '-'.$property : $property;
     }
 }

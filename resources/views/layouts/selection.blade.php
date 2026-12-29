@@ -33,7 +33,7 @@
         </div>
     </div>
     @foreach($filters as $filter)
-        @if($filter->isApply())
+        @if($filter->shouldApply())
             <a href="{{ $filter->resetLink() }}"
                class="badge bg-light border me-1 d-inline-flex align-items-center link-body-emphasis gap-1">
                 <span>{{$filter->value()}}</span>

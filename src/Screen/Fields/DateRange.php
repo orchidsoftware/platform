@@ -77,7 +77,7 @@ class DateRange extends Field
 
             foreach ($values as $key => $value) {
 
-                if ($value === null) {
+                if (blank($value)) {
                     continue;
                 }
 
