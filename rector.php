@@ -13,15 +13,19 @@ use Rector\PHPUnit\PHPUnit120\Rector\Class_\AllowMockObjectsForDataProviderRecto
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Symfony\CodeQuality\Rector\BinaryOp\ResponseStatusCodeRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+use Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromDocblockSetUpDefinedRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddMethodCallBasedStrictParamTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
+use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 use RectorLaravel\Rector\ClassMethod\MigrateToSimplifiedAttributeRector;
 
 return RectorConfig::configure()
     ->withPaths([
         __DIR__.'/config',
+        __DIR__.'/database',
         __DIR__.'/src',
         __DIR__.'/tests',
         __DIR__.'/workbench',
@@ -45,6 +49,7 @@ return RectorConfig::configure()
         AddArrowFunctionReturnTypeRector::class,
         AddClosureNeverReturnTypeRector::class,
         AddClosureVoidReturnTypeWhereNoReturnRector::class,
+        AddMethodCallBasedStrictParamTypeRector::class,
         AssertCompareOnCountableWithMethodToAssertCountRector::class,
         AssertEqualsToSameRector::class,
         AssertInstanceOfComparisonRector::class,
@@ -52,6 +57,8 @@ return RectorConfig::configure()
         ClosureReturnTypeRector::class,
         FlipAssertRector::class,
         ResponseStatusCodeRector::class,
+        TypedPropertyFromAssignsRector::class,
+        TypedPropertyFromDocblockSetUpDefinedRector::class,
     ])
     ->withSkip([
         // Keep the suite compatible with PHPUnit 11.
