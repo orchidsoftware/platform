@@ -44,7 +44,7 @@ class RepositoryTest extends TestCase
 
     public function testRepositoryCount(): void
     {
-        $this->assertEquals(7, $this->repository->count());
+        $this->assertCount(7, $this->repository);
     }
 
     public function testRepositoryToArray(): void

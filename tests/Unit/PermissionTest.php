@@ -154,7 +154,7 @@ class PermissionTest extends TestUnitCase
 
         $dashboard->registerPermissionGroup($permission);
 
-        $this->assertEquals(1, $dashboard->permissionGroups()->count());
+        $this->assertCount(1, $dashboard->permissionGroups());
     }
 
     /**
@@ -417,7 +417,6 @@ class PermissionTest extends TestUnitCase
             'reports.delete' => false,
         ]);
 
-        $this->assertSame(2, $permissions->count());
         $this->assertCount(2, $permissions);
         $this->assertFalse($permissions->isEmpty());
         $this->assertTrue(Permissions::make()->isEmpty());
@@ -532,7 +531,7 @@ class PermissionTest extends TestUnitCase
             'role.view'   => true,
             'role.update' => false,
         ], $role->permissions->toArray());
-        $this->assertSame(1, $role->permissions->count());
+        $this->assertCount(1, $role->permissions);
     }
 
     public function testPermissionsCanBeCreatedFromEncodedFormInput(): void
@@ -866,18 +865,18 @@ class PermissionTest extends TestUnitCase
 
         // Scope single user by user permission
         $users = User::byAccess('alt.scoped.by.permission')->get();
-        $this->assertEquals(1, $users->count());
+        $this->assertCount(1, $users);
         $this->assertTrue($users->contains($userAlt));
 
         // Scope multiple users by user permission
         $users = User::byAccess('access.to.public.data')->get();
-        $this->assertEquals(2, $users->count());
+        $this->assertCount(2, $users);
         $this->assertTrue($users->contains($user));
         $this->assertTrue($users->contains($userAlt));
 
         // Scope single user by role permission
         $users = User::byAccess('access.roles.to.public.data')->get();
-        $this->assertEquals(1, $users->count());
+        $this->assertCount(1, $users);
         $this->assertTrue($users->contains($user));
 
         // Scope multiple users by role permission
@@ -885,7 +884,7 @@ class PermissionTest extends TestUnitCase
         $userAlt->addRole($role);
 
         $users = User::byAccess('access.roles.to.public.data')->get();
-        $this->assertEquals(2, $users->count());
+        $this->assertCount(2, $users);
         $this->assertTrue($users->contains($user));
         $this->assertTrue($users->contains($userAlt));
     }
@@ -919,7 +918,7 @@ class PermissionTest extends TestUnitCase
             'unexisting.permission',
             'alt.scoped.by.permission',
         ])->get();
-        $this->assertEquals(1, $users->count());
+        $this->assertCount(1, $users);
         $this->assertTrue($users->contains($userAlt));
 
         // Scope multiple users by user permissions
@@ -927,7 +926,7 @@ class PermissionTest extends TestUnitCase
             'scoped.by.permission',
             'alt.scoped.by.permission',
         ])->get();
-        $this->assertEquals(2, $users->count());
+        $this->assertCount(2, $users);
         $this->assertTrue($users->contains($user));
         $this->assertTrue($users->contains($userAlt));
 
@@ -936,7 +935,7 @@ class PermissionTest extends TestUnitCase
             'unexisting.permission',
             'access.roles.to.public.data',
         ])->get();
-        $this->assertEquals(1, $users->count());
+        $this->assertCount(1, $users);
         $this->assertTrue($users->contains($user));
 
         // Scope single user by user and role permission
@@ -944,7 +943,7 @@ class PermissionTest extends TestUnitCase
             'scoped.by.permission',
             'access.roles.to.public.data',
         ])->get();
-        $this->assertEquals(1, $users->count());
+        $this->assertCount(1, $users);
         $this->assertTrue($users->contains($user));
 
         // Alt user is now admin test role too
@@ -955,7 +954,7 @@ class PermissionTest extends TestUnitCase
             'unexisting.permission',
             'access.roles.to.public.data',
         ])->get();
-        $this->assertEquals(2, $users->count());
+        $this->assertCount(2, $users);
         $this->assertTrue($users->contains($user));
         $this->assertTrue($users->contains($userAlt));
     }
