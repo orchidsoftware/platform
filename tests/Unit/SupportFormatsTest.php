@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Orchid\Tests\Unit;
 
+use Illuminate\Process\Factory;
 use Orchid\Support\Formats;
 use Orchid\Support\Init;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Process\Process;
 
 class SupportFormatsTest extends TestCase
 {
@@ -52,16 +52,19 @@ class SupportFormatsTest extends TestCase
     public function testMaxFileUpload(string $postMaxSize, string $uploadMaxFilesize, int $expected): void
     {
         // PHP does not allow changing these directives at runtime.
-        $process = new Process([
-            PHP_BINARY,
-            '-n',
-            '-d', "post_max_size=$postMaxSize",
-            '-d', "upload_max_filesize=$uploadMaxFilesize",
-            '-r', 'require $argv[1]; echo Orchid\Support\Init::maxFileUpload();',
-            dirname(__DIR__, 2).'/src/Support/Init.php',
-        ]);
+        $result = (new Factory)
+            ->newPendingProcess()
+            ->run([
+                PHP_BINARY,
+                '-n',
+                '-d', "post_max_size=$postMaxSize",
+                '-d', "upload_max_filesize=$uploadMaxFilesize",
+                '-r', 'require $argv[1]; echo Orchid\Support\Init::maxFileUpload();',
+                dirname(__DIR__, 2).'/src/Support/Init.php',
+            ])
+            ->throw();
 
-        $this->assertSame((string) $expected, $process->mustRun()->getOutput());
+        $this->assertSame((string) $expected, $result->output());
     }
 
     /**
