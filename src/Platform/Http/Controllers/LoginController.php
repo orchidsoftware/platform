@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Orchid\Access\Impersonation;
+use Symfony\Component\HttpFoundation\Response;
 
 class LoginController extends Controller
 {
@@ -90,7 +91,7 @@ class LoginController extends Controller
         $request->session()->regenerate();
 
         return $request->wantsJson()
-            ? new JsonResponse([], 204)
+            ? new JsonResponse([], Response::HTTP_NO_CONTENT)
             : redirect()->intended(route(config('orchid.index')));
     }
 
@@ -151,7 +152,7 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return $request->wantsJson()
-            ? new JsonResponse([], 204)
+            ? new JsonResponse([], Response::HTTP_NO_CONTENT)
             : redirect('/');
     }
 
