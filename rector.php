@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEqualsToSameRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertInstanceOfComparisonRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertTrueFalseToSpecificMethodRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\FlipAssertRector;
 use Rector\PHPUnit\PHPUnit120\Rector\Class_\AllowMockObjectsForDataProviderRector;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
@@ -39,7 +44,12 @@ return RectorConfig::configure()
         AddArrowFunctionReturnTypeRector::class,
         AddClosureNeverReturnTypeRector::class,
         AddClosureVoidReturnTypeWhereNoReturnRector::class,
+        AssertCompareOnCountableWithMethodToAssertCountRector::class,
+        AssertEqualsToSameRector::class,
+        AssertInstanceOfComparisonRector::class,
+        AssertTrueFalseToSpecificMethodRector::class,
         ClosureReturnTypeRector::class,
+        FlipAssertRector::class,
     ])
     ->withSkip([
         // Keep the suite compatible with PHPUnit 11.
