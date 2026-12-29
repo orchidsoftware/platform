@@ -14,18 +14,18 @@ class ColorTest extends TestCase
      */
     public function testNameMethod(): void
     {
-        $this->assertEquals('info', Color::INFO->name());
-        $this->assertEquals('success', Color::SUCCESS->name());
-        $this->assertEquals('warning', Color::WARNING->name());
-        $this->assertEquals('default', Color::BASIC->name());
-        $this->assertEquals('default', Color::DEFAULT->name());
-        $this->assertEquals('danger', Color::DANGER->name());
-        $this->assertEquals('danger', Color::ERROR->name());
-        $this->assertEquals('primary', Color::PRIMARY->name());
-        $this->assertEquals('secondary', Color::SECONDARY->name());
-        $this->assertEquals('light', Color::LIGHT->name());
-        $this->assertEquals('dark', Color::DARK->name());
-        $this->assertEquals('link', Color::LINK->name());
+        $this->assertSame('info', Color::INFO->name());
+        $this->assertSame('success', Color::SUCCESS->name());
+        $this->assertSame('warning', Color::WARNING->name());
+        $this->assertSame('default', Color::BASIC->name());
+        $this->assertSame('default', Color::DEFAULT->name());
+        $this->assertSame('danger', Color::DANGER->name());
+        $this->assertSame('danger', Color::ERROR->name());
+        $this->assertSame('primary', Color::PRIMARY->name());
+        $this->assertSame('secondary', Color::SECONDARY->name());
+        $this->assertSame('light', Color::LIGHT->name());
+        $this->assertSame('dark', Color::DARK->name());
+        $this->assertSame('link', Color::LINK->name());
     }
 
     /**

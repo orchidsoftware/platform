@@ -149,13 +149,13 @@ class FieldTest extends TestUnitCase
 
         $field->set('name', 'parent[child][grandchild]');
 
-        $this->assertEquals('parent.child.grandchild', $field->getOldName());
+        $this->assertSame('parent.child.grandchild', $field->getOldName());
 
         $field = new Field;
 
         $field->set('name', 'parent[child][grandchild][]');
 
-        $this->assertEquals('parent.child.grandchild', $field->getOldName());
+        $this->assertSame('parent.child.grandchild', $field->getOldName());
     }
 
     public function testOldNameMatchesLaravelRequestOldPrefixWithErrors(): void

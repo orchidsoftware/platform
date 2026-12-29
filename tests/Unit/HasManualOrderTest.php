@@ -29,11 +29,11 @@ class HasManualOrderTest extends TestUnitCase
 
         $model->setAttribute('id', 1);
 
-        $this->assertEquals('order', $model->getSortColumnName());
-        $this->assertEquals(0, $model->getSortColumnValue());
+        $this->assertSame('order', $model->getSortColumnName());
+        $this->assertSame(0, $model->getSortColumnValue());
 
         $model->setSortColumn(3);
-        $this->assertEquals(3, $model->getSortColumnValue());
+        $this->assertSame(3, $model->getSortColumnValue());
 
     }
 
