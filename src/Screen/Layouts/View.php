@@ -32,7 +32,7 @@ abstract class View extends Layout
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $defaults = $this->data instanceof Arrayable ? $this->data->toArray() : $this->data;

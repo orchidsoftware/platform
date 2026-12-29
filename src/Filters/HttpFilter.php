@@ -306,7 +306,7 @@ class HttpFilter
 
         $path = ColumnPath::parseRelation($property);
 
-        if ($path !== null) {
+        if ($path instanceof ColumnPath) {
             $this->applyRelationSort($query, $path, $direction);
 
             return;

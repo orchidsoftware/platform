@@ -221,7 +221,9 @@ class InstallCommand extends Command
      */
     private function screenUserModel(?ReflectionClass $model): string
     {
-        if (! $model instanceof ReflectionClass || $model->isAnonymous() || ! $model->isSubclassOf(User::class)) {
+        if (! $model instanceof ReflectionClass
+            || $model->isAnonymous()
+            || ! $model->isSubclassOf(User::class)) {
             return User::class;
         }
 

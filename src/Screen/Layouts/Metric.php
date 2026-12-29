@@ -44,7 +44,7 @@ class Metric extends Layout
     {
         $this->query = $repository;
 
-        if (! $this->isSee() || empty($this->labels)) {
+        if (! $this->isSee() || $this->labels === []) {
             return null;
         }
 

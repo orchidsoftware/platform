@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Crypt;
 use Orchid\Screen\Builder;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
+use Orchid\Screen\Screen;
 use Orchid\Support\Facades\Orchid;
 
 abstract class Listener extends Layout
@@ -67,7 +68,7 @@ abstract class Listener extends Layout
     {
         $screen = Orchid::getCurrentScreen();
 
-        if (! $screen) {
+        if (! $screen instanceof Screen) {
             return null;
         }
 

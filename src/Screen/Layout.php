@@ -56,7 +56,7 @@ abstract class Layout implements JsonSerializable
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $build = collect($this->layouts)
