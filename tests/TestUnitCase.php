@@ -11,9 +11,6 @@ use DOMNodeList;
 use DOMXPath;
 use Orchestra\Testbench\TestCase;
 
-/**
- * Class TestUnitCase.
- */
 abstract class TestUnitCase extends TestCase
 {
     use Environment;

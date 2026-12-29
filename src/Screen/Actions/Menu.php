@@ -13,8 +13,6 @@ use Orchid\Screen\Repository;
 use Orchid\Support\Color;
 
 /**
- * Class Menu
- *
  * @method Menu divider(bool $enabled = true)
  * @method Menu icon(string $icon = null)
  * @method Menu class(string $classes = null)
@@ -76,7 +74,6 @@ class Menu extends Link
     ];
 
     /**
-     * Menu constructor.
      * Initializes the menu and sets default behaviors for rendering.
      */
     public function __construct()

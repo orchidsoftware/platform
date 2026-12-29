@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class UTM.
- *
  * @method $this form($value = true)
  * @method $this formaction($value = true)
  * @method $this formenctype($value = true)

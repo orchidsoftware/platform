@@ -13,9 +13,6 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Orchid\Screen\TD;
 
-/**
- * Class Table.
- */
 abstract class Table extends Layout
 {
     use HasEmptyState;

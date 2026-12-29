@@ -7,9 +7,6 @@ namespace Orchid\Tests\Unit\Screen\Fields;
 use Orchid\Screen\Fields\NumberRange;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class NumberRangeTest.
- */
 class NumberRangeTest extends TestFieldsUnitCase
 {
     public function testInstance(): void

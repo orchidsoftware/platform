@@ -8,14 +8,9 @@ use Illuminate\Contracts\Support\Arrayable;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class View.
- */
 abstract class View extends Layout
 {
     /**
-     * View constructor.
-     *
      * @param view-string                                   $template
      * @param Arrayable<string, mixed>|array<string, mixed> $data
      */

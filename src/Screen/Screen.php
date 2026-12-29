@@ -24,8 +24,6 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
 /**
- * Class Screen.
- *
  * This is the main class for creating screens in the Orchid. A screen is a web page
  * that displays content and allows for user interaction.
  */

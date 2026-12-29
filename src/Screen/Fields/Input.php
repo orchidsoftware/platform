@@ -9,8 +9,6 @@ use Orchid\Screen\Concerns\Multipliable;
 use Orchid\Screen\Field;
 
 /**
- * Class Input.
- *
  * @method $this accept($value = true)
  * @method $this accesskey($value = true)
  * @method $this autocomplete($value = true)
@@ -94,9 +92,6 @@ class Input extends Field
         'inputmode',
     ];
 
-    /**
-     * Input constructor.
-     */
     public function __construct()
     {
         $this->addBeforeRender(function (): void {

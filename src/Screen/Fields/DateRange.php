@@ -8,8 +8,6 @@ use Illuminate\Support\Carbon;
 use Orchid\Screen\Field;
 
 /**
- * Class DateRange.
- *
  * @method $this form($value = true)
  * @method $this name(string $value = null)
  * @method $this value($value = true)

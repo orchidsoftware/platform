@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Code.
- *
  * @method $this name(string $value = null)
  * @method $this value($value = true)
  * @method $this help(string $value = null)
@@ -78,9 +76,6 @@ class Code extends Field
         'height',
     ];
 
-    /**
-     * Markup constructor.
-     */
     public function __construct()
     {
         $this->addBeforeRender(function (): void {

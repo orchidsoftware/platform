@@ -15,9 +15,6 @@ use Orchid\Platform\Events\UploadedFileEvent;
 use Orchid\Support\Facades\Orchid;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Class AttachmentController.
- */
 class AttachmentController extends Controller
 {
     /**
@@ -25,9 +22,6 @@ class AttachmentController extends Controller
      */
     protected $attachment;
 
-    /**
-     * AttachmentController constructor.
-     */
     public function __construct()
     {
         $this->checkPermission('orchid.attachment');

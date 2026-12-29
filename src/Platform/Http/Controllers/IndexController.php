@@ -7,9 +7,6 @@ namespace Orchid\Platform\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-/**
- * Class IndexController.
- */
 class IndexController extends Controller
 {
     /**

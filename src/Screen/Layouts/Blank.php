@@ -10,16 +10,11 @@ use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 use Traversable;
 
-/**
- * Class Blank.
- */
 abstract class Blank extends Layout
 {
     protected $template = 'orchid::layouts.blank';
 
     /**
-     * Layout constructor.
-     *
      * @param array<Layout|string|iterable<Layout|string>> $layouts
      */
     public function __construct(array $layouts = [])

@@ -8,8 +8,6 @@ use BackedEnum;
 use Orchid\Screen\Field;
 
 /**
- * Class RadioButtons.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
@@ -50,9 +48,6 @@ class RadioButtons extends Field
         'type',
     ];
 
-    /**
-     * RadioButtons constructor.
-     */
     public function __construct()
     {
         $this->declareActive();

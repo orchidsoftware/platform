@@ -8,9 +8,6 @@ use Carbon\Carbon;
 use Orchid\Screen\Fields\DateTimer;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class DateTimerTest.
- */
 class DateTimerTest extends TestFieldsUnitCase
 {
     public function testInstance(): void

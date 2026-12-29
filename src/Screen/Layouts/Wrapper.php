@@ -9,14 +9,9 @@ use Illuminate\Support\Arr;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Wrapper.
- */
 abstract class Wrapper extends Layout
 {
     /**
-     * Wrapper constructor.
-     *
      * @param view-string                               $template
      * @param array<Layout|string|array<Layout|string>> $layouts
      */

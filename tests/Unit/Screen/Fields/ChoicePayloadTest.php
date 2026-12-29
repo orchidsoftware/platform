@@ -9,9 +9,6 @@ use Orchid\Platform\Models\Role;
 use Orchid\Screen\Fields\Support\ChoicePayload;
 use Orchid\Tests\Unit\Screen\TestFieldsUnitCase;
 
-/**
- * Class ChoicePayloadTest.
- */
 class ChoicePayloadTest extends TestFieldsUnitCase
 {
     public function testSelectedOptionsIgnoresBlankValuesWithoutQuerying(): void

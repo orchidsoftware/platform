@@ -8,9 +8,6 @@ use Illuminate\Support\Facades\Validator;
 use Orchid\Screen\Field;
 use Orchid\Tests\TestUnitCase;
 
-/**
- * Class TestFieldsUnitCase.
- */
 abstract class TestFieldsUnitCase extends TestUnitCase
 {
     /**

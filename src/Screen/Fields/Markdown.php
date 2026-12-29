@@ -8,8 +8,6 @@ use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
- * Class Markdown.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
@@ -135,9 +133,6 @@ class Markdown extends Field
         'tabindex',
     ];
 
-    /**
-     * Markdown constructor.
-     */
     public function __construct()
     {
         $this->addBeforeRender(function (): void {

@@ -9,8 +9,6 @@ use Illuminate\Support\Collection;
 use Orchid\Screen\Field;
 
 /**
- * Class DateTimer.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)

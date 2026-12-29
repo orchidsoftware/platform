@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Label.
- *
  * @method $this name(string $value = null)
  * @method $this popover(string $value = null)
  * @method $this title(string $value = null)

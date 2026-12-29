@@ -23,8 +23,6 @@ use Tabuna\Breadcrumbs\BreadcrumbsServiceProvider;
 use Watson\Active\ActiveServiceProvider;
 
 /**
- * Class FoundationServiceProvider.
- *
  * After updating, run:
  * php artisan vendor:publish \
  *     --provider="Orchid\Platform\Providers\FoundationServiceProvider"
@@ -42,8 +40,6 @@ class FoundationServiceProvider extends ServiceProvider
     }
 
     /**
-     * Register translations.
-     *
      * @return $this
      */
     public function registerTranslations(): self

@@ -8,9 +8,6 @@ use Illuminate\View\View;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Metric.
- */
 class Metric extends Layout
 {
     protected $template = 'orchid::layouts.metric';

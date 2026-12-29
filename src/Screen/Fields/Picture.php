@@ -10,8 +10,6 @@ use Orchid\Support\Facades\Orchid;
 use Orchid\Support\Init;
 
 /**
- * Class Picture.
- *
  * @method $this acceptedFiles(string $value = null)
  * @method $this name(string $value = null)
  * @method $this required(bool $value = true)
@@ -62,9 +60,6 @@ class Picture extends Field
         'path',
     ];
 
-    /**
-     * Picture constructor.
-     */
     public function __construct()
     {
         // Set max file size

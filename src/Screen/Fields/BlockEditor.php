@@ -8,8 +8,6 @@ use Illuminate\Support\Arr;
 use Orchid\Screen\Field;
 
 /**
- * Class BlockEditor.
- *
  * @method $this accesskey($value = true)
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
@@ -101,9 +99,6 @@ class BlockEditor extends Field
         'tabindex',
     ];
 
-    /**
-     * BlockEditor constructor.
-     */
     public function __construct()
     {
         $this->addBeforeRender(function (): void {

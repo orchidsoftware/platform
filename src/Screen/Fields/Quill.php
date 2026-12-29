@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Quill.
- *
  * @method $this autofocus($value = true)
  * @method $this disabled($value = true)
  * @method $this form($value = true)

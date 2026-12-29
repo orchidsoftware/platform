@@ -16,9 +16,6 @@ use Orchid\Tests\TestUnitCase;
 use Orchid\Tests\Unit\Engine\CustomAttachmentGenerator;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-/**
- * Class AttachmentTest.
- */
 class AttachmentTest extends TestUnitCase
 {
     public function testCustomPathsRequireEngineSupport(): void

@@ -7,8 +7,6 @@ namespace Orchid\Screen\Fields;
 use Orchid\Screen\Field;
 
 /**
- * Class Map.
- *
  * @method $this name(string $value = null)
  * @method $this value($value = true)
  * @method $this help(string $value = null)

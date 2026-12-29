@@ -7,9 +7,6 @@ namespace Orchid\Tests\Unit\Screen;
 use Orchid\Screen\Repository;
 use PHPUnit\Framework\TestCase;
 
-/**
- * Class RepositoryTest.
- */
 class RepositoryTest extends TestCase
 {
     /**

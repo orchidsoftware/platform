@@ -7,8 +7,6 @@ namespace Orchid\Screen\Actions;
 use Orchid\Screen\Action;
 
 /**
- * Class Link.
- *
  * @method Link name(string $name = null)
  * @method Link icon(string $icon = null)
  * @method Link class(string $classes = null)

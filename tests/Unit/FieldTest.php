@@ -26,9 +26,6 @@ use Orchid\Screen\Fields\UTM;
 use Orchid\Tests\TestUnitCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * Class FieldTest.
- */
 class FieldTest extends TestUnitCase
 {
     /** @return iterable<array{class-string<Field>, array<string, mixed>}> */

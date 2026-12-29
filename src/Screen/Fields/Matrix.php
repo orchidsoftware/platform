@@ -8,8 +8,6 @@ use Closure;
 use Orchid\Screen\Field;
 
 /**
- * Class Matrix.
- *
  * @method $this columns(array<array-key, string> $columns)
  * @method $this keyValue(bool $keyValue)
  * @method $this title(string $value = null)
@@ -43,9 +41,6 @@ class Matrix extends Field
         ],
     ];
 
-    /**
-     * Matrix constructor.
-     */
     public function __construct()
     {
         $this

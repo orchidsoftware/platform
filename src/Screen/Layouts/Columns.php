@@ -7,16 +7,11 @@ namespace Orchid\Screen\Layouts;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
 
-/**
- * Class Columns.
- */
 abstract class Columns extends Layout
 {
     protected $template = 'orchid::layouts.columns';
 
     /**
-     * Layout constructor.
-     *
      * @param array<Layout|string|array<Layout|string>> $layouts
      */
     public function __construct(array $layouts = [])

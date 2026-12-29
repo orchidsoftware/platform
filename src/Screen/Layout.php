@@ -8,9 +8,6 @@ use Illuminate\Support\Arr;
 use JsonSerializable;
 use Orchid\Screen\Concerns\CanSee;
 
-/**
- * Class Layout.
- */
 abstract class Layout implements JsonSerializable
 {
     use CanSee;
