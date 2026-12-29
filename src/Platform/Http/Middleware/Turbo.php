@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @see https://turbo.hotwire.dev
@@ -52,7 +53,7 @@ class Turbo
         // is rendered (instead of just "back"), since Frames could have been used in many pages.
 
         return $response
-            ->setStatusCode(303)
+            ->setStatusCode(Response::HTTP_SEE_OTHER)
             ->setTargetUrl($response->getTargetUrl());
     }
 
