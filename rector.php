@@ -11,6 +11,7 @@ use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertTrueFalseToSpecificMethod
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\FlipAssertRector;
 use Rector\PHPUnit\PHPUnit120\Rector\Class_\AllowMockObjectsForDataProviderRector;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
+use Rector\Symfony\CodeQuality\Rector\BinaryOp\ResponseStatusCodeRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
@@ -50,6 +51,7 @@ return RectorConfig::configure()
         AssertTrueFalseToSpecificMethodRector::class,
         ClosureReturnTypeRector::class,
         FlipAssertRector::class,
+        ResponseStatusCodeRector::class,
     ])
     ->withSkip([
         // Keep the suite compatible with PHPUnit 11.
