@@ -58,8 +58,6 @@ class Turbo
     }
 
     /**
-     * @param Request $request
-     *
      * @return bool
      */
     private function turboVisit(Request $request)
