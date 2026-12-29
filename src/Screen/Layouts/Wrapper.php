@@ -27,14 +27,14 @@ abstract class Wrapper extends Layout
     }
 
     /**
-     * @return View|void
+     * @return View|null
      */
     public function build(Repository $repository)
     {
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $build = collect($this->layouts)

@@ -39,7 +39,7 @@ class Browsing extends Layout
         $this->query = $repository;
 
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         return view($this->template, [

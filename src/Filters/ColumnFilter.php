@@ -97,7 +97,8 @@ abstract class ColumnFilter extends QueryFilter
         $path = ColumnPath::parseRelation($this->column);
 
         // A qualified SQL column may also contain a dot.
-        if ($path === null || ! $builder->getModel()->isRelation(Str::before($path->relation, '.'))) {
+        if (! $path instanceof ColumnPath
+            || ! $builder->getModel()->isRelation(Str::before($path->relation, '.'))) {
             $filter($builder, ColumnPath::normalizeJsonPath($this->column));
 
             return $builder;

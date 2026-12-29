@@ -292,7 +292,7 @@ class Chart extends Layout
             'radius',
             'maxSlices',
             'startAngle',
-            'padAngle' => self::isFiniteNumber($value),
+            'padAngle' => $this->isFiniteNumber($value),
             'colors'   => is_array($value) && array_is_list($value),
             'gradient' => is_bool($value) || is_array($value),
             default    => is_bool($value),
@@ -309,7 +309,7 @@ class Chart extends Layout
 
         foreach ($gradient as $endpoint => $opacity) {
             if (! in_array($endpoint, ['fromOpacity', 'toOpacity'], true)
-                || ! self::isFiniteNumber($opacity) || $opacity < 0 || $opacity > 1) {
+                || ! $this->isFiniteNumber($opacity) || $opacity < 0 || $opacity > 1) {
                 throw new InvalidArgumentException(
                     'Chart gradient expects fromOpacity and toOpacity between 0 and 1.'
                 );
@@ -317,7 +317,7 @@ class Chart extends Layout
         }
     }
 
-    private static function isFiniteNumber(mixed $value): bool
+    private function isFiniteNumber(mixed $value): bool
     {
         return is_int($value) || (is_float($value) && is_finite($value));
     }

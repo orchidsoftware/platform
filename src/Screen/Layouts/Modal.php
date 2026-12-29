@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Orchid\Screen\Concerns\HasCommandBar;
 use Orchid\Screen\Layout;
 use Orchid\Screen\Repository;
+use Orchid\Screen\Screen;
 use Orchid\Support\Facades\Orchid;
 
 /**
@@ -284,7 +285,7 @@ class Modal extends Layout
     {
         $screen = Orchid::getCurrentScreen();
 
-        if (! $screen) {
+        if (! $screen instanceof Screen) {
             return [];
         }
 

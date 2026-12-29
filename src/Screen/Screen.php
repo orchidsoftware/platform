@@ -84,7 +84,7 @@ abstract class Screen extends Controller
      */
     public function permission(): ?iterable
     {
-        return isset($this->permission)
+        return property_exists($this, 'permission') && $this->permission !== null
             ? Arr::wrap($this->permission)
             : null;
     }

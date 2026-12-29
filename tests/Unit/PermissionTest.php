@@ -982,9 +982,7 @@ class PermissionTest extends TestUnitCase
         $expectedPermissions = OrchidFacade::permissionGroups()
             ->map
             ->map(function ($permission) {
-                $permission['active'] = in_array($permission['slug'], [
-                    'orchid.attachment',
-                ]);
+                $permission['active'] = $permission['slug'] === 'orchid.attachment';
 
                 return $permission;
             });

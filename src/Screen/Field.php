@@ -223,7 +223,7 @@ class Field implements \Stringable, Fieldable, Htmlable
     public function render()
     {
         if (! $this->isSee()) {
-            return;
+            return null;
         }
 
         $this
