@@ -89,11 +89,11 @@ class ScreenFillPublicPropertyTest extends TestUnitCase
         $result = $method->invoke($screen);
 
         // Assert that the result contains all public properties, including those from the parent class
-        $this->assertEquals($result->all(), [
+        $this->assertEquals([
             'childProperty1',
             'childProperty2',
             'parentProperty1',
             'parentProperty2',
-        ]);
+        ], $result->all());
     }
 }

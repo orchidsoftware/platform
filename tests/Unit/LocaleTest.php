@@ -14,7 +14,7 @@ class LocaleTest extends TestUnitCase
 {
     public function testLoadTranslations(): void
     {
-        $this->assertEquals(trans('Apply', [], 'ru'), 'Применить');
+        $this->assertEquals('Применить', trans('Apply', [], 'ru'));
     }
 
     public function testTranslationsJsonValidation(): void
