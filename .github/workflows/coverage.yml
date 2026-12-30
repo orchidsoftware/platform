@@ -17,7 +17,7 @@ permissions:
 jobs:
   coverage:
     if: github.ref != 'refs/heads/master'
-    uses: orchidsoftware/.github/.github/workflows/coverage.yml@7a4d084722bd75ac307e463f86dfaf625358f811 # v1
+    uses: orchidsoftware/.github/.github/workflows/coverage.yml@1699971b8e0949218ee06cc6f1030b0ddf7ad115 # v1
     with:
       minimum: &minimum 80
 
@@ -25,7 +25,7 @@ jobs:
     if: github.ref == 'refs/heads/master'
     permissions:
       contents: write
-    uses: orchidsoftware/.github/.github/workflows/coverage.yml@7a4d084722bd75ac307e463f86dfaf625358f811 # v1
+    uses: orchidsoftware/.github/.github/workflows/coverage.yml@1699971b8e0949218ee06cc6f1030b0ddf7ad115 # v1
     with:
       minimum: *minimum
       badge: true
