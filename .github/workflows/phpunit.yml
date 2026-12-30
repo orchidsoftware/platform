@@ -24,7 +24,7 @@ jobs:
         php: ['8.5', '8.4', '8.3']
         laravel: ['12.*', '13.*']
 
-    uses: orchidsoftware/.github/.github/workflows/phpunit.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+    uses: orchidsoftware/.github/.github/workflows/phpunit.yml@1699971b8e0949218ee06cc6f1030b0ddf7ad115 # v1
     with:
       php: ${{ matrix.php }}
       laravel: ${{ matrix.laravel }}
