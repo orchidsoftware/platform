@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   semgrep:
-    uses: orchidsoftware/.github/.github/workflows/semgrep.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+    uses: orchidsoftware/.github/.github/workflows/semgrep.yml@1699971b8e0949218ee06cc6f1030b0ddf7ad115 # v1
     with:
       # Request::user() returns the authenticated model.
       exclude-rule: php.laravel.security.laravel-unsafe-validator.laravel-unsafe-validator
